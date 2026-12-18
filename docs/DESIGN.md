@@ -1,0 +1,23 @@
+# Design direction
+Proposed: professional restrained blue/slate candidate and public UI; navy/teal admin. Shared tokens, responsive layouts, accessible contrast, keyboard navigation, visible focus, loading/empty/error states. Dedicated interview workspace with microphone state, transcript, text fallback and explicit end action. No fabricated testimonials or metrics. Verify 320,390,768,1366,1440px.
+
+
+## Candidate/public shared design v2
+Use candidate-v2.css and the candidate-v2 body class on every public and candidate template. Navy call panels, royal blue actions, slate text and pale neutral surfaces; Admin Studio stays navy/teal. State-dependent motion only, 120ms transform press feedback, fine-pointer hover gating, reduced motion, 44px control targets, 16px inputs, no disabled zoom. Keep preview and unavailable features explicitly labeled. Preserve tested backend behavior. Use installed project-local emil-design-eng, animate, and mobile-native guidance; no new runtime UI dependency. Validate all nine required widths and record real-device limitations.
+
+P06-A10.7: Connected Interview Studio uses question-first layout, dedicated optional local-device panel, saved transcript, waveform-style interviewer mark and explicit state labels. Mobile stacks task, devices and transcript; retained text labels and reduced-motion support. Preview remains separate. See VOICE_ARCHITECTURE.md for test scope and limitations.
+
+## Approved extension navigation
+See IC-INTERVIEW-LEARNING-LIVE-2026-01.md. Dedicated Learning Hub, Text Interview and Live Interview, plus Dashboard, My Interviews, My Progress, Saved Questions and Settings. Desktop left nested topic sidebar and mobile accessible drawer. Existing connected studio and routes preserved during incremental migration. Maintain royal blue and navy/teal workspaces and nine-width QA.
+
+A11: category directory uses aligned three/two/one-column cards, search/filter and category overview with explicit planned labels. Preserve existing guides. Portrait and landscape checks plus vertical reach, control bounds and card-overlap tests are mandatory per AGENTS.md. Actual nested topic sidebar/drawer comes with A12/A14.
+
+A12.2: desktop left nested topic sidebar and right selected topic roadmap; native expandable branches, active link, breadcrumb and mobile inline collapsible navigation. Tested 43 browser viewport checks with portrait/landscape and keyboard disclosure; no physical-device or screenshot audit.
+
+A14.1: selected topic has question-first reading panel with difficulty filter, expandable answer/explanation/example/follow-up/mistake, independent source disclosure and review metadata, responsive paging, empty/error states. Existing left navigation retained. 33 connected viewport checks with synthetic publication data passed; actual content review and physical-device QA pending.
+
+## Owner-approved professional layout requirements (2026-12-18)
+Avoid generic vibe-coded styling; prefer purposeful page-specific compositions, restrained typography, consistent alignment, shared tokens, actual data and minimal decoration. Login/signup/OTP/recovery/reset should fit viewport where practical; no artificial clipping, hidden overflow, or inaccessible errors. Short landscape, mobile keyboard and 200% zoom must remain usable, with natural scroll only where necessary. Apply immediately on new UI and audit every existing page in A21. AGENTS.md is the acceptance contract; compact auth redesign itself remains pending.
+
+## Owner-directed public website V3 (2026-12-18)
+Public landing is a concise product overview rather than a long anchor-scroll marketing page. Dedicated /features, /how-it-works, /text-interview, /live-interview and /about routes share public-base.html, public-v3.css and responsive public-nav.js. Learning Hub, guides, sign-in, registration and practice setup retain existing routes. Product pages distinguish current local scripted/turn-based practice from planned real-time AI. No copied competitor branding, fabricated claims or payment links. ParakeetAI main/calls and mock-interview pages consulted for product organization; exact promotional URL could not be retrieved. Original landing.html remains inactive reference. Primary navigation has dedicated route destinations; skip links and existing useful content anchors preserved. 66 Edge viewport checks across six public pages (nine widths and two landscape sizes per page), mobile menu open/closed, escape/focus, bounds/overlap/vertical reach and actual route navigation passed. Initial 320px brand touch target failed and was fixed. No screenshot-level or physical-device review performed.

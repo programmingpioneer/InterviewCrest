@@ -1,0 +1,34 @@
+/* Topic reader: readable, source-aware Q&A; no fixed height or nested scroll trap. */
+.topic-reader{overflow-wrap:anywhere}
+.reader-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reader-heading>div{flex:1 1 280px;min-width:0}
+.reader-heading .note{margin:6px 0 14px}
+.reader-label{display:inline-block;background:#eef3fc;color:#2148a8;padding:6px 10px;border-radius:7px;font-size:12px;font-weight:650}
+.reader-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding:14px;background:#f4f7fc;border:1px solid var(--line);border-radius:12px}
+.reader-toolbar label{display:block;margin-bottom:5px;font-size:13px;font-weight:650}
+.reader-toolbar select{min-height:44px;width:100%;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid #aebbd0;border-radius:8px;background:white;color:var(--ink)}
+.reader-toolbar .button{margin:0;min-height:44px}
+#reader-status{margin:16px 0;line-height:1.6}
+.question-list{display:grid;gap:14px;min-width:0}
+.reader-question{min-width:0;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px);background:white}
+.question-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.question-level{font-size:12px;font-weight:700;color:#2148a8;background:#eaf1ff;padding:4px 8px;border-radius:6px}
+.question-origin,.question-reviewed,.source-kind{font-size:12px;color:var(--muted);font-weight:550}
+.reader-question h3{font-size:clamp(18px,2vw,23px);line-height:1.45;margin:0 0 14px;white-space:pre-wrap}
+.question-answer,.question-sources{border-top:1px solid var(--line)}
+.question-answer summary,.question-sources summary{cursor:pointer;min-height:44px;padding:12px 4px;color:#2148a8;font-weight:650;line-height:1.45}
+.answer-content{display:grid;gap:12px;padding:4px 0 16px}
+.answer-section{padding:14px;background:#f4f7fc;border-radius:9px;min-width:0}
+.answer-section h4{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.answer-copy{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:0;font-size:15px}
+.question-sources ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.question-sources li{padding:12px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.question-sources a{display:flex;align-items:center;min-height:44px;line-height:1.5;color:#2148a8;text-decoration:underline;overflow-wrap:anywhere}
+.question-sources p{margin:4px 0 0;white-space:pre-wrap;line-height:1.6;font-size:13px}
+.question-reviewed{border-top:1px solid var(--line);padding-top:12px;margin:0}
+.reader-pagination{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+.reader-pagination[hidden]{display:none}
+.reader-pagination .button{margin:0;min-height:44px}
+.reader-pagination span{font-size:13px;color:var(--muted)}
+.topic-reader summary:focus-visible,.topic-reader a:focus-visible,.topic-reader button:focus-visible,.topic-reader select:focus-visible{outline:3px solid #e49a20;outline-offset:2px}
+@media(max-width:520px){.reader-toolbar{grid-template-columns:minmax(0,1fr)}.reader-pagination{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reader-pagination span{grid-column:1/-1;grid-row:1;text-align:center}.reader-pagination .button{width:100%;white-space:normal}.answer-section{padding:12px}}

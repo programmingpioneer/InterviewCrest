@@ -1,0 +1,2 @@
+# Security requirements
+Release HOLD. Remove default admin password and URL credentials; individual admin accounts and RBAC. Server-side ownership, CSRF protection, secure cookies, session revocation, strict CORS, rate limits. OTP keyed digest, attempt cap, atomic consumption, no code logging. OAuth deferred pending state/identity verification. Validate AI outputs and treat transcripts as untrusted. Private audio/reports; no secrets in Git. Fail closed in production.

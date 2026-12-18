@@ -1,0 +1,17 @@
+const assert=require("node:assert/strict");
+const measure=require("../app/static/speech-metrics.js");
+assert.equal(measure("",10000),null);
+assert.equal(measure("...",10000),null);
+assert.equal(measure("hello",0),null);
+assert.equal(measure("hello",Infinity),null);
+assert.equal(measure("hello",120001),null);
+assert.equal(measure("a".repeat(4001),10000),null);
+assert.deepEqual(measure("Um I built a project",5000),{words:5,seconds:5,pace:60,fillers:1});
+assert.deepEqual(measure("Uh hmm erm",2400),{words:3,seconds:2.4,pace:null,fillers:3});
+assert.equal(measure("one two three four five",4999).pace,null);
+assert.equal(measure("one two three four",10000).pace,null);
+assert.equal(measure("I don't use \u2018um\u2019 often",10000).words,5);
+assert.equal(measure("umbrella humble summer",10000).fillers,0);
+assert.match(measure.advice(measure("one two three four five",5000)).fillers,/does not prove/);
+assert.match(measure.advice(measure("um one two three four",5000)).fillers,/short pause/);
+console.log("SPEECH METRICS: validation, tokenization, timing threshold, filler handling and advisory language PASS");

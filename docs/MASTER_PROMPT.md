@@ -1,0 +1,2 @@
+# Engineering operating rules
+Read PRD, architecture, phases, design, security, audit and memory before changes. Preserve original reference. Inspect before edits; minimal compatible changes; no production writes or secrets without explicit approval. Test locally, report exact evidence and unknowns. Do not claim completion without verification. Keep release HOLD until security and functional gates pass.

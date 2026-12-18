@@ -1,0 +1,57 @@
+.call-stage{background:#101f37;color:#f5f8ff;border-radius:20px;padding:24px;display:grid;gap:16px;text-align:center;min-width:0}
+.call-stage .call-orb{margin:12px auto;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#9cc7ff,#3564db 48%,#203a78);box-shadow:0 0 0 9px #ffffff15,0 0 0 18px #ffffff08;color:white;font-size:32px;font-weight:700}
+.call-stage[data-speaking="true"] .call-orb{animation:call-pulse 1.3s ease-in-out infinite}
+@keyframes call-pulse{50%{transform:scale(1.06);opacity:.85}}
+.call-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.call-controls button{min-height:44px;border:1px solid #92a5c6;border-radius:10px;background:#223856;color:white;padding:9px 14px;font:inherit;cursor:pointer}
+.call-controls button:disabled{opacity:.55;cursor:default}
+.call-video{display:block;width:100%;max-height:220px;object-fit:contain;background:#071222;border-radius:12px;transform:scaleX(-1)}
+.call-video[hidden]{display:none}
+.call-stage p{margin:0;color:#dbe7fb;font-size:.9rem;overflow-wrap:anywhere}
+.call-stage progress{width:100%;height:10px;accent-color:#8bbaff}
+.call-stage .call-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#c3d4f2}
+@media(max-width:430px){.call-stage{padding:16px}.call-controls button{flex:1 1 110px}}
+@media(prefers-reduced-motion:reduce){.call-stage .call-orb{animation:none!important}}
+
+.call-stage[data-listening="true"] .call-orb{animation:call-pulse 1.8s ease-in-out infinite}
+.dictation-controls{display:grid;gap:6px;margin:8px 0;min-width:0}
+.dictation-controls button{min-height:44px;justify-self:start}
+
+.speech-coaching{margin:16px 0;padding:16px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fc;overflow-wrap:anywhere}
+.speech-coaching[hidden]{display:none}
+.speech-coaching dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:12px}
+.speech-coaching dt{font-size:.8rem;color:#52627a}
+.speech-coaching dd{margin:4px 0;font-weight:700}
+
+.camera-frame{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:4/3;max-width:100%;background:#071222}
+.camera-frame[hidden],.camera-coaching[hidden]{display:none}
+.camera-frame .call-video{width:100%;height:100%;max-height:none;object-fit:contain}
+.camera-guide{position:absolute;inset:12% 20%;border:2px dashed #dbe7fb;border-radius:16px;pointer-events:none}
+.camera-private{position:absolute;bottom:8px;left:8px;padding:4px 8px;border-radius:6px;background:#101f37;color:white;font-size:.75rem}
+.camera-coaching{display:grid;gap:8px;text-align:left;padding:14px;border:1px solid #536987;border-radius:12px;min-width:0}
+.camera-coaching h3{margin:0;font-size:1rem;color:#fff}
+.camera-coaching button,.call-controls button{min-height:44px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+.camera-coaching button{border:1px solid #92a5c6;border-radius:10px;background:#223856;color:white;padding:9px 14px;font:inherit}
+.camera-coaching button:active,.call-controls button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.camera-coaching button:hover,.call-controls button:hover{background:#304963}}
+@media(pointer:coarse){#answer{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.camera-coaching button,.call-controls button{transition:none}.camera-coaching button:active,.call-controls button:active{transform:none}}
+
+/* Connected studio refinement: stable participant tiles and task hierarchy. */
+.studio-v2 .studio-stage-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.studio-v2 #studio-state{font-size:.8rem;background:#273f61;color:#dce9ff;border:1px solid #536987;border-radius:8px;padding:4px 10px}
+.studio-v2 .studio-participants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:stretch;min-width:0}
+.studio-v2 .interviewer-tile{display:grid;justify-items:center;align-content:center;gap:10px;background:#1c304c;border:1px solid #354a69;border-radius:14px;padding:24px 12px;min-height:210px;min-width:0}
+.studio-v2 .interviewer-tile .call-orb{width:84px;height:84px;margin:8px 0 12px;font-size:26px}.studio-v2 .interviewer-tile strong{font-size:14px}.studio-v2 .camera-frame{aspect-ratio:auto;min-height:210px}.studio-v2 .camera-frame .call-video{position:absolute;inset:0}
+.studio-v2 .call-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:8px}.studio-v2 .call-controls button{width:100%;margin:0;font-size:14px;min-height:48px}.studio-v2 .camera-coaching button{margin:0}
+.studio-v2 .studio-progress{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.studio-v2 .studio-progress progress{flex:1 1 120px;height:8px;accent-color:var(--blue)}.studio-v2 .studio-progress span,.studio-v2 .studio-answer-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.studio-v2 .studio-answer-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.studio-v2 .transcript article[data-speaker="candidate"]{background:#eaf1ff;border-color:#cbdaf8}.studio-v2 .transcript article strong{font-size:13px}.studio-v2 .transcript article p{font-size:14px}.studio-v2 .room-panel .dictation-controls button{width:auto;margin:0}.studio-v2 .room-panel .question{margin:18px 0}.studio-v2 #room-status{min-height:24px}
+@media(min-width:1001px){.studio-v2 .setup-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.studio-v2 .setup-grid>aside{position:sticky;top:16px}}
+@media(max-width:430px){.studio-v2 .studio-participants{grid-template-columns:1fr}.studio-v2 .interviewer-tile{min-height:180px}.studio-v2 .camera-frame{min-height:180px}.studio-v2 .call-stage{padding:12px}.studio-v2 .studio-answer-meta{gap:4px}}
+
+.voice-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;text-align:left;min-width:0}.voice-settings>div{min-width:0}.voice-settings label{display:block;color:#dbe7fb;font-size:13px;margin-bottom:6px}.call-stage .voice-settings select{width:100%;min-width:0;min-height:44px;background:#223856;color:#fff;border:1px solid #92a5c6;border-radius:10px;padding:8px;font-size:16px}.call-stage .voice-settings option{background:#223856;color:white}
+
+.call-session-controls{display:flex;flex-wrap:wrap;gap:8px}.call-session-controls button{flex:1 1 130px;min-height:44px;border:1px solid #92a5c6;border-radius:10px;padding:8px 12px;background:#223856;color:white;font:inherit}.call-session-controls #call-start{background:#2456d8}.call-session-controls button:disabled{opacity:.55}.studio-v2 #timer{font-variant-numeric:tabular-nums;font-weight:700}.call-stage[data-call-state="paused"] #studio-state{background:#4d3d28;color:#ffdfb1}
+
+.speech-review{margin:14px 0;padding:12px;border-top:1px solid #dce4ef}.speech-review h4{margin:0 0 8px}.speech-review a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#2148a8}.speech-coaching #speech-edited[hidden]{display:none}.speech-coaching #dismiss-speech-coaching{min-height:44px;max-width:100%}
+
+.camera-guide[hidden]{display:none}.camera-coaching button{width:100%}.camera-coaching button:disabled{opacity:.55;cursor:default}

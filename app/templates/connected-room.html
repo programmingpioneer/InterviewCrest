@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview studio | InterviewCrest</title>
+<link rel="stylesheet" href="/v2-static/site.css">
+<link rel="stylesheet" href="/v2-static/candidate-v2.css">
+<link rel="stylesheet" href="/v2-static/call-room.css">
+<link rel="stylesheet" href="/v2-static/studio-v3.css">
+</head>
+<body class="workspace candidate-v2 studio-v2 studio-v3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav"><a class="brand" href="/dashboard">Interview<span>Crest</span></a><a class="studio-back" href="/dashboard">Back to dashboard</a></div></header>
+<main id="main" class="wrap section" data-session="SESSION_ID" data-engine="ENGINE_MODE">
+ <div class="studio-header">
+  <div><p class="eyebrow">INTERVIEW PRACTICE / STUDIO</p><h1>Interview studio</h1><p class="note">MODE_DESCRIPTION</p></div>
+  <div class="studio-session-meta"><span class="studio-meta-label">Local call time</span><span id="timer" aria-label="Local call elapsed time">00:00</span><span class="tag">MODE_LABEL</span></div>
+ </div>
+ <div class="studio-layout">
+  <section class="auth-card room-panel practice-panel" aria-labelledby="practice-heading">
+   <div class="studio-panel-heading"><div><p class="eyebrow">YOUR INTERVIEW</p><h2 id="practice-heading">Practice session</h2></div><a class="studio-jump" href="#voice-controls">Voice &amp; camera</a></div>
+   <div class="studio-progress"><progress id="question-progress" max="3" value="0" aria-label="Submitted answers"></progress><span id="question-progress-label">0 of 3 answered</span></div>
+   <div class="question"><small id="question-count">LOADING</small><h2 id="question-text" aria-live="polite">Loading saved session...</h2></div>
+   <form id="answer-form">
+    <div class="studio-answer-heading"><label for="answer">Your response</label><span id="answer-length" class="studio-count">0 / 4000</span></div>
+    <textarea disabled id="answer" required maxlength="4000" rows="6" placeholder="Type your answer or use local dictation" aria-describedby="dictation-status"></textarea>
+    <div class="dictation-controls"><button id="dictate-answer" type="button" class="button secondary" aria-pressed="false" disabled>Dictate answer</button><p id="dictation-status" role="status" class="note">Optional on-device English speech recognition. Review text before submitting.</p></div>
+    <button class="button" type="submit" disabled>Submit answer</button>
+   </form>
+   REFRESH_CONTROL
+   <p id="room-status" role="status" class="note">Loading saved responses...</p>
+   <section id="speech-coaching" class="speech-coaching" hidden aria-labelledby="speech-heading">
+    <h3 id="speech-heading">Last dictation feedback</h3>
+    <dl><div><dt>Recognized words</dt><dd id="speech-words"></dd></div><div><dt>Dictation duration</dt><dd id="speech-seconds"></dd></div><div><dt>Estimated pace</dt><dd id="speech-pace"></dd></div><div><dt>Recognized fillers</dt><dd id="speech-fillers"></dd></div></dl>
+    <p id="speech-coaching-status" role="status"></p><p id="speech-filler-advice"></p><p id="speech-edited" class="note" hidden>Answer edited. These estimates describe your original last dictation only.</p>
+    <div class="speech-review"><h4>Review your response</h4><p>For an experience question, explain the situation, your task, the action you took and the result. For a technical question, state your approach, trade-offs and checks.</p><a href="/learning#star-method" target="_blank" rel="noopener noreferrer">Read answer structure guide (new tab)</a></div>
+    <p class="note">Last completed dictation only. Estimated duration includes pauses but excludes time after requesting stop. Recognition may mishear words or omit fillers. Not a fluency or confidence score. No audio or speech metrics uploaded or stored.</p>
+    <button id="dismiss-speech-coaching" class="button secondary" type="button">Dismiss feedback</button>
+   </section>
+   <div class="studio-leave"><a id="leave-studio" class="button secondary" href="/dashboard">Leave studio</a><p class="note">Submitted answers are saved. Unsubmitted drafts are not saved.</p></div>
+  </section>
+  <section class="call-stage" id="voice-controls" aria-label="Interview device controls">
+   <div class="studio-stage-heading"><span class="call-label">LOCAL VOICE STUDIO</span><span id="studio-state" role="status">Loading</span></div>
+   <div class="studio-participants">
+    <div class="interviewer-tile"><div class="call-orb" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 20v8M16 13v22M24 7v34M32 15v18M40 20v8"/></svg></div><strong>Virtual interviewer</strong><p>QUESTION_MODE</p></div>
+    <div id="camera-frame" class="camera-frame" hidden><video id="camera-preview" class="call-video" autoplay muted playsinline hidden aria-label="Your camera preview"></video><span class="camera-guide" aria-hidden="true"></span><span class="camera-private">Local preview</span></div>
+   </div>
+   <div class="call-session-controls">
+    <button id="call-start" type="button">Start call</button><button id="call-end" type="button" disabled>End voice call</button>
+   </div>
+   <p id="call-status" role="status">Local voice practice is optional.</p>
+   <div class="call-controls">
+    <button id="read-question" type="button">Read question</button><button id="mic-toggle" type="button" aria-pressed="false">Test microphone</button><button id="camera-toggle" type="button" aria-pressed="false">Enable camera</button>
+   </div>
+   <p id="camera-status" role="status">Camera off. Optional local preview.</p>
+   <section id="camera-coaching" class="camera-coaching" hidden><h3>Camera setup</h3><p>Keep your face and shoulders inside the guide. Place your camera at eye level and use a comfortable posture.</p><button id="camera-guide-toggle" type="button" aria-pressed="true">Hide framing guide</button><button id="camera-check" type="button" aria-pressed="false">Check lighting</button><p id="camera-light" role="status">Not checked</p><p>Optional 30-second scene brightness check. The framing guide is manual, not face detection. Camera frames are never stored or uploaded by this feature. No face, emotion or movement scoring.</p></section>
+   <details class="studio-device-settings" open><summary>Voice &amp; device settings</summary>
+    <div class="voice-settings"><div><label for="local-voice">Interviewer voice</label><select id="local-voice" aria-describedby="playback-status"><option value="">Checking local voices</option></select></div><div><label for="voice-rate">Speaking speed</label><select id="voice-rate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.15">Faster</option></select></div></div>
+    <p id="playback-status" role="status">Optional local question playback.</p>
+    <label for="mic-level">Microphone level</label><progress id="mic-level" max="1" value="0"></progress><p id="device-status" role="status">Optional device checks. No recording or upload.</p>
+   </details>
+   <p class="studio-privacy">Voice and camera checks are optional. Audio and video stay on this device; submitted text is saved.</p>
+  </section>
+  <aside class="auth-card room-panel studio-transcript" aria-labelledby="transcript-heading"><div class="studio-panel-heading"><div><p class="eyebrow">SESSION HISTORY</p><h2 id="transcript-heading">Transcript</h2></div><span class="tag">Saved turns</span></div><div id="transcript" class="transcript" role="log" aria-live="polite"></div><p class="note">Only submitted questions and answers are available after reload.</p></aside>
+ </div>
+</main>
+<script src="/v2-static/connected-room.js" defer></script>
+<script src="/v2-static/voice-turns.js" defer></script>
+<script src="/v2-static/call-room.js" defer></script>
+<script src="/v2-static/voice-playback.js" defer></script>
+<script src="/v2-static/speech-metrics.js" defer></script>
+<script src="/v2-static/voice-input.js" defer></script>
+<script src="/v2-static/camera-preview.js" defer></script>
+<script src="/v2-static/camera-coaching.js" defer></script>
+<script src="/v2-static/call-session.js" defer></script>
+<script src="/v2-static/studio-polish.js" defer></script>
+</body></html>

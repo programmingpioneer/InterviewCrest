@@ -1,0 +1,35 @@
+# Project checkpoint
+IC-P01-DRAFT. New workspace D:\MY PROJECTS\InterviewCrest; original C:\Users\HIII\Downloads\interview\interviewcrest-main preserved. Local Git main initialized; no remote or commits verified. Release HOLD. TiDB/R2/Brevo requested; use separate credentials from other projects. No cloud writes authorized. Presentation is immediate priority.
+
+## Current checkpoint (2026-12-18; supersedes P01 status above)
+IC-P06-A10.8 local voice QA complete: 73/73 regression baseline before preview launcher, 5/5 Node fixture suites, 65/65 viewport checks, zero JS page errors. Loopback gallery verified HTTP 200 and 13/13 design pages at http://localhost:8774/preview when launched; connected sign-in smoke blocked, not verified. Existing database migrations 0001-0005 rehearsed on disposable SQLite. Git main has no commits and no remote configured at latest inspection; no push authorized. Actual AI provider, physical media, local MySQL/TiDB, email delivery and production security pending. Owner approved IC-INTERVIEW-LEARNING-LIVE-2026-01 direction and P06-A11-A22 roadmap. Next P06-A11.0 baseline/domain contract inspection. No runtime implementation of new blueprint yet. Release HOLD.
+
+## Latest checkpoint IC-P06-A11-LEARNING-HUB-FOUNDATION-PASSED
+Ten planned category pages and read-only API, search/filter, dashboard/guide/preview navigation implemented. 73 prior regression + 3 focused tests passed separately; 32 responsive browser checks, zero JS page errors. MySQL80 service Running observed, connection/schema unverified. No DDL or cloud changes. Next P06-A12 categories/nested topics domain and safe migration rehearsal. Preview launcher restart needed; physical devices and real login/provider remain unverified. Release HOLD.
+
+## Latest checkpoint IC-P06-A12.1-TOPIC-PERSISTENCE-PASSED
+LearningTopic model, migration 0006, internal creation/ancestry and bounded child-page service implemented. 11 focused learning tests and 84/84 full regression passed. Disposable SQLite migration upgrade, guarded downgrade and reupgrade verified; MySQL/TiDB not executed. No UI change or real seed. Next A12.2 nested topic navigation and safe catalog mapping. Release HOLD.
+
+## Latest checkpoint IC-P06-A12.2-NESTED-TOPICS-QA-PASSED
+Ten categories, 111 planned topic/subtopic routes, nested read-only API, desktop left sidebar, mobile disclosure, breadcrumbs and exact-category conflict-safe fixture mapping implemented. 4 focused tests, 88/88 regression, 43 responsive checks and zero JS errors passed. No actual database seed, schema change, external provider or Git push. Local preview server restart required to register new routes. Next A13.1 reviewed Q&A/source provenance foundation. Release HOLD.
+
+## Latest checkpoint IC-P06-A13.1-QUESTION-BANK-FOUNDATION-PASSED
+Four additive Q&A tables, migration 0007 (21 tables), independent verified-admin review, source metadata, publication pointer, revision replacement/withdrawal and audit service implemented. 7 focused tests and 95/95 regression passed. SQLite migration rehearsal only; no external research, published content, new UI or AI integration. Next A13.2 pilot source research and reviewed content preparation. MySQL/TiDB, staff retention/RBAC and human content review pending. Release HOLD.
+
+## Latest checkpoint IC-P06-A13.2-SOURCED-PILOT-PASSED
+8 editorial draft questions, 9 public source references, 4 categories, 3 levels, 1 reported experience. Manifest docs/content/pilot-2026-12-18-01.json; strict validator and in-memory review queue rehearsal (8 review, 0 published). 2 focused and 97/97 full regression passed. No human approval, persistent database seed, runtime UI changes or AI activation. Next A13.3 published-only topic retrieval and fixture isolation. Release HOLD.
+
+## Latest checkpoint IC-P06-A13.3-PUBLISHED-RETRIEVAL-PASSED
+Exact-topic published-only API and bounded retrieval, difficulty/keyset pagination, source/revision validation and mapping conflict isolation implemented. 7 focused tests and 104/104 full regression passed using disposable SQLite synthetic fixtures. No human pilot approval/publication, UI changes, schema changes, AI provider or Git push. Next A14.1 responsive topic question reading UI. MySQL/TiDB, actual content review and production release remain gated.
+
+## Latest checkpoint IC-P06-A14.1-TOPIC-READER-QA-PASSED
+Published-only topic reader, expandable Q&A/source sections, difficulty/paging, timeout/retry and safe rendering implemented. 104/104 regression and 33 connected responsive checks passed, zero JS errors; synthetic fixture only. Pilot still unapproved/unpublished, no schema change or real DB seed. Next A14.2 learning progress and saved questions. Restart local preview to load route changes. Release HOLD.
+
+## Latest checkpoint IC-P06-A14.2.1-PERSONAL-LEARNING-FOUNDATION-PASSED
+Migration 0008, 23 app tables, saved/studied API, exact revision study tracking, owner isolation, bounded pagination and topic progress implemented. 6 focused tests and 110/110 full regression passed (duplicate imported fixture test discovery corrected before final run). No UI changes, persistent DB migration, publication or cloud activation. AGENTS.md/DESIGN.md lock professional page-specific and practical viewport-fit auth requirements, including landscape and 200% zoom. Next A14.2.2 responsive reader actions and Saved Questions/My Progress pages. Release HOLD.
+
+## Latest checkpoint IC-PUBLIC-V3-ROUTES-QA-PASSED
+Owner requested professional landing redesign with dedicated pages instead of scrolling navigation. Shared public shell and six routes including home, features, how-it-works, text-interview, live-interview and about implemented in preview/connected apps; existing Learning Hub, auth and setup preserved. 2 focused HTTP tests, 112/112 full regression, 66 responsive viewport checks and zero JS page errors passed. Existing port 8774 server returned old layout; restart required to load new routes. Do not stop active preview automatically (disposable account/session data would be lost). Exact reference promotional URL inaccessible; main product and mock pages used for organization only. No DB/keys/deployment change. Next A14.2.2 personal workspace UI. Release HOLD.
+
+## Local preview recovery and initial V2 source snapshot
+Old port 8774 returned 404 for /learning-hub and /features. Preserved running preview and its disposable data. New loopback-only preview on 8775 verified 12/12 HTTP 200 including learning hub/category/topic and published-question API. Launcher accepts only ports 8774 or 8775; README updated. 112/112 regression passed. Initial V2 Git snapshot excludes legacy insecure root implementation and legacy env example, .agents local skills, databases, secrets and venv. Legacy reference remains locally untouched. Three heuristic credential-pattern matches inspected as synthetic test fixtures; not a comprehensive secret audit. Remote target programmingpioneer/InterviewCrest; release HOLD, no production deployment authorized. Next A14.2.2 personal workspace UI.

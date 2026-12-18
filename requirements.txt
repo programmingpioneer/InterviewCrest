@@ -1,0 +1,19 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+pydantic
+sqlalchemy
+psycopg2-binary
+psycopg[binary]
+bcrypt
+PyJWT
+httpx
+email-validator
+edge-tts
+gTTS
+python-multipart
+
+# V2 database tooling
+alembic==1.20.1
+PyMySQL==1.2.4

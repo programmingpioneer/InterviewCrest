@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "status": "draft_pending_independent_review",
+  "source_access_date": "2026-12-18",
+  "batch": "pilot-2026-12-18-01",
+  "items": [
+    {
+      "category_slug": "software-engineering",
+      "topic_slug": "encapsulation",
+      "question_slug": "encapsulation-vs-abstraction",
+      "revision": {
+        "prompt": "How would you distinguish encapsulation from abstraction when designing a C++ class?",
+        "sample_answer": "Encapsulation protects internal state through controlled operations. Abstraction gives callers a useful contract without requiring knowledge of implementation details.",
+        "explanation": "Both can work together, but one concerns managing state and access while the other concerns the interface and relevant behavior.",
+        "example": "A library loan object exposes borrow() and returnBook() while keeping its availability flag private. The caller needs the operations, not the storage format.",
+        "follow_up": "How would you prevent a loan from being returned twice?",
+        "common_mistake": "Making fields private but exposing unrestricted setters can still undermine invariants.",
+        "difficulty": "beginner",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "official_technical",
+            "title": "Member access control (C++)",
+            "url": "https://learn.microsoft.com/en-us/cpp/cpp/member-access-control-cpp",
+            "attribution": "Microsoft Learn; concept referenced, original example; review reuse terms before publication.",
+            "evidence_note": "Access specifiers separate the public interface from implementation details."
+          },
+          {
+            "kind": "official_technical",
+            "title": "Object-oriented programming tutorial",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop",
+            "attribution": "Microsoft Learn; concept reference, no tutorial code reproduced.",
+            "evidence_note": "Distinguishes abstraction and encapsulation and describes inheritance and polymorphism."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "software-engineering",
+      "topic_slug": "encapsulation",
+      "question_slug": "python-name-mangling",
+      "revision": {
+        "prompt": "Does a double-leading-underscore attribute in Python guarantee private access?",
+        "sample_answer": "No. Python transforms certain double-leading-underscore names to reduce accidental collisions with subclass attributes. It does not provide a security boundary.",
+        "explanation": "A single leading underscore signals non-public use; name mangling is a naming mechanism rather than an authorization mechanism.",
+        "example": "A subclass may define its own __cache attribute without accidentally replacing the base class attribute of the same spelling.",
+        "follow_up": "How would you enforce authorization for a sensitive operation instead?",
+        "common_mistake": "Treating name mangling as protection against untrusted code.",
+        "difficulty": "intermediate",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "official_technical",
+            "title": "Python tutorial: Classes",
+            "url": "https://docs.python.org/3/tutorial/classes.html#private-variables",
+            "attribution": "Python documentation; original explanation and example.",
+            "evidence_note": "Section 9.6 describes the non-public naming convention and name mangling, not enforced access restrictions."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "software-engineering",
+      "topic_slug": "transactions",
+      "question_slug": "transaction-commit-rollback",
+      "revision": {
+        "prompt": "Why should related inventory updates be grouped inside a database transaction?",
+        "sample_answer": "With transactional tables, group related changes, commit only after all succeed, and roll back on failure so incomplete changes are not intentionally persisted.",
+        "explanation": "In MySQL, use a transaction-aware engine and an explicit transaction when several statements must succeed together. This does not by itself establish correct isolation or external-system atomicity.",
+        "example": "Reserve an item and create its order record in the same transaction; if order insertion fails, roll back the reservation.",
+        "follow_up": "How would you prevent two users from reserving the last item concurrently?",
+        "common_mistake": "Assuming separate autocommitted statements can be rolled back together.",
+        "difficulty": "beginner",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "official_technical",
+            "title": "MySQL 8.0: START TRANSACTION, COMMIT, and ROLLBACK",
+            "url": "https://dev.mysql.com/doc/refman/8.0/en/commit.html",
+            "attribution": "Oracle MySQL Reference Manual; concept reference, original example.",
+            "evidence_note": "Explains commit and rollback for transactional tables and the session autocommit setting."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "software-engineering",
+      "topic_slug": "transactions",
+      "question_slug": "savepoint-locks",
+      "revision": {
+        "prompt": "After rolling back to a MySQL InnoDB savepoint, can you assume every lock acquired after that point has been released?",
+        "sample_answer": "No. Partial rollback undoes changes after the marker without ending the transaction. InnoDB may retain row locks stored in memory; inserted-row locks have different handling.",
+        "explanation": "A savepoint is not a new independent transaction. Keep the whole transaction bounded and consider lock contention until it ends.",
+        "example": "During a batch update, undo an optional step to a savepoint but finish the remaining transaction promptly.",
+        "follow_up": "When would a full rollback and a bounded retry be preferable?",
+        "common_mistake": "Assuming partial rollback always releases all locks or commits earlier changes.",
+        "difficulty": "advanced",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "official_technical",
+            "title": "MySQL 8.0: SAVEPOINT statements",
+            "url": "https://dev.mysql.com/doc/refman/8.0/en/savepoint.html",
+            "attribution": "Oracle MySQL Reference Manual; original example.",
+            "evidence_note": "Rollback to a savepoint does not end the transaction; some InnoDB row locks remain held."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "web-development",
+      "topic_slug": "http-and-apis",
+      "question_slug": "http-idempotency",
+      "revision": {
+        "prompt": "How do safe and idempotent HTTP methods differ, and why does that matter for retrying requests?",
+        "sample_answer": "A safe operation requests no change to resource state. An idempotent operation has the same intended server effect when repeated. PUT can change state yet be idempotent; POST is not inherently idempotent.",
+        "explanation": "Retry behavior depends on method semantics and the actual endpoint contract. Responses and logging may differ even when the intended effect is unchanged.",
+        "example": "Replacing a profile preference with the same value through PUT should not create another preference record each time.",
+        "follow_up": "How would you design duplicate protection for a create-order POST?",
+        "common_mistake": "Assuming idempotency means identical response bodies or that every retry is automatically safe.",
+        "difficulty": "intermediate",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "official_technical",
+            "title": "HTTP request methods",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+            "attribution": "MDN Web Docs; method semantics referenced, original scenario.",
+            "evidence_note": "Method table distinguishes safety and idempotence for GET, PUT, DELETE and POST."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "university-admission",
+      "topic_slug": "goals-and-achievements",
+      "question_slug": "course-career-fit",
+      "revision": {
+        "prompt": "How does your chosen course connect to your longer-term career and community goals?",
+        "sample_answer": "Use a genuine goal, identify a verified course component that addresses a skill gap, and explain one feasible way to apply the learning afterward.",
+        "explanation": "Illustrative response structure, not a prescribed answer. Confirm the institution's actual curriculum and scholarship requirements before making claims.",
+        "example": "Hypothetical: a student planning accessible education software identifies a relevant human-computer interaction module, then proposes evaluating a small prototype with users.",
+        "follow_up": "Which specific course component addresses your current skills gap?",
+        "common_mistake": "Giving generic praise or promising outcomes without evidence.",
+        "difficulty": "beginner",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "official_admission",
+            "title": "3 things to think about when discussing your chosen course",
+            "url": "https://www.chevening.org/news/3-things-to-think-about-when-discussing-your-chosen-course/",
+            "attribution": "Chevening, Amy Hughes, 9 March 2022; paraphrased preparation guidance.",
+            "evidence_note": "Guidance connects course selection, career plans and intended impact; not an admission guarantee."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "university-admission",
+      "topic_slug": "scholarships",
+      "question_slug": "scholarship-alternative-plan",
+      "revision": {
+        "prompt": "If this scholarship is not awarded, what alternative path would you take toward your goal?",
+        "sample_answer": "Explain an honest, feasible alternative and what you would do to keep progressing. This is a suggested response approach, not the reported candidate's answer.",
+        "explanation": "A publicly published scholar recollection describes a backup-plan question. It is one reported experience, not a guaranteed question or a verified transcript.",
+        "example": "Hypothetical: continue a local research project, apply for suitable funding in a later cycle, and strengthen the necessary skills.",
+        "follow_up": "What would you do in the next six months if your first option did not work?",
+        "common_mistake": "Inventing an alternative or presenting one candidate's recollection as a universal interview requirement.",
+        "difficulty": "intermediate",
+        "origin": "reported_experience",
+        "sources": [
+          {
+            "kind": "candidate_report",
+            "title": "5 Chevening Scholars tell us the hardest question they faced at interview",
+            "url": "https://www.chevening.org/news/5-chevening-scholars-tell-us-the-hardest-question-they-faced-at-interview/",
+            "attribution": "Chevening, Amy Hughes; published candidate recollection, question paraphrased.",
+            "evidence_note": "Section 2 recounts a scholar's interview question about an alternative plan if the scholarship was not awarded. Anecdotal report; exact wording and recurrence not independently established."
+          }
+        ]
+      }
+    },
+    {
+      "category_slug": "behavioral",
+      "topic_slug": "collaboration",
+      "question_slug": "team-disagreement-star",
+      "revision": {
+        "prompt": "Describe a time you worked through a disagreement while collaborating on a project.",
+        "sample_answer": "Use an actual experience: explain the context and responsibility, describe how you listened and compared alternatives, then give the outcome and what you learned.",
+        "explanation": "A structured competency answer makes individual contribution and outcome easier to evaluate. STAR is a structure, not a script to memorize.",
+        "example": "Hypothetical: two teammates disagreed on a project framework; the candidate proposed a small comparison against requirements, then documented the team's decision.",
+        "follow_up": "What would you do differently if the disagreement remained unresolved?",
+        "common_mistake": "Inventing outcomes, blaming teammates, or describing the team without clarifying your own contribution.",
+        "difficulty": "intermediate",
+        "origin": "ai_assisted_practice",
+        "sources": [
+          {
+            "kind": "behavioral_framework",
+            "title": "Succeeding at Job Interviews: A Guide for Chevening Alumni",
+            "url": "https://www.chevening.org/resource-hub/alumni/succeeding-at-job-interviews/",
+            "attribution": "Chevening alumni guidance; original scenarios, no copied answers.",
+            "evidence_note": "Recommends structuring competency examples using situation, task, action and result; advice to connect experience to the role."
+          }
+        ]
+      }
+    }
+  ]
+}
