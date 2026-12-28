@@ -248,10 +248,10 @@ def setup(request: Request, role: str = "", article: str = "", level: str = "", 
         "CHECK_FULL": "checked" if selected_duration=="900" else "",
         "FOCUS_NOTE": f'<section id="article-practice-context" data-question="{escape(article_prompt,quote=True)}" class="rounded-xl bg-surface-white border border-border-hairline p-4 flex flex-col gap-1.5"><span class="font-body text-label-sm text-cobalt">Article practice:</span><h2 class="font-heading text-h3 text-ink">{escape(title)}</h2><p class="font-body text-body-sm text-ink-muted">Questions and scoring follow this guide. Your selected role and experience provide practice context.</p></section>' if article else "",
         "ARTICLE": article,
-        "BETA_NOTICE": ('<p id="beta-access-hint" role="status">Optional cloud AI requires beta access. <a href="/beta-access" class="text-cobalt underline">Unlock beta</a> or continue with reference practice.</p>' if gate_for(request) and not gate_for(request).allowed(request) else ""),
+        "BETA_NOTICE": ('<p id="beta-access-hint" role="status">Optional cloud AI requires an approved beta code. <a href="/beta-access" class="text-cobalt underline">Unlock beta access</a> or continue with reference practice. Unlocking access does not grant AI consent.</p>' if gate_for(request) and not gate_for(request).allowed(request) else ""),
         "AGENT_NOTICE": ('<input type="hidden" name="live" value="yes">'
                          '<label><input type="checkbox" name="cloud_consent" value="yes"> Use cloud AI feedback</label>'
-                         '<p>Your interview title, context and answer text are sent to the configured AI provider for questions and feedback. Audio and video stay in your browser. Limited beta capacity. You can practise without cloud AI.</p>')
+                         '<p>If accepted, the hosted text review sends selected interview title, context, questions and answer text to Groq for questions and feedback. Inference ZDR is enabled; usage metadata is retained. No raw audio or video is sent by this text review. Hosted voice requires separate consent. Limited beta; practise without cloud AI or review the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>')
         if getattr(request.app.state.guest_agents,"cloud_plan_enabled",False) else
         ('<input type="hidden" name="live" value="yes">'
          '<p>AI feedback is included. Saved answers are reviewed in the background. InterviewCrest does not upload audio or video.</p>')

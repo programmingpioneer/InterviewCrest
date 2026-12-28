@@ -11,7 +11,7 @@ function betaRequired(){
  const target=$("guest-message")||$("cloud-voice-message")||$("ic-speech-readiness");
  if(!target||$("beta-access-hint"))return;
  const note=document.createElement("p");note.id="beta-access-hint";note.setAttribute("role","status");
- note.textContent="Optional cloud AI requires an approved beta code. ";
+ note.textContent="Optional cloud AI requires a private beta code. Reference practice and supported browser voice stay available. ";
  const link=document.createElement("a");link.href="/beta-access";link.textContent="Unlock beta access";link.className="text-cobalt underline";if(room){link.target="_blank";link.rel="noopener";}
  note.append(link);target.insertAdjacentElement("afterend",note);
 }
@@ -27,7 +27,7 @@ function unlock(){try{context=context&&context.state!=="closed"?context:new Audi
 async function json(path,data){
  const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),cache:"no-store"});
  const out=await r.json().catch(()=>null);
- if(out?.error==="beta_access_required"){betaRequired();throw Error("Beta access required. Unlock access or use browser voice.");}
+ if(out?.error==="beta_access_required"){betaRequired();throw Error("Beta access required. Unlock access with the approved private code or use supported browser voice.");}
  if(!r.ok)throw Error(typeof out?.detail==="string"?out.detail:"Voice action unavailable. Retry.");
  return out;
 }
@@ -129,7 +129,7 @@ async function upload(){
   if(!hosted||draft!==d)return;
   const form=new FormData();form.append("file",d.blob,"answer");form.append("index",String(d.index));form.append("duration_ms",String(d.duration));form.append("idempotency_key",d.key);
   const result=await fetch(endpoint+"/voice/transcribe",{method:"POST",body:form,cache:"no-store"}),value=await result.json().catch(()=>null);
-  if(value?.error==="beta_access_required"){betaRequired();throw Error("Beta access required. Unlock access or use browser voice.");}
+  if(value?.error==="beta_access_required"){betaRequired();throw Error("Beta access required. Unlock access with the approved private code or use supported browser voice.");}
   if(!result.ok)throw Error(typeof value?.detail==="string"?value.detail:"Transcription unavailable. Retry the microphone.");
   if(draft!==d||!hosted)return;
   if(!value?.text?.trim()||!value.pending_transcript_id)throw Error("No complete speech captured. Retry the microphone.");

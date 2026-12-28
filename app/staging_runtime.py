@@ -2,6 +2,7 @@
 No environment secrets are loaded from files and no connections occur on import.
 """
 from dataclasses import dataclass, field
+import logging
 import os
 import re
 from sqlalchemy import select, text
@@ -112,6 +113,9 @@ def create_app():
             start_worker=True,media_store=runtime.media,open_registration=runtime.open_registration)
         from app.integrations.groq_voice import configure_voice
         app.state.cloud_voice_provider=configure_voice(runtime.factory,runtime.config.otp_secret,hosted=True)
+        # Fixed capability names only, never configuration values or provider diagnostics.
+        logging.getLogger("uvicorn.error").info("InterviewCrest staging startup: cloud_llm=%s hosted_voice=%s",
+            "groq" if agents is not None else "off", "groq" if app.state.cloud_voice_provider is not None else "off")
         # Hosted speech is explicitly gated and disabled by default; AI remains optional.
         # Readiness remains database-only; reference practice stays available.
         @app.get("/readyz",include_in_schema=False)
@@ -131,6 +135,12 @@ def create_app():
             finally:runtime.close()
         app.router.lifespan_context=lifespan
         return app
-    except Exception:
+    except RuntimeConfigError:
         runtime.close()
         raise
+    except Exception:
+        # Dependency exceptions can include credential-bearing connection details.
+        # Suppress the original traceback at the hosted factory boundary.
+        try:runtime.close()
+        except Exception:pass
+        raise RuntimeConfigError("Staging runtime initialization failed; check the dedicated settings.") from None
