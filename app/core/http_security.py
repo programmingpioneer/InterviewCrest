@@ -1,5 +1,6 @@
 """HTTP safeguards for the V2 same-origin browser application."""
 import logging
+import os
 import re
 from urllib.parse import urlsplit
 
@@ -25,7 +26,15 @@ class BrowserSecurityMiddleware(BaseHTTPMiddleware):
     def __init__(self,app,base_url):
         super().__init__(app)
         self.origin=origin_of(base_url)
+        max_age=os.getenv("IC_HSTS_MAX_AGE_SECONDS","300")
+        if not re.fullmatch(r"[0-9]{1,8}",max_age) or int(max_age)>31536000:
+            raise ValueError("IC_HSTS_MAX_AGE_SECONDS must be an integer from 0 to 31536000")
+        # Staging uses a short host-only HSTS policy. Never preload or include subdomains.
+        self.hsts_value=f"max-age={int(max_age)}"
     async def dispatch(self,request,call_next):
+        # Trust only ASGI scheme as established by the server's trusted proxy handling;
+        # never inspect a client-supplied X-Forwarded-Proto header here.
+        hsts = {"Strict-Transport-Security": self.hsts_value} if request.scope.get("scheme")=="https" else {}
         if request.method not in {"GET","HEAD","OPTIONS"}:
             # Refuse ambiguous duplicate Origin fields rather than trusting only the first.
             origins=request.headers.getlist("origin")
@@ -41,8 +50,10 @@ class BrowserSecurityMiddleware(BaseHTTPMiddleware):
                 return JSONResponse({"detail":"Invalid request origin"},status_code=403,headers={
                     "Cache-Control":"no-store","X-Robots-Tag":"noindex,nofollow",
                     "X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY",
-                    "Referrer-Policy":"no-referrer","Permissions-Policy":"camera=(), geolocation=(), microphone=()"})
+                    "Referrer-Policy":"no-referrer","Permissions-Policy":"camera=(), geolocation=(), microphone=()",
+                    **hsts})
         response=await call_next(request)
+        response.headers.update(hsts)
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["X-Frame-Options"]="DENY"
         # Native same-origin beta form needs its Origin preserved. No cross-origin referrer
