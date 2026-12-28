@@ -1,8 +1,9 @@
 /* Shared public/candidate design layer. Admin Studio keeps its own theme. */
 .candidate-v2 {
-  --ink:#14243c; --muted:#53647b; --blue:#2456d8; --line:#dce4ef;
+  --ink:#14243c; --muted:#53647b; --blue:#1e40af; --line:#dce4ef;
   --surface:#f4f7fc; --radius:16px; --navy:#101f37;
   --ease-out:cubic-bezier(.23,1,.32,1);
+  --press-duration:120ms;
   color:var(--ink); background:#fff;
 }
 .candidate-v2.workspace{background:var(--surface)}
@@ -11,7 +12,7 @@
 .candidate-v2 .brand{white-space:nowrap;letter-spacing:-.035em}
 .candidate-v2 .nav .actions{align-items:center;flex-wrap:wrap}
 .candidate-v2 .nav .actions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.candidate-v2 .button{min-height:44px;border-radius:12px;cursor:pointer;touch-action:manipulation;transition:transform 120ms var(--ease-out)}
+.candidate-v2 .button{min-height:44px;border-radius:12px;cursor:pointer;touch-action:manipulation;transition:transform var(--press-duration) var(--ease-out)}
 .candidate-v2 button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .candidate-v2 .button:active:not(:disabled){transform:scale(.97)}
 .candidate-v2 .button:disabled{cursor:not-allowed}
@@ -136,12 +137,6 @@
 .learning-v2 .guide-list{align-items:start;gap:18px}.learning-v2 .guide-list article{border-inline-start:3px solid #adc4f8}.learning-v2 .guide-meta{margin:0;font-size:12px;color:var(--muted);font-weight:650}.learning-v2 .guide-list h2{margin:12px 0;font-size:22px}.learning-v2 .guide-list summary{border-top:1px solid var(--line);padding:12px 0;line-height:1.5}.learning-v2 .guide-reading{line-height:1.75;overflow-wrap:anywhere}.learning-v2 .guide-reading h3{font-size:15px;margin-top:20px}.learning-v2 .guide-reading h3+p{padding:14px;background:var(--surface);border-radius:10px}.learning-v2 #guide-empty[hidden]{display:none}.learning-v2 .learning-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);background:white;border-radius:20px;padding:24px;margin-top:24px}.learning-v2 .learning-cta h2{font-size:24px;margin:0}.learning-v2 .learning-cta p{color:var(--muted);margin:8px 0}.learning-v2 .learning-cta .button{flex-shrink:0}
 @media(max-width:850px){.learning-v2 .learning-filters .setup-fields{grid-template-columns:1fr 1fr}.learning-v2 .learning-filters .setup-fields>div:first-child{grid-column:1/-1}.learning-v2 .learning-mark{display:none}.learning-v2 .learning-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.learning-v2 .learning-filters .setup-fields{grid-template-columns:1fr}.learning-v2 .learning-cta .button,.learning-v2 .learning-hero .button{width:100%}.learning-v2 .guide-list h2{font-size:20px}}
-
-/* Account workspace: clear identity and honest availability */
-.settings-v2 .settings-identity{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:24px;background:var(--navy);color:white;border-radius:20px;max-width:960px;overflow-wrap:anywhere}.settings-v2 .settings-identity>div:nth-child(2){flex:1 1 200px;min-width:0}.settings-v2 .settings-identity h2{font-size:24px;margin:4px 0}.settings-v2 .settings-identity p{margin:0;color:#d1def1}.settings-v2 .settings-identity .eyebrow{color:#a9caff}.settings-v2 .settings-avatar{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#293f61;color:#c5dafa;font-size:24px;font-weight:750}.settings-v2 .settings-state{font-size:13px;background:#293f61;padding:6px 10px;border-radius:8px;color:#dce9ff}
-.settings-v2 .settings-panel h2{margin:8px 0 12px}.settings-v2 .settings-panel fieldset:disabled input{background:var(--surface);color:var(--ink);opacity:1}.settings-v2 .settings-panel .button{width:auto;margin:10px 0 0;max-width:100%;white-space:normal}.settings-v2 .settings-actions{display:flex;flex-wrap:wrap;gap:10px}.settings-v2 .settings-option{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);border-radius:10px;min-height:44px}.settings-v2 .privacy-explainer{padding:16px;background:var(--surface);border-radius:12px;border:1px solid var(--line)}.settings-v2 .privacy-explainer p{margin:6px 0 0;color:var(--muted)}.settings-v2 #logout-status{font-size:13px;overflow-wrap:anywhere}
-@media(min-width:1001px){.settings-v2 .workspace-nav{position:sticky;top:0;height:100dvh;overflow:auto}.settings-v2 .workspace-main{padding:36px clamp(24px,4vw,56px)}}
-@media(max-width:430px){.settings-v2 .settings-identity{padding:18px}.settings-v2 .settings-actions .button{width:100%}.settings-v2 .settings-avatar{width:52px;height:52px}}
 
 /* Unified navigation; no motion needed for frequent navigation toggles. */
 .candidate-v2 .nav-icon{width:20px;height:20px;flex-shrink:0}.candidate-v2 .workspace-nav nav a{gap:10px}.candidate-v2 .nav-brand-short{display:none}.candidate-v2 .nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #536987;border-radius:10px;background:#293f61;color:#fff;font:inherit;font-size:14px;padding:8px 12px;cursor:pointer}.candidate-v2 .nav-toggle[hidden],.candidate-v2 nav[hidden]{display:none}.candidate-v2 .workspace-nav .nav-toggle{margin:0}.candidate-v2 .workspace-nav .nav-desktop{justify-content:flex-start}.candidate-v2 .workspace-shell.nav-compact{grid-template-columns:96px minmax(0,1fr)}.candidate-v2 .nav-compact .workspace-nav{padding-inline:12px;align-items:center}.candidate-v2 .nav-compact .workspace-nav nav{width:100%}.candidate-v2 .nav-compact .workspace-nav nav a,.candidate-v2 .nav-compact .nav-desktop{justify-content:center;width:100%;padding-inline:8px}.candidate-v2 .nav-compact .nav-text,.candidate-v2 .nav-compact .nav-brand-full,.candidate-v2 .nav-compact .workspace-nav>.eyebrow{display:none}.candidate-v2 .nav-compact .nav-brand-short{display:inline;color:#a9caff}.candidate-v2 .nav-compact .workspace-exit,.candidate-v2 .nav-compact #logout{font-size:12px;text-align:center;white-space:normal;padding:8px;width:100%}.candidate-v2 .nav-compact #logout-status{max-width:100%}

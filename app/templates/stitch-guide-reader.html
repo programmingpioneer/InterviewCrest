@@ -1,0 +1,194 @@
+<div id="guide-reader" data-guide="{{SLUG}}"><!-- Top Topic Header Band -->
+    <section id="guide-header" class="bg-surface-white border-b border-border-hairline">
+      <div class="max-w-7xl mx-auto px-8 py-10 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-4">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-label-sm text-ink-muted">
+            <a href="/articles" class="hover:text-cobalt inline-flex items-center gap-1.5 transition-colors">
+              <svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#arrow-left"></use></svg>
+              <span>Interview Articles</span>
+            </a>
+            <span aria-hidden="true">/</span>
+            <span class="text-teal">{{CATEGORY}}</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-ink">{{TITLE}}</span>
+          </nav>
+
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">{{CATEGORY}}</span>
+            <span class="px-3 py-1 rounded-full bg-canvas border border-border-hairline font-mono text-mono-sm text-ink-muted">{{MINUTES}} min read</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 items-end">
+          <div class="col-span-8 flex flex-col gap-3">
+            <h1 id="guide-hero-title" class="font-heading text-display text-ink text-balance">
+              {{TITLE}}
+            </h1>
+            <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
+              {{DESCRIPTION}}</p>
+          </div>
+
+          <div class="col-span-4 flex items-center justify-end gap-3">
+            <button id="helpful-guide" type="button" aria-pressed="false" aria-busy="true" disabled class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink"><svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#thumbs-up"></use></svg><span id="helpful-label">Helpful</span><span id="helpful-count" aria-live="polite" class="guide-helpful-count">–</span></button><button id="copy-guide-link" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-canvas border border-border-hairline text-ink font-body text-label-sm hover:bg-surface-alt transition-colors whitespace-nowrap">
+              <svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#link"></use></svg>
+              <span id="copy-guide-label" aria-live="polite">Copy Link</span>
+            </button>
+            <a href="/guest/setup?article={{SLUG}}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+              <svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#mic"></use></svg>
+              <span>Practice This</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="guide-helpful-feedback"><span id="helpful-status" role="status"></span> <a id="helpful-signin" href="/login?view=article&amp;slug={{SLUG}}" hidden>Sign in</a></div>
+        <div class="pt-5 border-t border-border-hairline flex flex-wrap items-center justify-between gap-4">
+          <div class="guide-publisher">
+            <span class="guide-publisher-mark"><img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest"></span>
+            <div><strong>Interview preparation article</strong><span>{{LEVEL}}</span></div>
+          </div>
+          <span class="font-mono text-mono-sm text-ink-muted">{{SECTION_COUNT}} sections &middot; Article {{NUMBER}} of {{TOTAL}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Editorial Docs Layout: Left Topic & Sub-topic Sidebar + Right/Center Reading Content -->
+    <div id="guide-layout" class="flex-1 max-w-7xl mx-auto w-full px-8 py-10 grid grid-cols-12 gap-8 items-start">
+
+      <!-- Left Sidebar: Topics & Nested Sub-topics (4 cols) -->
+      <aside id="guide-sidebar" aria-label="Guide topics and sub-topics" class="col-span-4 sticky top-24 flex flex-col gap-5"><button type="button" id="mobile-guide-toggle" aria-controls="guide-sidebar-content" aria-expanded="false" class="px-4 py-3 rounded-xl bg-surface-white border border-border-hairline font-body text-label-md text-ink">Browse all {{TOTAL}} guides &amp; sections</button><div id="guide-sidebar-content" class="flex flex-col gap-5">
+        <div class="rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between pb-3 border-b border-border-hairline">
+            <span class="font-heading text-label-md text-ink">Topics &amp; Sub-topics</span>
+            <span class="font-mono text-mono-sm text-cobalt">{{TOTAL}} guides</span>
+          </div>
+
+          <div class="relative"><label class="sr-only" for="guide-search">Search guides</label><input id="guide-search" type="search" class="w-full rounded-lg bg-canvas border border-border-hairline px-3 py-2 font-body text-body-sm text-ink" placeholder="Search guides..."></div>
+          <div id="guide-topics" class="flex flex-col gap-2">{{TOPICS}}</div>
+          <p hidden id="guide-search-empty" role="status" class="font-body text-body-sm text-ink-muted">No matching guides.</p>
+        </div>
+
+        <!-- Sidebar Practice Prompt Box -->
+        <div class="rounded-xl bg-cobalt-soft border border-cobalt/20 p-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2 text-cobalt">
+            <svg class="gr-icon text-lg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#mic"></use></svg>
+            <span class="font-heading text-label-md">Try It Out Loud</span>
+          </div>
+          <p class="font-body text-body-sm text-ink text-pretty">
+            {{PROMPT}}</p>
+          <a href="/guest/setup?article={{SLUG}}&amp;duration=300" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors">
+            <span>Run 5m Practice</span>
+            <svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#arrow-right"></use></svg>
+          </a>
+        </div>
+      </div></aside>
+
+      <!-- Right / Center Reading Column (8 cols) -->
+      <article class="col-span-8 flex flex-col gap-8">
+
+        <!-- Editorial Reading Paper Surface -->
+        <div class="rounded-xl bg-surface-white border border-border-hairline p-10 flex flex-col gap-10">
+
+          <!-- Core Principle Callout -->
+          <div class="p-6 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2.5">
+            <span class="font-mono text-mono-sm text-cobalt">CORE PRINCIPLE</span>
+            <p class="font-body text-body-lg text-ink text-pretty">
+              {{TIP}}</p>
+          </div>
+
+          <!-- Sub-topic 1 -->
+          <section id="overview" class="scroll-mt-28 flex flex-col gap-4">
+            <h2 class="font-heading text-h2 text-ink text-balance">
+              1. Understand the concept
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed ic-editorial-lead">{{LESSON}}</p>
+            <div class="ic-editorial-chapters">{{EDITORIAL_SECTIONS}}</div>
+          </section>
+
+          <!-- Sub-topic 2 -->
+          <section id="framework" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-5">
+            <h2 class="font-heading text-h2 text-ink text-balance">
+              2. Four key points
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">Use these four points to structure a clear, checkable answer.</p>
+            <div class="grid grid-cols-4 gap-3">{{PILLARS}}</div>
+          </section>
+
+          <!-- Sub-topic 3 -->
+          <section id="checklist" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-4">
+            <h2 class="font-heading text-h2 text-ink text-balance">
+              3. Check your answer outline
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">Review your answer against the key points. This checklist is for self-review, not an automatic score.</p>
+            <div class="rounded-xl bg-ink border border-dark-border text-surface-white p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3"><span id="example-filename" class="font-mono text-mono-sm text-dark-text-muted">{{EXAMPLE_FILE}}</span><button type="button" id="copy-outline" class="px-3 py-1.5 rounded-full bg-dark-panel border border-dark-border font-body text-label-sm text-surface-white">Copy</button></div>
+              <pre id="guide-outline" class="font-mono text-mono-sm text-surface-white"><code>{{OUTLINE}}</code></pre>
+            </div>
+            <button id="check-outline" type="button" aria-expanded="false" aria-controls="outline-checklist" class="self-start px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm">Check outline</button>
+            <ul id="outline-checklist" hidden class="rounded-xl bg-canvas border border-border-hairline p-6 flex flex-col gap-3.5">{{CHECKLIST}}</ul>
+            <p id="outline-status" role="status" class="font-body text-body-sm text-ink-muted">{{OUTLINE_NOTE}}</p>
+          </section>
+
+          <!-- Sub-topic 4 -->
+          <section id="comparison" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-4">
+            <h2 class="font-heading text-h2 text-ink text-balance">
+              4. Weak vs. Strong answer comparison
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
+              Compare these illustrative answers. The stronger example gives more concrete reasoning and evidence.</p>
+            <div class="grid grid-cols-2 gap-4 items-stretch">
+              <div class="p-6 rounded-xl bg-danger-soft border border-danger/20 flex flex-col gap-2.5 h-full">
+                <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-danger">
+                  <svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-x"></use></svg>
+                  <span>Weak Answer</span>
+                </span>
+                <p class="font-body text-body-md text-ink text-pretty leading-relaxed">{{BEFORE}}</p>
+              </div>
+
+              <div class="p-6 rounded-xl bg-teal-soft border border-teal/20 flex flex-col gap-2.5 h-full">
+                <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-teal">
+                  <svg class="gr-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-check"></use></svg>
+                  <span>Strong Answer</span>
+                </span>
+                <p class="font-body text-body-md text-ink text-pretty leading-relaxed">{{AFTER}}</p>
+              </div>
+            </div>
+          <div class="ic-editorial-analysis"><h3>Why the stronger answer works</h3><p>{{ANALYSIS}}</p></div>
+          </section>
+
+          <!-- Sub-topic 5 -->
+          <section id="practice" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-4">
+            <h2 class="font-heading text-h2 text-ink text-balance">
+              5. Practise this skill
+            </h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
+              {{PROMPT}}</p>
+          <div class="ic-editorial-drill"><h3>Your practice assignment</h3><ol>{{DRILLS}}</ol></div>
+          </section>
+          <section id="sources" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-4">
+            <h2 class="font-heading text-h2 text-ink">6. Further reading</h2>
+            <p class="ic-editorial-source-note">Original InterviewCrest explanations and illustrative practice examples. Explore the following career and technical resources for additional context.</p>
+            <ul class="ic-editorial-sources">{{SOURCES}}</ul>
+          </section>
+
+
+        </div>
+
+        <!-- Dark Action Card -->
+        <div class="rounded-xl bg-ink text-surface-white border border-dark-border p-8 flex items-center justify-between gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-teal-soft">READY TO TEST THIS?</span>
+            <h3 class="font-heading text-h3 text-surface-white">Practice {{TITLE}} out loud</h3>
+            <p class="font-body text-body-sm text-dark-text-muted">Get reference feedback on your saved answers.</p>
+          </div>
+          <a href="/guest/setup?article={{SLUG}}&amp;duration=300" class="px-6 py-3 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors whitespace-nowrap shrink-0">
+            Start 5m Session
+          </a>
+        </div>
+
+        <!-- Previous / Next Guide Footer -->
+        <div class="pt-4 border-t border-border-hairline flex flex-wrap items-center justify-between gap-4">
+          {{PREV_LINK}}<a href="/articles" class="font-body text-label-md text-ink-muted hover:text-cobalt">All Preparation Guides</a>{{NEXT_LINK}}
+        </div>
+
+      </article>
+    </div></div>

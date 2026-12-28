@@ -1,0 +1,111 @@
+/* IC-19 desktop and mobile exports, with live session content. */
+.ic-report-reference{display:flex;min-height:100dvh;background:#f8fafc;color:#0f172a;font:400 14px/1.5 Inter,sans-serif}
+.ic-report-reference [hidden]{display:none!important}
+.ic-report-sidebar{position:sticky;top:0;height:100dvh;overflow:auto;flex-shrink:0;width:256px}
+.ic-report-sidebar a[aria-current=page]{background:#eff6ff;color:#1d4ed8;border-radius:6px}
+.ic-report-page{flex:1;min-width:0;display:flex;flex-direction:column}
+.ic-report-desktop-header{background:white}
+.ic-report-mobile-header,.ic-report-mobile-dock{display:none}
+.ic-report-main{width:100%;max-width:1200px;margin-inline:auto;min-width:0}
+.ic-report-main :where(h1,h2,h3,p){overflow-wrap:anywhere}
+.ic-report-main .ic-report-hero{min-width:0}
+.ic-report-hero-metrics{min-width:0;max-width:100%}
+.ic-report-hero-metrics>div{min-width:0;overflow-wrap:anywhere}
+.ic-report-hero-metrics strong{line-height:1.2}
+.ic-report-summary article{min-width:0}
+.ic-report-summary strong{overflow-wrap:anywhere}
+.ic-report-badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font:500 12px/1.4 "Red Hat Mono",monospace;white-space:normal}
+.ic-report-badge-dark{background:#334155;color:#e2e8f0}
+.ic-report-charts article{min-width:0}
+.ic-radar-wrap{display:flex;justify-content:center;min-width:0;min-height:196px}
+.ic-report-radar{display:block;width:min(100%,330px);height:auto}
+.ic-chart-values{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:500 12px/1.45 "Red Hat Mono",monospace}
+.ic-chart-values span{background:#f1f5f9;border-radius:5px;padding:5px 8px;white-space:nowrap;color:#475569}
+.ic-chart-values strong{color:#1d4ed8}
+.ic-chart-note{margin-top:auto;font-size:12px;color:#475569;border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:9px;line-height:1.45}
+.ic-timeline{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;min-height:224px;padding:12px 0}
+.ic-timeline-axis{display:flex;flex-direction:column;justify-content:space-between;color:#64748b;font:500 11px/1 "Red Hat Mono",monospace;padding-bottom:24px}
+.ic-timeline-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#e2e8f0 calc(25% - 1px),#e2e8f0 25%);border-bottom:1px solid #cbd5e1;align-items:end}
+.ic-timeline-bar{display:grid;grid-template-rows:1fr auto;min-width:0;height:100%;text-align:center}
+.ic-timeline-column{display:flex;align-items:end;justify-content:center;min-height:140px}
+.ic-timeline-fill{position:relative;display:block;width:min(46px,75%);border-radius:5px 5px 0 0;background:#2563eb;min-height:0}
+.ic-timeline-fill[data-empty=true]{height:100%!important;background:repeating-linear-gradient(135deg,#f1f5f9 0 6px,#e2e8f0 6px 8px)}
+.ic-timeline-value{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:500 11px/1.2 "Red Hat Mono",monospace;color:#1e40af;white-space:nowrap;padding-bottom:4px}
+.ic-timeline-fill[data-empty=true] .ic-timeline-value{bottom:50%;color:#64748b}
+.ic-timeline-label{background:#fff;font:500 11px/1.2 "Red Hat Mono",monospace;padding-top:6px;color:#475569}
+.ic-observation-body{padding:24px;display:grid;gap:18px}
+.ic-observation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ic-observation-grid article{display:grid;gap:4px;border:1px solid #e2e8f0;background:#f8fafc;padding:14px;border-radius:7px}
+.ic-observation-grid svg,.ic-observation-note svg{width:18px;height:18px;color:#2563eb;flex-shrink:0}
+.ic-observation-grid span{color:#475569;font-weight:550;font-size:12px}
+.ic-observation-grid strong{font:600 22px/1.2 "Red Hat Mono",monospace}
+.ic-observation-grid small{color:#64748b}
+.ic-observation-note{display:flex;gap:9px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;padding:12px;color:#475569;font-size:13px}
+.ic-observation-note strong{font-size:13px;color:#0f172a}
+.ic-observation-note p{margin:4px 0 0}
+.ic-report-grid{align-items:start;min-width:0}
+.ic-report-grid .review-questions,.ic-report-grid .review-side,.ic-report-grid .review-next{min-width:0;display:flex;flex-direction:column;gap:16px}
+.ic-report-grid .auth-card{border:1px solid #e2e8f0;border-radius:8px;background:white;padding:20px;min-width:0;margin:0}
+.ic-report-grid .auth-card h2{font-size:16px;font-weight:650;line-height:1.4;margin:0 0 6px}
+.ic-report-grid .review-turn{display:flex;flex-direction:column;gap:12px;scroll-margin-top:86px}
+.ic-report-grid .review-turn>.eyebrow{font:500 12px/1.4 "Red Hat Mono",monospace;color:#2563eb}
+.ic-report-grid .review-turn>.ic-report-answer{border-radius:6px;background:#f1f5f9;padding:12px}
+.ic-report-answer h3{font-size:12px;font-weight:600;color:#475569;margin-bottom:5px}
+.ic-report-answer p{white-space:pre-wrap;overflow-wrap:anywhere}
+.ic-report-grid details{min-width:0}
+.ic-report-grid .review-turn>details:not(.practice-answer-review){border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:10px}
+.ic-report-grid summary{font-size:13px;font-weight:650;cursor:pointer;color:#0f172a}
+.ic-report-grid summary+*{margin-top:8px}
+.ic-report-grid details a,.ic-report-guide a{color:#1d4ed8;text-decoration:underline;overflow-wrap:anywhere}
+.ic-report-grid .review-transcript ol{display:grid;gap:10px;margin-top:14px;padding:0}
+.ic-report-grid .review-transcript li{list-style:none;border:1px solid #e2e8f0;background:#f8fafc;padding:12px;border-radius:6px;overflow-wrap:anywhere}
+.ic-report-grid .review-transcript li p{margin-top:5px;white-space:pre-wrap}
+.ic-report-grid .practice-report-score{margin:0;gap:12px}
+.ic-report-grid .practice-report-heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.ic-report-grid .practice-report-intro h2{margin:0}
+.ic-report-grid .practice-report-links{gap:0 12px}
+.ic-report-grid .practice-report-links a{min-height:36px;font-size:13px}
+.ic-report-grid .practice-answer-review{padding-top:10px}
+.ic-report-grid .practice-answer-review summary{display:flex;align-items:center;justify-content:space-between;padding-block:7px;gap:8px}
+.ic-report-grid .practice-answer-rubric{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:8px}
+.ic-report-grid .practice-rubric-field{display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative}
+.ic-report-grid .practice-rubric-field strong{font-size:12px}
+.ic-report-grid .practice-rubric-prompt{font-size:11px;line-height:1.4}
+.ic-rating-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.ic-rating-options button{min-width:0;min-height:40px;padding:4px;border:1px solid #cbd5e1;border-radius:5px;color:#334155;background:#fff;font:600 13px/1.25 "Red Hat Mono",monospace;cursor:pointer}
+.ic-rating-options button[aria-pressed=true]{background:#2563eb;color:white;border-color:#2563eb}
+.ic-report-grid .rating-native:not(:focus){position:absolute;width:1px;height:1px;min-height:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.ic-report-grid .practice-rubric-form{display:flex;flex-direction:column;align-items:stretch;margin:0}
+.ic-report-grid .practice-rubric-form>p:first-child{flex:auto}
+.ic-report-grid .button{display:inline-flex;min-height:44px;width:100%;align-items:center;justify-content:center;padding:8px 14px;border-radius:6px;background:#2563eb;color:white;font-weight:600;cursor:pointer;text-decoration:none}
+.ic-report-grid .button.secondary{background:#fff;color:#1d4ed8;border:1px solid #cbd5e1}
+.ic-report-retry a{margin-top:9px}
+.ic-report-guide ul{display:grid;gap:6px;padding:0;margin:8px 0 0;list-style:none}
+.ic-report-guide li{padding:10px;border-radius:6px;background:#f8fafc;border:1px solid #e2e8f0}
+.ic-report-reference :where(a,button,select,summary):focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.ic-report-skip{position:fixed;left:12px;top:0;z-index:100;background:white;color:#1d4ed8;padding:10px;transform:translateY(-120%)}
+.ic-report-skip:focus{transform:none}
+@media(max-width:1023px){.ic-report-sidebar,.ic-report-desktop-header{display:none!important}.ic-report-reference{display:block}.ic-report-mobile-header{display:flex}.ic-report-mobile-dock{display:grid}.ic-report-main{max-width:800px}.ic-report-grid{display:flex!important;flex-direction:column}.ic-report-grid>div,.ic-report-grid>aside{width:100%}.ic-observation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-report-main .ic-report-hero{padding:16px;gap:16px}.ic-report-hero-metrics{padding:12px;gap:8px}.ic-report-hero-metrics>div{padding-right:6px}.ic-report-hero-metrics strong{font-size:18px}.ic-report-summary article{padding:14px}.ic-report-summary strong{font-size:16px}.ic-report-charts article{padding:16px}.ic-report-grid .auth-card{padding:16px}.ic-observation-body{padding:16px}}
+@media(max-width:540px){.ic-report-main{padding:16px;gap:18px}.ic-report-hero h1{font-size:18px}.ic-report-hero-metrics>div{gap:3px}.ic-report-hero-metrics span{font-size:10px}.ic-report-hero-metrics strong{font-size:15px}.ic-report-grid .practice-answer-rubric{grid-template-columns:1fr}.ic-report-grid .practice-rubric-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,42%);align-items:center;column-gap:8px}.ic-report-grid .practice-rubric-field strong,.ic-report-grid .practice-rubric-prompt{grid-column:1}.ic-rating-options{grid-column:2;grid-row:1/3;margin-top:0}.ic-rating-options button{min-height:44px}.ic-report-grid .practice-rubric-form{gap:7px}.ic-report-badge{font-size:10px}.ic-observation-grid{gap:8px}.ic-observation-grid article{padding:10px}.ic-chart-values span{padding:4px;font-size:11px}.ic-timeline{min-height:175px}.ic-timeline-column{min-height:120px}}
+@media(prefers-reduced-motion:no-preference){.ic-rating-options button,.ic-timeline-fill,.ic-report-radar polygon{transition:background-color .16s ease,border-color .16s ease,height .2s ease}}
+
+/* Read-only answer coverage replaces manual rating controls. */
+.ic-auto-assessment{border-top:1px solid #e2e8f0;padding-top:12px;display:grid;gap:9px}
+.ic-auto-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ic-auto-heading h3{font-size:13px;font-weight:650;color:#0f172a}
+.ic-auto-checks{display:grid;gap:6px;padding:0;margin:0;list-style:none}
+.ic-auto-check{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;font-size:12px;color:#334155}
+.ic-auto-check .ic-auto-icon{font-weight:700;color:#64748b;text-align:center}
+.ic-auto-check small{font-size:11px;font-weight:550;color:#64748b;white-space:nowrap}
+.ic-auto-check.matched{background:#f0fdf4;border-color:#bbf7d0}
+.ic-auto-check.matched .ic-auto-icon,.ic-auto-check.matched small{color:#166534}
+.ic-auto-note{color:#475569;font-size:12px;line-height:1.5}
+.ic-auto-recommendation strong{line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:540px){.ic-auto-check{grid-template-columns:18px minmax(0,1fr) auto;padding:8px 6px;gap:4px}.ic-auto-check small{font-size:10px}}
+
+/* Keep server evidence and report navigation legible on narrow screens. */
+.ic-auto-check{grid-template-columns:20px minmax(0,1fr) minmax(0,38%)}
+.ic-auto-check small{white-space:normal;overflow-wrap:anywhere;text-align:right}
+.ic-report-retry{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.ic-report-retry .practice-progress-link{display:block;line-height:1.4}
+@media(max-width:540px){.ic-auto-check{grid-template-columns:18px minmax(0,1fr) minmax(0,38%)}}

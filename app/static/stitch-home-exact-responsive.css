@@ -1,0 +1,106 @@
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+.ic-exact-header .ic-account-disclosure{position:relative;flex:none;display:flex;align-items:center}
+.ic-exact-header .ic-account-avatar{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;height:44px;border-radius:50%;border:1px solid #c4c5d5;background:#e0e6fb;color:#1e40af;font:750 14px/1 Inter,system-ui,sans-serif;letter-spacing:.015em;cursor:pointer;white-space:nowrap}
+.ic-exact-header .ic-account-avatar:hover,.ic-exact-header .ic-account-avatar[aria-expanded=true]{background:#d5def7;border-color:#1e40af}
+.ic-exact-header .ic-account-menu{position:absolute;top:calc(100% + 10px);right:0;width:min(292px,calc(100vw - 22px));max-height:calc(100dvh - var(--ic-shared-nav-height) - 16px);overflow-y:auto;background:#fff;border:1px solid #d9dde8;border-radius:14px;box-shadow:0 16px 38px #181c1f23;padding:6px;z-index:160;color:#181c1f;isolation:isolate}
+.ic-exact-header .ic-account-menu-identity{display:grid;gap:4px;padding:12px 11px 13px;border-bottom:1px solid #d9dde8;min-width:0}
+.ic-exact-header .ic-account-menu-identity strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.ic-exact-header .ic-account-menu-identity span{font-size:13px;color:#444653;overflow-wrap:anywhere;line-height:1.5}
+.ic-exact-header .ic-account-menu-links{display:grid;gap:3px;padding-block:5px}
+.ic-exact-header .ic-account-menu-item{width:100%;min-height:44px;display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;text-decoration:none;font:550 14px/1.4 Inter,system-ui,sans-serif;background:transparent;color:#181c1f;text-align:left;border:0}
+.ic-exact-header .ic-account-menu-item svg{width:19px;height:19px;flex:0 0 19px;color:#444653}
+.ic-exact-header .ic-account-menu-item:hover,.ic-exact-header .ic-account-menu-item[aria-current=page]{background:#eef1fc;color:#1e40af}
+.ic-exact-header .ic-account-menu-footer{border-top:1px solid #d9dde8;padding-top:5px}
+.ic-exact-header .ic-account-signout,.ic-exact-header .ic-account-signout svg{color:#b91c1c}
+.ic-exact-header .ic-account-menu-status{font-size:12px;line-height:1.4;color:#444653;padding-inline:10px;margin:0}
+.ic-exact-header .ic-account-menu-status:empty{display:none}
+@media(max-width:1023px){.ic-exact-header .ic-account-disclosure{position:static}.ic-exact-header .ic-account-menu{position:absolute;top:calc(var(--ic-shared-nav-height) + 6px);right:10px}.ic-exact-header .ic-account-avatar{width:44px;height:44px;min-width:44px}}
+@media(prefers-reduced-motion:no-preference){.ic-exact-header .ic-account-menu:not([hidden]){animation:ic-account-enter .24s ease-out both}@keyframes ic-account-enter{from{opacity:.92;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+
+/* Account-specific refinement: retain the existing 44px hit targets without
+   inheriting the public desktop navigation's 30px horizontal/row spacing. */
+body .ic-exact-header .ic-shared-desktop nav.ic-account-menu-links,body .ic-exact-header nav.ic-account-menu-links{display:grid;gap:3px;padding-block:5px}
+body .ic-exact-header .ic-account-menu-links a.ic-account-menu-item{text-decoration:none;min-height:44px;justify-content:flex-start}
+body .ic-exact-header .ic-account-menu-links a[aria-current=page]{font-weight:700;background:#e0e6fb}
+body .ic-exact-header .ic-account-menu{box-shadow:0 12px 30px #181c1f20}
+body .ic-exact-header .ic-account-menu-identity{padding:11px 12px 12px}
+
+/* Auth state is unknown until verified. Hide both identity and guest actions while loading. */
+.ic-exact-header[data-account-state="pending"] [data-ic-session-link],
+.ic-exact-header[data-account-state="pending"] [data-shared-nav-link][href="/guest/setup"],
+.ic-exact-header[data-account-state="unavailable"] [data-ic-session-link],
+.ic-exact-header[data-account-state="unavailable"] [data-shared-nav-link][href="/guest/setup"]{display:none!important}
+.ic-exact-header .ic-account-checking{width:44px;height:44px;display:inline-grid;place-items:center;flex:none}
+.ic-exact-header .ic-account-checking>span{width:32px;height:32px;border-radius:50%;background:#e8edf5;border:1px solid #d9dde8}
+.ic-exact-header .ic-account-retry,.ic-exact-header .ic-account-noscript{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid #d9dde8;border-radius:12px;color:#1e40af;background:#fff;font:600 12px/1 Inter,sans-serif}
+
+:root{--ic-shared-nav-height:80px}
+.ic-exact-header .ic-account-menu{top:calc(100% + 8px)}
+.ic-exact-skip{position:fixed;left:16px;top:-100px;z-index:200;background:white;color:#1e40af;padding:12px;border:2px solid #1e40af;border-radius:6px}
+.ic-exact-skip:focus{top:8px}
+.ic-exact-header [hidden]{display:none!important}
+#studio,#capabilities,#feedback,#roles,#guides,#final-cta{scroll-margin-top:90px}
+@media(max-width:1023px){
+ .ic-exact-nav-inner{height:auto!important;min-height:80px;flex-wrap:wrap;gap:10px;padding:12px 24px}
+ .ic-exact-nav-inner>nav[aria-label="Primary navigation"]{order:3;flex:1 1 100%;justify-content:center;flex-wrap:wrap}
+ .ic-exact-account-actions{margin-left:auto}
+ .ic-exact-header .ic-account-disclosure{position:relative}
+ .ic-exact-header .ic-account-menu{top:calc(100% + 8px);right:0}
+}
+@media(max-width:800px){
+ body[data-stitch-exact=home] .grid-cols-12{grid-template-columns:minmax(0,1fr);gap:20px}
+ body[data-stitch-exact=home] .grid-cols-12>[class*="col-span-"]{grid-column:1/-1;min-width:0}
+ body[data-stitch-exact=home] .grid-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-stitch-exact=home] #studio .border-r{border-right:0;border-bottom:1px solid #d8dfec}
+ body[data-stitch-exact=home] #footer .grid-cols-12{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-stitch-exact=home] #footer .grid-cols-12>.col-span-2{grid-column:auto}
+ body[data-stitch-exact=home] #footer .grid-cols-12>.col-span-4{grid-column:1/-1}
+ body[data-stitch-exact=home] .text-display{font-size:clamp(32px,6vw,48px);line-height:1.14}
+ body[data-stitch-exact=home] .text-h2{font-size:clamp(25px,5vw,32px);line-height:1.25}
+ body[data-stitch-exact=home] .px-8{padding-left:18px;padding-right:18px}
+ body[data-stitch-exact=home] .py-20{padding-block:44px}
+ body[data-stitch-exact=home] .pt-14{padding-top:36px}
+ body[data-stitch-exact=home] .pb-20{padding-bottom:44px}
+}
+@media(max-width:480px){
+ .ic-exact-nav-inner{gap:8px;padding:10px 12px}
+ .ic-exact-nav-inner>a{gap:5px}
+ .ic-exact-nav-inner>a svg{width:25px;height:27px}
+ .ic-exact-nav-inner>a .text-h3{font-size:15px;line-height:20px}
+ .ic-exact-account-actions{gap:6px}
+ .ic-exact-account-actions>a{padding:8px 10px;font-size:11px;min-height:40px}
+ .ic-exact-account-actions>a .material-symbols-outlined{display:none}
+ .ic-exact-nav-inner>nav>a{padding:7px 9px;font-size:11px}
+ body[data-stitch-exact=home] .grid-cols-4,body[data-stitch-exact=home] .grid-cols-2{grid-template-columns:minmax(0,1fr)}
+ body[data-stitch-exact=home] main .justify-between{flex-wrap:wrap}
+ body[data-stitch-exact=home] main .p-8{padding:20px}
+ body[data-stitch-exact=home] main .p-7,body[data-stitch-exact=home] main .p-6{padding:14px}
+ body[data-stitch-exact=home] main .gap-12{gap:24px}
+ body[data-stitch-exact=home] main .text-body-lg{font-size:15px;line-height:1.6}
+ body[data-stitch-exact=home] main .text-h3{font-size:18px;line-height:1.4}
+ .ic-exact-header .ic-account-menu{position:fixed;top:70px;right:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Home heading family: centered editorial hierarchy; hero remains the one h1. */
+body[data-public-page=home] .ic-home-section-heading{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;max-width:760px;width:100%;margin:0 auto clamp(22px,4vw,40px);min-width:0}
+body[data-public-page=home] .ic-home-heading-copy{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;min-width:0}
+body[data-public-page=home] .ic-home-heading-copy>span:first-child{font:600 13px/1.4 Inter,sans-serif;color:#1e40af}
+body[data-public-page=home] .ic-home-heading-copy>h2{font:750 clamp(23px,3.2vw,34px)/1.24 "Plus Jakarta Sans",Inter,sans-serif!important;width:100%;text-align:center;letter-spacing:-.025em;margin:0;text-wrap:balance;color:#181c1f}
+body[data-public-page=home] .ic-home-heading-copy>p{max-width:66ch;margin:0;text-align:center;line-height:1.6}
+body[data-public-page=home] .ic-home-section-heading>a{min-height:44px;align-items:center;justify-content:center;text-align:center}
+@media(max-width:550px){body[data-public-page=home] .ic-home-section-heading{gap:10px;margin-bottom:24px}body[data-public-page=home] .ic-home-heading-copy{gap:6px}body[data-public-page=home] .ic-home-heading-copy>h2{font-size:clamp(22px,6vw,27px)!important}}

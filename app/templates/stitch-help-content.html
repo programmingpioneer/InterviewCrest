@@ -1,0 +1,380 @@
+<div id="help-center">
+<!-- 1. Centered Help Center & FAQ Header -->
+    <section class="bg-surface-white border-b border-border-hairline">
+      <div class="max-w-7xl mx-auto px-8 py-12">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm">
+            <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#life-buoy"/></svg>
+            <span>Help Center · InterviewCrest</span>
+          </span>
+
+          <h1 class="font-heading text-display text-ink text-balance">
+            Help Center &amp; <span class="text-cobalt">Frequently Asked Questions</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
+            Clear answers on camera and microphone setup, 1/5/15-minute answer allowances, reference scoring, and session privacy.
+          </p>
+
+          <!-- Search Input -->
+          <div class="w-full max-w-xl pt-2">
+            <label for="faq-search" class="sr-only">Search help articles and FAQs</label>
+            <div class="relative flex items-center">
+              <svg class="faq-icon text-lg text-ink-muted absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#search"/></svg>
+              <input id="faq-search" type="search" placeholder="Search camera setup, speaking budget, scoring, privacy..." class="w-full pl-11 pr-4 py-3 rounded-full bg-canvas border border-border-hairline font-body text-body-md text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-cobalt">
+            </div>
+          </div>
+
+          <!-- Topic Filter Pills -->
+          <div id="faq-filter-pills" class="pt-1 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" aria-pressed="true" data-filter="all" class="faq-filter-btn px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm transition-colors">All Topics (12)</button>
+            <button type="button" aria-pressed="false" data-filter="getting-started" class="faq-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Getting Started</button>
+            <button type="button" aria-pressed="false" data-filter="camera-audio" class="faq-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Camera &amp; Audio</button>
+            <button type="button" aria-pressed="false" data-filter="scoring" class="faq-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Scoring &amp; Rubrics</button>
+            <button type="button" aria-pressed="false" data-filter="privacy" class="faq-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Account &amp; Privacy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick-Start Troubleshooting Strip -->
+    <section class="max-w-7xl mx-auto w-full px-8 pt-10">
+      <div class="grid grid-cols-3 gap-6 items-stretch">
+        <div class="h-full rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-lg bg-teal-soft text-teal flex items-center justify-center">
+                <svg class="faq-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">Device Check</span>
+            </div>
+            <h2 class="font-heading text-h3 text-ink">Camera Check Before Start</h2>
+            <p class="font-body text-body-sm text-ink-muted text-pretty">
+              Test your camera and microphone before starting. Camera framing and lighting stay local to your browser.
+            </p>
+          </div>
+          <a href="#faq-camera-required" class="inline-flex items-center gap-1.5 font-body text-label-sm text-cobalt hover:text-cobalt-dark transition-colors">
+            <span>Troubleshoot camera permissions</span>
+            <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+          </a>
+        </div>
+
+        <div class="h-full rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center">
+                <svg class="faq-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#clock"/></svg>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-cobalt-soft text-cobalt font-mono text-mono-sm">1 / 5 / 15 min</span>
+            </div>
+            <h2 class="font-heading text-h3 text-ink">Speaking Budget Timer</h2>
+            <p class="font-body text-body-sm text-ink-muted text-pretty">
+              Your answer allowance starts when speech is detected. Listening and thinking before you speak do not consume it.
+            </p>
+          </div>
+          <a href="#faq-speaking-budget" class="inline-flex items-center gap-1.5 font-body text-label-sm text-cobalt hover:text-cobalt-dark transition-colors">
+            <span>How speaking budgets work</span>
+            <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+          </a>
+        </div>
+
+        <div class="h-full rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-lg bg-surface-alt text-ink flex items-center justify-center">
+                <svg class="faq-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#clipboard-check"/></svg>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-alt text-ink-muted font-body text-label-sm">Full Report</span>
+            </div>
+            <h2 class="font-heading text-h3 text-ink">Guest vs. Full Report</h2>
+            <p class="font-body text-body-sm text-ink-muted text-pretty">
+              Run a practice interview before signup for an instant quick score, or sign in to unlock the full evidence-based report.
+            </p>
+          </div>
+          <a href="#faq-guest-vs-account" class="inline-flex items-center gap-1.5 font-body text-label-sm text-cobalt hover:text-cobalt-dark transition-colors">
+            <span>Compare guest &amp; saved reports</span>
+            <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Main 2-Column FAQ Explorer: Left Sticky Topic Nav + Right Expandable Accordions -->
+    <div id="faq-layout" class="flex-1 max-w-7xl mx-auto w-full px-8 py-10 grid grid-cols-12 gap-8 items-start">
+
+      <!-- Left Sticky Sidebar (4 cols): FAQ Categories & Sub-topics -->
+      <button type="button" id="faq-mobile-topics" aria-expanded="false" aria-controls="faq-sidebar" class="faq-mobile-topics">Browse FAQ topics</button><aside id="faq-sidebar" aria-label="FAQ categories" class="col-span-4 sticky top-24 flex flex-col gap-5">
+        <div class="rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between pb-3 border-b border-border-hairline">
+            <span class="font-heading text-label-md text-ink">FAQ Categories</span>
+            <span id="visible-faq-count" role="status" aria-live="polite" class="font-mono text-mono-sm text-cobalt tabular-nums">12 questions</span>
+          </div>
+
+          <!-- Category 1: Getting Started -->
+          <div class="flex flex-col gap-1.5">
+            <a href="#sec-getting-started" data-topic-cat="getting-started" class="faq-topic-link px-3 py-2 rounded-lg bg-cobalt-soft text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#target"/></svg>
+                <span>1. Getting Started</span>
+              </span>
+              <span class="font-mono text-mono-sm tabular-nums">3</span>
+            </a>
+            <nav aria-label="Getting Started sub-topics" class="pl-3 flex flex-col gap-1 border-l-2 border-cobalt/20 ml-3.5">
+              <a href="#faq-guest-vs-account" class="faq-sub-link px-3 py-1.5 rounded-md bg-canvas text-cobalt font-body text-label-sm font-semibold">1.1 Guest Practice Mode</a>
+              <a href="#faq-speaking-budget" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">1.2 Speaking Budgets (1/5/15m)</a>
+              <a href="#faq-roles-levels" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">1.3 Supported Roles &amp; Levels</a>
+            </nav>
+          </div>
+
+          <!-- Category 2: Live Camera & Audio -->
+          <div class="pt-3 border-t border-border-hairline flex flex-col gap-1.5">
+            <a href="#sec-camera-audio" data-topic-cat="camera-audio" class="faq-topic-link px-3 py-2 rounded-lg bg-canvas text-ink hover:text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="faq-icon text-base text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+                <span>2. Live Camera &amp; Audio</span>
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted tabular-nums">3</span>
+            </a>
+            <nav aria-label="Live Camera &amp; Audio sub-topics" class="pl-3 flex flex-col gap-1 border-l border-border-hairline ml-3.5">
+              <a href="#faq-camera-required" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">2.1 Why Camera is Required</a>
+              <a href="#faq-camera-permissions" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">2.2 Browser Permission Fix</a>
+              <a href="#faq-pauses-turns" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">2.3 Pauses &amp; Turn Controls</a>
+            </nav>
+          </div>
+
+          <!-- Category 3: Scoring & 4-Agent Review -->
+          <div class="pt-3 border-t border-border-hairline flex flex-col gap-1.5">
+            <a href="#sec-scoring" data-topic-cat="scoring" class="faq-topic-link px-3 py-2 rounded-lg bg-canvas text-ink hover:text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="faq-icon text-base text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chart-column-increasing"/></svg>
+                <span>3. Scoring &amp; 4-Agent Review</span>
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted tabular-nums">3</span>
+            </a>
+            <nav aria-label="Scoring &amp; 4-Agent Review sub-topics" class="pl-3 flex flex-col gap-1 border-l border-border-hairline ml-3.5">
+              <a href="#faq-four-agents" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">3.1 Four Specialized Agents</a>
+              <a href="#faq-score-calc" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">3.2 Overall Score Calculation</a>
+              <a href="#faq-adaptive-followups" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">3.3 Adaptive Follow-up Logic</a>
+            </nav>
+          </div>
+
+          <!-- Category 4: Account, History & Privacy -->
+          <div class="pt-3 border-t border-border-hairline flex flex-col gap-1.5">
+            <a href="#sec-privacy" data-topic-cat="privacy" class="faq-topic-link px-3 py-2 rounded-lg bg-canvas text-ink hover:text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="faq-icon text-base text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                <span>4. Account, History &amp; Privacy</span>
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted tabular-nums">3</span>
+            </a>
+            <nav aria-label="Account, History &amp; Privacy sub-topics" class="pl-3 flex flex-col gap-1 border-l border-border-hairline ml-3.5">
+              <a href="#faq-privacy-sharing" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">4.1 Video &amp; Voice Privacy</a>
+              <a href="#faq-delete-account" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">4.2 Deleting Runs &amp; Account</a>
+              <a href="#faq-data-policy" class="faq-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">4.3 Zero Data Selling Policy</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Direct Support CTA Card -->
+        <div class="rounded-xl bg-ink text-surface-white border border-dark-border p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2 text-teal-soft">
+            <svg class="faq-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#headset"/></svg>
+            <span class="font-mono text-mono-sm">STILL NEED HELP?</span>
+          </div>
+          <p class="font-body text-body-sm text-dark-text-muted text-pretty">
+            Can&#39;t find your answer here? Reach our support team directly or test a quick 1-minute warm-up session.
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <a href="/contact#contact" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-white text-ink font-body text-label-sm hover:bg-surface-alt transition-colors">
+              <span>Contact Support</span>
+              <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+            </a>
+            <a href="/guest/setup" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-dark-panel border border-dark-border text-surface-white font-body text-label-sm hover:border-cobalt transition-colors">
+              <span>Start Free Session</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Interactive FAQ Sections (8 cols) -->
+      <div id="faq-list" class="col-span-8 flex flex-col gap-6">
+
+        <!-- Compact FAQ Toolbar -->
+        <div class="flex items-center justify-between gap-4 px-5 py-3 rounded-xl bg-surface-white border border-border-hairline">
+          <div class="flex items-center gap-2 text-ink-muted font-body text-body-sm">
+            <svg class="faq-icon text-base text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#lightbulb"/></svg>
+            <span>Click any sub-topic on the left to jump &amp; expand its answer.</span>
+          </div>
+          <button id="faq-expand-all-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas border border-border-hairline text-ink hover:border-cobalt hover:text-cobalt font-body text-label-sm transition-colors whitespace-nowrap shrink-0">
+            <svg class="faq-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#list-checks"/></svg>
+            <span>Expand All</span>
+          </button>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="faq-empty" role="status" hidden class="rounded-xl bg-surface-white border border-border-hairline p-10 text-center flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center">
+            <svg class="faq-icon text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#search"/></svg>
+          </span>
+          <h2 class="font-heading text-h3 text-ink">No matching questions found</h2>
+          <p class="font-body text-body-md text-ink-muted max-w-md">
+            Try a different keyword like &#34;camera&#34;, &#34;STAR&#34;, &#34;budget&#34;, or reset your filters to view all 12 FAQs.
+          </p>
+          <button id="faq-reset-btn" type="button" class="mt-1 px-5 py-2.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors">
+            Reset Search &amp; Filters
+          </button>
+        </div>
+
+        <!-- Section 1: Getting Started -->
+        <section id="sec-getting-started" data-section-cat="getting-started" class="faq-section rounded-xl bg-surface-white border border-border-hairline p-7 flex flex-col gap-4 scroll-mt-24">
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-border-hairline">
+            <div class="flex items-center gap-2.5">
+              <svg class="faq-icon text-xl text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#target"/></svg>
+              <h2 class="font-heading text-h3 text-ink">1. Getting Started</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm">Setup &amp; Budgets</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-border-hairline">
+            <div id="faq-guest-vs-account" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="getting-started">
+              <button aria-controls="answer-guest-vs-account" type="button" aria-expanded="true" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>Can I practice an interview before creating an account?</span>
+                <svg class="faq-icon text-xl text-cobalt shrink-0 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-guest-vs-account" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty">Yes. Choose a role or an article-based practice and start without an account. Your Quick Score is available after the interview. Create an account or sign in to open the same full report and keep it in your interview history.</div>
+            </div>
+
+            <div id="faq-speaking-budget" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="getting-started">
+              <button aria-controls="answer-speaking-budget" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>How do 1, 5, and 15 minute speaking budgets work?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-speaking-budget" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Choose 1 minute for 3 questions, 5 minutes for 6 adaptive questions, or 15 minutes for a 14-question mock interview. The answer allowance begins when your speech is detected; AI playback and thinking before you speak do not consume it. A short silence submits the answer. Each turn has a bounded waiting period.</div>
+            </div>
+
+            <div id="faq-roles-levels" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="getting-started">
+              <button aria-controls="answer-roles-levels" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>Which job roles and difficulty levels are supported?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-roles-levels" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Browse the 12 supported role tracks and select the available experience level and interview focus in Configure. Questions come from the selected track and validated follow-ups. <a class="text-cobalt underline" href="/role-tracks">Explore roles</a>. Resume-based tailoring and arbitrary job descriptions are not available yet.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Live Camera & Audio -->
+        <section id="sec-camera-audio" data-section-cat="camera-audio" class="faq-section rounded-xl bg-surface-white border border-border-hairline p-7 flex flex-col gap-4 scroll-mt-24">
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-border-hairline">
+            <div class="flex items-center gap-2.5">
+              <svg class="faq-icon text-xl text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+              <h2 class="font-heading text-h3 text-ink">2. Live Camera &amp; Audio</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">Device Check</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-border-hairline">
+            <div id="faq-camera-required" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="camera-audio">
+              <button aria-controls="answer-camera-required" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>Why is the live camera required during an interview?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-camera-required" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>The current live interview uses a camera check before entry and keeps the camera active during the call. Your browser shows local framing and lighting guidance. We do not infer emotion, eye contact, personality or hiring suitability from camera images.</div>
+            </div>
+
+            <div id="faq-camera-permissions" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="camera-audio">
+              <button aria-controls="answer-camera-permissions" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>My browser blocked camera or microphone access — how do I fix it?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-camera-permissions" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Open your browser Settings, then Site settings, Camera and Microphone. Allow access for this website and return to Configure to test your devices. Close other apps using your camera or microphone. <a class="text-cobalt underline" href="/interview/permissions">Permission help</a> and <a class="text-cobalt underline" href="/interview/devices">device setup</a> provide step-by-step guidance.</div>
+            </div>
+
+            <div id="faq-pauses-turns" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="camera-audio">
+              <button aria-controls="answer-pauses-turns" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>What if I get cut off or want to pause between questions?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-pauses-turns" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Take a moment to think before answering. The timer begins when speech is detected and a short silence can submit your answer automatically. You can also use Submit. Completed answers are saved as you go; if a device disconnects, follow the reconnect instructions.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Scoring & 4-Agent Review -->
+        <section id="sec-scoring" data-section-cat="scoring" class="faq-section rounded-xl bg-surface-white border border-border-hairline p-7 flex flex-col gap-4 scroll-mt-24">
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-border-hairline">
+            <div class="flex items-center gap-2.5">
+              <svg class="faq-icon text-xl text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chart-column-increasing"/></svg>
+              <h2 class="font-heading text-h3 text-ink">3. Scoring &amp; 4-Agent Review</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-surface-alt text-ink-muted font-body text-label-sm">Rubric &amp; Metrics</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-border-hairline">
+            <div id="faq-four-agents" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="scoring">
+              <button aria-controls="answer-four-agents" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>What do the four specialized review agents measure?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-four-agents" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>The report organizes feedback into Fear &amp; Stress, Expression &amp; Camera, Confidence &amp; Delivery, and Accuracy &amp; Verification perspectives. Actual reference criteria, saved answers and measured voice/camera observations are shown when available. Fear, stress, facial expressions and confidence cannot be determined reliably from these measurements; unmeasured indicators remain unavailable.</div>
+            </div>
+
+            <div id="faq-score-calc" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="scoring">
+              <button aria-controls="answer-score-calc" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>How is my reference coverage score (out of 100) calculated?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-score-calc" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Your reference coverage score reflects the question-specific rubric checks that can be verified from saved answers. Unassessed answers and unavailable measurements are labelled rather than guessed. The full report includes evidence, strengths and improvement suggestions. This is practice feedback, not a hiring-readiness judgment. <a class="text-cobalt underline" href="/feedback">See scoring details</a>.</div>
+            </div>
+
+            <div id="faq-adaptive-followups" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="scoring">
+              <button aria-controls="answer-adaptive-followups" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>Why does the AI ask adaptive follow-up questions?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-adaptive-followups" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>A follow-up can ask for an example, an explanation or a missing detail from your previous answer. When local AI is available, validated follow-ups may use your answer text; otherwise the interviewer uses the reference question plan. Your answer is saved without waiting for optional background feedback.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Account, History & Privacy -->
+        <section id="sec-privacy" data-section-cat="privacy" class="faq-section rounded-xl bg-surface-white border border-border-hairline p-7 flex flex-col gap-4 scroll-mt-24">
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-border-hairline">
+            <div class="flex items-center gap-2.5">
+              <svg class="faq-icon text-xl text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+              <h2 class="font-heading text-h3 text-ink">4. Account, History &amp; Privacy</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-surface-alt text-ink-muted font-body text-label-sm">Data Controls</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-border-hairline">
+            <div id="faq-privacy-sharing" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="privacy">
+              <button aria-controls="answer-privacy-sharing" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>Are my practice videos or voice recordings shared publicly?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-privacy-sharing" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>No. Camera frames and microphone audio are not uploaded by the current local interview flow. Your interview and reports are private by default. If you publish your profile, only your name, username and selected completed activity summaries are visible to anyone with the link. No transcript, personal photo or recording is shared.</div>
+            </div>
+
+            <div id="faq-delete-account" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="privacy">
+              <button aria-controls="answer-delete-account" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>How do I delete an interview run or close my account?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-delete-account" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>You can make your public profile private immediately from Settings. Use <a class="text-cobalt underline" href="/account/delete">Request account deletion</a> when signed in. Email verification is required and the request remains pending review; it does not immediately erase your account. Use the support form if you need help.</div>
+            </div>
+
+            <div id="faq-data-policy" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="privacy">
+              <button aria-controls="answer-data-policy" type="button" aria-expanded="false" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-heading text-label-md text-ink hover:text-cobalt transition-colors">
+                <span>How does InterviewCrest handle my interview data?</span>
+                <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
+              </button>
+              <div id="answer-data-policy" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>The default browser-based flow processes camera preview and supported local speech recognition on your device. When optional hosted voice is enabled and you accept it, audio is sent to Groq for transcription, without raw audio storage by InterviewCrest. You can withdraw consent and use supported browser voice. Saved answer text and reference checks power your report; optional cloud feedback requires separate acceptance. Resume uploads are not supported. Review the <a class="text-cobalt underline" href="/privacy">Privacy Policy</a> for the current data handling details.</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+</div>
+
+<section id="network-help" class="max-w-5xl mx-auto px-6 py-8 scroll-mt-24"><div class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4"><h2 class="font-heading text-h3 text-ink">Connection &amp; browser errors</h2><p class="font-body text-body-md text-ink-muted">A browser can show its own error before InterviewCrest loads. When the site is already open, the connection banner checks whether our API is reachable. It does not automatically resend answers or forms.</p><div class="grid gap-3"><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_INTERNET_DISCONNECTED</summary><p class="font-body text-body-sm text-ink-muted mt-2">Reconnect Wi-Fi or mobile data, then select Retry connection.</p></details><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_CONNECTION_TIMED_OUT / ERR_CONNECTION_REFUSED</summary><p class="font-body text-body-sm text-ink-muted mt-2">Check the connection and wait briefly; the service may be unavailable.</p></details><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_NAME_NOT_RESOLVED / DNS_PROBE_FINISHED_NXDOMAIN</summary><p class="font-body text-body-sm text-ink-muted mt-2">Check the website address and your DNS connection.</p></details><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_NETWORK_CHANGED</summary><p class="font-body text-body-sm text-ink-muted mt-2">Reconnect to a stable network and retry the page.</p></details><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_SSL_PROTOCOL_ERROR / NET::ERR_CERT_AUTHORITY_INVALID</summary><p class="font-body text-body-sm text-ink-muted mt-2">Check the address, device clock and browser updates. Never bypass a certificate warning.</p></details><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_TOO_MANY_REDIRECTS</summary><p class="font-body text-body-sm text-ink-muted mt-2">Return to the homepage and sign in again if needed. Use browser site settings only if the issue continues.</p></details><details class="rounded-lg border border-border-hairline p-4"><summary class="font-heading text-label-md text-ink" style="overflow-wrap:anywhere">ERR_CACHE_MISS</summary><p class="font-body text-body-sm text-ink-muted mt-2">Return through the original page instead of resubmitting a form without checking its result.</p></details></div><a class="text-cobalt underline" href="/contact">Contact support if the problem continues.</a></div></section>

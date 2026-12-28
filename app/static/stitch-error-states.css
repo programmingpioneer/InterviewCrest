@@ -1,0 +1,29 @@
+/* Source Stitch 404/500: two-column recovery card and compact dark footer. */
+body[data-public-page="error-state"] #main{display:flex;align-items:center;justify-content:center;min-height:0}
+.ic-error-layout{width:100%;max-width:1088px;box-sizing:border-box;padding:32px;align-self:center}
+.ic-error-card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center;background:#fff;border:1px solid #d5ddeb;border-radius:24px;padding:32px;box-sizing:border-box}
+.ic-error-copy{display:grid;gap:20px;min-width:0;justify-items:start}
+.ic-error-status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:#e8eeff;color:#1e40af;padding:5px 12px;font:600 12px/1.4 "Red Hat Mono",Consolas,monospace;max-width:100%;overflow-wrap:anywhere}
+.ic-error-status svg{width:14px;height:14px;flex:none}.ic-error-status.danger{background:#fdecec;color:#b91c1c}
+.ic-error-heading{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif!important;font-weight:800!important;font-size:clamp(28px,3.5vw,44px)!important;line-height:1.13!important;letter-spacing:-.035em;margin:0 0 12px;color:#181c1f;overflow-wrap:anywhere}
+.ic-error-description{font:400 17px/1.65 Inter,system-ui,sans-serif;color:#475569;margin:0}
+.ic-error-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding-top:3px;width:100%}
+.ic-error-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid transparent;box-sizing:border-box;font:600 14px/1.4 Inter,system-ui,sans-serif;text-decoration:none;white-space:normal;text-align:center;cursor:pointer;transition:background .22s,border-color .22s,color .22s}
+.ic-error-button.primary{background:#1e40af;color:#fff}.ic-error-button.primary:hover{background:#1e3a8a}
+.ic-error-button.secondary{background:#fff;color:#181c1f;border-color:#d5ddeb}.ic-error-button.secondary:hover{border-color:#2563eb;color:#1e40af}
+.ic-error-recovery{min-width:0;display:grid;gap:16px;padding:24px;background:#181c1f;color:#fff;border:1px solid #30363b;border-radius:24px}
+.ic-error-kicker{font:500 12px/1.5 "Red Hat Mono",Consolas,monospace;letter-spacing:.045em;text-transform:uppercase;color:#b7e2db}
+.ic-error-recovery h2{font:750 20px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif;margin:4px 0 0;color:#fff}
+.ic-error-links{display:grid;gap:9px}.ic-error-destination{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;align-items:center;gap:9px;min-height:42px;padding:10px 14px;border:1px solid #323b42;background:#21272b;color:#fff;text-decoration:none;border-radius:16px;font:600 12px/1.4 Inter,system-ui,sans-serif;transition:border .22s,background .22s}
+.ic-error-destination svg{width:16px;height:16px;color:#b7e2db}.ic-error-destination svg:last-child{color:#cbd5e1}.ic-error-destination:hover{border-color:#5085f8;background:#2b333a}
+.ic-error-status-info{display:grid;gap:9px;padding:14px 16px;border:1px solid #323b42;background:#21272b;border-radius:16px;font:400 13px/1.45 Inter,system-ui,sans-serif;color:#cbd5e1}
+.ic-error-status-info>div{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.ic-error-status-info strong,.ic-error-status-info a{font-size:12px;color:#b7e2db;font-family:"Red Hat Mono",Consolas,monospace;overflow-wrap:anywhere}
+.ic-error-footer{background:#181c1f;color:#cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:16px 32px;box-sizing:border-box;font:400 12px/1.5 Inter,system-ui,sans-serif}
+.ic-error-footer nav{display:flex;gap:24px;flex-wrap:wrap}.ic-error-footer a{color:inherit;text-decoration:none}.ic-error-footer a:hover{text-decoration:underline}
+.ic-error-button:focus-visible,.ic-error-destination:focus-visible,.ic-error-footer a:focus-visible,.ic-error-status-info a:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+@media(max-width:860px){.ic-error-layout{padding:24px 20px}.ic-error-card{grid-template-columns:1fr;gap:24px;padding:24px}.ic-error-recovery{padding:20px}.ic-error-copy{gap:16px}.ic-error-footer{padding:16px 20px}}
+@media(max-width:480px){.ic-error-layout{padding:20px 12px}.ic-error-card{padding:20px 16px;border-radius:18px}.ic-error-heading{font-size:28px!important}.ic-error-description{font-size:15px;line-height:1.6}.ic-error-actions{flex-direction:column;align-items:stretch;gap:9px}.ic-error-recovery{border-radius:18px;padding:18px 14px}.ic-error-footer{flex-direction:column;align-items:flex-start;gap:9px;padding:16px}}
+@media(prefers-reduced-motion:reduce){.ic-error-button,.ic-error-destination{transition:none}}
+
+@media(min-width:861px){.ic-error-card[data-error-code="404"] .ic-error-heading{max-width:490px}}

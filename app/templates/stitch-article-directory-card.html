@@ -1,0 +1,23 @@
+<article data-topic="{{KEY}}" data-article-slug="{{SLUG}}" class="article-card p-7 rounded-xl bg-surface-white border border-border-hairline flex flex-col justify-between gap-5 h-full hover:border-cobalt/40 transition-colors">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full {{TONE}} font-body text-label-sm">{{CATEGORY}}</span>
+                <span class="font-mono text-mono-sm text-ink-muted">{{MINUTES}} min read</span>
+              </div>
+              <h3 class="font-heading text-h3 text-ink">{{TITLE}}</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                {{DESCRIPTION}}</p>
+            </div>
+            <div class="pt-4 border-t border-border-hairline flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-ink-muted">{{LEVEL}}</span>
+              <div class="flex items-center gap-2.5">
+                <a href="/guest/setup?article={{SLUG}}" class="px-3.5 py-2 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink hover:bg-surface-alt transition-colors">
+                  Practice
+                </a>
+                <a href="/articles/{{SLUG}}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors">
+                  <span>Read Article</span>
+                  <svg class="ad-icon text-sm" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#arrow-right"></use></svg>
+                </a>
+              </div>
+            </div>
+          </article>

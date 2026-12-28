@@ -44,3 +44,9 @@
 @media(max-width:700px){.hub-filters{grid-template-columns:minmax(0,1fr)}.hub-hero-mark{display:none}.hub-category-content{grid-template-columns:minmax(0,1fr)}.hub-nav{gap:4px 14px}.hub-v1 .nav{gap:4px 12px}}
 @media(max-width:520px){.hub-grid{grid-template-columns:minmax(0,1fr)}.hub-v1 #main{width:calc(100% - 24px);padding-block:20px 32px}.hub-card{padding:17px}.hub-available{padding:18px}.hub-available .button,.hub-hero .button{width:100%}}
 @media(prefers-reduced-motion:reduce){html:has(.hub-v1){scroll-behavior:auto}}
+
+.lesson-index{margin:24px 0 40px}
+.lesson-index>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 24px}
+.lesson-index a{display:flex;align-items:center;border-bottom:1px solid var(--line);min-height:48px;padding:8px 0;color:#1949b6;overflow-wrap:anywhere}
+.study-lesson p{line-height:1.75;max-width:72ch}
+.study-lesson .study-link{margin-inline:12px}

@@ -1,6 +1,87 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}} | InterviewCrest</title><meta name="description" content="Interview preparation and practice platform. Local development preview."><link rel="stylesheet" href="/v2-static/site.css"><link rel="stylesheet" href="/v2-static/candidate-v2.css"><link rel="stylesheet" href="/v2-static/public-v3.css"></head>
-<body class="candidate-v2 public-v3"><a class="skip" href="#main">Skip to content</a>
-<header class="public-header"><div class="public-wrap public-navigation"><a class="brand" href="/">Interview<span>Crest</span></a><button id="public-menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav" hidden>Menu <span aria-hidden="true">&#9776;</span></button><nav id="public-nav" aria-label="Main navigation">{{NAV}}</nav><div class="public-auth"><a href="/login">Sign in</a><a class="button small" href="/register">Get started</a></div></div></header>
-<main id="main" class="public-wrap public-main">{{CONTENT}}</main>
-<footer class="public-footer"><div class="public-wrap public-footer-inner"><div><a class="brand" href="/">Interview<span>Crest</span></a><p>Learn &middot; Practice &middot; Perform</p></div><nav aria-label="Footer navigation"><a href="/about">About</a><a href="/learning">Preparation guides</a><a href="/features">Features</a></nav><span class="public-note">Local development preview</span></div></footer><script src="/v2-static/public-nav.js" defer></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} | InterviewCrest</title>
+<link rel="stylesheet" href="/v2-static/stitch-fonts.css">
+<link rel="stylesheet" href="/v2-static/stitch.css?v=editorial-restored-20261225-1">
+<link rel="stylesheet" href="/v2-static/stitch-public.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/candidate-pages.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/crest-motion.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/shared-nav.css?v=20261228-avatar-1"><link rel="stylesheet" href="/v2-static/interviewcrest-theme.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/mobile-nav.css?v=20261227-4"><link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=5"><script src="/v2-static/stitch-loading.js?v=7"></script><link rel="stylesheet" href="/v2-static/stitch-navbar-popover.css?v=20261228-menu-tour-3"><link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261228-shared-4"><script src="/v2-static/ic-motion-polish.js?v=20261228-shared-4" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=phone-layout-20261227-2"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head>
+<body class="candidate-v2 public-v3"><a class="skip" href="#main">Skip to content</a><header class="ic-shared-nav" data-shared-navbar aria-label="InterviewCrest website navigation" data-account-state="pending"><svg class="ic-brand-filter" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs><filter id="ic-nav-logo-alpha" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1.2756 4.2912 .4332 0 -.95"/></filter></defs></svg><div class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant ic-shared-desktop">
+<div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+<a class="ic-header-brand" data-shared-nav-link="" href="/" aria-label="InterviewCrest home"><span class="ic-header-mark"><img src="/v2-static/interviewcrest-logo.jpg" width="220" height="220" alt=""></span><span class="ic-header-wordmark">Interview<span>Crest</span></span></a>
+<nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" href="/how-it-works">How It Works</a>
+
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" href="/articles">Articles</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" href="/help">Help</a>
+</nav>
+<div class="flex items-center gap-gutter-sm shrink-0">
+<a class="inline-flex items-center h-9 px-gutter-md rounded-lg border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" data-ic-session-link="" href="/login" hidden>Sign In</a> <span class="ic-account-checking" data-account-checking role="status" aria-label="Checking account"><span aria-hidden="true"></span></span><button type="button" class="ic-account-retry" data-account-retry hidden aria-label="Retry account status check">Retry</button><noscript><a class="ic-account-noscript" href="/profile">Account</a></noscript>
+<a class="inline-flex items-center gap-gutter-xs h-9 px-gutter-md rounded-lg bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary transition-colors duration-state-change shadow-sm" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-design-text-token="label-md" data-shared-nav-link="" href="/guest/setup" hidden>
+<span>Get Started</span>
+<svg aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-ic-icon="arrow-right"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+</a>
+</div>
+</div>
+</div><div class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant ic-shared-mobile">
+<div class="w-full px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+<a class="ic-header-brand" data-shared-nav-link="" href="/" aria-label="InterviewCrest home"><span class="ic-header-mark"><img src="/v2-static/interviewcrest-logo.jpg" width="220" height="220" alt=""></span><span class="ic-header-wordmark">Interview<span>Crest</span></span></a>
+<div class="flex items-center gap-2 shrink-0 ic-mobile-actions">
+<a class="ic-mobile-account-link font-label text-label-sm inline-flex items-center justify-center" data-shared-nav-link="" data-ic-session-link="" href="/login" hidden>Sign In</a> <span class="ic-account-checking" data-account-checking role="status" aria-label="Checking account"><span aria-hidden="true"></span></span><button type="button" class="ic-account-retry" data-account-retry hidden aria-label="Retry account status check">Retry</button><noscript><a class="ic-account-noscript" href="/profile">Account</a></noscript>
+<a class="h-9 px-3 rounded-lg bg-royal-blue text-light-on-primary font-label text-label-sm inline-flex items-center gap-1" data-shared-nav-link="" href="/guest/setup" hidden>
+<svg aria-hidden="true" class="lucide lucide-mic w-3.5 h-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-ic-icon="mic"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mic"/></svg>
+<span>Get Started</span>
+</a>
+<button aria-controls="ic-shared-menu" aria-expanded="false" aria-label="Toggle menu" class="w-9 h-9 rounded-lg bg-light-surface-container border border-light-outline-variant text-light-on-surface flex items-center justify-center" id="ic-shared-toggle" type="button">
+<svg aria-hidden="true" class="lucide lucide-menu w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-ic-icon="menu"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#menu"/></svg>
+</button>
+</div>
+</div>
+<nav class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-3 flex flex-col gap-2" hidden="" id="ic-shared-menu">
+<a class="py-1.5 font-label text-label-md text-light-on-surface" data-shared-nav-link="" href="/how-it-works">How It Works</a>
+
+<a class="py-1.5 font-label text-label-md text-light-on-surface" data-shared-nav-link="" href="/articles">Articles</a>
+<a class="py-1.5 font-label text-label-md text-light-on-surface" data-shared-nav-link="" href="/help">Help</a>
+<a class="py-1.5 font-label text-label-md text-royal-blue" data-shared-nav-link="" data-ic-session-link="" href="/login" hidden>Sign In</a>
+</nav>
+</div></header>
+
+<main id="main">{{CONTENT}}</main>
+<footer class="bg-light-surface border-t border-light-outline-variant py-section-sm">
+<div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+<div class="flex flex-col gap-gutter-sm">
+<a class="inline-flex items-center gap-gutter-sm" href="/">
+<span class="w-7 h-7 rounded bg-royal-blue text-light-on-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-ic-icon="mic"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mic"/></svg>
+</span>
+<span class="font-title text-title-md text-light-on-surface">InterviewCrest</span>
+</a>
+<p class="font-body text-body-sm text-light-on-surface-variant">Free interview practice and actionable feedback for your next role.</p>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-light-on-surface">Product</h3>
+<ul class="flex flex-col gap-gutter-xs">
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/features">Features</a></li>
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/guest/setup">Voice interview</a></li>
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/how-it-works">How It Works</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-light-on-surface">Resources</h3>
+<ul class="flex flex-col gap-gutter-xs">
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/articles">Interview Articles</a></li>
+<li><a href="/help">Help center</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-light-on-surface">Company</h3>
+<ul class="flex flex-col gap-gutter-xs">
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/about">About Us</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/cookies">Cookies</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+<p class="font-body text-body-sm text-light-on-surface-variant">© 2026 InterviewCrest. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script src="/v2-static/public-nav.js" defer></script><script defer src="/v2-static/help-search.js?v=smooth-20261225-2"></script><script src="/v2-static/shared-nav.js?v=20261228-menu-tour-2" defer></script><script src="/v2-static/public-content-nav.js?v=type-20261226-1" defer></script></body></html>

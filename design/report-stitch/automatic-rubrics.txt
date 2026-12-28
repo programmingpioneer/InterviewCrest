@@ -1,0 +1,120 @@
+software-engineering/classes-and-objects
+Shared class behavior~shared method|shared operation|share the operation|share operations|class method|blueprint|defines methods;Instance-specific state~own state|own items|each instance|separate list|independent state;Example of state~items|total|cart id|cartid|balance
+Separate initialization~own list|separate list|empty list|initialize|constructor;Add to one~add to the first|add to one|carta|first cart|one cart;Verify other unchanged~second is empty|other is empty|cartb remains|second cart remains|assert|unchanged|does not change
+Cause: shared mutable data~mutable list|class level|class variable|shared list|shared state|static list;Effect across instances~shared|same list|previous|both carts|all instances;Fix per-instance state~instance constructor|constructor|init|own list|separate list|instance field
+role:Shared class data~class level|class variable|shared list|shared state;Independent instances~own list|separate list|instance|independent;Verification~assert|check|test|empty|unchanged
+software-engineering/encapsulation
+Controlled operations~reserve|cancel|controlled method|public method|interface;Enforce limits~seat limit|availability|validat|invariant|check|constraint;Internal data~private|internal|hide|encapsulat
+First request succeeds~accept|approve|reserve two|first.*succeed;Remaining capacity one~one seat|1 seat|one left|3 minus 2;Second rejected without change~reject|deny|fail|not available|insufficient|no change
+Setter bypasses rules~bypass|skip|undermine|direct access;Invalid value example~negative|invalid|more than|exceed;Same validation for all changes~validate|validation|controlled method|enforce
+role:Reject invalid input~reject|invalid|negative|not allow;Validate before mutation~check|validat|availability|positive;Preserve inventory~unchanged|count|capacity|invariant
+software-engineering/inheritance
+Contract preserved~contract|substitut|base rules|base class|promised|honor the base;Inputs~inputs|arguments|parameters;Scoring/errors~scoring|score|error|failure
+Use timer component~timer|countdown|component;Delegate/composition~delegat|composit|field;Separate scoring~separate|scoring|score|independent
+Broken contract~contract|substitut|base rule;Valid zero~zero|0;Regression tests~test|assert|verify
+role:Original contract~contract|base class|substitut;Run same tests~test|same test|verify|assert;Expected behavior~input|score|error|outcome
+software-engineering/polymorphism
+Shared operation~send|same method|same operation;Contract/interface~contract|interface|duck typ;Consistent behavior~argument|input|result|return|failure
+Test sender~fake sender|mock|test sender|stub;Inject~inject|dependency|pass|replace;Verify delivery~recipient|content|assert|verify|record
+Inconsistent failure~exception|raises|false|silent|failed delivery|failure behavior;Caller consequence~successful|misinterpret|record|not know|incorrect;Standardize/test~standard|consistent|contract|test
+role:Consistent failure~consistent|same|contract|standard;Handle failure~exception|error|failure|false;Verify~test|assert|caller
+software-engineering/abstraction
+Accepted input~query|phrase|input;Output contract~result|rank|order|ties;Hide implementation~storage|internal|hide|implementation
+Stable interface~interface|contract|unchanged;Preserve output when swapping implementation~index|replace|file scan|compare results|keep the interface stable;Compare edge cases~empty|ties|test|compare|same result
+Unstable offsets~offset|storage|rewrite|change;Identifier consequence~unstable|wrong|break|different|can change|rewrite;Stable ID~stable|unique|identifier|book id
+role:Stable contract~contract|interface|ranking|ordering;Hidden implementation~index|storage|file scan|implementation;Test same behavior~test|compare|unchanged|ties
+software-engineering/stacks-and-queues
+Stack newest first~lifo|last in first out|newest|most recent|last inserted;Queue oldest first~fifo|first in first out|oldest|earliest|first inserted;Removal order~pop|dequeue|remove|return|serve
+Stack~stack|lifo;Reverse C~pop c|c first|c then b;Reverse B leave A~then b|b next|leaving a|a remains
+Urgent cases~urgent|emergency|critical|priority;Routine blockage~wait|routine|behind|delay|fair;Safeguard~aging|waiting time|priority|starvation
+role:Priority concern~urgent|critical|priority;Waiting/fairness~waiting|starvation|delay;Safeguard~aging|fair|limit|priority queue
+software-engineering/python
+List preserves items~list|sequence;Set uniqueness~set|unique|duplicate;Dictionary count~dictionary|dict|count|frequency
+Dictionary~dict|dictionary;Increment count~increment|count|frequency;Preserve order~insertion order|first appearance|order|red.*2|blue.*1|iteration|red twice|blue once
+Loss of duplicates~duplicate|repetition|frequency;Loss of order~order|ordering|sequence;Alternative~seen set|list|ordered|dict
+role:Keep order~first|order|sequence;Track seen~seen|set|membership|dict;Add only unseen~not seen|unique|duplicate|first occurrence
+software-engineering/relational-databases
+Primary key~primary key|unique identifier|student id|course id;Foreign key~foreign key|reference;Enrollment relation~enrollment|join table|junction|link table
+Add term~term|semester|year;Composite uniqueness~unique|composite|constraint;Student/course/term~student.*course|course.*student|term id
+Conflict from same name~duplicate|same name|conflict|merge;Stable ID~student id|unique id|primary key;Name for display~display|name|attribute
+role:Term identifier~term|semester|year;Student and course relationship~student.*course|course.*student|enrollment;Unique enrollment~unique|composite|constraint
+software-engineering/sql
+WHERE filters~where|filter|qualify;ORDER BY sorts~order by|sort;Distinct purpose~rows|order|sequence|before
+Filter completed~status|completed|where;Desc order with tie~desc|descending|newest;Limit to five~limit 5|limit five|top 5|five
+Tie ambiguity~equal|tie|same time|timestamp;Secondary key~secondary|id|unique|tiebreak;Deterministic ordering~order by|deterministic|stable
+role:Time descending~desc|descending|newest;Secondary unique key~id|tiebreak|unique;Explicit ordering~order by|deterministic|stable
+software-engineering/transactions
+One unit~transaction|atomic|one unit;Both operations~release|reserve|claim|old seat|new seat;All or nothing~commit|rollback|roll back|both
+Check claim~claim|reserve|availability|check;Rollback old release~rollback|roll back|undo;No partial commit~not commit|before committing|atomic|old reservation
+Concurrent reads~both read|race|concurren|same state|same initial state;Atomic conditional write~conditional|lock|transaction|update;Check affected rows~affected row|row count|result|success
+role:Race~concurren|race|both read;Lock or conditional claim~lock|conditional|transaction|atomic;Confirm outcome~affected row|row count|success|retry
+software-engineering/testing
+Boundary where changes~boundary|threshold|cutoff|minimum|outcome changes;Observable check~test|assert|public operation;Detect off-by-one~off by one|off-by-one|strict|greater than
+79 rejected~79.*reject|reject.*79|79.*fail|fail.*79;80 accepted~80.*accept|accept.*80|80.*pass|pass.*80;81 accepted or all asserted~81|all three|assert
+Away cutoff same~away|both|same outcome|60|90;Exactly 80~exactly 80|at 80|test 80|boundary;Strict vs inclusive~greater than|equal|>=|strict comparison
+role:Boundary input~80|cutoff|minimum|boundary;Inclusive outcome~at least|equal|accept|pass;Check expected~assert|test|verify
+software-engineering/version-control
+Snapshot~snapshot|state|tree;History linkage~parent|history|previous;Metadata/message~message|author|timestamp|metadata
+Known good/bad~good|bad|working|failing;Narrow with bisect~bisect|binary search|intermediate;Verify first failure~first failing|commit|test|inspect
+Noise obscures~noise|unrelated|format|hide|diff;Review/revert cost~review|revert|reversal|harder;Separate changes~separate|one logical|test and fix
+role:Known good/bad~good|bad|working;Bisect~bisect|binary search|intermediate;Test offending commit~test|first failure|commit
+web-development/html-and-css
+HTML meaning~html|semantic|label|input;CSS presentation~css|style|layout;Responsive/reading order~breakpoint|columns|order|spacing
+Stack fields~stack|single column|one column;Preserve labels/order~label|input|document order;Fluid widths~width|wrap|responsive|shrink
+DOM order~dom|document order|tab order;Visual mismatch~visual|reorder|keyboard;Test at narrow/zoom~test|zoom|200|focus
+role:Zoom~200|zoom;Natural scrolling~scroll|wrap|overflow|reflow;Keyboard order~keyboard|focus|tab|label
+web-development/accessibility
+Accessible name~accessible name|label|aria label;Keyboard operation~keyboard|enter|space|native button;Focus/state~focus|state|aria pressed|announc
+Native button~button|toggle;Name~mute|label|accessible name;Announced state~aria pressed|aria-pressed|pressed|state
+Color alone~color|colour|red|visual;Text error~message|text|description;Associated announced error~aria describedby|linked|announce|screen reader|associated
+role:Label~accessible name|label|mute;State~aria pressed|aria-pressed|state|announce;Keyboard~keyboard|button|focus
+web-development/javascript
+Different delay~network|processing|delay|timing;Async order not guaranteed~async|out of order|race|not guarantee;Completion independent~response|finish|complete|completion
+Request tracking~request id|identifier|token|abort;Current selection only~current|latest|second|newest;Guard render~check|ignore|update|compare
+Old failure overwrites~old|stale|overwrite;Guard errors/finally~error|finally|cleanup|id;Test reverse order~test|reverse|out of order
+role:Simulate different delay~delay|mock|promise|out of order;Latest request guard~id|token|latest|current;Assert display~test|assert|verify|second
+web-development/http-and-apis
+Method operation~method|GET|POST|operation;Resource target~resource|url|endpoint|target;Status outcome~status|HTTP code|outcome|response
+Successful empty state~empty|200|no roles;Temporary server error~error|500|503|failure;Retry/preserve~retry|preserve|keep
+HTTP error resolves~resolve|promise|http error;Check status~status|response.ok|ok|status code;Only use valid body~body|payload|data|parse
+role:Empty response success~empty|200|success;Server error~500|503|error;Retry or keep state~retry|preserve|status
+data-science-ai/queries
+WHERE before grouping~where|row filter|before group;HAVING after groups~having|group filter|after aggregat;Aggregate distinction~aggregate|group|count
+Completed rows~completed|where|status;Group role~group by|role;Having count threshold~having|count|>= 10|at least ten
+Count score skips NULL~count score|count(column)|null|missing;Count all rows~count(*)|count star|row count;Difference reveals unevaluated~unevaluated|not evaluated|missing|completed
+role:Row count~count(*)|count star|all rows;Non-null count~count score|count(column)|non null|null;Explain difference~missing|not evaluated|excluded
+data-science-ai/joins
+INNER matching only~inner join|matching|matched;LEFT keeps unmatched~left join|unmatched|all left|keeps;Right side NULL~null|no interview|absent
+Start customers left~customers|left table;LEFT JOIN orders~left join|left outer;Missing order ID~is null|null|no orders
+Duplicate rows~three rows|duplicate|three times|multiple matches;Distinct people count~distinct|unique customer;Matched order count~count orders|order id|count(*)|non null
+role:Keep no interviews~left join|left outer|unmatched;NULL right row~null|no matching|zero interviews;Count matching ID~count interview|interview id|count(column)|non null
+data-science-ai/data-manipulation
+Zero known~zero|observed|known|recorded;Missing unknown~missing|unknown|null|absent;Reason/rule before filling~reason|rule|impute|fill|investigate
+80 divided by 2~80/2|eighty by two|divide|two observed;Mean forty~40|forty;Exclude missing~exclude|observed|ignore|skip|two out of three
+Mean about 26.7~26|26.7|80/3|twenty six;Understates performance~understate|lower|bias|downward;Keep raw and document~raw|document|rule|missing
+role:Missingness reason~missing|unknown|reason|absent;Keep raw~raw|retain|keep;Analyze impact~bias|rule|check|document
+behavioral/collaboration
+Shared goal~goal|objective|team|shared;Individual action~i did|i wrote|i built|my action|my contribution|i created|i reviewed|specific action|your specific action;Outcome~result|outcome|colleague|resolved|achiev
+Example response~example|sample|schema|contract;Review together~review|discuss|agree|both;Verify integration~test|integrat|confirm|connect
+Types/optional fields~type|optional|missing|null;Examples~example|sample|schema;Check implementations~test|check|both|integrat
+role:Confirm agreement~confirm|agreement|feedback|understood;Concrete artifact~sample|example|document|schema;Verify integration~test|check|both|review
+behavioral/conflict-resolution
+Shared goal~goal|objective|decision;Both concerns~concern|each|both|perspective;Criteria~criteria|evidence|measure|compare
+Measure baseline~baseline|measure|timing;Small trial~duplicate|small|trial|remove;Compare target~compare|target|retest|result
+Still misses target~miss|slow|target|performance;Maintenance costs~maintenance|cost|complex;Broader alternative~rewrite|broader|compare|trade off
+role:Evidence~evidence|measurement|data|benchmark;Decision condition~target|threshold|change|criteria;Compare options~alternative|options|trade off|compare
+behavioral/ownership
+Notice gap~identify|noticed|gap|problem;Take next step~action|take|fix|responsib;Involve/verify~owner|team|verify|confirm
+Verify replacement~verify|test|replacement|new link;Update guide~update|shared|guide|document;Independent check~team|teammate|another device|independent
+Different access~account|permissions|access|signed in;Test audience permissions~audience|intended|permissions|incognito;Prevent repeat~checklist|pre-event|check|before
+role:Prevent recurrence~prevent|repeat|checklist|process;Specific action~update|test|fix|document;Verify~verify|confirm|independent|team
+behavioral/star-examples
+Situation/task~situation|task|context|responsibility;Action~action|decision|did;Result~result|outcome|evidence
+Time constraint/task~time limit|shorten|task;Actions~timed|combined|removed|slides;Result~rehearsal|within limit|result|feedback
+Missing decisions~action|decision|contribution;Missing impact~impact|result|outcome;Improve story~shorten|context|specific|observable
+role:Own action~my action|i timed|i combined|i changed|i did|action;Effect~result|outcome|impact;Evidence~rehearsal|time|measurement|within
+hr-general/strengths-and-weaknesses
+Relevant strength~relevant|ability|skill|strength;Specific action~example|specific|action|i did;Evidence result~outcome|result|evidence|improv
+Acknowledge cost~cost|late|weakness|missed;Changed habit~early|draft|feedback|review;Evidence~requirement|caught|before|result
+Vague label~label|vague|hides|evasive;Real limitation/cost~limitation|cost|delay|problem;Changed behavior and check~habit|progress|improve|feedback|measure
+role:Specific improvement~habit|early|draft|feedback;Track progress~measure|track|check|evidence;Concrete results~requirement|result|outcome|caught

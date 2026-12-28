@@ -20,6 +20,9 @@ class RecoveryTests(unittest.TestCase):
                 session=issue_session(db,user)
                 old=issue_reset(db,user.id)
                 token=issue_reset(db,user.id)
+                from unittest.mock import patch
+                with patch("app.modules.auth.recovery.hash_password",side_effect=AssertionError("Invalid token should not run bcrypt")):
+                    self.assertFalse(reset_password(db,user.id,old,"new password 123"))
                 self.assertFalse(reset_password(db,user.id,old,"new password 123"))
                 self.assertFalse(reset_password(db,user.id+1,token,"new password 123"))
                 self.assertTrue(reset_password(db,user.id,token,"new password 123"))

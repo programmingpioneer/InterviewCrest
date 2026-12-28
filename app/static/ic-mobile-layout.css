@@ -1,0 +1,221 @@
+/* Mobile-specific density; leave desktop reference dimensions alone. */
+.ic-focus-short,.ic-step-short{display:none}
+@media(max-width:1023px){
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true][data-account-state=guest] .ic-exact-account-actions>[data-ic-session-link]:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;font-size:13px;white-space:nowrap;flex:none}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a{flex:0 1 auto;max-width:calc(100% - 116px);min-width:0}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(142px,43vw,184px);height:auto;max-width:100%}
+ body [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){left:auto;right:10px;width:min(292px,calc(100vw - 20px));max-height:calc(100dvh - 82px);padding:8px;gap:2px;border-radius:14px}
+ body[data-ic-bottom-nav=true] [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){max-height:calc(100dvh - 148px)}
+ body [data-shared-navbar] .ic-mobile-menu-title{font:600 11px/15px Inter,sans-serif;padding:5px 10px 3px;letter-spacing:.04em}
+ body [data-shared-navbar] .ic-mobile-menu .ic-mobile-menu-link{min-height:44px;padding:8px 10px;gap:9px;font:550 13px/1.35 Inter,sans-serif;border-radius:8px}
+ body [data-shared-navbar] .ic-mobile-menu .ic-mobile-menu-link svg{width:17px;height:17px}
+ body [data-shared-navbar] .ic-mobile-menu .ic-mobile-menu-label{flex:1;min-width:0;overflow-wrap:anywhere}
+ body [data-shared-navbar] .ic-mobile-menu .ic-mobile-menu-chevron{width:14px;height:14px;color:#64748b;flex:none}
+ body [data-shared-navbar] .ic-mobile-menu .ic-mobile-practice{min-height:44px;margin-top:4px;justify-content:start}
+ body [data-shared-navbar] .ic-mobile-menu .ic-mobile-practice .ic-mobile-menu-chevron{color:white}
+ body [data-shared-navbar] .ic-account-menu{padding:10px;border-radius:14px}
+ body [data-shared-navbar] .ic-account-menu nav.ic-account-menu-links{gap:2px;padding-block:4px 6px}
+}
+@media(max-width:550px){
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner{min-height:60px;padding:5px 10px;gap:6px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-account-actions{gap:6px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(138px,43vw,170px)}
+ body[data-stitch-exact=home] #studio{padding:24px 16px 34px}
+ body[data-stitch-exact=home] #studio>.text-center{gap:16px}
+ body[data-stitch-exact=home] #studio h1{font-size:clamp(27px,7.6vw,33px);line-height:1.19}
+ body[data-stitch-exact=home] #studio>.text-center>p{font-size:14px;line-height:1.5}
+ body[data-stitch-exact=home] #studio>.text-center>div:has(>a[href="/guest/setup"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:8px;padding:0}
+ body[data-stitch-exact=home] #studio>.text-center>div:has(>a[href="/guest/setup"])>a{min-height:44px;padding:8px 9px;font-size:12px;line-height:1.3;text-align:center;justify-content:center}
+ body[data-stitch-exact=home] #studio>.text-center>div:last-child{padding-top:0;gap:6px}
+ body[data-stitch-exact=home] #studio>.text-center>div:last-child>span{padding:5px 8px;font-size:11px}
+ body[data-stitch-exact=home] main :is(.py-20,.py-16){padding-block:32px}
+ body[data-stitch-exact=home] main :is(.gap-12,.gap-10){gap:22px}
+ body[data-stitch-exact] header nav[aria-label="Interview flow progress"]{gap:2px;padding:3px;max-width:100%;overflow:visible}
+ body[data-stitch-exact] header nav[aria-label="Interview flow progress"]>:is(a,span.inline-flex){min-height:32px;font-size:11px;line-height:1.2;padding:4px 2px}
+ .ic-step-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .ic-step-short{display:inline}
+ body[data-stitch-exact=configure] main>section{padding:14px 12px 32px}
+ body[data-stitch-exact=configure] main .grid.grid-cols-12{gap:14px;padding-top:16px}
+ body[data-stitch-exact=configure] main form,body[data-stitch-exact=configure] main aside{gap:12px}
+ body[data-stitch-exact=configure] #guest-setup .ic-focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body[data-stitch-exact=configure] #guest-setup .focus-chip{display:flex;align-items:center;justify-content:flex-start;min-width:0;width:100%;min-height:44px;border-radius:10px;padding:7px 8px;font-size:12px;line-height:1.25;gap:5px;white-space:normal;text-align:left}
+ body[data-stitch-exact=configure] #guest-setup .focus-chip .material-symbols-outlined{flex:none;font-size:14px}
+ .ic-focus-full{display:none}.ic-focus-short{display:inline;min-width:0;overflow-wrap:anywhere}
+ body[data-stitch-exact=configure] #summary-panel section .ic-mobile-device-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ body[data-stitch-exact=configure] #summary-panel section .ic-mobile-device-grid>div{padding:10px;gap:7px;min-width:0}
+ body[data-stitch-exact=configure] #summary-panel section .ic-mobile-device-grid>div>div:first-child{flex-wrap:nowrap}
+ body[data-stitch-exact=configure] #summary-panel :is(#mic-select,#speaker-select,#camera-select){min-height:44px;width:100%;padding-right:32px;min-width:0;text-overflow:ellipsis;font-size:16px!important}
+ body[data-stitch-exact=configure] #summary-panel :is(#mic-toggle,#check-speaker){min-height:40px;padding:7px 12px;white-space:nowrap}
+ body[data-stitch-exact=configure] #summary-panel .ic-device-permissions{padding-top:8px;gap:4px;line-height:1.35}
+ body[data-stitch-exact=configure] #summary-panel section .ic-mobile-device-grid>div:last-child #speaker-result{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+ body[data-stitch-exact=home] #studio>.text-center>div:has(>a[href="/guest/setup"]){grid-template-columns:1fr}
+ body[data-stitch-exact=home] #studio>.text-center>div:has(>a[href="/guest/setup"])>a{min-height:44px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:135px}
+}
+
+/* Keep a single brand/action row even at 320px; workflow sits below. */
+@media(max-width:550px){
+ body[data-stitch-exact=configure] header.ic-exact-header>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 5px;padding:5px 10px!important;min-height:0}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>a:first-child{grid-column:1;grid-row:1;min-width:0;max-width:100%}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>a:first-child .ic-owner-logo{width:clamp(126px,37vw,166px);max-width:100%;height:auto}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>.ic-shared-desktop{grid-column:2;grid-row:1;flex-wrap:nowrap!important;gap:4px;justify-self:end;margin:0}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>.ic-shared-desktop>a{font-size:12px;padding:7px 9px;min-height:40px;white-space:nowrap}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>nav{grid-column:1/-1;grid-row:2;width:100%;justify-self:stretch}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>.ic-shared-desktop>a[data-public-practice] .material-symbols-outlined{font-size:14px}
+ body[data-stitch-exact=configure] header.ic-exact-header>.ic-mobile-menu-backdrop{display:none}
+}
+@media(max-width:359px){
+ body[data-stitch-exact=configure] header.ic-exact-header>div>.ic-shared-desktop>a{padding-inline:7px;font-size:11px}
+ body[data-stitch-exact=configure] header.ic-exact-header>div>a:first-child .ic-owner-logo{width:126px}
+}
+
+
+/* Phone and compact tablet composition. The 481-719px interval is common on
+   Android with a smaller display-size setting; never retain desktop rows there.
+   Recompose content within the card rather than clipping the entire page. */
+@media(max-width:800px){
+ body[data-stitch-exact=home] #top,body[data-stitch-exact=home] #main{min-width:0;max-width:100%}
+ body[data-public-page=home] main>section,body[data-public-page=home] main>section>div,body[data-public-page=home] .ic-home-studio-demo{min-width:0;max-width:100%}
+ body[data-public-page=home] #studio>.text-center{width:100%;max-width:42rem}
+ body[data-public-page=home] #studio h1{font-size:clamp(28px,5.85vw,38px);line-height:1.18;letter-spacing:-.025em}
+ body[data-public-page=home] #studio>.text-center>p{max-width:37rem;font-size:15px;line-height:1.6}
+ body[data-public-page=home] .ic-home-demo-top{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px}
+ body[data-public-page=home] .ic-home-demo-top>div:first-child{flex:1 1 240px;min-width:0;align-items:center;gap:9px}
+ body[data-public-page=home] .ic-home-demo-title{display:grid;gap:2px;min-width:0}
+ body[data-public-page=home] .ic-home-demo-title>span:nth-child(2){display:none}
+ body[data-public-page=home] .ic-home-demo-title>span:first-child{font-size:14px;line-height:1.35}
+ body[data-public-page=home] .ic-home-demo-title>span:last-child{font-size:12px;line-height:1.35}
+ body[data-public-page=home] .ic-home-demo-top>div:last-child{flex:0 1 auto;gap:7px;white-space:nowrap}
+ body[data-public-page=home] .ic-home-demo-top>div:last-child>.font-mono{font-size:11px}
+ body[data-public-page=home] .ic-home-demo-top>div:last-child>.inline-flex{font-size:11px;padding:5px 9px}
+ body[data-public-page=home] .ic-home-studio-demo>.grid{gap:0}
+ body[data-public-page=home] .ic-home-studio-demo>.grid>div{padding:16px}
+ body[data-public-page=home] #capabilities .items-end.justify-between,
+ body[data-public-page=home] #roles .items-end.justify-between,
+ body[data-public-page=home] #guides>.items-end.justify-between{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:22px}
+ body[data-public-page=home] #capabilities .items-end.justify-between>*,body[data-public-page=home] #roles .items-end.justify-between>*,body[data-public-page=home] #guides>.items-end.justify-between>*{max-width:100%;min-width:0}
+ body[data-public-page=home] .ic-home-steps{gap:12px;margin-bottom:18px}
+ body[data-public-page=home] .ic-home-steps article{padding:15px;gap:11px;border-radius:14px}
+ body[data-public-page=home] .ic-home-steps article>div{min-width:0}
+ body[data-public-page=home] .ic-home-steps article>span{width:36px;height:36px}
+ body[data-public-page=home] .ic-home-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body[data-public-page=home] .ic-home-modes article{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px;min-width:0;padding:16px;border-radius:14px}
+ body[data-public-page=home] .ic-home-modes article>div{min-width:0}
+ body[data-public-page=home] .ic-home-modes article>div>div{flex-wrap:wrap;gap:7px}
+ body[data-public-page=home] .ic-home-modes article>div>div>.font-mono{white-space:nowrap}
+ body[data-public-page=home] .ic-home-modes article>a{min-height:44px;display:flex;align-items:center;justify-content:center;width:100%;text-align:center}
+ body[data-public-page=home] .ic-home-guide-list>article{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px;min-width:0}
+ body[data-public-page=home] .ic-home-guide-list>article>div{min-width:0}
+ body[data-public-page=home] .ic-home-guide-list>article>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+ body[data-public-page=home] .ic-home-guide-list>article>div:last-child>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1 1 112px}
+ body[data-public-page=home] .ic-home-final-panel{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:clamp(20px,4vw,32px);border-radius:16px}
+ body[data-public-page=home] .ic-home-final-panel>div{min-width:0;max-width:100%}
+ body[data-public-page=home] .ic-home-final-panel>div:first-child{gap:12px}
+ body[data-public-page=home] .ic-home-final-panel>div:first-child>div{gap:9px 16px}
+ body[data-public-page=home] .ic-home-final-panel>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body[data-public-page=home] .ic-home-final-panel a{min-height:44px;padding:12px 10px;white-space:normal;text-align:center;font-size:13px}
+ body[data-stitch-exact=home] #footer>div{padding:30px 18px;gap:24px}
+ body[data-stitch-exact=home] #footer .grid-cols-12{gap:22px 14px}
+ body[data-stitch-exact=home] #footer .grid-cols-12>*{min-width:0}
+ body[data-stitch-exact=home] #footer .grid-cols-12 a{display:block;min-height:32px;line-height:1.42;overflow-wrap:anywhere}
+ body[data-stitch-exact=home] #footer .grid-cols-12 ul{gap:4px}
+ body[data-stitch-exact=home] #footer>div>div:last-child{padding-top:18px;align-items:flex-start;flex-direction:column;gap:7px;font-size:12px;line-height:1.5}
+ body[data-stitch-exact=home] #footer>div>div:last-child>.font-mono{font-family:Inter,system-ui,sans-serif;font-size:12px}
+}
+@media(max-width:600px){
+ body[data-public-page=home] #studio{padding:28px 16px 32px}
+ body[data-public-page=home] #studio>.text-center{gap:13px}
+ body[data-public-page=home] #studio>.text-center>div:has(>a[href="/guest/setup"]){width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body[data-public-page=home] #studio>.text-center>div:has(>a[href="/guest/setup"])>a{min-width:0;min-height:44px;justify-content:center;padding:10px 8px;font-size:12.5px;text-align:center}
+ body[data-public-page=home] #studio>.text-center>div:last-child{gap:6px}
+ body[data-public-page=home] #studio>.text-center>div:last-child>span{padding:5px 8px;font-size:11px}
+ body[data-public-page=home] .ic-home-demo-top>div:first-child{flex-basis:100%}
+ body[data-public-page=home] .ic-home-demo-top>div:last-child{flex:1;justify-content:space-between;padding-left:41px}
+ body[data-public-page=home] .ic-home-studio-demo>.grid>div{padding:12px}
+ body[data-public-page=home] .ic-home-studio-demo .text-body-md{font-size:14px;line-height:1.6}
+ body[data-public-page=home] .ic-home-steps{grid-template-columns:minmax(0,1fr);gap:9px}
+ body[data-public-page=home] .ic-home-steps article{display:flex;flex-direction:row;align-items:flex-start;gap:11px;padding:13px}
+ body[data-public-page=home] .ic-home-steps article h3{font-size:16px;line-height:1.3}
+ body[data-public-page=home] .ic-home-steps article p{font-size:14px;line-height:1.5}
+ body[data-public-page=home] .ic-home-modes{grid-template-columns:minmax(0,1fr)}
+ body[data-public-page=home] .ic-home-final-panel>div:last-child{grid-template-columns:minmax(0,1fr)}
+ body[data-public-page=home] .ic-home-final-panel h2{max-width:27rem}
+ body[data-public-page=home] .ic-home-final-panel p{font-size:15px;line-height:1.55}
+ body[data-public-page=home] #roles .grid-cols-4{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(max-width:359px){
+ body[data-public-page=home] #studio>.text-center>div:has(>a[href="/guest/setup"]){grid-template-columns:minmax(0,1fr)}
+ body[data-public-page=home] .ic-home-demo-top>div:last-child{padding-left:0}
+}
+/* Calm natural tints rather than strong full-screen gradients. Existing
+   section motion remains transform-only with reduced-motion support. */
+@media(max-width:800px){
+ .ic-ambient-surface{--ic-ambient-tint:rgba(37,99,235,.035);--ic-ambient-secondary:rgba(0,106,97,.025)}
+ body[data-public-page=home] #studio>.ic-motion-grid{opacity:.57}
+}
+
+
+/* Screen family refinement: reading, configuration, reports and account
+   surfaces keep the same typography and spacing language, not desktop scaling. */
+@media(max-width:800px){
+ body[data-stitch-exact=home] #footer .grid-cols-12>.col-span-4>a{display:inline-flex;align-items:center;gap:9px;min-height:36px}
+ body[data-stitch-exact=home] #footer .grid-cols-12>.col-span-4>a>svg{flex:none}
+ body[data-stitch-exact=home] #footer .grid-cols-12>.col-span-4>a>span{font-size:18px;line-height:1.25}
+ body[data-public-page=home] #studio>.ic-motion-grid{opacity:.45}
+ body[data-public-page=home] .ic-home-studio-demo .text-body-md{line-height:1.6}
+ body[data-stitch-exact] :is(main,footer) :is(.text-body-sm,.text-body-md){overflow-wrap:break-word}
+ body[data-stitch-exact] main :is(h1,h2,h3){overflow-wrap:break-word}
+ #guide-reader #guide-layout article p{font-size:15.5px;line-height:1.65}
+ #guide-reader #guide-layout article :is(li,blockquote){line-height:1.65}
+ #help-center .faq-section .faq-answer{line-height:1.65!important}
+ #legal-center .legal-content :is(p,li){font-size:15px;line-height:1.7}
+ #legal-center .legal-layout{gap:14px}
+ #public-info .ic-phase-public-intro h1,.ic-phase-public-intro h1{font-weight:750;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+ #capabilities-page .agent-card{min-width:0}
+ #capabilities-page .agent-card p{line-height:1.55}
+ #articles-directory .article-card p{line-height:1.55}
+ #role-tracks-page :is(.role-card,.role-card>div){min-width:0}
+ #role-tracks-page .role-card p{line-height:1.55}
+ #guest-report .ic-report-section-header{min-width:0}
+ #guest-report .ic-report-evidence-row>*{min-width:0;overflow-wrap:break-word}
+ #profile-workspace .profile-tab{min-height:44px}
+ :is(#owner-profile,#public-profile) .source-action{min-height:44px}
+}
+@media(max-width:720px){
+ body:is([data-stitch-exact=signin],[data-stitch-exact=signup],[data-stitch-exact=verify]) main,
+ .ic-recovery-shell main{align-items:flex-start;padding-block:clamp(14px,4vw,26px)}
+ body:is([data-stitch-exact=signin],[data-stitch-exact=signup],[data-stitch-exact=verify]) main>section,
+ .ic-recovery-shell main>section{max-width:560px;width:100%;padding-inline:clamp(12px,3vw,20px)}
+ body:is([data-stitch-exact=signin],[data-stitch-exact=signup],[data-stitch-exact=verify],[data-stitch-exact=forgot],[data-stitch-exact=reset]){background-color:#f2f5fa}
+ #guest-report #report-category-tabs{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;padding:0;width:100%;gap:7px}
+ #guest-report #report-desktop-categories[data-expanded=false] #report-category-tabs .report-tab-btn:not([aria-selected=true]){display:none}
+ #guest-report #report-category-tabs .report-tab-btn{min-width:0;white-space:normal;justify-content:flex-start;gap:8px;text-align:left;border-radius:10px;overflow-wrap:break-word}
+ #guest-report .ic-report-sections-toggle{min-height:44px}
+ #guest-report #report-desktop-categories[data-expanded=true] #report-category-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #guest-report #report-desktop-categories[data-expanded=true] #report-category-tabs .report-tab-btn{min-width:0;white-space:normal;scroll-snap-align:none}
+ #guest-report .graph-tab-btn,#guest-report .ic-answer-tab,#guest-report .ic-graph-question-controls button{min-height:44px}
+}
+@media(max-width:600px){
+ #capabilities-page .grid-cols-4,#capabilities-page .col-span-7.grid-cols-2{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #capabilities-page .grid-cols-4>*,#capabilities-page .agent-card{padding:14px!important;min-height:0}
+ #capabilities-page .text-h3{font-size:17px!important}
+ #capabilities-page .cap-format-link{min-height:44px}
+ #capabilities-page .bg-cobalt.p-10{padding:20px!important}
+ #guide-reader #guide-header :is(button,a[role=button]){min-height:44px}
+ #articles-directory .article-card a,.article-filter-btn,#help-center .faq-filter-btn{min-height:44px}
+ #profile-workspace .profile-sharing-actions{flex-wrap:wrap}
+ :is(#owner-profile,#public-profile) .public-preview-notice{align-items:flex-start}
+ :is(#owner-profile,#public-profile) .public-preview-notice>a{flex:1 1 100%}
+ body[data-ic-bottom-nav=true] .ic-cookie-banner{gap:8px;padding:10px 12px}
+ .ic-cookie-banner{gap:8px;padding:11px 12px;max-height:40dvh}
+ .ic-cookie-intro h2{font-size:14px;line-height:1.35}
+ .ic-cookie-intro p{font-size:12px;line-height:1.45}
+ .ic-cookie-actions{gap:6px}
+ .ic-cookie-button{min-height:44px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-stitch-exact] main :is(input,textarea,select){transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+ body[data-stitch-exact] main :is(button,a)[aria-pressed],body[data-stitch-exact] main :is(button,a)[aria-selected]{transition:background-color .22s ease,border-color .22s ease,color .22s ease}
+}

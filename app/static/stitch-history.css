@@ -1,0 +1,106 @@
+/* Stitch archive source utilities are scoped; preserve existing account shell. */
+@font-face{font-family:'Archive Symbols';font-style:normal;font-weight:100 700;font-display:block;src:url(stitch-report-material-symbols.woff2) format('woff2')}
+#history-archive{--archive-ink:#181c1f;--archive-border:#d8dfec;background:#f7f9fd;color:var(--archive-ink);font:400 14px/1.55 Inter,system-ui,sans-serif;min-height:100%;width:100%}
+#history-archive .archive-shell{max-width:1280px;margin-inline:auto;padding:28px 32px;gap:22px}
+#history-archive :is(.grid,.flex)>*{min-width:0}
+#history-archive .border,#history-archive .border-t{border-style:solid}
+#history-archive .divide-x>*+*{border-left-style:solid}
+#history-archive .font-heading{font-family:"Plus Jakarta Sans",Inter,sans-serif!important}
+#history-archive .font-mono{font-family:"Red Hat Mono",ui-monospace,monospace!important;font-variant-numeric:tabular-nums}
+#history-archive .material-symbols-outlined{display:inline-block;width:1em;height:1em;white-space:nowrap;overflow:hidden;vertical-align:middle;box-sizing:content-box;font-family:"Archive Symbols"!important;font-weight:400;font-style:normal;line-height:1!important;font-feature-settings:"liga";direction:ltr;flex-shrink:0}
+#history-archive a{text-decoration:none}
+#history-archive :is(a,button,input){max-width:100%}
+#history-archive :is(a,button,input):focus-visible{outline:2px solid #1e40af;outline-offset:3px}
+#history-archive button{cursor:pointer}
+#history-archive .text-h2{font-size:clamp(24px,2.4vw,30px);line-height:1.25;letter-spacing:-.025em}
+#history-archive .text-h3{font-size:18px;line-height:1.4;letter-spacing:-.015em}
+#history-archive .archive-hero{gap:24px;padding:26px}
+#history-archive .archive-trajectory{gap:22px;padding:22px}
+#history-archive .archive-growth{gap:14px;padding:20px}
+#history-archive .archive-telemetry>div{gap:8px;padding-inline:11px;align-items:flex-start}
+#history-archive .archive-telemetry .whitespace-nowrap,#history-archive .archive-filters .whitespace-nowrap,#history-archive .session-card .whitespace-nowrap,#history-archive .archive-hero .whitespace-nowrap,#history-archive .archive-trajectory .whitespace-nowrap{white-space:normal}
+#history-archive .archive-growth .grid>div{gap:5px;flex-wrap:wrap;padding:6px 8px}
+#history-archive .archive-chart-svg{display:block;width:100%;height:auto;min-height:115px;font-family:"Red Hat Mono",monospace}
+#history-archive .archive-chart-values{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+#history-archive .archive-chart-values a{display:flex;align-items:center;gap:8px;padding:6px 9px;background:#fff;border:1px solid #d8dfec;border-radius:8px;color:#1e40af}
+#history-archive .archive-chart-values a strong{color:#006a61}
+#history-archive .archive-filters button{min-height:40px;line-height:1.35;border:1px solid #d8dfec;font:600 12px/1.4 Inter,sans-serif;background:#f7f9fd;color:#4b5563}
+#history-archive .archive-filters button[aria-pressed=true]{background:#1e40af;color:#fff;border-color:#1e40af}
+#history-archive .archive-filters input{width:min(100%,240px);min-height:42px;box-sizing:border-box;padding-left:36px;border:1px solid #d8dfec;background:#f7f9fd;border-radius:999px;font:400 14px/1.45 Inter,sans-serif}
+#history-archive .archive-filters>div:last-child{max-width:100%}
+#history-archive .archive-filters>div:last-child>div{max-width:100%}
+#history-archive .session-card{min-width:0;padding:20px;gap:14px}
+#history-archive .session-card .archive-score{min-width:64px;flex-shrink:0}
+#history-archive .session-card[data-archive-score="na"] .archive-score,#history-archive .session-card[data-archive-score="0"] .archive-score{background:#eef2f8;color:#4b5563}
+#history-archive .session-card[data-archive-score="na"] .archive-score .text-xl{font-size:17px}
+#history-archive .archive-score .text-mono-sm{display:block}
+#history-archive .archive-card-actions{gap:8px;flex-wrap:wrap;margin-top:auto}
+#history-archive .archive-card-actions a{min-height:44px;justify-content:center;text-align:center;flex:1 1 auto;padding:8px 12px}
+#history-archive .archive-compare-note{padding-inline:4px}
+#history-archive .archive-legacy{padding:12px 16px;border:1px solid #d8dfec;background:#fff;border-radius:12px}
+#history-archive .archive-legacy summary{cursor:pointer;color:#4b5563;min-height:28px}
+#history-archive .archive-legacy a,#history-archive .archive-footer a{display:inline-flex;align-items:center;min-height:44px;color:#1e40af}
+#history-archive .archive-footer{padding:6px 4px;border-top:1px solid #d8dfec}
+#history-archive .archive-footer nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#history-archive :is(.archive-empty-action,.archive-clear){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #d8dfec;border-radius:999px;font-weight:600;background:#fff;color:#1e40af}
+#history-archive .archive-empty-action{background:#1e40af;color:white}
+body.guest:has(#history-archive)>footer.g-footer{background:white;color:#4b5563;border-top:1px solid #d8dfec}
+body.guest:has(#history-archive)>footer.g-footer a{color:#4b5563}
+#history-archive :is(a,button){transition:background-color .3s,border-color .3s,color .3s}
+@media(min-width:1024px){body:has(#history-archive) .ic-shared-desktop nav[aria-label="Primary navigation"]{display:none!important}
+ body:has(#history-archive) .ic-shared-desktop .ic-archive-shell-nav{display:inline-flex!important;align-items:center;flex-wrap:wrap;justify-content:center;gap:3px;background:#f7f9fd;border:1px solid #d8dfec;border-radius:999px;padding:4px;min-width:0}
+ body:has(#history-archive) .ic-archive-shell-nav a{font:600 12px/1.4 Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;text-decoration:none;color:#4b5563;border-radius:999px;min-height:34px}
+ body:has(#history-archive) .ic-archive-shell-nav a[aria-current=page]{background:#1e40af;color:#fff}
+ body:has(#history-archive) .ic-archive-shell-nav svg,body:has(#history-archive) .ic-archive-new-practice svg{width:15px;height:15px}
+ body:has(#history-archive) .ic-shared-desktop .ic-archive-new-practice{display:inline-flex!important;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1e40af;color:#fff;font:600 13px/1.4 Inter,sans-serif;white-space:nowrap;text-decoration:none;min-height:36px}
+ body:has(#history-archive) .ic-shared-desktop>div{max-width:1280px}
+}
+@media(max-width:1023px){
+ #history-archive .archive-hero,#history-archive .archive-trajectory{grid-template-columns:minmax(0,1fr);gap:16px}
+ #history-archive :is(.archive-hero,.archive-trajectory)>.col-span-8,#history-archive :is(.archive-hero,.archive-trajectory)>.col-span-4{grid-column:1}
+ #history-archive .archive-shell{padding:20px 20px;gap:18px}
+}
+@media(max-width:700px){
+ #history-archive .archive-shell{padding:14px 12px;gap:14px}
+ #history-archive .archive-hero,#history-archive .archive-trajectory,#history-archive .archive-growth,#history-archive .session-card{padding:15px;gap:12px}
+ #history-archive .archive-telemetry{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;padding-block:10px}
+ #history-archive .archive-telemetry>*{border-left-width:0!important}
+ #history-archive .archive-telemetry>div{padding-inline:9px}
+ #history-archive .archive-growth>div:first-child{flex-wrap:wrap;gap:12px}
+ #history-archive .archive-trajectory>div:first-child>div:first-child{flex-wrap:wrap;gap:10px}
+ #history-archive .archive-filters{padding:12px;gap:10px}
+ #history-archive .archive-filters button{min-height:44px}
+ #history-archive .archive-filters>div:last-child,#history-archive .archive-filters>div:last-child>div,#history-archive .archive-filters input{width:100%;min-width:0;font-size:16px}
+ #history-archive #session-list{grid-template-columns:minmax(0,1fr);gap:12px}
+ #history-archive .archive-card-actions a{flex:1 1 120px}
+ #history-archive .archive-chart-svg{min-height:95px}
+ #history-archive .archive-chart-values a{min-height:44px}
+ #history-archive .archive-footer nav{gap:8px}
+}
+@media(max-width:360px){#history-archive .archive-telemetry>div{gap:6px;padding-inline:6px}#history-archive .archive-telemetry>div>span:first-child{width:26px;height:26px}#history-archive .archive-growth .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#history-archive .session-card .grid-cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#history-archive *,#history-archive *::before,#history-archive *::after{transition:none!important;animation:none!important}}
+#history-archive .archive-svg-icon{width:1em;height:1em;flex-shrink:0;display:inline-block;vertical-align:middle}
+#history-archive .border-t{border-width:1px 0 0 0}
+#history-archive .archive-compare-note{margin-block:-5px}
+#history-archive #account-history-results{margin-top:-10px}
+#history-archive #session-list:empty{display:none}
+body.guest:has(#history-archive)>footer.g-footer{display:none}
+body:has(#history-archive) .ic-shared-nav .ic-archive-shell-nav a[aria-current=page]{color:#fff!important;text-decoration:none!important}
+@media(min-width:1024px){
+ body:has(#history-archive) .ic-shared-desktop .ic-header-brand>.ic-header-mark,body:has(#history-archive) .ic-shared-desktop .ic-header-brand>.ic-header-wordmark{display:none!important}
+ body:has(#history-archive) .ic-shared-desktop .ic-header-brand>.ic-archive-hd-logo{display:block!important;width:224px;height:auto;max-width:100%}
+ body:has(#history-archive) .ic-shared-desktop>div{min-height:76px;height:auto;padding-block:4px}
+}
+
+#history-archive .session-card[data-archive-lighting=no] .bg-teal-soft:has(svg + span),#history-archive .session-card[data-archive-lighting=no] .bg-teal-soft:has(.material-symbols-outlined + span){background:#eef2f8;color:#4b5563}
+/* The SVG keeps a 0–100 scale. On phones, readable date/score links below
+   the plot replace crowded small chart labels; tick labels remain visible. */
+@media(max-width:700px){
+ #history-archive #archive-trajectory text[x="10"]{font-size:21px}
+ #history-archive #archive-trajectory text[y="147"]{display:none}
+ #history-archive #archive-trajectory text[y="76"]{font-size:20px}
+ #history-archive .archive-growth>div:first-child{flex-wrap:nowrap;gap:10px}
+ #history-archive .archive-growth>div:first-child>div:last-child{flex:1;min-width:0}
+ #history-archive .archive-growth>div:first-child>div:first-child,
+ #history-archive .archive-growth>div:first-child>div:first-child>svg{width:76px;height:76px}
+}

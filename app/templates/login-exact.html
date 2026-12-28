@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>InterviewCrest | Sign In</title><link rel="icon" href="/v2-static/favicon.svg"><link rel="stylesheet" href="/v2-static/stitch-home-exact-fonts.css?v=dedup-20261227"><link rel="stylesheet" href="/v2-static/stitch-auth-tailwind.css"><link rel="stylesheet" href="/v2-static/stitch-auth-layout.css?v=20261228-guidance-1"><link rel="stylesheet" href="/v2-static/stitch-owner-logo.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-density.css?v=4">
+<link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=5"><script src="/v2-static/stitch-loading.js?v=7"></script><link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261228-shared-4"><script src="/v2-static/ic-motion-polish.js?v=20261228-shared-4" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=phone-layout-20261227-2"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head>
+<body class="bg-canvas text-ink font-body antialiased" data-stitch-exact="signin" data-has-report="{{HAS_REPORT}}">
+  <a href="#main" class="ic-signup-skip">Skip to content</a><div class="min-h-[1024px] flex flex-col ic-signup-shell" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Clean Auth Header -->
+    <header class="sticky top-0 z-30 bg-surface-white border-b border-border-hairline ic-signup-header" data-shared-navbar data-account-state="{{ACCOUNT_STATE}}">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6">
+        <a href="/" class="inline-flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt rounded-sm">
+          <img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest" width="237" height="69" class="ic-owner-logo">
+        </a>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="{{BACK_URL}}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink-muted hover:text-ink transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+            <span>{{BACK_LABEL}}</span>
+          </a>
+          <a href="{{HEADER_ACCOUNT_URL}}" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-surface-white border border-border-hairline font-body text-label-md text-ink hover:bg-canvas transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">person_add</span>
+            <span>{{HEADER_ACCOUNT_LABEL}}</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered 2-Column Auth Layout -->
+    <main id="main" class="flex-1 flex items-center py-10">
+      <section class="max-w-6xl w-full mx-auto px-8">
+        <div class="grid grid-cols-12 gap-8 items-stretch">
+
+          <!-- LEFT COLUMN (5 Cols): Return Destination & Workspace Context -->
+          <aside class="col-span-5 rounded-xl bg-ink text-surface-white border border-dark-border p-7 flex flex-col justify-between gap-6" aria-label="Returning session details">
+            <div class="flex flex-col gap-5">
+              <div class="ic-auth-context-badge"><span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-teal text-surface-white font-body text-label-sm">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">verified</span>
+                <span>{{SESSION_BADGE}}</span>
+              </span><span class="ic-mobile-score">{{SESSION_SCORE}}</span></div>
+
+              <div class="flex flex-col gap-2">
+                <h1 class="font-heading text-h2 text-surface-white tracking-tight text-balance">
+                  {{BENEFIT_TITLE}}
+                </h1>
+                <p class="font-body text-body-md text-dark-text-muted text-pretty">
+                  {{BENEFIT_COPY}}
+                </p>
+              </div>
+
+              <!-- 3 Core Workspace Highlights -->
+              <ul class="flex flex-col gap-3 pt-1">
+                <li class="p-3.5 rounded-lg bg-dark-panel/70 border border-dark-border flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-dark-panel border border-dark-border text-teal-soft flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">assignment_turned_in</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-heading text-label-md text-surface-white">Instant report access</span>
+                    <span class="font-body text-body-sm text-dark-text-muted text-pretty">Inspect question-by-question reference coverage and saved transcript evidence.</span>
+                  </div>
+                </li>
+                <li class="p-3.5 rounded-lg bg-dark-panel/70 border border-dark-border flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-dark-panel border border-dark-border text-teal-soft flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">history</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-heading text-label-md text-surface-white">Full session archive</span>
+                    <span class="font-body text-body-sm text-dark-text-muted text-pretty">Pick up past interviews across roles, difficulty levels, and focus areas.</span>
+                  </div>
+                </li>
+                <li class="p-3.5 rounded-lg bg-dark-panel/70 border border-dark-border flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-dark-panel border border-dark-border text-teal-soft flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">trending_up</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-heading text-label-md text-surface-white">Longitudinal progress</span>
+                    <span class="font-body text-body-sm text-dark-text-muted text-pretty">Compare reference coverage across matching practice sessions.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Intended Destination Card -->
+            <div class="p-4 rounded-xl bg-dark-panel border border-dark-border flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-teal-soft">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">subdirectory_arrow_right</span>
+                  <span>Returning destination</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-ink border border-dark-border font-mono text-mono-sm text-surface-white tabular-nums">{{SESSION_SCORE}}</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-text-muted text-pretty">
+                {{RETURN_NOTE}}
+              </p>
+            </div>
+          </aside>
+
+          <!-- RIGHT COLUMN (7 Cols): Sign In Form Card -->
+          <section aria-labelledby="signin-heading" class="col-span-7 rounded-xl bg-surface-white border border-border-hairline p-8 flex flex-col justify-between gap-6">
+
+            <!-- View 1: Sign In Form -->
+            <div id="signin-form-view" class="flex flex-col gap-6">
+              <div class="flex flex-col gap-1.5 pb-4 border-b border-border-hairline">
+                <h2 id="signin-heading" class="font-heading text-h2 text-ink tracking-tight">
+                  Sign in to your account
+                </h2>
+                <p class="font-body text-body-md text-ink-muted">
+                  {{FORM_INTRO}}
+                </p>
+              </div>
+
+              <!-- Global Auth Error Alert (shown on invalid credentials simulation) -->
+              <div id="auth-error-banner" hidden role="alert" class="p-3.5 rounded-xl bg-danger-soft border border-danger/25 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-lg text-danger shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-heading text-label-sm text-danger">Unable to sign in</span>
+                  <span class="font-body text-body-sm text-ink"><span id="login-status" aria-live="polite">Check your credentials and verification status.</span></span>
+                </div>
+              </div>
+              <div class="ic-auth-google-first">
+                <button class="ic-google-option" type="button" disabled aria-describedby="google-unavailable-note"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.65 3.01-2.36 5.56-4.9 7.28l7.73 6C44.29 38.13 46.98 31.97 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.95-6.19A23.9 23.9 0 0 0 0 24c0 3.83.92 7.45 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span><span id="google-unavailable-note" class="ic-google-unavailable">Temporarily unavailable</span></button>
+                <div class="ic-auth-email-divider"><span>Or continue with email</span></div>
+              </div>
+
+              <form id="connected-login" method="post" data-destination="{{DESTINATION}}" novalidate class="flex flex-col gap-4">
+                <!-- Email Address -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="signin-email" class="font-body text-label-md text-ink">Email address</label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined text-lg text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                    <input id="signin-email" name="email" type="email" autocomplete="email" required aria-describedby="signin-email-err" placeholder="alex.rivera@example.com" class="w-full rounded-xl border border-border-hairline bg-canvas pl-10 pr-10 py-3 font-body text-body-md text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-cobalt">
+                    <span id="signin-email-valid" hidden class="material-symbols-outlined text-lg text-teal absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">check_circle</span>
+                  </div>
+                  <p id="signin-email-err" hidden class="inline-flex items-center gap-1 font-body text-body-sm text-danger">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">error</span>
+                    <span>Please enter a valid email address.</span>
+                  </p>
+                </div>
+
+                <!-- Password with Visibility Toggle & Forgot Password -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="signin-pw" class="font-body text-label-md text-ink">Password</label>
+                    <a href="/forgot-password" id="open-forgot-btn" class="font-body text-label-sm text-cobalt hover:underline">Forgot password?</a>
+                  </div>
+                  <div class="relative">
+                    <span class="material-symbols-outlined text-lg text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                    <input id="signin-pw" name="password" type="password" autocomplete="current-password" required maxlength="72" aria-describedby="signin-pw-err" placeholder="Enter your password" class="w-full rounded-xl border border-border-hairline bg-canvas pl-10 pr-12 py-3 font-body text-body-md text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-cobalt">
+                    <button type="button" id="toggle-signin-pw" aria-label="Show password" aria-pressed="false" class="p-1.5 rounded-lg text-ink-subtle hover:text-ink absolute right-2.5 top-1/2 -translate-y-1/2">
+                      <span id="toggle-signin-pw-icon" class="material-symbols-outlined text-xl" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                  <p id="signin-pw-err" hidden class="inline-flex items-center gap-1 font-body text-body-sm text-danger">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">error</span>
+                    <span>Enter your password.</span>
+                  </p>
+                </div>
+
+                <!-- Remember Session -->
+                <div class="pt-1 flex items-center justify-between gap-4">
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="remember-me" name="remember_me" type="checkbox" checked class="rounded border-border-hairline text-cobalt focus:ring-cobalt">
+                    <span class="font-body text-body-sm text-ink-muted">Keep me signed in (up to 12 hours)</span>
+                  </label>
+                </div>
+
+                <!-- Primary Submit with Loading State -->
+                <div class="pt-2 flex flex-col gap-3">
+                  <button type="submit" id="signin-submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors disabled:opacity-75 disabled:cursor-wait">
+                    <span id="signin-spinner" hidden class="material-symbols-outlined text-lg animate-spin" aria-hidden="true">progress_activity</span>
+                    <span id="signin-btn-label">{{SUBMIT_LABEL}}</span>
+                    <span id="signin-btn-arrow" class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Create New Account Switch -->
+              <div id="signin-switch" class="pt-4 border-t border-border-hairline flex items-center justify-between gap-4 font-body text-body-sm">
+                <span class="text-ink-muted">New to InterviewCrest?</span>
+                <a href="/register" class="inline-flex items-center gap-1 font-heading text-label-sm text-cobalt hover:underline">
+                  <span>Create a free account</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            </section>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Trust Footer -->
+    <footer class="bg-surface-white border-t border-border-hairline">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-ink-subtle">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-teal">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">lock</span>
+            <span>Secure account session</span>
+          </span>
+        </div>
+        <span>Need help? <a href="/help" class="text-cobalt hover:underline">Visit Help</a></span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+
+<noscript><p>JavaScript is required to sign in.</p></noscript><script defer src="/v2-static/auth-intent.js"></script><script defer src="/v2-static/stitch-signin.js?v=1"></script><script defer src="/v2-static/auth-login-exact.js?v=20261228-avatar-1"></script></body></html>

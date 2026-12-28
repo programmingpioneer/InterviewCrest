@@ -1,0 +1,62 @@
+﻿/* Faithful source layout; compact typography and responsive gaps follow approved landing density. */
+#capabilities-page{color:#181c1f;overflow-wrap:anywhere}
+#capabilities-page .cap-icon{display:inline-block;width:1em;height:1em;vertical-align:middle;flex-shrink:0}
+#capabilities-page .text-h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.26!important}
+#capabilities-page .text-display{font-size:clamp(30px,4.1vw,44px)!important;line-height:1.16!important}
+#capabilities-page .text-h3{font-size:19px!important;line-height:1.36!important}
+#capabilities-page .text-body-lg{font-size:17px!important;line-height:1.6!important}
+#capabilities-page .text-score-lg{font-size:32px!important;line-height:1.2!important}
+#capabilities-page .grid>*,#capabilities-page .flex>*{min-width:0}
+#capabilities-page .border,#capabilities-page .border-2{border-style:solid}
+#capabilities-page .border-t{border-top-style:solid}
+#capabilities-page .border-b{border-bottom-style:solid}
+#capabilities-page .agent-card{cursor:pointer;min-height:150px}
+#capabilities-page .agent-card[aria-pressed="true"]{outline:2px solid #1e40af;outline-offset:-2px;background:#fff;border-color:#1e40af!important}
+#capabilities-page .agent-card[aria-pressed="false"]{border:1px solid #d8dfec!important}
+#capabilities-page :is(a,button):focus-visible{outline:3px solid #1e40af;outline-offset:3px}
+#capabilities-page .cap-format-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 14px;border:1px solid #d8dfec;border-radius:999px;color:#1e40af;background:#fff;font-weight:600;font-size:13px;text-align:center}
+#capabilities-page .cap-format-link:hover{border-color:#1e40af;background:#e8eeff}
+#capabilities-page .pb-20{padding-bottom:56px!important}
+#capabilities-page .pt-14{padding-top:42px!important}
+#capabilities-page .pb-16{padding-bottom:48px!important}
+#capabilities-page .whitespace-nowrap{white-space:normal!important}
+#capabilities-page .grid-cols-3 .text-h3{overflow-wrap:anywhere}
+#capabilities-page .bg-ink .text-dark-text-muted{color:#b8c0cc}
+#capabilities-page .flex.items-center.justify-between{gap:8px}
+@media(max-width:1023px){#capabilities-page .grid-cols-12{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ #capabilities-page .grid-cols-12>[class*="col-span-"]{grid-column:1/-1!important}
+ #capabilities-page .grid-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #capabilities-page .px-8{padding-inline:24px!important}
+ #capabilities-page .p-10{padding:28px!important}
+ #capabilities-page .gap-10,#capabilities-page .gap-8{gap:24px!important}
+ #capabilities-page .pb-20{padding-bottom:40px!important}
+ #capabilities-page .flex.items-end.justify-between{flex-wrap:wrap!important;align-items:start!important}
+}
+@media(max-width:720px){#capabilities-page .px-8{padding-inline:14px!important}
+ #capabilities-page .grid-cols-3{grid-template-columns:minmax(0,1fr)!important}
+ #capabilities-page .grid-cols-4,#capabilities-page .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #capabilities-page .grid-cols-2>.col-span-2{grid-column:1/-1!important}
+ #capabilities-page .p-10,#capabilities-page .p-8,#capabilities-page .p-6{padding:18px!important}
+ #capabilities-page .p-5{padding:15px!important}
+ #capabilities-page .gap-6,#capabilities-page .gap-5{gap:14px!important}
+ #capabilities-page .pt-14{padding-top:28px!important}
+ #capabilities-page .pb-20,#capabilities-page .pb-16{padding-bottom:34px!important}
+ #capabilities-page .mt-12{margin-top:24px!important}
+ #capabilities-page .mb-8{margin-bottom:18px!important}
+ #capabilities-page .flex.justify-between{flex-wrap:wrap!important}
+ #capabilities-page .text-body-lg{font-size:15px!important;line-height:1.55!important}
+ #capabilities-page .agent-card{min-height:0}
+ #capabilities-page .bg-cobalt.p-10{align-items:flex-start!important}
+ #capabilities-page .text-score-lg{font-size:28px!important}
+}
+@media(max-width:390px){#capabilities-page .grid-cols-4,#capabilities-page .col-span-7.grid-cols-2{grid-template-columns:minmax(0,1fr)!important}
+ #capabilities-page .cap-format-link{width:100%}
+ #capabilities-page .text-display{font-size:30px!important}
+ #capabilities-page .text-h2{font-size:25px!important}
+ #capabilities-page .px-7{padding-inline:16px!important}
+}
+@media(prefers-reduced-motion:reduce){#capabilities-page *{animation:none!important;transition:none!important}}
+#capabilities-page .cap-signal{display:inline-flex;border:1px solid #d8dfec;border-radius:999px;padding:4px 12px;color:#181c1f;background:#f7f9fd;font:600 12px/16px Inter,sans-serif}
+#capabilities-page .cap-hero-accent{display:block}
+
+@media(max-width:480px){#capabilities-page .grid-cols-4,#capabilities-page .col-span-7.grid-cols-2{grid-template-columns:minmax(0,1fr)!important}#capabilities-page .agent-card{min-height:0;padding:14px!important}#capabilities-page .cap-format-link{min-height:44px;width:100%}}

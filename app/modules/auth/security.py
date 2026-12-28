@@ -23,3 +23,11 @@ def new_session_token() -> str:
 
 def token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+def avatar_scope(token: str) -> str:
+    # Non-authenticating avatar request scope; never accepted as a session credential.
+    return hashlib.sha256(("interviewcrest:avatar-scope:v1:" + token).encode("utf-8")).hexdigest()[:32]
+
+
+def scoped_avatar_url(token: str) -> str:
+    return "/api/v1/auth/workspace-image/avatar?scope=" + avatar_scope(token)

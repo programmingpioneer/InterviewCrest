@@ -1,0 +1,5 @@
+html.ic-loading::after{content:"";position:fixed;inset:0 auto auto 0;height:3px;width:42%;z-index:2147483647;background:#1e40af;pointer-events:none;animation:ic-nav-load .8s ease-in-out infinite alternate}
+@keyframes ic-nav-load{from{transform:translateX(-100%)}to{transform:translateX(140vw)}}
+.ic-content-enter{animation:none;}
+
+@media(prefers-reduced-motion:reduce){html.ic-loading::after,.ic-content-enter{animation:none}}

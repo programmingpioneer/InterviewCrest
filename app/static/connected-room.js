@@ -19,7 +19,7 @@ function render(data) {
   for (const turn of data.turns) {
     const article=document.createElement("article"), label=document.createElement("strong"), content=document.createElement("p");
     article.dataset.speaker=turn.speaker;
-    label.textContent=turn.speaker==="candidate"?"You":"Interviewer";
+    label.textContent=turn.speaker==="candidate"?"You":main.dataset.topic?"AI Assistant":"Interviewer";
     content.textContent=turn.content;
     article.append(label,content); transcript.append(article);
   }
@@ -31,7 +31,7 @@ function render(data) {
   answer.disabled=button.disabled=current===null;
   document.querySelector("#question-count").textContent=current===null?"SESSION STATUS":"QUESTION "+(current/2+1)+" / 3";
   document.querySelector("#question-text").textContent=current===null?"Session "+data.status.replaceAll("_"," "):last.content;
-  status.textContent=current===null?"Saved session. Open your interview review for evaluation status.":"Submitted answers are saved.";
+  status.textContent=current===null?"Session saved. Open the review to see your answers.":"Submitted answers are saved.";
   document.querySelector("#review-link")?.remove();
   const waiting=adaptive&&["created","in_progress"].includes(data.status)&&current===null;
   if(refresh)refresh.hidden=!waiting;
@@ -44,7 +44,7 @@ function render(data) {
   main.dataset.sessionStatus=data.status;
   main.dataset.questionState=waiting?(data.question_state||"unavailable"):"";
   window.dispatchEvent(new Event("ic:room-state"));
-  if(current===null&&!waiting){const link=document.createElement("a");link.id="review-link";link.className="button";link.href="/interview/results/"+document.querySelector("#main").dataset.session;link.textContent="View interview review";status.after(link);}
+  if(current===null&&!waiting){const link=document.createElement("a");link.id="review-link";link.className="button";link.href=(main.dataset.topic?"/topic-interview/reports/":main.dataset.roleId?"/role-interview/reports/":"/interview/results/")+main.dataset.session;link.textContent=document.querySelector("#main").dataset.topic?"View Topic Report":document.querySelector("#main").dataset.roleId?"View Role Report":"View interview review";status.after(link);}
 }
 async function load() {
   try {

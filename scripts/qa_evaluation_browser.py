@@ -58,10 +58,16 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
             def complete():
                 page.goto("https://testserver/interview/setup")
-                expect(page.locator("#role option")).to_have_text("Engineering")
-                page.locator("#engine").select_option("adaptive")
-                page.locator("#setup-form button[type=submit]").click()
-                page.wait_for_url("**/interview/room/*")
+                expect(page.get_by_role("radio",name="Engineering")).to_be_checked()
+                # The offline worker fixture is no longer exposed in candidate setup.
+                sid=page.evaluate("""async data=>{
+                  const r=await fetch("/api/v1/adaptive-interviews",{method:"POST",
+                    headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},
+                    body:JSON.stringify(data)});
+                  if(!r.ok)throw Error("Fixture setup "+r.status);
+                  return (await r.json()).id;
+                }""",case.data)
+                page.goto("https://testserver/interview/room/"+str(sid))
                 expect(page.locator("#room-status")).to_contain_text("Question queued")
                 sid=int(page.url.rsplit("/",1)[-1])
                 for seq in (0,2,4):
@@ -112,8 +118,9 @@ def main():
             expect(page.locator("#star-method")).to_be_focused()
             assert page.locator("#star-method").evaluate("el=>el.closest('article').querySelector('details').open")
             sizes()
-            page.get_by_role("link",name="Configure interview practice").click()
-            page.wait_for_url("**/interview/setup")
+            page.get_by_role("link",name="View Sample Topic",exact=True).click()
+            page.get_by_role("link",name="Start topic interview",exact=True).click()
+            page.wait_for_url("**/interview/setup?topic=software-engineering/encapsulation")
             print("QUEUED, RUNNING, COMPLETED, NETWORK RECOVERY, GUIDE LINK AND NEXT PRACTICE PASS",flush=True)
             sid=complete()
             class Invalid:

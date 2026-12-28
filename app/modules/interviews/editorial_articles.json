@@ -1,0 +1,686 @@
+{
+  "star": {
+    "title": "Tell a convincing STAR story under pressure",
+    "description": "Turn a real project, internship or class assignment into a clear story of judgment and results.",
+    "lead": "When asked about a difficult situation, the most impressive story is not necessarily the best one. Choose a real experience that lets the interviewer understand what you owned, how you made a decision and what happened afterward. Situation, Task, Action and Result provide a useful structure, not a script.",
+    "before": "We had a deadline, so we worked hard and delivered the project.",
+    "after": "In a university dashboard project, I owned the data-cleaning step. Two sources used different date formats and we had one afternoon before submission. I considered fixing the rows manually, but chose a repeatable validation script because the data would be refreshed. I tested the script on the inconsistent rows and compared the resulting totals with the original records. We submitted the dashboard; next time I would add validation before the first import.",
+    "labels": [
+      "Situation",
+      "Task",
+      "Action",
+      "Result"
+    ],
+    "sections": [
+      [
+        "Choose a story with a decision",
+        [
+          "Read the job description. Highlight a relevant skill, such as collaboration, analysis or prioritization. Recall a moment when your own decision affected an outcome. Coursework, volunteering or a personal project can be a legitimate example if you describe the context honestly. Do not present coursework as paid professional experience.",
+          "Build a story bank with three to five experiences. For each, write a short note about the problem, your responsibility, two actions and an outcome. A single story can answer several questions, but adjust which part you emphasize. Do not force a success story to answer a question about failure."
+        ]
+      ],
+      [
+        "Make the action section carry the weight",
+        [
+          "Use the situation to orient the interviewer, then quickly identify your task. Explain the choices you faced and why you chose one given the time, budget or quality constraint. If a colleague designed the system while you tested it, both contributions matter but they are different.",
+          "A trade-off is an honest cost of a decision, not a weakness. A prototype might be quick but less representative. A careful review might take longer but reduce risk. Explain the constraint and what you did to manage the downside. This gives the interviewer a natural follow-up."
+        ]
+      ],
+      [
+        "Finish with evidence and reflection",
+        [
+          "Evidence can be a repeatable test, completed deliverable, supervisor feedback or a measurement with a known baseline. If you never collected a percentage, do not invent one. State what you observed and what remains unknown.",
+          "An imperfect outcome is not a reason to fabricate a happy ending. Describe what changed afterward or what you would do differently if you faced the same constraints again. Keep the answer grounded in your own work. Avoid memorizing every word; if interrupted, return to the main decision rather than restarting."
+        ]
+      ]
+    ],
+    "analysis": "The stronger example explains the rejected option and why the script was chosen. The outcome is observable without invented metrics; the candidate can explain how the records were compared if asked.",
+    "drill": [
+      "Outline one true experience in four bullets, then speak for roughly 60–90 seconds as a rehearsal target.",
+      "Ask a partner to interrupt after the action: What alternative did you consider? Answer directly without repeating the whole story.",
+      "Review whether your responsibility, constraint, trade-off and verification survived the interruption. Revise one part."
+    ],
+    "sources": [
+      [
+        "MIT CAPD: STAR method for behavioral interviews",
+        "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+      ],
+      [
+        "Microsoft Careers: Interview tips",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips"
+      ]
+    ],
+    "meta": null
+  },
+  "conflict": {
+    "title": "Answer team-conflict questions without blaming anyone",
+    "description": "Show how you listen, compare options and resolve disagreement while protecting the working relationship.",
+    "lead": "Conflict questions are an opportunity to show how you act when people have different priorities. A disagreement about a class assignment, schedule or design is enough. Explain the practical problem, your behavior and the next decision rather than describing someone's character.",
+    "before": "My teammate would not listen, so I told everyone to use my idea.",
+    "after": "Our group needed to finish a presentation by Friday. I wanted a live demo; a teammate worried the Wi-Fi might fail. I asked about that risk, then suggested comparing both formats during rehearsal. We chose recorded screenshots with an optional demo and documented who would prepare each part. I checked with the teammate afterward to make sure the plan addressed their original concern.",
+    "labels": [
+      "Shared goal",
+      "Other perspective",
+      "Evidence",
+      "Follow-up"
+    ],
+    "sections": [
+      [
+        "Name the disagreement, not a villain",
+        [
+          "Separate the person from the decision. One team member may value speed and another accuracy; one may prefer a new technology while another worries about maintenance. Describe the different options without guessing the other person's motives.",
+          "Start with the practical objective everyone shared. It gives the listener a neutral basis for the eventual decision. If the conflict involved unsafe conduct or harassment, explain the appropriate escalation route rather than suggesting compromise is always required."
+        ]
+      ],
+      [
+        "Make listening concrete",
+        [
+          "Instead of saying you communicated well, describe what you asked and what you learned. The other person's concern may reveal a risk you did not see. Acknowledge the concern even if you disagree with their proposed solution.",
+          "Choose a comparison both people can accept: a test on representative data, an estimate checked against the deadline, or a requirement from a stakeholder. A reversible trial can provide information for low-risk decisions; a high-risk decision may need review from the appropriate owner."
+        ]
+      ],
+      [
+        "Explain what happens afterward",
+        [
+          "Record the decision, who owns the next action and what will be checked. If another person made the final decision, say so honestly. The aim is progress without sweeping unresolved concerns aside.",
+          "Follow up on whether the result met the original objective, and whether any concern remains. An unresolved disagreement can still be a strong learning example if you describe how you handled it, what went wrong and what you would improve. Avoid exaggerating harmony or implying that you were always right."
+        ]
+      ]
+    ],
+    "analysis": "The second answer contains a real objection, a common goal, a practical test and an agreed next action. It shows listening without claiming that all conflict can be resolved immediately.",
+    "drill": [
+      "Write down the shared goal and two competing options in one real disagreement.",
+      "Give your answer, then ask what the other person might say about the same event.",
+      "Check that the response contains your actions, the criteria used and what actually happened next."
+    ],
+    "sources": [
+      [
+        "MIT CAPD: STAR method for behavioral interviews",
+        "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+      ],
+      [
+        "Harvard Mignone Center for Career Success: Interviewing",
+        "https://careerservices.fas.harvard.edu/resources/interviewing/"
+      ]
+    ],
+    "meta": null
+  },
+  "caching": {
+    "title": "System design interview: prevent cache stampedes",
+    "description": "Explain why caches can amplify load and how to protect the source when popular entries expire.",
+    "lead": "Imagine an online catalogue that is fast until a popular product's cached data expires. Many concurrent requests suddenly need the same backing data. If callers each retrieve it independently, database demand may rise sharply. Explain that failure path before proposing solutions.",
+    "before": "I would just increase the cache expiry time and add servers.",
+    "after": "I would confirm concurrent misses on the same hot key, then coalesce refreshes so one request loads that value while others reuse its result, with a bounded wait. I'd spread expirations across keys and serve older values only when freshness requirements permit. I would load-test simultaneous expiry and compare database requests, tail latency and errors.",
+    "labels": [
+      "Failure mode",
+      "Shared refresh",
+      "Freshness",
+      "Load test"
+    ],
+    "sections": [
+      [
+        "Draw the request path",
+        [
+          "Sketch clients, the cache and the origin database. On a hit, the cache returns the stored value. A miss requires retrieving or computing it. Imagine a hot key expiring during a traffic burst. Without coordination, every caller may start the same expensive operation, even if the average cache hit rate looks healthy.",
+          "A single hot key and many synchronized expirations are related but different issues. Coordinating one refresh per key targets duplicate work for a single value. Randomized expiry times can spread the expiration of unrelated keys; they do not by themselves prevent simultaneous misses on one popular key."
+        ]
+      ],
+      [
+        "Discuss correctness and failure",
+        [
+          "One approach is to allow one operation to load a value and let others share the result. Consider where coordination happens across multiple application instances. Bound the lock or wait duration, handle refresh failure and avoid retry storms. A coordination mechanism can become its own bottleneck.",
+          "Serving an older product description while refreshing may be acceptable if the product permits a short delay. It is a poor default for permission checks or balances that require stronger freshness. Define what stale means, how long it is permitted and what should happen if the origin is unavailable."
+        ]
+      ],
+      [
+        "Prove it survives the difficult case",
+        [
+          "Warm a cache with a representative hot key, trigger expiry and send concurrent requests. Compare origin load, hit rate, wait time, tail latency and failures against a baseline. Verify returned data, not just response times.",
+          "Test a stuck refresh, a cold cache and an unavailable cache as separate scenarios. If all traffic falls back to a source that cannot handle it, the design may be less reliable than expected. Discuss fallback or load shedding based on the application's requirements rather than promising that increased cache capacity solves every issue."
+        ]
+      ]
+    ],
+    "analysis": "The stronger response distinguishes the cause, coordination mechanism, freshness decision and evidence. It explains how to test the design without promising universal improvements.",
+    "drill": [
+      "Explain a cache miss flow without saying stampede.",
+      "Answer: what if the single refresher fails? Give a waiting limit and fallback.",
+      "Compare a public product description with a permission-sensitive value; explain why the freshness policies differ."
+    ],
+    "sources": [
+      [
+        "Amazon Builders' Library: Caching challenges and strategies",
+        "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"
+      ],
+      [
+        "Microsoft Careers: Technical interviewing",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      ]
+    ],
+    "meta": null
+  },
+  "bottlenecks": {
+    "title": "How to diagnose a slow API in a technical interview",
+    "description": "Move from a vague latency complaint to a measured hypothesis, targeted fix and trustworthy comparison.",
+    "lead": "A slow endpoint is a symptom, not a cause. Possible explanations include expensive database work, contention, dependency delays or a different request mix. Demonstrate how you narrow the problem and validate a fix rather than immediately recommending more hardware.",
+    "before": "The API is slow, so I'd upgrade the server or optimize the database.",
+    "after": "I would identify the affected route, time window and tail-latency change, then inspect representative traces. If the trace showed repeated database calls, I would verify whether query count grew with returned records. After a targeted batching change, I'd compare equivalent requests against the baseline and monitor errors, saturation and response time.",
+    "labels": [
+      "Define scope",
+      "Trace a request",
+      "Test a hypothesis",
+      "Compare results"
+    ],
+    "sections": [
+      [
+        "Turn a complaint into an observation",
+        [
+          "Ask which route is slow, when it started, whether traffic changed and whether requests fail or simply take longer. An average can conceal a subset of particularly slow requests. A percentile such as p95 describes a boundary for the measured sample, so specify the population and time window before making comparisons.",
+          "A release, traffic change or dependency incident can be a clue. Do not treat correlation as proof. A request mix with larger payloads can change latency even if the application code has not changed. Check demand and successful response rates alongside latency."
+        ]
+      ],
+      [
+        "Follow the time through the system",
+        [
+          "Describe the request's path through application processing, authentication, database access, external services and serialization. A trace can locate a slow segment. Logs and query timings can then help explain it. Distinguish time doing useful work from time waiting for a database connection.",
+          "For example, an endpoint might load a list, then query related information separately for each record. Confirm that queries scale with returned items before calling it an N+1 pattern. Batching or a join might help, but a large join may also introduce new work. Measure rather than guessing."
+        ]
+      ],
+      [
+        "Keep the comparison honest",
+        [
+          "Propose a small reversible change to address the observed cause. Preserve a baseline using comparable request sizes, data, concurrency and error behavior. Check returned data and exercise ordinary cases as well as difficult ones.",
+          "A system may appear faster because it rejects requests that used to succeed. Monitor errors and constrained resources as well as latency; define a condition for rollback. A convincing answer tells the interviewer how you would distinguish real improvement from a misleading measurement."
+        ]
+      ]
+    ],
+    "analysis": "The stronger example states a falsifiable hypothesis and chooses batching only if repeated queries are confirmed. It includes reliability guardrails and comparable measurement.",
+    "drill": [
+      "Explain a p95 increase without proposing a fix before describing evidence.",
+      "Sketch a list endpoint that fetches related rows separately. Explain how you would measure the query count.",
+      "Answer a follow-up where latency improves but errors rise. Identify the next check."
+    ],
+    "sources": [
+      [
+        "Google SRE: Monitoring distributed systems",
+        "https://sre.google/sre-book/monitoring-distributed-systems/"
+      ],
+      [
+        "Microsoft Careers: Technical interviewing",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      ]
+    ],
+    "meta": null
+  },
+  "encapsulation": {
+    "title": "Explain encapsulation with a real business rule",
+    "description": "Go beyond private fields and show how an object protects valid state through a deliberate interface.",
+    "lead": "A technical interviewer may ask for a definition, then challenge you to design an object that cannot enter an invalid state. Connect encapsulation to the rule your program must preserve. Private variables are one implementation detail, not the complete answer.",
+    "before": "Encapsulation means private variables with getters and setters.",
+    "after": "Consider a booking object with a fixed seat capacity. I keep remaining capacity inside the object and expose a reservation operation that checks quantity and availability before changing state. Invalid requests leave state unchanged. I avoid exposing mutable internal collections and test valid and rejected reservations.",
+    "labels": [
+      "Invariant",
+      "Public operations",
+      "Avoid bypasses",
+      "Tests"
+    ],
+    "sections": [
+      [
+        "Name an invariant",
+        [
+          "An invariant is a condition expected to hold whenever an object is in a valid observable state. For a booking object, remaining seats should not become negative or exceed capacity. For a cart, quantities may need to be positive. State this rule first, then identify which data must be controlled.",
+          "Think about actual caller needs. A general setter that lets callers assign arbitrary capacity cannot enforce the rule just because a field is private. A small operation that models the business action is more expressive than giving external code unrestricted access."
+        ]
+      ],
+      [
+        "Expose validated behavior",
+        [
+          "A reserve operation can reject nonpositive quantities and unavailable seats before updating state. The caller should receive a clear failure, and state should remain intact. Decide how to report errors in the language you use. Explain the boundary between validation and the actual mutation.",
+          "A getter returning a mutable internal collection can also introduce a bypass. Depending on the language and workload, return a defensive copy, a read-only view or a value with no mutation capability. Consider aliasing and explain why your approach preserves the rule."
+        ]
+      ],
+      [
+        "Know the limits and test them",
+        [
+          "Access modifiers organize code and reduce accidental misuse. They are not a replacement for authorization, database constraints or thread safety. If several requests share persistent inventory, a local object check alone may not prevent a race. You may need transactional protection at the persistence layer.",
+          "Test valid reservations, zero or excessive input and unchanged state following rejection. If the object exposes collections, test whether callers can alter internal state without validation. If persistent inventory is shared concurrently, test that scenario separately instead of claiming object design solves every system-level problem."
+        ]
+      ]
+    ],
+    "analysis": "The strong answer uses a concrete invariant, a minimal operation and verification. It demonstrates understanding of behavior and acknowledges the distinction between object and system guarantees.",
+    "drill": [
+      "Choose a different business rule and name the invariant.",
+      "Explain one accepted operation and one rejected operation, with resulting state.",
+      "Answer: what if two requests reserve the final seat simultaneously? Separate object validation from persistence."
+    ],
+    "sources": [
+      [
+        "Oracle Java Tutorials: What is an object?",
+        "https://docs.oracle.com/javase/tutorial/java/concepts/object.html"
+      ],
+      [
+        "Microsoft Careers: Technical interviewing",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      ]
+    ],
+    "meta": null
+  },
+  "common-mistakes": {
+    "title": "Five interview answer mistakes you can fix today",
+    "description": "Recognize weak response patterns and replace them with relevant, specific, checkable answers.",
+    "lead": "Strong interview answers are not necessarily long or polished. They let a listener understand your reasoning and relevant contribution. The following five patterns are useful to inspect during practice, not a guaranteed list of reasons people are rejected.",
+    "before": "I work hard under pressure and everything usually goes well.",
+    "after": "During a class presentation, I had to finish the charts while a teammate prepared the slides. I asked which three findings were needed, checked the calculations against our spreadsheet and delivered the charts before rehearsal. One label was unclear, so I revised it after a teammate pointed it out.",
+    "labels": [
+      "Direct answer",
+      "Your action",
+      "Specific example",
+      "Check the outcome"
+    ],
+    "sections": [
+      [
+        "1. Answering another question; 2. Hiding behind the team",
+        [
+          "Listen to the requested skill. If the question concerns a mistake, a success story with no mistake misses the point. Choose an example and establish its relevance in the opening sentence. If the question is ambiguous, clarify what the interviewer wants before delivering a long response.",
+          "Team achievements matter, but a response containing only 'we' can leave the interviewer uncertain about your responsibility. Identify the group's objective, your own task and your action. Acknowledge collaborators where appropriate rather than claiming their work."
+        ]
+      ],
+      [
+        "3. Vague adjectives; 4. Unsupported results",
+        [
+          "Replace labels such as excellent or efficient with a verb and an observable detail. Instead of claiming that you improved communication, explain the checklist or process you introduced. A modest authentic detail is often more useful than several impressive adjectives.",
+          "State a percentage only if you measured it. Be ready to explain the baseline and source of the measurement. If you did not measure time saved or reduced errors, describe the result you observed. An unfinished outcome can be explained honestly, including the next verification you would perform."
+        ]
+      ],
+      [
+        "5. Guessing when uncertain",
+        [
+          "If asked about something you have not used, say which part you understand and what you would investigate. In a scenario question, state assumptions so the interviewer can correct them. Pretending to know may lead to follow-ups you cannot answer accurately.",
+          "During practice, mark one of these five patterns in your transcript. Repair the most important issue first, then speak the answer again. Watch for relevance and evidence rather than treating length or flawless delivery as the goal. A specific learning point is more useful than a generic judgment about your ability."
+        ]
+      ]
+    ],
+    "analysis": "The stronger answer replaces a quality with a concrete task, action and check. It also acknowledges a small imperfection instead of pretending everything worked immediately.",
+    "drill": [
+      "Record a practice answer without notes and mark the first sentence that actually answers the question.",
+      "Underline your personal actions and circle the outcome you can support.",
+      "Rewrite just one weak sentence and repeat the question aloud. Compare meaning rather than length."
+    ],
+    "sources": [
+      [
+        "Harvard Mignone Center for Career Success: Interviewing",
+        "https://careerservices.fas.harvard.edu/resources/interviewing/"
+      ],
+      [
+        "MIT CAPD: Interview primer",
+        "https://capd.mit.edu/resources/interview-primer/"
+      ]
+    ],
+    "meta": null
+  },
+  "clear-wording": {
+    "title": "Speak clearly: replace vague claims with evidence",
+    "description": "Use natural, precise phrasing to show what you actually contributed without memorizing a script.",
+    "lead": "Clear wording is not about expensive vocabulary or hiding an accent. It helps another person follow what you mean. A concrete action, the thing you worked on and an observable outcome usually communicate more than a list of qualities.",
+    "before": "I helped the team improve the process and made a big difference.",
+    "after": "I prepared a handoff sheet with unresolved requests, the next owner and the deadline. I tried it on the next shift and asked which fields were unclear. We updated the sheet after that feedback, and the following handoff included all three required fields.",
+    "labels": [
+      "Action",
+      "Specific object",
+      "Your responsibility",
+      "Observed result"
+    ],
+    "sections": [
+      [
+        "Use a verb and an object",
+        [
+          "Take a claim like 'I am a good problem solver.' A listener still does not know what kind of problem you solved. Use a verb such as investigated, compared, organized or tested, and name the thing you worked on. 'I compared two versions of the report' is more useful than 'I optimized the process.'",
+          "Choose words that you would use in conversation. Avoid inserting complicated synonyms simply to sound professional. If a technical term is important, explain the part that matters to the listener. Aim for sentences you can elaborate on when asked."
+        ]
+      ],
+      [
+        "Separate individual work from group results",
+        [
+          "The outcome may belong to the team, but your responsibility can still be described accurately. Say what you owned, what you did and how the group used it. Compare 'we completed the project' with 'I validated the imported records, and our team completed the report.' The latter gives the interviewer a specific point to explore.",
+          "If the question concerns leadership, explain a coordination action or decision rather than borrowing credit for each technical task. Mention what others contributed. This keeps your story accurate while showing that you understand the wider context."
+        ]
+      ],
+      [
+        "Pace your answer naturally",
+        [
+          "Pause briefly when a question requires thought. Give the main idea, add evidence and stop once you have answered. A filler word or accent is not in itself a measure of capability. The practical aim is understandable speech and relevant content.",
+          "Review your transcript for unclear references like 'it,' 'they' or 'the system.' Substitute the specific object or person where necessary. If citing a number, explain where it came from. Otherwise state an observable outcome or the limits of the available information. Try speaking the revision rather than just editing text."
+        ]
+      ]
+    ],
+    "analysis": "The second example explains what was built, its contents, how it was tried and what changed. It avoids invented time-savings figures and provides a natural follow-up.",
+    "drill": [
+      "Choose three vague statements from your own resume or project notes. Rewrite each as action + object + evidence.",
+      "Speak one in 30–45 seconds and ask a listener what they think you personally did.",
+      "Revise an unclear reference while maintaining your natural speaking style."
+    ],
+    "sources": [
+      [
+        "MIT CAPD: STAR method for behavioral interviews",
+        "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+      ],
+      [
+        "MIT CAPD: Interview primer",
+        "https://capd.mit.edu/resources/interview-primer/"
+      ]
+    ],
+    "meta": null
+  },
+  "improve-your-answer": {
+    "title": "Use mock-interview feedback to improve between attempts",
+    "description": "Create a repeatable practice loop that improves actual answers instead of chasing a score.",
+    "lead": "A mock interview is useful when you turn an observation into a specific change. Reading a summary score without checking the underlying response rarely tells you what to do next. Build a repeatable practice loop around one skill, the evidence and one revision.",
+    "before": "I got a low score, so I'll keep doing interviews until it increases.",
+    "after": "My answer described the decision but missed the trade-off. I chose that gap, added why I accepted the extra work and spoke the same question again. I compared the transcripts and checked the revised answer against the original feedback before choosing the next skill.",
+    "labels": [
+      "Select a gap",
+      "Revise",
+      "Repeat",
+      "Compare"
+    ],
+    "sections": [
+      [
+        "Read evidence before the summary number",
+        [
+          "Start with the actual question and your captured answer. Did you misunderstand the prompt, omit a relevant point or describe an action too vaguely? If feedback cites evidence, inspect the quoted text. Speech recognition can mishear words.",
+          "InterviewCrest reference coverage and captured delivery observations are not hiring recommendations. Compare results only when criteria and practice plans are comparable; unavailable observations should remain unavailable, not be treated as zero or a judgment about your personality."
+        ]
+      ],
+      [
+        "Choose one change you can test",
+        [
+          "Suppose you explained the final decision but not the rejected alternatives. Add a short description of the choices you actually considered and why one was unsuitable. If a result was missing, add what you genuinely checked. Do not add keywords just because they resemble a scoring checklist.",
+          "Write a few bullets before the next attempt. Avoid memorizing the complete answer, since a real interviewer may ask the question differently. Explain the point in your own words and try a follow-up. This develops the skill instead of training yourself to repeat one string of words."
+        ]
+      ],
+      [
+        "Keep the practice comparison fair",
+        [
+          "Practise the same question under a similar speaking allowance. Compare both transcripts, the specific evidence and any recording issues. If a new question is substantially different, treat the attempt as another learning experience rather than an exact quantitative comparison.",
+          "Keep a simple log: prompt, one missing point, revision and verification. Ask a knowledgeable peer or mentor for feedback on relevance and tone where possible. Automated feedback can help you spot a gap but cannot substitute for the judgment of a human listener familiar with the role."
+        ]
+      ]
+    ],
+    "analysis": "The second answer turns a score into a testable change and checks the actual response. It avoids assuming that every score increase predicts better hiring outcomes.",
+    "drill": [
+      "Choose a saved response and name one missing point in one sentence.",
+      "Speak the revised answer to the same prompt, then compare the original feedback against its transcript.",
+      "Choose one follow-up and record what changed in a short practice log."
+    ],
+    "sources": [
+      [
+        "MIT CAPD: Using AI for interview prep",
+        "https://capd.mit.edu/resources/using-ai-for-interview-prep/"
+      ],
+      [
+        "Harvard Mignone Center for Career Success: Interviewing",
+        "https://careerservices.fas.harvard.edu/resources/interviewing/"
+      ]
+    ],
+    "meta": null
+  },
+  "tell-me-about-yourself": {
+    "title": "Tell me about yourself: make your first minute count",
+    "description": "Create a focused introduction for a first job, internship or experienced-role interview.",
+    "lead": "The opening question can feel huge because it sounds like an invitation to tell your entire life story. In an interview, use it to connect your relevant background to the position and give the listener a useful starting point. You do not have to share private personal information.",
+    "before": "I am Alex, I was born in this city and I can do anything. I am hardworking.",
+    "after": "I'm a data science student developing my skills in Python and statistics. In a course project, I cleaned a small survey dataset and explained the trends in a report. That made me interested in turning messy data into decisions. This analyst internship fits that interest because it involves data preparation and reporting, and I'd like to build practical experience.",
+    "labels": [
+      "Current context",
+      "Relevant evidence",
+      "Direction",
+      "Role connection"
+    ],
+    "sections": [
+      [
+        "Start with the relevant version of yourself",
+        [
+          "Read the vacancy and identify what the employer is likely trying to learn. A developer role may value a project you built; a support role may value listening and problem solving. Open with your current professional or academic context and one relevant interest. Do not feel obliged to share your age, family details or unrelated personal circumstances.",
+          "Without paid experience, you can describe coursework, volunteering, a portfolio project or a club responsibility. Be clear what type of experience it was. If it was a guided exercise, explain what you learned and what you could do independently rather than presenting it as a commercial product."
+        ]
+      ],
+      [
+        "Offer one evidence-backed example",
+        [
+          "Choose an example that demonstrates a skill connected to the position. Describe the task, your specific responsibility and an outcome you can support. Your introduction should preview a strength, not answer every possible behavioral question at once.",
+          "Imagine the interviewer asks you to elaborate on the project you mention. You should be able to explain a challenge, a choice and what you would change. Avoid listing tools you cannot discuss. Pick one example you would be comfortable exploring for several minutes."
+        ]
+      ],
+      [
+        "Connect your background to the role",
+        [
+          "Explain why this work interests you and how the position connects to current skills or learning goals. Use information from the actual job description rather than saying every employer is your dream company. If changing careers, explain a transferable skill and one thing you are actively learning.",
+          "Practise a brief opening and a fuller explanation when invited. Roughly a minute is a useful rehearsal target, not a rigid interview requirement. Say it conversationally from a few notes and let the interviewer choose which detail to explore next."
+        ]
+      ]
+    ],
+    "analysis": "The stronger answer gives a relevant current context, one real example and a reason to pursue the role. It avoids claiming paid experience or unverifiable results.",
+    "drill": [
+      "Choose a role and write four short prompts: what I do now, one example, why I care and why this role.",
+      "Speak the introduction twice; make the second version shorter without losing evidence.",
+      "Ask a listener to identify the relevant skill and suggest a follow-up."
+    ],
+    "sources": [
+      [
+        "MIT CAPD: Interview primer",
+        "https://capd.mit.edu/resources/interview-primer/"
+      ],
+      [
+        "University of Pennsylvania Career Services: First job interview",
+        "https://careerservices.upenn.edu/blog/2025/03/04/first-job-interview-heres-how-to-get-ready-and-stand-out/"
+      ]
+    ],
+    "meta": [
+      "Interview Essentials",
+      "essentials",
+      "Opening Answers",
+      "Give a concise professional or academic introduction tailored to a role.",
+      [
+        "State your current background and a relevant skill.",
+        "Give a specific example of your own work.",
+        "Connect your interest to a role responsibility.",
+        "Describe your realistic contribution or learning goal."
+      ],
+      "clarity"
+    ]
+  },
+  "why-this-role": {
+    "title": "Why do you want this job? Show genuine role fit",
+    "description": "Research the position and connect authentic motivations to what you can contribute.",
+    "lead": "An interviewer wants to understand whether you know what the role involves and whether it aligns with the work you want to do. An honest answer connects a real interest, a particular responsibility and something useful you can contribute or learn.",
+    "before": "Your company is famous and I really need a job. I can do everything.",
+    "after": "I'm interested in the support role because the description involves resolving customer problems and documenting recurring issues. In a student help desk activity, I learned to ask clarifying questions before suggesting a fix. I'd bring that approach while learning your ticket workflow and product. I'm curious about how the team handles repeated issues.",
+    "labels": [
+      "Research the role",
+      "Relevant interest",
+      "Evidence",
+      "Contribution"
+    ],
+    "sections": [
+      [
+        "Research work, not only a company name",
+        [
+          "Read the job description and identify two responsibilities. Check the employer's official site or product information to understand who the work serves. Prepare one accurate detail that matters to your interest. Do not repeat a company slogan as if it were your own motivation or assume duties beyond the evidence available.",
+          "If a description is unclear, turn that uncertainty into a question. A data analysis position might involve regular reporting, experimentation or operational support. Asking about the mix helps you decide whether the actual work matches your interests."
+        ]
+      ],
+      [
+        "Connect a responsibility to experience",
+        [
+          "Select a responsibility that genuinely interests you. Link it to a real example from a role, class assignment, volunteer activity or project. It can demonstrate a related skill such as communicating findings or making a decision under a constraint, even if you have never held that exact job.",
+          "Be honest about knowledge gaps. If the role involves a tool you have not used, name a relevant foundation and how you would learn it. A realistic learning plan is stronger than pretending to have expert-level experience. Do not promise instant mastery."
+        ]
+      ],
+      [
+        "Make it a two-way conversation",
+        [
+          "Explain what you can bring and what you hope to develop. The employer is evaluating you, but you also need to understand the actual work. Ask a meaningful question about the team's priorities, support for new hires or successful performance.",
+          "Rehearse with the description in front of you, then practise without reading it. If the same response could fit every unrelated business, revise one part. Remove claims you cannot verify. Keep the motivation authentic and use a respectful rather than flattering tone."
+        ]
+      ]
+    ],
+    "analysis": "The strong response identifies a specific responsibility, offers a relevant example and names a realistic learning objective. The follow-up invites useful information rather than assuming the candidate knows everything.",
+    "drill": [
+      "Choose one actual vacancy and highlight two responsibilities.",
+      "Write one example connecting to a responsibility and one skill you would need to learn.",
+      "Answer aloud, then ask a question about how that responsibility is handled on the team."
+    ],
+    "sources": [
+      [
+        "Microsoft Careers: Interview tips",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips"
+      ],
+      [
+        "University of Pennsylvania Career Services: First job interview",
+        "https://careerservices.upenn.edu/blog/2025/03/04/first-job-interview-heres-how-to-get-ready-and-stand-out/"
+      ]
+    ],
+    "meta": [
+      "Interview Essentials",
+      "essentials",
+      "Role Fit",
+      "Explain why a role interests you with evidence from your experience.",
+      [
+        "Research specific responsibilities.",
+        "Connect a genuine interest to the work.",
+        "Give one relevant example.",
+        "State a realistic contribution or learning goal."
+      ],
+      "evidence"
+    ]
+  },
+  "virtual-interview": {
+    "title": "Prepare for a virtual interview without sounding scripted",
+    "description": "Build a practical equipment, environment and delivery routine for a clear online conversation.",
+    "lead": "Technology adds uncertainty to a familiar professional conversation. Prepare to make your voice easy to hear, reduce avoidable distractions and recover when things fail. The aim is intelligible communication, not a perfect face expression or a particular appearance.",
+    "before": "I'll join the call and hope my microphone and camera work.",
+    "after": "Before the interview, I'll test my microphone and speaker using the meeting setup, check camera framing and lighting, and choose a quiet place. I'll keep short talking points instead of reading a script. If sound drops, I'll tell the interviewer, reconnect and use the agreed backup contact if needed.",
+    "labels": [
+      "Test devices",
+      "Prepare environment",
+      "Natural delivery",
+      "Recovery"
+    ],
+    "sections": [
+      [
+        "Rehearse with the actual equipment",
+        [
+          "Open the meeting tool and test sound playback and microphone capture. Check whether the browser or operating system requests permission. Headphones may help reduce speaker echo if comfortable. Try a short recording or call so you can hear actual input rather than relying only on an indicator.",
+          "Set the camera at a comfortable height and choose a background that does not reveal private information. Stable lighting can improve visibility. Accessibility and comfort matter; if a setup creates difficulty, discuss reasonable alternatives with the recruiter in advance."
+        ]
+      ],
+      [
+        "Keep notes useful and unobtrusive",
+        [
+          "Prepare a few bullet points for your main examples and questions. Keep the text large enough to glance at without searching a document. Practise speaking from the bullets so that you can adapt when the interviewer changes direction. Reading a complete script makes listening and responding harder.",
+          "Allow the other person to finish. Network delays sometimes make turn-taking unclear, so confirm you heard the question if necessary. A short pause to think is fine; the aim is a relevant understandable answer, not filling every second with speech."
+        ]
+      ],
+      [
+        "Plan a calm recovery",
+        [
+          "Keep the meeting link and agreed contact information available, charge your device and know how to rejoin. If a device fails, tell the interviewer through the available channel, check the selected device and use the agreed recovery route. Avoid silently troubleshooting for several minutes while somebody waits.",
+          "A rehearsal identifies avoidable environmental problems but cannot guarantee every platform or connection will behave perfectly. Review what actually happened during practice, such as a missed question or inaudible recording. Focus on practical changes rather than guessing about personality or confidence from someone's face."
+        ]
+      ]
+    ],
+    "analysis": "This answer includes a real equipment check, natural delivery and a backup procedure. It does not claim that appearance or camera data can determine a candidate's suitability.",
+    "drill": [
+      "Run device checks on the same phone or computer you plan to use.",
+      "Record a short response and listen for intelligibility; change the environment or input if necessary.",
+      "Rehearse a brief message explaining a dropped connection and how you would rejoin."
+    ],
+    "sources": [
+      [
+        "University of Pennsylvania Career Services: Video interview preparation",
+        "https://careerservices.upenn.edu/blog/2025/03/25/how-to-succeed-on-zoom-interviews/"
+      ],
+      [
+        "Microsoft Careers: Interview tips",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips"
+      ]
+    ],
+    "meta": [
+      "Interview Essentials",
+      "essentials",
+      "Voice & Video",
+      "Describe how you prepare and recover in an online interview.",
+      [
+        "Test microphone and speaker.",
+        "Choose a quiet setup and check camera framing.",
+        "Use short notes and listen naturally.",
+        "Prepare a reconnect or backup contact plan."
+      ],
+      "clarity"
+    ]
+  },
+  "questions-to-ask": {
+    "title": "Ask better questions at the end of an interview",
+    "description": "Use the closing conversation to understand responsibilities, expectations and next steps.",
+    "lead": "The closing question is not only a chance to make a good impression. It is your opportunity to understand whether the work, team and expectations suit you. Choose questions you actually want answered, and respect the interviewer's available time.",
+    "before": "No, I have no questions. When will you hire me?",
+    "after": "I'd like to understand what success looks like in the first three months and how the team supports someone learning the workflow. You mentioned reporting earlier; what kinds of decisions do those reports influence? Before we finish, could you also clarify the next steps in the process?",
+    "labels": [
+      "Success",
+      "Team workflow",
+      "Follow-up",
+      "Next steps"
+    ],
+    "sections": [
+      [
+        "Ask what the work is really like",
+        [
+          "Review the responsibilities in the vacancy and identify something you do not yet understand. Ask which projects a new hire typically works on, what a normal week involves, or what skills are important in the first few months. Invite relevant information rather than assuming you know the answer.",
+          "Choose questions appropriate to the person. A recruiter may know broad expectations and the hiring timeline, while a team member may be better positioned to describe everyday workflows. If someone cannot answer, ask whom you might speak to or what the next stage covers."
+        ]
+      ],
+      [
+        "Follow up on the conversation itself",
+        [
+          "Listen for details that interest or surprise you. If the interviewer describes a reporting process, ask who uses those reports and what decisions they inform. If they describe collaboration, ask about how review or handoffs happen. This creates a genuine conversation instead of a rehearsed checklist.",
+          "Prepare two or three backup questions in advance. Avoid asking something already answered unless you want to clarify a detail. If you have a practical concern about working conditions, scheduling, compensation or accessibility, ask appropriately: you are also evaluating the fit of the opportunity."
+        ]
+      ],
+      [
+        "Close respectfully and keep notes",
+        [
+          "Pay attention to remaining time. Ask your highest-priority question first, then clarify the next step if nobody has explained it. Thank the interviewer without pressuring them for a hiring decision. A question should help you understand the process, not attempt to force its outcome.",
+          "After the interview, write down what you learned and uncertainty that remains. If a follow-up note is appropriate, keep it concise and specific. These notes help you decide whether the opportunity fits your goals and prepare more useful questions for another round."
+        ]
+      ]
+    ],
+    "analysis": "The stronger example asks about concrete expectations and follows up on a conversation detail. It clarifies next steps without assuming the outcome or interrupting the interviewer.",
+    "drill": [
+      "Prepare two questions based on an actual job posting and one about expected success.",
+      "Role-play a closing conversation; adapt one question to a detail a partner mentioned earlier.",
+      "Record the most useful answer and one remaining uncertainty."
+    ],
+    "sources": [
+      [
+        "Microsoft Careers: Interview tips",
+        "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips"
+      ],
+      [
+        "University of Pennsylvania Career Services: First job interview",
+        "https://careerservices.upenn.edu/blog/2025/03/04/first-job-interview-heres-how-to-get-ready-and-stand-out/"
+      ]
+    ],
+    "meta": [
+      "Behavioral & Leadership",
+      "behavioral",
+      "Closing Conversation",
+      "Ask thoughtful closing questions that clarify success, the work and next steps.",
+      [
+        "Ask what successful performance looks like.",
+        "Ask about the team workflow or support for new hires.",
+        "Follow up on a specific detail mentioned earlier.",
+        "Clarify next steps respectfully."
+      ],
+      "trade-offs"
+    ]
+  }
+}

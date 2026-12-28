@@ -1,0 +1,181 @@
+.ordinary-title,.study-bar,.study-bar nav,.study-bar-actions,.study-action,.study-title-actions,.example-title,.study-neighbors{display:flex;align-items:center;gap:8px}
+.study-view .ordinary-title,.study-view .hub-breadcrumb,.study-view .hub-planned-label,.study-title-actions,.workspace-nav>.bookmark{display:none}
+.study-bar{min-height:64px;justify-content:space-between;background:white;padding:10px 32px;border-bottom:1px solid #d9dde8;font-size:14px}
+.study-bar nav{flex-wrap:wrap;color:#444653}
+.study-bar nav a,.study-back{display:inline-flex;align-items:center;min-height:44px}
+.study-bar-actions,.study-action svg,.bookmark svg{flex:none}
+.study-view .workspace-shell .bookmark{display:inline-flex;align-items:center;justify-content:center;background:#f7f9fd;border:1px solid #c4c5d5;border-radius:8px;width:44px;min-height:44px;padding:0;margin:0;color:#444653}
+.study-view .workspace-shell .bookmark[aria-pressed=true] svg{fill:#00288e;color:#00288e}
+.study-view .bookmark span,.study-view .workspace-nav>.bookmark{display:none}
+.study-view .workspace-shell .workspace-nav>.bookmark{display:none}
+.study-view .ic-page .topic-workspace.guide-view{gap:32px}
+.study-view .ic-page .guide-view .hub-hero{display:block;padding:30px}
+.study-view .ic-page .guide-view h1{font-size:28px}
+.study-view .ic-page .guide-view .hub-hero p{margin:0;line-height:1.5}
+.study-view .ic-page .study-lesson .topic-content{padding:30px;margin:0 0 28px}
+.study-view .study-lesson p,.study-view .study-lesson li,.study-self-check p{font-size:16px;line-height:1.55;color:#444653;margin:0}
+.study-view .study-lesson p+p{margin-top:10px}
+.study-view .guide-rail{gap:20px}
+.study-view .ic-page .guide-rail :is(.guide-contents,.study-self-check) h2,.study-neighbors small{font:500 13px/18px "Red Hat Mono",monospace;text-transform:uppercase;color:#444653}
+.study-view .guide-contents a{font-size:14px;color:#444653}
+.study-view .guide-contents a:hover,.study-view .guide-contents a:focus-visible{color:#00288e}
+.study-view .ic-page .guide-rail .guide-practice{background:#181c1f;color:white;padding:24px}
+.study-view .ic-page .guide-practice h2{color:white}
+.study-view .ic-page .guide-practice p{color:#c4c5d5}
+.study-view .ic-page .guide-practice a{width:100%;justify-content:center}
+.study-neighbors{align-items:stretch}
+.study-neighbors a{flex:1;min-width:0;background:#fff;border:1px solid #d9dde8;padding:12px;display:grid;gap:4px;font-size:14px;border-radius:10px;overflow-wrap:anywhere}
+.study-view .access-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.access-levels>div{display:flex;flex-direction:column;gap:5px;padding:14px;background:#f7f9fd;border:1px solid #d9dde8;border-radius:8px;color:#444653;font-size:14px}
+.access-levels span:first-child{font:500 13px/20px "Red Hat Mono",monospace;color:#00288e}
+.study-view .example-title{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.study-view .ic-page .example-title h2{margin:0}
+.study-view .code-panel pre,.study-view .join-example pre{background:#181c1f;color:#d9dde8;border-radius:12px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0}
+.study-view pre code{font:500 13px/1.55 "Red Hat Mono",monospace;color:inherit;background:none}
+.study-view .sample-response{border-radius:10px;border-left:4px solid #1e40af;background:#f7f9fd;color:#181c1f;margin:0;padding:20px;line-height:1.55}
+.prompt-list{margin-top:10px}
+.prompt-list>summary{display:flex;align-items:center;min-height:44px;color:#00288e;cursor:pointer;font-size:14px;font-weight:600}
+.prompt-list>summary:before{content:"＋";margin-right:6px}
+.prompt-list[open]>summary:before{content:"−"}
+.access-guide ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.access-guide ul li{display:flex;gap:8px}
+.access-guide li svg{flex:none;color:#b91c1c;margin-top:4px}
+.study-view .ic-page .study-lesson .join-example>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-view .join-example{display:grid;gap:12px;min-width:0}
+.study-view .join-example table{font-size:14px}
+.study-view .ic-page .join-example :is(th,td){padding:6px}
+.study-view .ic-page .guide-view .topic-main{display:block}
+.study-view .topic-main>details{margin-top:18px}
+@media(max-width:1000px){
+ .study-view .study-bar{padding-inline:16px;flex-wrap:wrap}
+ .study-view .study-bar nav{font-size:13px}
+ .study-view .ic-page .topic-workspace.guide-view{grid-template:"intro" "content" "rail" "browse"/minmax(0,1fr);gap:24px}
+ .study-view .ic-page .guide-rail :is(.guide-contents,.guide-practice,.study-self-check){display:none}
+ .study-title-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}
+ .study-view .ic-page .study-title-actions .button{padding:8px 4px;gap:4px;margin:0}
+ .study-view .study-bar-actions .study-action{display:none}
+}
+@media(max-width:700px){
+ .study-view .study-bar,.example-title h2 span,#sample-questions .example-title small{display:none}
+ .study-view .workspace-shell .workspace-nav>.bookmark{display:inline-flex;flex:none}
+ .study-view .workspace-mobile-title .study-back svg{background:#f2f4f8;color:#181c1f;width:44px;height:44px;padding:12px}
+ .study-view .workspace-mobile-title{gap:6px;font-size:14px}
+ .study-view .ic-page #main{padding:24px 16px}
+ .study-view .ic-page .guide-view h1{font-size:20px;line-height:26px}
+ .study-view .ic-page .guide-view .hub-hero,.study-view .ic-page .study-lesson .topic-content{padding:16px}
+ .study-view .ic-page .study-lesson .topic-content{margin-bottom:24px}
+ .study-view .ic-page .study-lesson h2{font-size:16px;line-height:22px}
+ .study-view .ic-page .guide-view .hub-hero p,.study-view .study-lesson :is(p,li,blockquote){font-size:14px;line-height:20px}
+ .study-view .ic-page .guide-view .hub-hero .eyebrow{font-size:12px}
+ .study-view .access-levels{grid-template-columns:1fr;gap:5px}
+ .study-view .access-levels>div{flex-direction:row;justify-content:space-between;padding:8px;font-size:13px}
+ .study-view .access-levels span:last-child{text-align:right}
+ .study-view .code-panel pre,.study-view .ic-page .join-example pre,.study-view .sample-response{padding:14px}
+ .study-view .code-panel pre code{font-size:12px}
+ .study-view .ic-page .study-lesson .join-example>div{grid-template-columns:1fr}
+}
+.study-view .compact-copy{display:none}
+.access-levels span:first-child{flex:none}
+.study-view .ic-page .guide-rail .study-self-check h2{color:#00288e}
+.study-self-check>p{font-weight:600;color:#181c1f}
+.check-options{display:grid;gap:8px;margin-top:14px}
+.check-options summary{background:#f7f9fd;border:1px solid #d9dde8;padding:11px 10px;border-radius:8px;font-size:14px;cursor:pointer;min-height:44px}
+.check-options p{font-size:14px;margin:8px}
+.study-view .guide-view .topic-main>details:has(.topic-empty){display:none}
+@media(max-width:700px){
+ .study-view .compact-copy{display:block}
+ .study-view .wide-copy{display:none}
+ .study-view .ic-page .guide-view .hub-hero .eyebrow{color:#00288e}
+ .study-view .access-guide ul li{font-size:13px}
+ .study-view .access-guide .code-panel pre{margin:0}
+ .study-view .access-guide .code-panel code{font:500 .8125rem/1.6 "Red Hat Mono",monospace}
+}
+
+/* IC source-only polish */
+.study-view .ic-page :is(.guide-practice,.guide-contents) a{scroll-margin-block:84px}
+.study-view .ic-page pre{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.study-view .ic-page :is(pre,details) :focus-visible{outline-offset:3px}
+
+
+/* Study Guide from the supplied desktop and mobile IC-15 references. */
+.study-track-preview,.study-mobile-tabs,.study-course-search,.study-header-extras{display:none}
+.study-view .study-track-preview{grid-area:track;display:flex;align-items:center;gap:10px;min-width:0;background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:10px 12px}
+.study-track-preview strong,.study-track-preview small{display:block;overflow-wrap:anywhere}
+.study-track-preview strong{font-size:14px;color:#181c1f}
+.study-track-preview small{font-size:12px;color:#444653}
+.study-track-icon,.lesson-section-icon{display:grid;place-items:center;flex:none;border-radius:7px;background:#eaf1ff;color:#00288e;width:36px;height:36px}
+.study-view .ic-page .topic-workspace.guide-view{grid-template:"track track" auto "browse intro" auto "browse content" auto "browse rail" auto/minmax(210px,1fr) minmax(0,2.1fr);gap:16px;align-items:start}
+.study-view .ic-page .guide-view .topic-sidebar{align-self:start}
+.study-view .topic-sidebar #topic-menu{border:1px solid #dbe4f0;border-radius:10px;background:#fff}
+.study-view .topic-sidebar #topic-menu>summary{display:flex;align-items:center;min-height:44px;color:#1e40af;background:#f7f9fd}
+.study-view #topic-menu>summary span,.study-view .study-course-search,.study-header-extras:not([hidden]){display:flex;align-items:center;gap:8px}
+.study-view .study-course-search:not([hidden]){position:relative;display:flex;min-width:0;margin:12px 0}
+.study-course-search svg{position:absolute;inset-inline-start:10px;color:#444653;pointer-events:none}
+.study-view .study-course-search input{width:100%;min-width:0;min-height:44px;padding-inline:36px 10px}
+.study-view .topic-sidebar .topic-link[aria-current=page]{background:#eef1fc;color:#1e40af;border:1px solid #c4c5d5}
+.study-view .topic-sidebar :is(a,summary):focus-visible{outline:2px solid #1e40af;outline-offset:2px}
+.study-view .ic-page .guide-view .hub-hero{border-radius:12px;border-color:#dbe4f0;padding:20px 22px}
+.study-view .ic-page .guide-view .hub-hero h1{line-height:1.2;margin-block:3px 8px}
+.study-header-extras:not([hidden]){flex-wrap:wrap;margin-top:10px}
+.study-header-extras button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:5px 10px;border:1px solid #c4c5d5;border-radius:7px;background:#fff;color:#1e40af;font:inherit}
+.study-header-extras [role=status],.lesson-inline-status{font-size:13px;color:#1e40af}
+.study-view .ic-page .ic15-lesson .topic-content{padding:20px 22px;border-color:#dbe4f0;border-radius:12px;margin:0 0 16px}
+.lesson-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.study-view .ic-page .lesson-heading h2{margin:0}
+.lesson-heading .lesson-section-icon{width:29px;height:29px}
+.lesson-heading .lesson-section-icon svg{width:16px;height:16px}
+.study-view .ic15-lesson .ic15-concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding:0}
+.study-view .ic15-lesson .ic15-concept-grid li{margin:0;min-width:0;gap:8px;padding:10px;background:#f7f9fd;border:1px solid #dbe4f0;border-radius:8px}
+.study-view .ic15-lesson .ic15-concept-grid svg,.study-view .lesson-tip svg{margin:1px 0 0;color:#1e40af;flex:none}
+.study-view .ic15-lesson .ic15-concept-grid strong{color:#181c1f;font-size:14px}
+.study-view .ic15-lesson .ic15-concept-grid p{font-size:13px;line-height:18px;margin-top:3px}
+.lesson-code-shell{min-width:0;margin-block:12px;background:#181c1f;border:1px solid #444653;border-radius:10px;color:#d9dde8}
+.lesson-code-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;background:#272a2d;border-radius:9px 9px 0 0}
+.lesson-code-bar>span,.lesson-code-bar .lesson-copy:not([hidden]){display:inline-flex;align-items:center;gap:6px}
+.lesson-code-bar>span{font:500 12px/1.35 "Red Hat Mono",monospace}
+.lesson-copy{min-height:44px;padding:4px 8px;color:#d9dde8;background:#181c1f;border:1px solid #64748b;border-radius:5px;font:inherit}
+.lesson-copy:focus-visible,.lesson-code-shell pre:focus-visible{outline:2px solid #b8c4ff;outline-offset:2px}
+.study-view .lesson-code-shell pre{margin:0;white-space:pre;overflow:auto;padding:12px 14px;color:#d9dde8}
+.study-view .lesson-code-shell pre code{color:inherit}
+.study-view .lesson-output{margin-block:12px;padding:10px 12px;border-radius:8px;border:1px solid #dde7f3;background:#f7f9fd}
+.lesson-output div{display:flex;align-items:center;gap:8px;color:#181c1f}
+.lesson-output div svg:last-child{color:#15803d;margin-inline-start:auto}
+.lesson-output code,.lesson-output small{display:block;margin-top:4px}
+.lesson-output small{color:#444653}
+.study-view .ic15-lesson .lesson-tip{display:flex;gap:8px;padding:10px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px}
+.study-view .ic15-lesson .lesson-tip svg{color:#15803d}
+.study-view .ic15-lesson .lesson-mistakes li{display:list-item;list-style:disc;margin-inline-start:18px}
+@media(min-width:1024px){
+ .study-view .ic-page .topic-workspace.guide-view .topic-sidebar{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
+}
+@media(max-width:1023px){
+ .study-view .ic-page .topic-workspace.guide-view{grid-template:"track" "tabs" "intro" "content" "rail" "browse"/minmax(0,1fr);gap:12px}
+ .study-view .study-mobile-tabs:not([hidden]){grid-area:tabs;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:white;border:1px solid #dbe4f0;border-radius:8px}
+ .study-mobile-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;color:#444653;background:white;border:0;border-bottom:2px solid transparent;font:inherit}
+ .study-mobile-tabs button[aria-pressed=true]{border-color:#1e40af;background:#eef1fc;color:#1e40af;font-weight:650}
+ .study-view .guide-view[data-study-panel=lesson]>.topic-sidebar{display:none}
+ .study-view .guide-view[data-study-panel=topics]>:is(.hub-hero,.topic-main,.guide-rail){display:none}
+ .study-view .guide-view[data-study-panel=topics]{grid-template:"track" "tabs" "browse"/minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .study-view .ic-page .guide-view .hub-hero,.study-view .ic-page .ic15-lesson .topic-content{padding:14px}
+ .study-view .ic-page .guide-view .hub-hero h1{font-size:23px}
+ .study-view .ic15-lesson .ic15-concept-grid li{padding:8px;gap:5px}
+ .study-view .ic15-lesson .ic15-concept-grid p{font-size:12px;line-height:16px}
+}
+
+
+.study-view .ic-page .lesson-code-bar .lesson-copy{width:auto;margin:0;flex:0 0 auto;font-size:13px}
+@media(max-width:700px){
+ .study-view .ic-page .guide-view[data-study-panel=lesson] .hub-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .study-view .guide-view[data-study-panel=lesson] .hub-hero>div:first-child{grid-column:1/-1}
+ .study-view .ic-page .guide-view[data-study-panel=lesson] .study-title-actions{margin-top:0;align-items:center}
+ .study-view .guide-view[data-study-panel=lesson] .study-header-extras{margin:0}
+ .study-view .guide-view[data-study-panel=lesson] .study-header-extras button{padding-inline:8px}
+ .study-view .guide-view[data-study-panel=lesson] .study-header-extras:has([role=status]:not([hidden])){grid-column:1/-1}
+ .study-view .guide-view[data-study-panel=lesson] .study-title-actions .button{font-size:13px}
+}
+
+.study-view .ic-page .ic15-lesson .study-self-check{padding:clamp(14px,2vw,22px);margin-bottom:16px;border-color:#dbe4f0;border-radius:12px}
+.study-view .ic-page .ic15-lesson .study-self-check h2{font-size:18px;margin-top:0;color:#1e40af}
+.study-return-public{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:auto;padding:4px 8px;color:#1e40af;font-size:13px;font-weight:650;text-align:right}

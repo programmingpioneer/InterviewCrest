@@ -1,162 +1,175 @@
 """Local HTTPS integration only; separate from public design previews."""
 from pathlib import Path
 from urllib.parse import urlsplit
-from fastapi import Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import Request, Response
+from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
-from app.local_app import create_local_app
 from app.modules.auth.service import resolve_session
+from app.modules.interviews.workspace import request_workspace, session_workspace, workspace_path
 
 ROOT = Path(__file__).resolve().parent
 
+from app.candidate_static import CandidateStaticFiles
+
+
 def create_connected_app(database_path: Path, base_url: str, *, enable_adaptive_fixture=False, allow_loopback_preview_http=False):
     parsed = urlsplit(base_url)
-    local_preview = allow_loopback_preview_http is True and base_url in {"http://localhost:8774","http://localhost:8775"}
+    local_preview = allow_loopback_preview_http is True and base_url in {"http://localhost:8774","http://localhost:8775","http://localhost:8776","http://localhost:8777"}
     if not local_preview and (parsed.scheme != "https" or parsed.hostname not in {"localhost", "127.0.0.1", "testserver"}):
         raise ValueError("Local HTTPS origin required")
+    from app.local_app import create_local_app
     app = create_local_app(database_path, base_url, enable_adaptive_fixture=enable_adaptive_fixture)
-    if local_preview:
-        from starlette.middleware.trustedhost import TrustedHostMiddleware
-        app.add_middleware(TrustedHostMiddleware,allowed_hosts=["localhost"])
+    return register_connected_pages(app,enable_adaptive_fixture=enable_adaptive_fixture)
 
-    app.mount("/v2-static", StaticFiles(directory=ROOT/"static"), name="connected-static")
+def register_connected_pages(app,*,enable_adaptive_fixture=False,guest_registration=None):
+    """Mount the same candidate pages on an explicitly composed application."""
+    @app.get("/favicon.ico", include_in_schema=False)
+    def browser_icon():
+        icon=ROOT/"static"/"favicon.ico"
+        return FileResponse(icon,media_type="image/x-icon") if icon.is_file() else FileResponse(ROOT/"static"/"favicon.svg",media_type="image/svg+xml")
+
+    from app.modules.interviews.guest_routes import articles_router, landing_page, register_guest, roles
+    app.include_router(articles_router)
+    (guest_registration or register_guest)(app)
+    assets=StaticFiles if enable_adaptive_fixture is True else CandidateStaticFiles
+    app.mount("/v2-static", assets(directory=ROOT/"static"), name="connected-static")
     from app.modules.learning.router import router as learning_router
     app.include_router(learning_router)
-    from app.public_pages import router as public_router, public_page
+    from app.public_pages import router as public_router
     app.include_router(public_router)
 
-    @app.get("/login", response_class=HTMLResponse)
-    def login():
-        source = (ROOT/"templates"/"login.html").read_text(encoding="utf-8")
-        source = source.replace("Interface preview — account submission is not enabled yet.", "Local account sign-in. Use test accounts only.")
-        source = source.replace("<form><fieldset disabled>", '<form id="connected-login" method="post"><fieldset>')
-        source = source.replace("</form>", '</form><p id="login-status" role="status" aria-live="polite"></p>')
-        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-login.js" defer></script></body>'), headers={"Cache-Control":"no-store"})
+    from app.page_errors import register_page_errors
+    register_page_errors(app)
 
-    @app.get("/dashboard")
-    def dashboard(request: Request):
+    @app.get("/profile", response_class=HTMLResponse)
+    def candidate_profile(request: Request):
+        from app.account_pages import account_page
+        return account_page(request,"profile")
+
+    @app.get("/saved-topics")
+    def saved_topics(request: Request):
+        from sqlalchemy import select
+        from app.db.models import SavedGuide
+        from app.modules.learning.router import saved_page
         with app.state.session_factory() as db:
             user = resolve_session(db, request.cookies.get("ic_session", ""))
             if user is None:
-                return RedirectResponse("/login", status_code=303)
-            from sqlalchemy import select, func
-            from app.db.models import InterviewSession, Evaluation, Category, AdaptiveInterview
-            from html import escape
-            completed = db.scalar(select(func.count()).select_from(InterviewSession).where(InterviewSession.user_id == user.id, InterviewSession.status == "completed"))
-            rows = db.execute(select(InterviewSession, Category.name).join(Category, Category.id == InterviewSession.category_id).where(InterviewSession.user_id == user.id).order_by(InterviewSession.id.desc()).limit(10)).all()
-            started = db.scalar(select(func.count()).select_from(InterviewSession).where(InterviewSession.user_id == user.id, InterviewSession.status != "created"))
-            average = db.scalar(select(func.avg(Evaluation.score)).join(InterviewSession, InterviewSession.id == Evaluation.session_id).where(InterviewSession.user_id == user.id, InterviewSession.status == "completed", Evaluation.version == 1, ~select(AdaptiveInterview.session_id).where(AdaptiveInterview.session_id==InterviewSession.id, AdaptiveInterview.provider=="fixture").exists()))
-            name = escape(user.name)
-            items = []
-            labels = {"created":"Ready to start","in_progress":"In progress","submitted":"Awaiting evaluation","evaluating":"Evaluating","completed":"Completed","evaluation_failed":"Evaluation unavailable"}
-            for session, category in rows:
-                label = labels.get(session.status,"Unavailable")
-                config = db.get(AdaptiveInterview,session.id)
-                if config is not None and config.provider=="fixture":
-                    label += " (offline test)"
-                active = session.status in ("created","in_progress")
-                target = "room" if active else "results"
-                action = "Start session" if session.status == "created" else "Resume session" if active else "View review"
-                items.append(f'<article class="session-row"><div><h3>{escape(category)}</h3><p>{escape(session.level.title())} | {session.created_at:%d %b %Y}</p></div><span class="session-status">{label}</span><a class="button secondary" href="/interview/{target}/{session.id}">{action}</a></article>')
-            history = "".join(items)
-            resume = next((session.id for session, category in rows if session.status == "in_progress"), None)
-        source = (ROOT/"templates"/"dashboard.html").read_text(encoding="utf-8")
-        source = source.replace("Your interview dashboard", f"Welcome, {name}")
-        source = source.replace("Local preview", "Local account")
-        source = source.replace("Local interface preview", "Local practice workspace")
-        source = source.replace('<strong class="metric">\u2014</strong><p>No account data loaded</p>', f'<strong class="metric">{completed}</strong><p>Completed sessions</p>', 1)
-        source = source.replace('<strong class="metric">\u2014</strong><p>No account data loaded</p>', f'<strong class="metric">{started}</strong><p>Started practice sessions</p>')
-        if average is not None:
-            source = source.replace('<strong class="metric">\u2014</strong><p>Complete an evaluated interview</p>', f'<strong class="metric">{average:.0f}/100</strong><p>Evaluated sessions only</p>')
-        if resume is not None:
-            source = source.replace('<p class="note">Choose a role', f'<a class="button secondary resume-action" href="/interview/room/{resume}">Resume last practice</a><p class="note">Choose a role')
-        source = source.replace('<div class="empty-panel"><h3>No interview history loaded</h3><p>Saved sessions will appear here when your account is connected.</p></div>', '<div class="session-list">'+history+'</div>' if history else '<div class="empty-panel"><h3>No interviews yet</h3><p>Your saved interviews will appear here.</p></div>')
-        source = source.replace('</aside>', '<button id="logout" class="button secondary" type="button">Sign out</button><p id="logout-status" role="status"></p></aside>')
-        return HTMLResponse(source.replace('</body>', '<script src="/v2-static/dashboard.js" defer></script></body>'), headers={"Cache-Control":"no-store"})
+                return RedirectResponse("/login?view=saved-topics", status_code=303)
+            keys = db.scalars(select(SavedGuide.topic).where(
+                SavedGuide.user_id == user.id
+            ).order_by(SavedGuide.saved_at.desc())).all()
+            return saved_page(keys)
 
-    @app.get("/register", response_class=HTMLResponse)
-    def register():
-        source = (ROOT/"templates"/"register.html").read_text(encoding="utf-8")
-        source = source.replace("Interface preview — account submission is not enabled yet.", "Local test accounts only. Email delivery is simulated.")
-        source = source.replace("<form><fieldset disabled>", '<form id="connected-register" method="post"><fieldset>')
-        source = source.replace("</form>", '</form><p id="register-status" role="status" aria-live="polite"></p>')
-        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-register.js" defer></script></body>'), headers={"Cache-Control":"no-store"})
-
-    @app.get("/verify-email", response_class=HTMLResponse)
-    def verify_email():
-        source = (ROOT/"templates"/"verify-email.html").read_text(encoding="utf-8")
-        source = source.replace("Interface preview — submission is not enabled yet.", "Local test verification. Real email delivery and resend are not enabled.")
-        source = source.replace("<form><fieldset disabled>", '<form id="connected-verify" method="post"><fieldset>')
-        source = source.replace('type="button">Resend code', 'type="button" disabled>Resend code')
-        source = source.replace("</form>", '</form><p id="verify-status" role="status" aria-live="polite"></p>')
-        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-verify.js" defer></script></body>'), headers={"Cache-Control":"no-store"})
-
-    def recovery_page(mode):
-        source = (ROOT/"templates"/("reset-password.html" if mode == "reset" else "forgot-password.html")).read_text(encoding="utf-8")
-        source = source.replace("Interface preview \u2014 submission is not enabled yet.", "Local test recovery. Email delivery is simulated.")
-        source = source.replace("<form><fieldset disabled>", f'<form id="recovery-form" method="post" data-mode="{mode}"><fieldset>')
-        if mode == "reset":
-            source = source.replace('<label for="password">', '<label for="email">Account email</label><input id="email" name="email" type="email" autocomplete="email" required><label for="password">')
-            source = source.replace('id="password" type=', 'id="password" name="password" type=').replace('id="confirm" type=', 'id="confirm" name="confirm" type=')
-        source = source.replace("</form>", '</form><p id="recovery-status" role="status" aria-live="polite"></p>')
-        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-recovery.js" defer></script></body>'), headers={"Cache-Control":"no-store", "Referrer-Policy":"no-referrer"})
-
-    @app.get("/forgot-password", response_class=HTMLResponse)
-    def forgot_page():
-        return recovery_page("forgot")
-
-    @app.get("/reset-password", response_class=HTMLResponse)
-    def reset_page():
-        return recovery_page("reset")
-
-    @app.get("/interview/setup")
-    def setup_page(request: Request):
+    @app.get("/topic-interview/progress")
+    @app.get("/role-interview/progress")
+    @app.get("/my-progress")
+    @app.get("/saved-questions")
+    def learning_workspace(request: Request):
+        if request.url.path=="/my-progress":
+            from app.modules.interviews.guest_routes import guest_progress_page
+            return guest_progress_page(request)
+        kind=request_workspace(request.url.path)
         with app.state.session_factory() as db:
             if resolve_session(db, request.cookies.get("ic_session", "")) is None:
-                return RedirectResponse("/login", status_code=303)
-        import re
-        source = (ROOT/"templates"/"interview-setup.html").read_text(encoding="utf-8")
-        source = source.replace('<form id="setup-form">','<form id="setup-form" method="post">')
-        fixture_option = '<option value="adaptive">Adaptive workflow (local fixture test)</option>' if app.state.adaptive_fixture_enabled else '<option value="adaptive" disabled>Adaptive AI (not available yet)</option>'
-        source = source.replace('<div class="setup-fields">','<div class="setup-fields"><div><label for="engine">Interview engine</label><select id="engine" name="engine"><option value="scripted">Scripted practice</option>'+fixture_option+'</select></div>',1)
-        if app.state.adaptive_fixture_enabled:
-            source = source.replace('Start with three scripted English questions. Role-specific AI questions and automated scoring are in development.','Choose scripted practice or the offline adaptive workflow test. Fixture questions require an explicitly run local worker; no live AI service is connected.')
+                return RedirectResponse(f"/login?view=progress&kind={kind}" if kind else "/login", status_code=303)
+        from app.modules.learning.router import page
+        saved = request.url.path == "/saved-questions"
+        return page("learning-workspace.html", {
+            "TITLE": "Saved Questions" if saved else "My Progress",
+            "VIEW": "saved" if saved else "progress",
+            "SAVED_SEARCH": ('<div class="saved-search auth-card"><label class="sr-only" for="saved-search">Search loaded saved questions</label>'
+                             '<input id="saved-search" type="search" placeholder="Search saved questions…" maxlength="100" disabled></div>') if saved else "",
+            "INTRO": ("Keep questions here to revisit their answers and sources." if saved else
+                      "Track the questions you marked as studied. Updated answers need a fresh review."),
+        })
 
-        source = re.sub(r'(<select id="role"[^>]*>).*?</select>', r'\1<option value="">Loading roles...</option></select>', source)
-        for label,value in (("Student / Intern","student"),("Entry level","entry"),("Mid-level","mid"),("Senior","senior")):
-            source = source.replace(f'<option>{label}</option>',f'<option value="{value}">{label}</option>')
-        source = source.replace('<option>Urdu</option>','<option disabled>Urdu (coming later)</option>').replace('<option>Voice</option>','<option disabled>Voice (coming later)</option>')
-        source = source.replace('<option>Technical</option>','<option disabled>Technical (coming later)</option>').replace('<option>Behavioral</option>','<option disabled>Behavioral (coming later)</option>')
-        source = source.replace('type="button" disabled>Start interview','type="submit" disabled>Start practice')
-        source = source.replace('<p><a class="resource-link" href="/interview/room">Try scripted text demo</a></p>','<p id="setup-status" role="status" aria-live="polite"></p>')
-        source = source.replace('Local preview: selections work, but session creation is not connected yet.','Your selected role and level are saved. Optional voice dictation and camera preview are available inside the studio on supported browsers.')
-        return HTMLResponse(source.replace('</body>','<script src="/v2-static/connected-setup.js" defer></script></body>'),headers={"Cache-Control":"no-store"})
+    from app.auth_pages import register_auth_pages
+    register_auth_pages(app)
 
+    @app.get("/topic-interview/history")
+    @app.get("/role-interview/history")
+    @app.get("/interview/history")
+    def interview_history(request: Request):
+        from app.modules.interviews.history import history_page
+        with app.state.session_factory() as db:
+            user = resolve_session(db, request.cookies.get("ic_session", ""))
+            if user is None:
+                kind=request_workspace(request.url.path) or request.query_params.get("kind")
+                return RedirectResponse("/login?view=history"+("&kind="+kind if kind in {"topic","role"} else ""), status_code=303)
+            canonical=request_workspace(request.url.path)
+            requested=canonical or request.query_params.get("kind")
+            return history_page(db, user, "topic" if requested=="topic" else "role", canonical=bool(canonical))
+
+    # Historical URLs remain safe redirects; there is no dashboard renderer.
+    @app.get("/role-interview/dashboard", include_in_schema=False)
+    @app.get("/dashboard", include_in_schema=False)
+    def retired_dashboard(request: Request):
+        with app.state.session_factory() as db:
+            user = resolve_session(db, request.cookies.get("ic_session", ""))
+        return RedirectResponse("/guest/history" if user is not None else "/login", status_code=303)
+
+    @app.get("/topic-interview")
+    @app.get("/role-interview")
+    @app.get("/interview/setup")
+    def setup_page(request: Request):
+        from urllib.parse import urlencode
+        from app.modules.interviews.guest_content import GUEST_ROLE_NAMES
+        if (request.url.path == "/topic-interview" or request.query_params.get("view") == "topic"
+                or request.query_params.get("topic")):
+            return RedirectResponse("/articles", status_code=308)
+        role=request.query_params.get("role","")
+        valid=role in GUEST_ROLE_NAMES or (role.isascii() and role.isdigit() and len(role)<11)
+        target="/guest/setup"+("?"+urlencode({"role":role}) if valid else "")
+        return RedirectResponse(target,status_code=303)
+
+    @app.get("/topic-interview/room/{session_id}")
+    @app.get("/role-interview/room/{session_id}")
     @app.get("/interview/room/{session_id}")
     def room_page(session_id: int, request: Request):
         from sqlalchemy import select
-        from app.db.models import InterviewSession, AdaptiveInterview
+        from app.db.models import InterviewSession, AdaptiveInterview, Category
+        from app.modules.interviews.router import plan
+        from app.modules.learning.lessons import LESSONS
+        from html import escape
         from fastapi import HTTPException
         with app.state.session_factory() as db:
             user = resolve_session(db, request.cookies.get("ic_session", ""))
             if user is None:
-                return RedirectResponse("/login", status_code=303)
+                return RedirectResponse(f"/login?view=room&id={session_id}"+("&kind="+request_workspace(request.url.path) if request_workspace(request.url.path) else ""), status_code=303)
             session = db.scalar(select(InterviewSession).where(InterviewSession.id == session_id, InterviewSession.user_id == user.id))
             if session is None:
                 raise HTTPException(404, "Interview not found")
+            kind=request_workspace(request.url.path)
+            if kind and session_workspace(session)!=kind:raise HTTPException(404,"Interview not found")
             config = db.get(AdaptiveInterview, session_id)
             adaptive = config is not None
             if adaptive and (not app.state.adaptive_fixture_enabled or (config.provider,config.model)!=("fixture","offline")):
                 raise HTTPException(503,"Adaptive practice is not available")
+            saved = plan(session)
+            topic = saved.get("topic")
+            role_id = str(session.category_id) if saved.get("practice") == "role" else ""
+            label = "Offline adaptive workflow" if adaptive else "Saved scripted practice"
+            heading = "Interview studio"
+            if topic:
+                label = "Topic interview"
+                heading = LESSONS[topic]["title"]
+            elif role_id:
+                label = "Role interview"
+                heading = saved.get("role") or db.get(Category, session.category_id).name
 
         source = (ROOT/"templates"/"connected-room.html").read_text(encoding="utf-8")
+        source = source.replace("FALLBACK_OPEN", '<details class="studio-device-settings"><summary>Type instead</summary>' if topic else "")
+        source = source.replace("FALLBACK_CLOSE", "</details>" if topic else "")
         source = source.replace("SESSION_ID",str(session_id)).replace("ENGINE_MODE","adaptive" if adaptive else "scripted")
-        source = source.replace("MODE_LABEL","Offline adaptive workflow" if adaptive else "Saved scripted practice")
+        source = source.replace("MODE_LABEL",label).replace("PRACTICE_HEADING",escape(heading))
+        source = source.replace("TOPIC_ID",escape(topic or "")).replace("PRACTICE_ROLE_ID",role_id)
         source = source.replace("MODE_DESCRIPTION","Offline test questions; no live AI provider." if adaptive else "Scripted questions; no AI provider connected.")
         source = source.replace("QUESTION_MODE","Local fixture questions" if adaptive else "Scripted questions")
         source = source.replace("REFRESH_CONTROL",'<button id="refresh-question" class="button secondary" type="button" hidden>Check question status</button>' if adaptive else '')
         return HTMLResponse(source,headers={"Cache-Control":"no-store"})
 
+    @app.get("/topic-interview/reports/{session_id}")
+    @app.get("/role-interview/reports/{session_id}")
     @app.get("/interview/results/{session_id}")
     def results_page(session_id: int, request: Request):
         from sqlalchemy import select
@@ -165,10 +178,21 @@ def create_connected_app(database_path: Path, base_url: str, *, enable_adaptive_
         with app.state.session_factory() as db:
             user = resolve_session(db, request.cookies.get("ic_session", ""))
             if user is None:
-                return RedirectResponse("/login", status_code=303)
+                return RedirectResponse(f"/login?view=report&id={session_id}"+("&kind="+request_workspace(request.url.path) if request_workspace(request.url.path) else ""), status_code=303)
             owned = db.scalar(select(InterviewSession.id).where(InterviewSession.id == session_id, InterviewSession.user_id == user.id))
             if owned is None:
                 raise HTTPException(404, "Interview not found")
+            session=db.get(InterviewSession,owned)
+            kind=request_workspace(request.url.path)
+            if kind and session_workspace(session)!=kind:raise HTTPException(404,"Interview not found")
+            from app.modules.interviews.router import plan
+            guest_report = plan(session).get("guest_report")
+            if guest_report:
+                return RedirectResponse(f"/guest/report/{guest_report}", status_code=303)
+            if session.practice_plan and session.status=="submitted":
+                from app.db.models import Category
+                from app.modules.interviews.review import demo_review
+                return demo_review(db,session,db.get(Category,session.category_id).name)
             config=db.get(AdaptiveInterview,session_id)
             if config is not None and (not app.state.adaptive_fixture_enabled or (config.provider,config.model)!=("fixture","offline")):
                 raise HTTPException(503,"Adaptive evaluation not available")
@@ -177,7 +201,8 @@ def create_connected_app(database_path: Path, base_url: str, *, enable_adaptive_
 
     @app.get("/", response_class=HTMLResponse)
     def public_landing():
-        return public_page("/")
+        with app.state.session_factory() as db:
+            return landing_page(roles(db))
 
     @app.get("/learning", response_class=HTMLResponse)
     def learning():
@@ -185,21 +210,7 @@ def create_connected_app(database_path: Path, base_url: str, *, enable_adaptive_
 
     @app.get("/settings", response_class=HTMLResponse)
     def settings_preview(request: Request):
-        from html import escape
-        with app.state.session_factory() as db:
-            user = resolve_session(db, request.cookies.get("ic_session", ""))
-            if user is None:
-                return RedirectResponse("/login", status_code=303)
-            name, email = escape(user.name, quote=True), escape(user.email, quote=True)
-        source = (ROOT/"templates"/"settings.html").read_text(encoding="utf-8")
-        source = source.replace('id="settings-name">Candidate account', f'id="settings-name">{name}')
-        source = source.replace('id="settings-email">Account not connected', f'id="settings-email">{email}')
-        source = source.replace('id="settings-verification" class="settings-state">Preview', 'id="settings-verification" class="settings-state">Email verified')
-        source = source.replace('<span class="tag">Local preview</span>', '<span class="tag">Local account</span>')
-        source = source.replace('id="name" autocomplete="name" placeholder="Account not loaded"', f'id="name" autocomplete="name" value="{name}"')
-        source = source.replace('id="email" type="email" autocomplete="email" placeholder="Account not loaded"', f'id="email" type="email" autocomplete="email" value="{email}"')
-        source = source.replace('</aside>', '<button id="logout" class="button secondary" type="button">Sign out</button><p id="logout-status" role="status"></p></aside>')
-        source = source.replace('</body>', '<script src="/v2-static/dashboard.js" defer></script></body>')
-        return HTMLResponse(source,headers={"Cache-Control":"no-store"})
+        from app.account_pages import account_page
+        return account_page(request,"settings")
 
     return app

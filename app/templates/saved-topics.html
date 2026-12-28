@@ -1,0 +1,12 @@
+<div class="hub-filters saved-topic-filters">
+ <label class="hub-search-field"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/interface-icons.svg#search"></use></svg><span class="sr-only">Search saved topics</span><input type="search" id="hub-search" placeholder="Search saved topics…" maxlength="100"></label>
+ <label class="saved-topic-select"><span class="sr-only">Category</span><select id="hub-group"><option value="all">All categories</option>{{OPTIONS}}</select></label>
+ <div class="saved-category-chips" role="group" aria-label="Filter saved topics by category" hidden></div>
+ <a class="button secondary" href="/saved-questions">Saved questions</a>
+ <button id="hub-clear" type="button" class="button secondary">Clear filters</button>
+</div>
+<section class="saved-guides" aria-label="Bookmarked study guides">
+ <p id="hub-count" class="note" role="status">{{COUNT}} saved topics</p>
+ <div class="hub-grid">{{CARDS}}</div>
+ <div id="hub-empty" class="empty-panel" hidden><svg class="saved-empty-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 4h12v16l-6-4-6 4z"/></svg><h2>No saved topics here</h2><a class="study-link" href="/learning-introduction">Browse the Learning Hub</a></div>
+</section>

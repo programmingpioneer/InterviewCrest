@@ -1,0 +1,49 @@
+<article data-history-row data-history-duration="{{DURATION}}" data-format="{{FORMAT}}" data-search="{{SEARCH}}" data-archive-score="{{SCORE_DATA}}" data-archive-lighting="{{LIGHTING_DATA}}" class="session-card rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4 hover:border-cobalt transition-colors">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm whitespace-nowrap">{{MILESTONE}}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm whitespace-nowrap">{{MODE}}</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">videocam</span>
+                    <span>{{CAMERA_BADGE}}</span>
+                  </span>
+                </div>
+                <h3 class="font-heading text-h3 text-ink mt-1">{{TITLE}}</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">{{META}}</span>
+              </div>
+              <div class="archive-score px-3.5 py-2 rounded-xl bg-teal-soft text-teal text-center shrink-0">
+                <span class="font-mono text-xl font-bold block leading-none tabular-nums">{{SCORE}}</span>
+                <span class="font-mono text-mono-sm">{{SCORE_UNIT}}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 rounded-xl bg-canvas border border-border-hairline p-3 font-mono text-mono-sm">
+              <div>
+                <span class="font-body text-label-sm text-ink-muted block">Pace</span>
+                <span class="font-semibold text-ink">{{PACE}}</span>
+              </div>
+              <div>
+                <span class="font-body text-label-sm text-ink-muted block">Fillers</span>
+                <span class="font-semibold text-teal">{{FILLERS}}</span>
+              </div>
+              <div>
+                <span class="font-body text-label-sm text-ink-muted block">Reference checks</span>
+                <span class="font-semibold text-cobalt">{{COVERAGE}}</span>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-ink-muted">
+              {{NOTE}}</p>
+
+            <div class="archive-card-actions pt-3 border-t border-border-hairline flex flex-wrap items-center justify-between gap-3">
+              <a href="{{REPORT}}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">assignment_turned_in</span>
+                <span>Full Report</span>
+              </a>
+              <a href="{{QUICK}}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-canvas border border-border-hairline text-cobalt font-body text-label-sm hover:border-cobalt transition-colors"><span class="material-symbols-outlined text-sm" aria-hidden="true">analytics</span>Quick Score</a><a href="{{RETRY}}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:border-cobalt hover:text-cobalt font-body text-label-sm transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">replay</span>
+                <span>Retry Track</span>
+              </a>
+            </div>
+          </article>

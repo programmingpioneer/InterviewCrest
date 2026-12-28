@@ -1,0 +1,176 @@
+<div id="feedback-page">
+
+      <!-- 1. Hero Section -->
+      <section class="max-w-7xl mx-auto px-8 pt-14 pb-16">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm">
+            <svg class="fb-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#list-checks"></use></svg>
+            <span>Transparent Scoring &amp; Feedback</span>
+          </span>
+
+          <h1 class="font-heading text-display text-ink text-balance">
+            Every score explained. <span class="text-cobalt">Backed by your exact words.</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
+            Explore how your spoken answers are checked against reference criteria, with transcript evidence and practical next steps.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+            <a href="/guest/history" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors">
+              <svg class="fb-icon text-lg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#clipboard-check"></use></svg>
+              <span>Open My Reports</span>
+            </a>
+            <a href="#rubric-explorer" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-surface-white border border-border-hairline text-ink font-body text-label-md hover:bg-surface-alt transition-colors">
+              <svg class="fb-icon text-lg text-teal" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#activity"></use></svg>
+              <span>See Example Score Card</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Interactive Live Rubric & Transcript Explorer -->
+      <section id="rubric-explorer" class="max-w-7xl mx-auto px-8 pb-20">
+        <div class="rounded-xl bg-surface-white border border-border-hairline p-8 flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4 pb-5 border-b border-border-hairline">
+            <div>
+              <span class="font-body text-label-sm text-cobalt">Interactive Rubric Explorer · Sample answers</span>
+              <h2 class="font-heading text-h2 text-ink mt-1">See how an answer is scored</h2>
+            </div>
+
+            <div class="flex items-center gap-1 bg-canvas border border-border-hairline rounded-full p-1 shrink-0" role="tablist" aria-label="Sample feedback by role">
+              <button type="button" data-fb-role="analyst" id="fb-tab-analyst" role="tab" aria-controls="fb-panel-analyst" aria-selected="true" tabindex="0" class="fb-explorer-tab px-3.5 py-1.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm transition-colors whitespace-nowrap shrink-0">Data Analyst</button>
+              <button type="button" data-fb-role="swe" id="fb-tab-swe" role="tab" aria-controls="fb-panel-swe" aria-selected="false" tabindex="-1" class="fb-explorer-tab px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap shrink-0">Software Eng</button>
+              <button type="button" data-fb-role="pm" id="fb-tab-pm" role="tab" aria-controls="fb-panel-pm" aria-selected="false" tabindex="-1" class="fb-explorer-tab px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap shrink-0">Product Manager</button>
+              <button type="button" data-fb-role="support" id="fb-tab-support" role="tab" aria-controls="fb-panel-support" aria-selected="false" tabindex="-1" class="fb-explorer-tab px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap shrink-0">Support</button>
+            </div>
+          </div>
+
+          {{PANELS}}
+        </div>
+      </section>
+
+      <!-- 3. Quick Score vs Full Report Comparison -->
+      <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div class="max-w-2xl mb-8">
+          <span class="font-body text-label-sm text-teal">Two Feedback Tiers</span>
+          <h2 class="font-heading text-h2 text-ink mt-2 text-balance">Instant Quick Score or 11-section Full Report</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 items-stretch">
+          <div class="p-7 rounded-xl bg-surface-white border border-border-hairline flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-mono text-mono-sm">Guest · 1m / 5m / 15m</span>
+                <svg class="fb-icon text-2xl text-teal" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#activity"></use></svg>
+              </div>
+              <h3 class="font-heading text-h3 text-ink">Quick Score &amp; Feedback</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                Available after practice without signup. See reference coverage, strengths, and practical next steps while optional AI feedback completes.
+              </p>
+              <ul class="flex flex-col gap-2 pt-2 font-body text-body-sm text-ink">
+                <li class="flex items-center gap-2">
+                  <svg class="fb-icon text-base text-teal" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-check"></use></svg>
+                  <span>Reference coverage out of 100</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg class="fb-icon text-base text-teal" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-check"></use></svg>
+                  <span>Top strengths &amp; priority improvements</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#rubric-explorer" class="inline-flex items-center gap-1.5 font-body text-label-md text-cobalt hover:underline">
+              <span>Explore Example Score</span>
+              <svg class="fb-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#arrow-right"></use></svg>
+            </a>
+          </div>
+
+          <div class="p-7 rounded-xl bg-surface-white border-2 border-cobalt flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-cobalt text-surface-white font-mono text-mono-sm">Account · All sessions</span>
+                <svg class="fb-icon text-2xl text-cobalt" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#chart-column-increasing"></use></svg>
+              </div>
+              <h3 class="font-heading text-h3 text-ink">Full 11-section Interview Report</h3>
+              <p class="font-body text-body-md text-ink-muted text-pretty">
+                Sign in to open the same session’s full report, question evidence, coaching and history. Selected summaries may be shared only by choice.
+              </p>
+              <ul class="flex flex-col gap-2 pt-2 font-body text-body-sm text-ink">
+                <li class="flex items-center gap-2">
+                  <svg class="fb-icon text-base text-cobalt" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-check"></use></svg>
+                  <span>Four review perspectives, measured delivery and captured camera observations</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg class="fb-icon text-base text-cobalt" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-check"></use></svg>
+                  <span>Question-by-question transcript and reference checks</span>
+                </li>
+              </ul>
+            </div>
+            <a href="/guest/history" class="inline-flex items-center gap-1.5 font-body text-label-md text-cobalt hover:underline">
+              <span>Open Interview History</span>
+              <svg class="fb-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Dark Scoring Formula & Growth Delta Block -->
+      <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div class="rounded-xl bg-ink text-surface-white border border-dark-border p-10 grid grid-cols-12 gap-10 items-center">
+          <div class="col-span-5 flex flex-col gap-4">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-panel border border-dark-border font-body text-label-sm text-teal-soft">
+              <svg class="fb-icon text-sm" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#clipboard-check"></use></svg>
+              <span>100-Point Formula</span>
+            </span>
+            <h2 class="font-heading text-h2 text-surface-white text-balance">
+              How your reference score &amp; growth work
+            </h2>
+            <p class="font-body text-body-md text-dark-text-muted text-pretty">
+              Reference coverage is matched criteria divided by available criteria, rounded to 100 points. Growth compares only compatible completed interviews. This is practice feedback, not a hiring prediction.
+            </p>
+          </div>
+
+          <div class="col-span-7 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-lg bg-dark-panel border border-dark-border flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-teal-soft">REFERENCE CRITERIA</span>
+              <span class="font-heading text-h3 text-surface-white">Content &amp; Structure</span>
+              <span class="font-body text-body-sm text-dark-text-muted">Check relevant concepts and explain your reasoning.</span>
+            </div>
+            <div class="p-5 rounded-lg bg-dark-panel border border-dark-border flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-teal-soft">DELIVERY OBSERVATIONS</span>
+              <span class="font-heading text-h3 text-surface-white">Delivery &amp; Clarity</span>
+              <span class="font-body text-body-sm text-dark-text-muted">Speaking pace and filler counts when measured; otherwise N/A.</span>
+            </div>
+            <div class="p-5 rounded-lg bg-dark-panel border border-dark-border flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-teal-soft">OPTIONAL OBSERVATIONS</span>
+              <span class="font-heading text-h3 text-surface-white">Expression &amp; Camera</span>
+              <span class="font-body text-body-sm text-dark-text-muted">Lighting and framing when available, not emotion or gaze scoring.</span>
+            </div>
+            <div class="p-5 rounded-lg bg-dark-panel border border-dark-border flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-teal-soft">REFERENCE EVIDENCE</span>
+              <span class="font-heading text-h3 text-surface-white">Accuracy &amp; Grounding</span>
+              <span class="font-body text-body-sm text-dark-text-muted">Matched or missing criteria with exact answer evidence.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Bottom CTA Banner -->
+      <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div class="rounded-xl bg-cobalt text-surface-white p-10 flex items-center justify-between gap-8">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <h2 class="font-heading text-h2 text-surface-white text-balance">
+              Get your first rubric scorecard in minutes
+            </h2>
+            <p class="font-body text-body-lg text-cobalt-soft text-pretty">
+              Start a 1m, 5m, or 15m voice practice session. Get feedback and decide what to practice next.
+            </p>
+          </div>
+          <a href="/guest/setup" class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-surface-white text-cobalt font-body text-label-md hover:bg-canvas transition-colors whitespace-nowrap shrink-0">
+            <span>Start Free Session</span>
+            <svg class="fb-icon text-lg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#arrow-right"></use></svg>
+          </a>
+        </div>
+      </section>
+
+    </div>

@@ -1,0 +1,25 @@
+﻿from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as pw:
+    b=pw.chromium.launch(channel="msedge",headless=True)
+    p=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    p.goto("http://localhost:8777/")
+    p.evaluate("window.__navSentinel=1;window.__header=document.querySelector('[data-shared-navbar]')")
+    p.locator('[data-shared-navbar] a[href="/how-it-works"]:visible').first.click()
+    p.wait_for_url("**/how-it-works");expect(p.locator("h1")).to_have_text("How InterviewCrest works")
+    assert p.evaluate("window.__navSentinel===1 && window.__header===document.querySelector('[data-shared-navbar]')"),"Home to How It Works destroyed document and navbar"
+    p.locator('[data-shared-navbar] a[href="/help"]:visible').first.click()
+    p.wait_for_url("**/help");expect(p.locator("#faq-search")).to_be_visible()
+    p.locator("#faq-search").fill("unmatched-query-123");expect(p.locator("#faq-empty")).to_be_visible()
+    assert p.evaluate("window.__header===document.querySelector('[data-shared-navbar]')"),"Help destroyed navbar"
+    p.locator('[data-shared-navbar] a[href="/articles"]:visible').first.click()
+    p.wait_for_url("**/articles");expect(p.locator("#article-search")).to_be_visible()
+    p.locator("#article-search").fill("caching");expect(p.locator(".article-card:visible")).to_have_count(1)
+    p.locator(".article-card:visible a").first.click()
+    p.wait_for_url("**/articles/caching");expect(p.locator("#topic-title")).to_be_visible()
+    assert p.evaluate("window.__navSentinel===1 && window.__header===document.querySelector('[data-shared-navbar]')")
+    p.go_back();expect(p.locator("#article-search")).to_be_visible()
+    p.go_back();expect(p.locator("#faq-search")).to_be_visible()
+    p.go_forward();expect(p.locator("#article-search")).to_be_visible()
+    assert p.evaluate("window.__header===document.querySelector('[data-shared-navbar]')")
+    print("PASS: public content-only navigation across shells, search, article reader and back/forward.")
+    b.close()

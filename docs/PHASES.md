@@ -31,3 +31,6 @@ P06-A14.1 published question reading UI and connected browser QA passed. Next A1
 P06-A14.2.1 personal learning-state persistence/API and migration rehearsal passed. Next A14.2.2 connected topic controls and personal workspace UI/UX; then A14.3 full Learning Hub integration. Owner compact auth and non-vibe-coded UI rules locked in AGENTS.md and DESIGN.md; implementation audit pending.
 
 Owner-directed UI priority patch IC-PUBLIC-V3-ROUTES-QA-PASSED completed between A14.2.1 and A14.2.2. Resume A14.2.2 personal workspace UI next; A21 full page-by-page polish and compact authentication still pending.
+
+## P06-A14.2.2 personal learning workspace
+A14.2.2 local workspace implemented. Next A14.3 integrated navigation and Learning Hub QA. Release HOLD.

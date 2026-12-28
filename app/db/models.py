@@ -1,6 +1,7 @@
 """V2 schema draft; independent of legacy tables. No automatic DDL."""
 from datetime import datetime, timezone
-from sqlalchemy import String, Text, Integer, DateTime, ForeignKey, ForeignKeyConstraint, UniqueConstraint, CheckConstraint, Index
+from sqlalchemy import String, Text, Integer, BigInteger, DateTime, Boolean, LargeBinary, ForeignKey, ForeignKeyConstraint, UniqueConstraint, CheckConstraint, Index
+from sqlalchemy.dialects.mysql import MEDIUMBLOB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 def utcnow():
@@ -45,7 +46,16 @@ class Category(Base):
     slug: Mapped[str] = mapped_column(String(100), unique=True)
     name: Mapped[str] = mapped_column(String(150))
 
+class CandidatePreference(Base):
+    __tablename__ = "candidate_preferences"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    target_role_id: Mapped[int | None] = mapped_column(ForeignKey("interview_categories.id", ondelete="SET NULL"))
+    level: Mapped[str | None] = mapped_column(String(30))
+    __table_args__ = (CheckConstraint("level IS NULL OR level IN ('student','entry','mid','senior','lead')", name="ck_candidate_preference_level"),)
+
+
 class InterviewSession(Base):
+    practice_plan: Mapped[str | None] = mapped_column(Text, nullable=True)
     __tablename__ = "interview_sessions"
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
@@ -262,3 +272,154 @@ class StudiedLearningQuestion(Base):
     version: Mapped[int] = mapped_column(Integer)
     studied_at: Mapped[datetime] = mapped_column(DateTime,default=utcnow)
     __table_args__ = (ForeignKeyConstraint(["question_id","version"],["learning_question_revisions.question_id","learning_question_revisions.version"],name="fk_slq_revision",ondelete="RESTRICT"),)
+
+class SavedGuide(Base):
+    __tablename__ = "saved_guides"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    topic: Mapped[str] = mapped_column(String(180), primary_key=True)
+    saved_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+class GuestInterview(Base):
+    __tablename__ = "guest_interviews"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    owner_digest: Mapped[str] = mapped_column(String(64))
+    category_id: Mapped[int] = mapped_column(ForeignKey("interview_categories.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    pending_until: Mapped[datetime | None] = mapped_column(DateTime)
+    claimed_session_id: Mapped[int | None] = mapped_column(
+        ForeignKey("interview_sessions.id", ondelete="CASCADE"), unique=True
+    )
+    revision: Mapped[int] = mapped_column(Integer, default=0)
+    state: Mapped[str] = mapped_column(Text)
+
+
+class CandidateWorkspaceProfile(Base):
+    """Private editable portfolio fields; no automatic public visibility."""
+    __tablename__ = "candidate_workspace_profiles"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    handle: Mapped[str | None] = mapped_column(String(32), unique=True, nullable=True)
+    headline: Mapped[str] = mapped_column(String(160), default="")
+    location: Mapped[str] = mapped_column(String(120), default="")
+    bio: Mapped[str] = mapped_column(Text, default="")
+    linkedin: Mapped[str] = mapped_column(String(500), default="")
+    github: Mapped[str] = mapped_column(String(500), default="")
+    portfolio: Mapped[str] = mapped_column(String(500), default="")
+    twitter: Mapped[str] = mapped_column(String(32), default="")
+    domains: Mapped[str] = mapped_column(String(200), default="")
+    weekly_goal: Mapped[int] = mapped_column(Integer, default=0)
+    prep_focus: Mapped[str] = mapped_column(String(300), default="")
+    duration: Mapped[int] = mapped_column(Integer, default=900)
+    public_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    avatar: Mapped[bytes | None] = mapped_column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=True)
+    cover: Mapped[bytes | None] = mapped_column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=True)
+    __table_args__ = (
+        CheckConstraint("weekly_goal BETWEEN 0 AND 14", name="ck_workspace_weekly_goal"),
+        CheckConstraint("duration IN (60,300,900)", name="ck_workspace_duration"),
+    )
+
+
+class WorkspaceMediaObject(Base):
+    """Private immutable R2 versions with durable pending/retired cleanup."""
+    __tablename__ = "workspace_media_objects"
+    key: Mapped[str] = mapped_column(String(120), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    owner: Mapped[str] = mapped_column(String(32), nullable=False)
+    kind: Mapped[str] = mapped_column(String(8), nullable=False)
+    size: Mapped[int] = mapped_column(Integer, nullable=False)
+    checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    state: Mapped[str] = mapped_column(String(8), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
+    __table_args__ = (
+        CheckConstraint("kind IN ('avatar','cover')", name="ck_media_kind"),
+        CheckConstraint("state IN ('pending','active','retired')", name="ck_media_state"),
+        CheckConstraint("size BETWEEN 1 AND 524288", name="ck_media_size"),
+        Index("ix_media_user_kind_state","user_id","kind","state"),
+        Index("ix_media_cleanup","state","updated_at"),
+    )
+
+
+class WorkspaceSharedSession(Base):
+    """Explicit owner-selected public highlight; never a transcript copy."""
+    __tablename__ = "workspace_shared_sessions"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    guest_id: Mapped[str] = mapped_column(ForeignKey("guest_interviews.id", ondelete="CASCADE"), primary_key=True)
+
+class ArticleHelpful(Base):
+    """One reversible helpful reaction per verified account and actual guide."""
+    __tablename__ = "article_helpful"
+    slug: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class SupportRequest(Base):
+    """Private local support queue; never exposed through a public read API."""
+    __tablename__ = "support_requests"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    request_key: Mapped[str] = mapped_column(String(32), unique=True)
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(254))
+    topic: Mapped[str] = mapped_column(String(20))
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class RateLimitBucket(Base):
+    """Shared staging quotas; no raw client identifiers are stored."""
+    __tablename__ = "rate_limit_buckets"
+    bucket_id: Mapped[str] = mapped_column(String(64),primary_key=True)
+    count: Mapped[int] = mapped_column(Integer,nullable=False)
+    expires_at: Mapped[int] = mapped_column(BigInteger,nullable=False,index=True)
+    __table_args__ = (CheckConstraint("count >= 1", name="ck_rate_limit_count"),)
+
+
+class MailOutboxJob(Base):
+    """Durable transactional mail job; credentials/codes are never stored here."""
+    __tablename__ = "mail_outbox_jobs"
+    id: Mapped[str] = mapped_column(String(32),primary_key=True)
+    challenge_id: Mapped[int] = mapped_column(ForeignKey("otp_challenges.id",ondelete="CASCADE"),unique=True)
+    status: Mapped[str] = mapped_column(String(16),nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer,nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime,nullable=False)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime,nullable=False)
+    lease_token: Mapped[str | None] = mapped_column(String(32),nullable=True)
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime,nullable=True)
+    provider_receipt_hash: Mapped[str | None] = mapped_column(String(64),nullable=True)
+    __table_args__ = (
+        CheckConstraint("status IN ('pending','leased','sent','failed','cancelled')",name="ck_mail_outbox_status"),
+        CheckConstraint("attempts BETWEEN 0 AND 3",name="ck_mail_outbox_attempts"),
+        Index("ix_mail_outbox_due","status","next_attempt_at"),
+    )
+
+
+class WelcomeMailJob(Base):
+    """One durable welcome event per verified account; no credential payload."""
+    __tablename__ = "welcome_mail_jobs"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    lease_token: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    provider_receipt_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    __table_args__ = (
+        CheckConstraint("status IN ('pending','leased','sent','failed','cancelled')", name="ck_welcome_mail_status"),
+        CheckConstraint("attempts BETWEEN 0 AND 3", name="ck_welcome_mail_attempts"),
+        Index("ix_welcome_mail_due", "status", "next_attempt_at"),
+    )
+
+
+class GoogleIdentityLink(Base):
+    __tablename__="google_identity_links"
+    subject: Mapped[str] = mapped_column(String(255),primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id",ondelete="CASCADE"),unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime,nullable=False)
+
+
+class GoogleLoginAttempt(Base):
+    __tablename__="google_login_attempts"
+    state_digest: Mapped[str] = mapped_column(String(64),primary_key=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime,index=True,nullable=False)

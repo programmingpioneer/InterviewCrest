@@ -1,0 +1,10 @@
+/* Small, optional motion; no layout movement or JS dependency. */
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 {
+    animation:none;
+  }
+  :is(main, header, footer) :is(a.button, button, summary) {
+    transition: background-color 210ms ease-out, border-color 210ms ease-out, color 210ms ease-out;
+  }
+}

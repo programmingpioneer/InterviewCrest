@@ -1,0 +1,19 @@
+/* Personal learning lists and topic actions */
+.personal{max-width:920px;margin:clamp(8px,3vw,40px) auto;overflow-wrap:anywhere}
+.personal h1{font-size:clamp(1.9rem,4vw,2.75rem);line-height:1.15;margin:10px 0}
+.personal #personal-status{padding:18px 0;margin:18px 0 0;color:#234990;font-weight:600;border-bottom:2px solid #ccdbf6}
+.study-row,.study-actions{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;min-width:0}
+.study-row{padding:24px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.study-row>div:first-child{flex:1 1 320px;min-width:0}
+.study-row h2{font-size:1.18rem;line-height:1.45;margin:4px 0 8px}
+.study-row p{margin:0;font-size:.94rem}
+.study-row .study-meta{color:#475d82;text-transform:capitalize;font-weight:600;font-size:.84rem}
+.study-row progress{display:block;width:min(100%,370px);height:12px;margin-top:8px;accent-color:var(--blue)}
+.study-link{display:inline-flex;align-items:center;min-height:44px;color:#194bc4;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.study-actions .button{width:auto;min-height:44px;padding:9px 15px;white-space:normal}
+.study-actions .button[aria-pressed=true]{color:#163fa8;background:#e7efff;border-color:#99b8ff}
+.reader-question .study-actions{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
+.personal #more{margin-top:18px}
+.personal #more[hidden]{display:none}
+.personal :focus-visible,.study-actions :focus-visible{outline:3px solid #2155d7;outline-offset:3px}
+@media(max-width:520px){.study-row{padding:16px 0}.reader-question .study-actions .button{flex:1 1 145px}}

@@ -1,0 +1,27 @@
+﻿# Final local product QA and source checkpoint — 2026-12-25
+
+**Status: RELEASE HOLD / development freeze candidate.** Owner requested staging and team assignments remain on hold. The active loopback preview is http://localhost:8777/. No production resources, GitHub push, deployment, migration or main-branch commit. Original UI theme preserved.
+
+## Covered pages and checks
+- 34 active product pages (see INTERVIEWCREST_PAGE_MAP.md): 21 public, four interview journey, five authentication and four account pages. Independent disposable inventory: all 34 returned expected HTML 200 with synthetic ownership where required; 50 distinct local links and 63 direct/CSS-dependent assets resolved; no dangling stable-page fragments.
+- Public actual Edge: all 21 routes across ten widths, 210 checks plus 20 rechecks after help/how correction; 37 distinct local link GET targets, 42 keyboard/focus checks and 14 verified nav/FAQ/article filter/search/checklist/CTA interactions. No visible overflow or page errors.
+- Account actual Edge against current source: 110 layouts across ten page/states and eleven viewports; real synthetic signup, six-cell OTP, keyboard login/logout, profile role/level carried to Configure, password reset link, owned history and progress report navigation.
+- Guest Quick Practice actual Edge: 40 responsive checks across setup/room/score/report. Tested home CTA, keyboard role search/quick picks, focus and duration, silent mocked speaker/voice, permission/fake camera and mic, hint/captions/mute/repeat, manual and automatic submission, score tabs, signup/OTP/login, exact report transcript/improvement tabs and history. All 3 synthetic answers saved and claimed.
+- Full Interview actual Edge after controlled preview restart: 70 responsive checks including setup/studio/score/report/history/new My Progress and 404, all 14 synthetic speech turns and neutral transitions; exact expected 78/100 reference coverage, same owned full report, no page errors. My Progress showed actual report and captured answer count. HTML 404 real browser and HTML/API 500 disposable forced-error test passed; no private exception details disclosed.
+- Total 450 responsive layout checks across these passes (includes deliberate rechecks and repeated routes/states, not 450 unique pages). Browser speech/audio fixtures use simulated recognition/synthesis and fake media; no claim of actual physical microphone/camera/speaker validation.
+
+## Confirmed bugs fixed
+1. Help and How It Works now describe the 15-minute 14-prompt Full Interview as well as Quick Practice.
+2. Profile hydration now binds the real role/experience form and canonical guest setup, instead of stale mock field choices/legacy route. Settings device links use canonical guest Configure.
+3. Canonical My Progress previously excluded guest UUID report IDs from legacy completion counts; now renders owned saved/scored/comparable attempts, actual captured answers and report links. No cross-role averaging. Legacy role/topic progress routes preserved. Login returns to the requested progress route.
+4. Role search had a stale blur timeout after quick-pick/refocus, reproducibly closing the options just before click. Cancelled stale timer on focus/close; actual quick-pick→keyboard/click flow passed.
+5. The outer unhandled-500 response bypassed security response headers; disposable regression confirmed red then green. Both HTML and API failures now return safe generic error, no-store, noindex, anti-framing and nosniff (HTML CSP); existing 404 behavior remains.
+6. Updated legacy progress test to distinguish canonical guest progress and retained legacy study progress, and refreshed README/page map/AGENTS with current startup and scope.
+
+## Regressions and acceptance
+226 Python tests pass, zero failures/errors. Seven JavaScript fixture files pass. Existing reference evidence, auth, job recovery, historical data, route ownership and 12-assessed-question flow retained. Quick and Full QA reports are saved synthetic sessions, not human score claims. Earlier database backed up and current integrity checked OK. Preview remains running; no listener on the reserved old port was changed.
+
+Intentional limitations: real transactional email/contact inbox, profile editing, CV uploads, persisted notification preferences, account deletion, production administration and external payment are not connected. Static admin/developer designs are local previews only and must not be exposed in production. Physical device trial and human rubric calibration still pending. Full independent security audit, deployment runtime, TiDB/Brevo and load tests remain gated; no further feature work before owner approval.
+
+## Local restore checkpoint
+Source-only archive planned at %USERPROFILE%/Downloads/InterviewCrest-Final-Local-Checkpoint-2026-12-25.zip. Includes active app, templates/styles/scripts, docs, tests, migrations, approved local design references, setup instructions, example environment template and SHA-256 file manifest. It excludes .git, .venv, local secrets, databases, legacy_reference, caches, tools and private credentials. Existing data has a separate local SQLite backup and is not embedded. Browser evidence folder: %USERPROFILE%/Downloads/InterviewCrest-FinalQA-2026-12-25. Restore source to a separate folder, review diff, create environment and run local tests; never overwrite the working checkout or publish the archive blindly.

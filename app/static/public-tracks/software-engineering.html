@@ -1,0 +1,909 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InterviewCrest — Software Engineering Track Overview</title><link rel="stylesheet" href="/v2-static/stitch-fonts.css"><link rel="stylesheet" href="/v2-static/learning-stitch/exports.css"><link rel="stylesheet" href="/v2-static/learning-stitch/controls.css"><meta name="description" content="Study objects, APIs, databases, testing, and other software engineering fundamentals."><meta name="robots" content="index,follow"><link rel="canonical" href="/v2-static/public-tracks/software-engineering.html"><meta property="og:title" content="Software Engineering — OOP &amp; Design | InterviewCrest"><meta property="og:description" content="Study objects, APIs, databases, testing, and other software engineering fundamentals."><meta property="og:type" content="website"><link rel="stylesheet" href="/v2-static/interviewcrest-theme.css?v=palette-20261223-1"></head><body data-learning-export="36"><div data-export-mode="desktop" class="bg-light-surface-alt text-light-on-surface font-body antialiased flex flex-col">
+<!-- Public Navigation Header -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+<a class="inline-flex items-center gap-gutter-sm shrink-0" href="/">
+<span class="w-8 h-8 rounded bg-royal-blue text-light-on-primary flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+</span>
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">InterviewCrest</span>
+</a>
+<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md" href="/">Home</a>
+<a class="font-label text-label-md text-light-primary" data-design-text-token="label-md" href="/learning-introduction">Learning Hub</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md" href="/learning-introduction">AI Interview</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md" href="/how-it-works">How It Works</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md" href="/about">About</a>
+</nav>
+<div class="flex items-center gap-gutter-sm shrink-0">
+<a class="hidden md:inline-flex font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface px-gutter-sm py-gutter-xs" data-design-text-token="label-md" href="/login">Log in</a>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors" href="/register">
+<span>Get Started</span>
+</a>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg flex-1">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm text-light-on-surface-variant font-body text-body-sm">
+<a class="hover:text-light-on-surface inline-flex items-center gap-1.5" href="/learning-introduction">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m12 19-7-7 7-7"></path>
+<path d="M19 12H5"></path>
+</svg>
+<span>Learning Hub</span>
+</a>
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+<span class="text-light-on-surface font-medium">Software Engineering — OOP &amp; Design</span>
+</nav>
+<!-- Track Hero Banner -->
+<section class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+<div class="flex items-start gap-gutter-lg min-w-0">
+<div class="w-14 h-14 rounded-md bg-light-surface-container border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path>
+<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
+<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
+</svg>
+</div>
+<div class="flex flex-col gap-gutter-sm min-w-0">
+<div class="flex flex-wrap items-center gap-gutter-sm">
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Core track</span>
+<span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Free to read</span>
+</div>
+<h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Software Engineering — OOP &amp; Design</h1>
+<p class="font-body text-body-md text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-md">Study objects, data structures, Python, databases, testing, and version control fundamentals with structured study guides.</p>
+<div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span class="tabular-nums">5 chapters</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+<path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+<path d="M10 9H8"></path>
+<path d="M16 13H8"></path>
+<path d="M16 17H8"></path>
+</svg>
+<span class="tabular-nums">12 study guides</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+<span>Self-paced</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row lg:flex-col gap-gutter-sm shrink-0">
+<a class="inline-flex items-center justify-center gap-2 h-11 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary transition-colors" href="/v2-static/public-guides/software-engineering/encapsulation.html">
+<span>Start first guide</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+<a class="inline-flex items-center justify-center gap-2 h-11 px-gutter-lg rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors" href="/register">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice first topic</span>
+</a>
+</div>
+</section>
+<!-- Search & Chapter Filter Bar -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+<div class="relative flex-1 max-w-md">
+<svg aria-hidden="true" class="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<input aria-label="Search Software Engineering topics" class="w-full h-10 pl-10 pr-gutter-md rounded bg-light-surface-alt border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-royal-blue focus:ring-2 focus:ring-royal-blue focus:ring-offset-0" id="d-track-topic-search" placeholder="Search topics (e.g., Inheritance, SQL, Testing)..." type="search"/>
+</div>
+<div aria-label="Filter topics by chapter" class="flex flex-wrap items-center gap-gutter-xs" id="d-chapter-filters" role="group">
+<button aria-pressed="true" class="chapter-chip h-9 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-sm" data-chapter="all" type="button">All topics</button>
+<button aria-pressed="false" class="chapter-chip h-9 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface" data-chapter="oop" type="button">OOP Foundations</button>
+<button aria-pressed="false" class="chapter-chip h-9 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface" data-chapter="ds" type="button">Data structures</button>
+<button aria-pressed="false" class="chapter-chip h-9 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface" data-chapter="lang" type="button">Programming languages</button>
+<button aria-pressed="false" class="chapter-chip h-9 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface" data-chapter="db" type="button">Databases</button>
+<button aria-pressed="false" class="chapter-chip h-9 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface" data-chapter="workflow" type="button">Testing &amp; Workflow</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60">
+<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm" id="d-matching-count">12 matching topics</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Click any guide to open the full reader</span>
+</div>
+</section>
+<!-- Chapter 01: OOP Foundations (5 topics) -->
+<section aria-label="Chapter 01: OOP Foundations" class="chapter-section flex flex-col gap-gutter-md" data-chapter-section="oop">
+<div class="flex items-end justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CHAPTER 01</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">OOP Foundations</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 topics · 36 min</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+<!-- Topic 01 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="oop">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">01 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">6 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Classes and objects</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">A class defines how instances behave, storing state in attributes and behavior in methods.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/classes-and-objects.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 02 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="oop">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">02 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Encapsulation &amp; Access Control</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Encapsulation puts rules next to the data they protect behind clean public boundaries.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/encapsulation.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 03 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="oop">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">03 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">7 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Inheritance</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Inheritance lets a specialized class reuse and override shared parent behavior safely.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/inheritance.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 04 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="oop">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">04 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Polymorphism</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Polymorphism lets a caller request the same operation from different object types.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/polymorphism.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 05 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="oop">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">05 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">7 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Abstraction</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">An abstraction gives callers a useful operation while hiding decisions they do not need to make.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/abstraction.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- Chapter 02: Data structures (1 topic - compact horizontal row so it never stretches awkwardly) -->
+<section aria-label="Chapter 02: Data structures" class="chapter-section flex flex-col gap-gutter-md" data-chapter-section="ds">
+<div class="flex items-end justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CHAPTER 02</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Data structures</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 topic · 6 min</span>
+</div>
+<article class="track-topic-card bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg hover:border-royal-blue/50 transition-colors" data-chapter="ds">
+<div class="flex flex-col gap-gutter-xs min-w-0">
+<div class="flex items-center gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">06 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">6 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Stacks and queues</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-sm">A stack removes the newest item first (LIFO), while a queue processes items in arrival order (FIFO).</p>
+</div>
+<div class="flex items-center gap-gutter-sm shrink-0">
+<a class="inline-flex items-center justify-center gap-1.5 h-10 px-gutter-lg rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/stacks-and-queues.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="inline-flex items-center justify-center gap-1.5 h-10 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+</section>
+<!-- Chapter 03: Programming languages (1 topic - compact horizontal row) -->
+<section aria-label="Chapter 03: Programming languages" class="chapter-section flex flex-col gap-gutter-md" data-chapter-section="lang">
+<div class="flex items-end justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CHAPTER 03</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Programming languages</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 topic · 9 min</span>
+</div>
+<article class="track-topic-card bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg hover:border-royal-blue/50 transition-colors" data-chapter="lang">
+<div class="flex flex-col gap-gutter-xs min-w-0">
+<div class="flex items-center gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">07 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">9 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Python</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-sm">Use a list for ordered items, a set for unique membership, and a dictionary for keyed lookup.</p>
+</div>
+<div class="flex items-center gap-gutter-sm shrink-0">
+<a class="inline-flex items-center justify-center gap-1.5 h-10 px-gutter-lg rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/python.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="inline-flex items-center justify-center gap-1.5 h-10 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+</section>
+<!-- Chapter 04: Databases (3 topics) -->
+<section aria-label="Chapter 04: Databases" class="chapter-section flex flex-col gap-gutter-md" data-chapter-section="db">
+<div class="flex items-end justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CHAPTER 04</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Databases</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 topics · 25 min</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+<!-- Topic 08 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="db">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">08 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Relational databases</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">A relational design records facts in tables and uses primary and foreign keys to connect them.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/relational-databases.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 09 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="db">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">09 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">10 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SQL</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">A query should state the rows you need, the joins required, and the columns you want back.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/sql.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 10 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="db">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">10 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">7 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Transactions</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">A transaction groups related database changes into one atomic unit of work with ACID guarantees.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/transactions.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- Chapter 05: Testing and Engineering Workflow (2 topics) -->
+<section aria-label="Chapter 05: Testing and Engineering Workflow" class="chapter-section flex flex-col gap-gutter-md" data-chapter-section="workflow">
+<div class="flex items-end justify-between gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CHAPTER 05</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Testing and Engineering Workflow</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 topics · 14 min</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+<!-- Topic 11 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="workflow">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">11 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Testing</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">A useful test describes a behavior through a public operation without coupling to private internals.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/testing.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+<!-- Topic 12 -->
+<article class="track-topic-card h-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-royal-blue/50 transition-colors" data-chapter="workflow">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">12 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">6 min</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Version control</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">A Git commit records a snapshot and links it to its history so teams can branch, review, and revert safely.</p>
+</div>
+<div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container" href="/v2-static/public-guides/software-engineering/version-control.html">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Read guide</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary" href="/register">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- Empty Filter State -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm" hidden="" id="d-empty-filter-state">
+<svg aria-hidden="true" class="w-8 h-8 text-light-on-surface-variant" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m13.5 8.5-5 5"></path>
+<path d="m8.5 8.5 5 5"></path>
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No matching topics</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Try clearing your search or selecting All topics.</p>
+</section>
+<!-- Keep Learning Banner -->
+<section class="rounded-md bg-premium-navy border border-navy-border p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-dark-primary">CANDIDATE WORKSPACE</span>
+<h2 class="font-title text-title-lg text-navy-text" data-design-text-token="title-lg">Keep learning at your pace</h2>
+<p class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">Read guides without signing in. Open the candidate workspace to save topics or practice aloud with AI.</p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 h-11 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary transition-colors shrink-0" href="/learning-introduction">
+<span>Open candidate workspace</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</section>
+</main>
+<!-- Public Footer -->
+<footer class="bg-light-surface border-t border-light-outline-variant py-gutter-xl">
+<div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+<div class="flex flex-col gap-gutter-sm">
+<div class="inline-flex items-center gap-gutter-sm">
+<span class="w-7 h-7 rounded bg-royal-blue text-light-on-primary flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+</span>
+<span class="font-title text-title-md text-light-on-surface">InterviewCrest</span>
+</div>
+<p class="font-body text-body-sm text-light-on-surface-variant">Structured study guides and scripted voice practice for your next interview.</p>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface">Product</span>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/features">Features</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/learning-introduction">Voice interview</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/how-it-works">How It Works</a>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface">Resources</span>
+<a class="font-body text-body-sm text-light-primary" href="/learning-introduction">Learning Hub</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/v2-static/public-guides/software-engineering/encapsulation.html">Sample Study Guide</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/contact">Help center</a>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface">Company</span>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/about">About Us</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/contact">Contact</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/privacy">Privacy &amp; Terms</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/cookie-preferences">Cookies</a>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto px-page-margin pt-gutter-md flex items-center justify-between">
+<span class="font-body text-body-sm text-light-on-surface-variant">© 2026 InterviewCrest. All rights reserved.</span>
+</div>
+</footer>
+
+</div><div data-export-mode="mobile" class="bg-light-surface-alt text-light-on-surface font-body antialiased flex flex-col">
+<!-- Public Mobile Header -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="w-full px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<a aria-label="Back to Learning Hub" class="w-9 h-9 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0" href="/learning-introduction">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m12 19-7-7 7-7"></path>
+<path d="M19 12H5"></path>
+</svg>
+</a>
+<span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Software Engineering</span>
+</div>
+<div class="flex items-center gap-gutter-xs shrink-0">
+<a class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-sm" href="/register">Get Started</a>
+<button aria-label="Open menu" class="w-9 h-9 rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface flex items-center justify-center" data-export-menu="" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="6" y2="6"></line>
+<line x1="4" x2="20" y1="18" y2="18"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main class="w-full px-gutter-md py-gutter-md flex flex-col gap-gutter-md flex-1">
+<!-- Track Hero Card -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Core track</span>
+<span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Free to read</span>
+</div>
+<h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Software Engineering — OOP &amp; Design</h1>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Study objects, data structures, Python, databases, testing, and version control fundamentals.</p>
+<div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+<span class="tabular-nums">5 chapters</span>
+<span>·</span>
+<span class="tabular-nums">12 study guides</span>
+<span>·</span>
+<span>Self-paced</span>
+</div>
+<div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+<a class="h-10 rounded bg-royal-blue text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-1.5" href="/v2-static/public-guides/software-engineering/encapsulation.html">
+<span>Start first guide</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+<a class="h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md inline-flex items-center justify-center gap-1.5" href="/register">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice first topic</span>
+</a>
+</div>
+</section>
+<!-- Search Input -->
+<div class="relative">
+<svg aria-hidden="true" class="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<input aria-label="Search Software Engineering topics" class="w-full h-11 pl-10 pr-gutter-md rounded bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-royal-blue focus:ring-2 focus:ring-royal-blue focus:ring-offset-0" id="m-track-search-mobile" placeholder="Search topics..." type="search"/>
+</div>
+<!-- Chapter Filter Chips -->
+<div aria-label="Filter topics by chapter" class="flex flex-wrap gap-gutter-xs" id="m-chapter-filters-mobile" role="group">
+<button aria-pressed="true" class="chapter-chip-mobile h-9 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-sm" data-chapter="all" type="button">All topics</button>
+<button aria-pressed="false" class="chapter-chip-mobile h-9 px-gutter-md rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-chapter="oop" type="button">OOP Foundations</button>
+<button aria-pressed="false" class="chapter-chip-mobile h-9 px-gutter-md rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-chapter="ds" type="button">Data structures</button>
+<button aria-pressed="false" class="chapter-chip-mobile h-9 px-gutter-md rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-chapter="lang" type="button">Languages</button>
+<button aria-pressed="false" class="chapter-chip-mobile h-9 px-gutter-md rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-chapter="db" type="button">Databases</button>
+<button aria-pressed="false" class="chapter-chip-mobile h-9 px-gutter-md rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-chapter="workflow" type="button">Testing &amp; Git</button>
+</div>
+<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm" id="m-matching-count-mobile">12 matching topics</span>
+<!-- Chapter 01 -->
+<section aria-label="Chapter 01: OOP Foundations" class="chapter-section-mobile flex flex-col gap-gutter-sm" data-chapter-section="oop">
+<div class="flex items-center justify-between">
+<span class="font-title text-title-md text-light-on-surface">01. OOP Foundations</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5 topics</span>
+</div>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="oop">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">01 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">6 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Classes and objects</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A class defines how instances behave.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="oop">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">02 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Encapsulation &amp; Access Control</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">Encapsulation puts rules next to the data they protect.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="oop">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">03 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">7 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Inheritance</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">Inheritance lets a specialized class reuse and override behavior.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="oop">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">04 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Polymorphism</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">Polymorphism lets a caller request the same operation from different objects.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="oop">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">05 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">7 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Abstraction</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">An abstraction gives callers a useful operation while hiding decisions they do not need to make.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+</section>
+<!-- Chapter 02 -->
+<section aria-label="Chapter 02: Data structures" class="chapter-section-mobile flex flex-col gap-gutter-sm" data-chapter-section="ds">
+<div class="flex items-center justify-between">
+<span class="font-title text-title-md text-light-on-surface">02. Data structures</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1 topic</span>
+</div>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="ds">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">06 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">6 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Stacks and queues</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A stack removes the newest item first.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+</section>
+<!-- Chapter 03 -->
+<section aria-label="Chapter 03: Programming languages" class="chapter-section-mobile flex flex-col gap-gutter-sm" data-chapter-section="lang">
+<div class="flex items-center justify-between">
+<span class="font-title text-title-md text-light-on-surface">03. Programming languages</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1 topic</span>
+</div>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="lang">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">07 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">9 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Python</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">Use a list for ordered items, a set for unique membership and a dictionary for keyed lookup.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+</section>
+<!-- Chapter 04 -->
+<section aria-label="Chapter 04: Databases" class="chapter-section-mobile flex flex-col gap-gutter-sm" data-chapter-section="db">
+<div class="flex items-center justify-between">
+<span class="font-title text-title-md text-light-on-surface">04. Databases</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 topics</span>
+</div>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="db">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">08 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Relational databases</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A relational design records facts in tables and uses keys to connect them.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="db">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">09 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">10 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">SQL</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A query should state the rows you need and the columns you want back.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="db">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">10 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">7 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Transactions</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A transaction groups changes into one unit of work.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+</section>
+<!-- Chapter 05 -->
+<section aria-label="Chapter 05: Testing and Engineering Workflow" class="chapter-section-mobile flex flex-col gap-gutter-sm" data-chapter-section="workflow">
+<div class="flex items-center justify-between">
+<span class="font-title text-title-md text-light-on-surface">05. Testing &amp; Workflow</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2 topics</span>
+</div>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="workflow">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">11 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">8 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Testing</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A useful test describes a behavior through a public operation.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+<article class="track-card-mobile bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-chapter="workflow">
+<div class="flex items-center justify-between">
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">12 · Study guide</span>
+<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">6 min</span>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface">Version control</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">A Git commit records a snapshot and links it to its history.</p>
+<div class="flex gap-gutter-sm pt-gutter-xs">
+<a class="flex-1 inline-flex items-center justify-center h-10 px-gutter-md rounded bg-light-surface-alt border border-light-outline-variant text-light-on-surface font-label text-label-md" href="/v2-static/public-guides/software-engineering/encapsulation.html">Read guide</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-md" href="/register"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg><span>Practice</span></a>
+</div>
+</article>
+</section>
+<!-- Keep Learning CTA -->
+<section class="rounded-md bg-premium-navy border border-navy-border p-gutter-md flex flex-col gap-gutter-sm">
+<span class="font-mono text-mono-sm text-dark-primary">CANDIDATE WORKSPACE</span>
+<h2 class="font-title text-title-md text-navy-text" data-design-text-token="title-md">Keep learning at your pace</h2>
+<p class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">Read guides without signing in, or open the workspace to save topics and practice aloud.</p>
+<a class="h-10 rounded bg-royal-blue text-light-on-primary font-label text-label-md flex items-center justify-center gap-2" href="/learning-introduction">
+<span>Open candidate workspace</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</section>
+</main>
+
+</div><script src="/v2-static/learning-stitch/controls.js" defer></script><script src="/v2-static/partial-navigation.js?v=1" defer></script></body></html>

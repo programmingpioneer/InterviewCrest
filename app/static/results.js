@@ -13,7 +13,7 @@
    if(!response.ok)throw Error();
    const data=await response.json();
    const fixture=data.source==="offline_fixture";
-   if(fixture){source.textContent="OFFLINE TEST REPORT - Synthetic fixture feedback, not a real AI assessment.";source.hidden=false;}
+   if(fixture){source.textContent="Sample report / OFFLINE TEST REPORT - Synthetic fixture feedback, not a real AI assessment.";source.hidden=false;}
    if(!data.report){
     status.textContent=(fixture&&fixtureMessages[data.evaluation_state])||messages[data.status]||"Evaluation unavailable.";
     retry.hidden=false;retry.textContent="Check evaluation status";

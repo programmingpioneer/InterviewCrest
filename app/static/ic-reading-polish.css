@@ -1,0 +1,62 @@
+/* Reading polish: preserve Stitch layout, typography family and working controls.
+   Purpose-specific neutral surfaces, quiet contrast and compact hierarchy. */
+body[data-stitch-exact]{--ic-reading-surface:#f2f5fb;--ic-body-size:15px;--ic-body-leading:1.55;background-color:var(--ic-reading-surface)}
+body[data-public-page=home]{--ic-reading-surface:#eef3fb}
+body[data-public-page=capabilities]{--ic-reading-surface:#eef3fb}
+body[data-public-page=role-tracks]{--ic-reading-surface:#edf5f6}
+body[data-public-page=feedback]{--ic-reading-surface:#eef3fa}
+body[data-public-page=articles-directory],body[data-public-page=guide-reader]{--ic-reading-surface:#f2f5fb}
+body[data-public-page=legal-center]{--ic-reading-surface:#f3f5f8}
+body[data-public-page=public-info]{--ic-reading-surface:#f0f5fa}
+body[data-public-page=public-profile]{--ic-reading-surface:#f0f4f9}
+body[data-stitch-exact=configure]{--ic-reading-surface:#eef3fa}
+body[data-stitch-exact=score]{--ic-reading-surface:#edf5f4}
+body[data-stitch-exact=report]{--ic-reading-surface:#f1f4fa}
+body[data-stitch-exact=live]{--ic-reading-surface:#edf1f7}
+body:is([data-stitch-exact=signin],[data-stitch-exact=signup],[data-stitch-exact=verify],.auth-v2){--ic-reading-surface:#eff3fa;background-color:var(--ic-reading-surface)}
+body.history,body.profile-page{background-color:#f0f4f9}
+body[data-stitch-exact] main .text-body-md{font-size:15px;line-height:1.55}
+body[data-stitch-exact] main .text-body-sm{font-size:13.5px;line-height:1.52}
+/* Dark studio/preview surfaces keep their original foreground colors. */
+/* Neutral copy contrast must not override a colored icon badge or selected
+   control's intended foreground, even when its background is set by state. */
+body[data-stitch-exact] main :is(.text-ink-muted,.text-ink-subtle):not(:is(.bg-ink,.bg-dark-panel,.bg-cobalt,.bg-cobalt-dark,.level-icon-wrap,.mode-icon-wrap)):not(:is(.bg-ink,.bg-dark-panel,.bg-cobalt,.bg-cobalt-dark,.level-icon-wrap,.mode-icon-wrap,.role-chip[aria-pressed=true],.quick-min-btn[aria-pressed=true]) *){color:#475569}
+body[data-stitch-exact=configure] :is(.level-card,.mode-card)[aria-pressed=true] :is(.level-icon-wrap,.mode-icon-wrap){color:#fff}
+body[data-stitch-exact=configure] :is(.level-card,.mode-card)[aria-pressed=true] :is(.level-icon-wrap,.mode-icon-wrap) :is(svg,.material-symbols-outlined){color:inherit}
+body[data-stitch-exact] main .text-border-hairline:not(svg){color:#64748b}
+body[data-stitch-exact] main :is(input,textarea)::placeholder{color:#64748b;opacity:1}
+body[data-stitch-exact=configure] #guest-setup .speed-btn{font-size:12.5px}
+body[data-public-page=role-tracks] #role-tracks-page .role-card .level-badge{font-size:12px}
+@media(min-width:1024px){body[data-stitch-exact] header nav[aria-label="Primary navigation"] a{font-size:13px}}
+@media(max-width:800px){body[data-stitch-exact] header nav[aria-label="Interview flow progress"]{font-size:12px;line-height:1.3}}
+/* Compact visibility control; no lengthy duplicate explanation or inactive links. */
+#profile-workspace #public-sharing-panel{gap:10px;background:#f1f5fa;padding:14px;border-color:#cdd8e8}
+#profile-workspace #public-sharing-panel .profile-sharing-top{gap:10px;align-items:center}
+#profile-workspace #public-sharing-panel .profile-visibility-switch{margin:0;flex:none}
+#profile-workspace #public-sharing-panel .profile-visibility-switch button{min-height:40px;padding:7px 15px;font-size:13px}
+#profile-workspace #public-sharing-panel p{margin:0;line-height:1.5;font-size:13px;color:#334155}
+#profile-workspace #sharing-options{gap:9px}
+#profile-workspace #sharing-status:empty{display:none}
+#profile-workspace #sharing-status:not(:empty){min-height:0;color:#006a61}
+#profile-workspace #sharing-status[data-error=true]{color:#ba1a1a}
+#profile-workspace #public-sharing-panel :is(a,button)[hidden]{display:none!important}
+#profile-workspace #public-sharing-panel .profile-sharing-actions{justify-content:flex-start;gap:7px}
+#profile-workspace #public-sharing-panel .profile-secondary{font-size:13px;min-height:40px;padding:7px 12px}
+@media(max-width:550px){#profile-workspace #public-sharing-panel .profile-visibility-switch{width:100%;box-sizing:border-box}#profile-workspace #public-sharing-panel .profile-visibility-switch button{flex:1;min-height:44px}#profile-workspace #public-sharing-panel .profile-secondary{min-height:44px;flex:1 1 auto}}
+
+body[data-stitch-exact=configure] #guest-setup #speed-readout{font-size:12.5px}
+@media(min-width:360px) and (max-width:550px){
+ body[data-stitch-exact=configure] header.ic-exact-header>div>.ic-shared-desktop>a{font-size:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div>a{font-size:12px}
+}
+
+/* Solid icon contrast: teal-on-charcoal needs the approved light teal.
+   White legal CTA sits inside a dark card and must keep a dark icon. */
+body[data-stitch-exact] :is(.bg-ink,.bg-dark-panel) :is(.material-symbols-outlined,.material-symbols-rounded,.material-icons,svg).text-teal{color:#bde9e2}
+#legal-center .legal-data-card a .legal-icon{color:#1e40af!important}
+
+/* One cool InterviewCrest palette; preserve white reading cards and dark studio. */
+body[data-public-page=help-center]{--ic-reading-surface:#f0f5fa}
+body[data-stitch-exact=history],body.history,body.profile-page{--ic-reading-surface:#eef3fa;background-color:var(--ic-reading-surface)}
+body[data-stitch-exact=report],body[data-stitch-exact=configure]{--ic-reading-surface:#eef3fa}
+body[data-stitch-exact=live]{--ic-reading-surface:#edf1f7}

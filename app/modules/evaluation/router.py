@@ -26,6 +26,11 @@ def evaluation(session_id: int, request: Request, user: User=Depends(current_use
         metadata={"source":"offline_fixture","evaluation_state":job.status if job else "not_reserved"}
         if session.status=="completed" and (job is None or job.status!="completed"):
             raise HTTPException(503,"Evaluation unavailable")
+    if config is None and session.practice_plan and session.status in ("submitted","completed"):
+        from app.modules.evaluation.reference import load_report
+        reference = load_report(db,session)
+        if reference is not None:
+            return {"status":session.status,"source":"server_reference_coverage","report":reference}
     if session.status!="completed":
         return {"status":session.status,"report":None,**metadata}
     result=db.scalar(select(Evaluation).where(Evaluation.session_id==session_id,Evaluation.version==1))

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Python | InterviewCrest</title><link href="/v2-static/stitch-fonts.css" rel="stylesheet"/><link href="/v2-static/public-ic15/exports.css" rel="stylesheet"/><link href="/v2-static/public-ic15/guide.css" rel="stylesheet"/><link href="/v2-static/public-guide-access.css" rel="stylesheet"/><meta name="description" content="Study Python: Use a list for ordered items, a set for unique membership and a dictionary for keyed lookup. Includes a worked example and three interview practice questions."><meta name="robots" content="index,follow"><link rel="canonical" href="/v2-static/public-guides/software-engineering/python.html"><meta property="og:title" content="Python | InterviewCrest"><meta property="og:description" content="Study Python: Use a list for ordered items, a set for unique membership and a dictionary for keyed lookup. Includes a worked example and three interview practice questions."><meta property="og:type" content="article"><link rel="stylesheet" href="/v2-static/interviewcrest-theme.css?v=palette-20261223-1"></head><body class="candidate-v2 ic15-public-guide" data-learning-export="15-public"><a class="ic15-skip" href="#main">Skip to study guide</a><header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md ic15-desktop-header ic15-public-top">
+<nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface shrink-0" data-design-text-token="body-sm" href="/learning-introduction">Learning Hub</a>
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-light-on-surface-variant shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface shrink-0" data-design-text-token="body-sm" href="/v2-static/public-tracks/software-engineering.html">Software Engineering — OOP &amp; Design</a>
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-light-on-surface-variant shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+<a class="hidden xl:inline font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface shrink-0" data-design-text-token="body-sm" href="/v2-static/public-tracks/software-engineering.html">Programming languages</a>
+<svg aria-hidden="true" class="hidden xl:inline w-3.5 h-3.5 text-light-on-surface-variant shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+<span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Python</span>
+</nav>
+<div class="flex items-center gap-gutter-sm shrink-0">
+<a aria-label="Save topic" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-alt text-light-primary flex items-center justify-center hover:bg-light-surface-container transition-colors ic15-header-bookmark" data-public-bookmark-icon="" href="/login?guide=software-engineering/python" title="Save topic">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+</svg>
+</a>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary shrink-0" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="/topic-interview?topic=software-engineering/python">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span data-design-text-token="label-lg">Practice topic</span>
+</a>
+</div>
+</header><header class="sticky top-0 z-30 h-16 bg-light-surface border-b border-light-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm ic15-mobile-header">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<a aria-label="Back to course topics" class="w-9 h-9 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0" href="/v2-static/public-tracks/software-engineering.html">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m12 19-7-7 7-7"></path>
+<path d="M19 12H5"></path>
+</svg>
+</a>
+<span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Python</span>
+</div>
+<div class="flex items-center gap-gutter-xs shrink-0">
+<a aria-label="Save topic" class="w-10 h-10 rounded bg-light-surface-alt border border-light-outline-variant text-light-primary flex items-center justify-center ic15-header-bookmark" data-public-bookmark-icon="" href="/login?guide=software-engineering/python" title="Save topic">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+</svg>
+</a>
+<a class="inline-flex items-center justify-center gap-1 h-10 px-gutter-md rounded bg-royal-blue text-light-on-primary font-label text-label-sm shrink-0" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="/topic-interview?topic=software-engineering/python">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Practice</span>
+</a>
+</div>
+</header><main class="max-w-[1200px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg ic15-main" id="main">
+<!-- Track Banner -->
+<section class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md ic15-track-banner">
+<div class="flex items-center gap-gutter-md min-w-0">
+<span class="w-12 h-12 rounded-md bg-light-surface-container border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path>
+<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
+<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
+</svg>
+</span>
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Software Engineering — OOP &amp; Design</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Study guides and practice topics · Programming languages</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+<span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded bg-light-surface-alt border border-light-outline-variant font-label text-label-sm text-light-on-surface"><svg aria-hidden="true" class="w-3.5 h-3.5 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg> 5 chapters</span>
+<span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded bg-light-surface-alt border border-light-outline-variant font-label text-label-sm text-light-on-surface"><svg aria-hidden="true" class="w-3.5 h-3.5 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg> 7 / 12 guides</span>
+<span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded bg-success-container text-on-success-container font-label text-label-sm"> 3 interview questions</span>
+</div>
+</section>
+<!-- Two-Column Course Topics + Study Guide Content -->
+<div class="grid grid-cols-2 border-b border-light-outline-variant bg-light-surface rounded-t ic15-mobile-tabs">
+<button aria-controls="public-lesson" aria-pressed="true" class="h-10 flex items-center justify-center gap-1.5 border-b-2 border-royal-blue text-light-primary font-label text-label-md" data-ic15-tab="lesson" id="tab-lesson" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span>Study Guide</span>
+</button>
+<button aria-controls="public-guide-topics" aria-pressed="false" class="h-10 flex items-center justify-center gap-1.5 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md" data-ic15-tab="topics" id="tab-topics" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 12h-8"></path>
+<path d="M21 6H8"></path>
+<path d="M21 18h-8"></path>
+<path d="M3 6v4c0 1.1.9 2 2 2h3"></path>
+<path d="M3 10v6c0 1.1.9 2 2 2h3"></path>
+</svg>
+<span>Course Topics</span>
+</button>
+</div><div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start ic15-course-grid">
+<!-- Left Sidebar: Course Topics Tree -->
+<aside class="lg:col-span-4 bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md lg:sticky lg:top-24 ic15-course-side" id="public-guide-topics">
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-xs">
+<svg aria-hidden="true" class="w-4 h-4 text-light-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 12h-8"></path>
+<path d="M21 6H8"></path>
+<path d="M21 18h-8"></path>
+<path d="M3 6v4c0 1.1.9 2 2 2h3"></path>
+<path d="M3 10v6c0 1.1.9 2 2 2h3"></path>
+</svg>
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Course topics</span>
+</div>
+<span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">7 / 12</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">LEARNING TRACK</span>
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Software Engineering — OOP &amp; Design</span>
+</div>
+<!-- Search Topics -->
+<div class="relative">
+<svg aria-hidden="true" class="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="m21 21-4.3-4.3"></path>
+</svg>
+<input aria-label="Search course topics" class="w-full h-9 pl-9 pr-3 rounded border border-light-outline-variant bg-light-surface-alt font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-royal-blue" data-ic15-search="" id="topic-filter" placeholder="Search course topics" type="search"/>
+</div>
+<!-- Navigation Tree -->
+<nav aria-label="Course topics" class="flex flex-col gap-gutter-xs"><a class="ic15-course-topic ic15-track-back" href="/v2-static/public-tracks/software-engineering.html">Category overview</a><details class="ic15-course-chapter"><summary><span>OOP Foundations</span><small>5 guides</small></summary><div><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/classes-and-objects.html">Classes and objects</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/encapsulation.html">Encapsulation &amp; Access Control</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/inheritance.html">Inheritance</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/polymorphism.html">Polymorphism</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/abstraction.html">Abstraction</a></div></details><details class="ic15-course-chapter"><summary><span>Data structures</span><small>1 guides</small></summary><div><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/stacks-and-queues.html">Stacks and queues</a></div></details><details class="ic15-course-chapter" open=""><summary><span>Programming languages</span><small>1 guides</small></summary><div><a aria-current="page" class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/python.html">Python</a></div></details><details class="ic15-course-chapter"><summary><span>Databases</span><small>3 guides</small></summary><div><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/relational-databases.html">Relational databases</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/sql.html">SQL</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/transactions.html">Transactions</a></div></details><details class="ic15-course-chapter"><summary><span>Testing and Engineering Workflow</span><small>2 guides</small></summary><div><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/testing.html">Testing</a><a class="ic15-course-topic" href="/v2-static/public-guides/software-engineering/version-control.html">Version control</a></div></details><p data-ic15-empty="" hidden="">No matching topics.</p></nav>
+<!-- On This Page Quick Links -->
+<div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ON THIS PAGE</span>
+<a class="font-body text-body-sm text-light-on-surface hover:text-light-primary py-0.5" href="#core-concept">1. Core concept</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary py-0.5" href="#worked-example">2. Worked example</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary py-0.5" href="#sample-questions">3. Sample interview questions</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary py-0.5" href="#common-mistake">4. Common mistake</a>
+<a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary py-0.5" href="#quick-check">5. Quick self-check</a>
+</div>
+</aside>
+<!-- Right Main Study Guide Column -->
+<div class="lg:col-span-8 flex flex-col gap-gutter-lg min-w-0 ic15-guide-article" id="public-lesson">
+<!-- Topic Hero Header Card -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md ic15-guide-hero">
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">TECHNOLOGY / STUDY GUIDE</span>
+<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm" id="status-badge">Public study guide</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Python</h1>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Use a list for ordered items, a set for unique membership and a dictionary for keyed lookup.</p>
+</div>
+<div class="flex items-center gap-gutter-xs shrink-0">
+<button class="inline-flex items-center gap-1.5 h-9 px-gutter-md rounded border border-light-outline-variant bg-light-surface-alt text-light-on-surface font-label text-label-sm hover:bg-light-surface-container transition-colors" data-ic15-share="" id="share-btn" type="button">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="18" cy="5" r="3"></circle>
+<circle cx="6" cy="12" r="3"></circle>
+<circle cx="18" cy="19" r="3"></circle>
+<line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+<line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+</svg>
+<span>Share</span>
+</button>
+<a class="public-guide-save" href="/login?guide=software-engineering/python">Save topic</a>
+</div>
+</div>
+</section>
+<!-- 1. Core concept -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md" id="core-concept"><div class="flex items-center gap-gutter-sm">
+<span class="w-7 h-7 rounded bg-royal-blue text-light-on-primary flex items-center justify-center shrink-0 font-mono text-mono-sm">1</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Core concept</h2>
+</div><p>Use a list for ordered items, a set for unique membership and a dictionary for keyed lookup. Explain how duplicate input should behave before choosing. Converting a sequence to a set loses its original ordering guarantee.</p></section>
+<!-- 2. Worked example -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md" id="worked-example"><div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<span class="w-7 h-7 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center shrink-0 font-mono text-mono-sm">2</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Worked example</h2>
+</div>
+<a class="font-label text-label-sm text-light-primary hover:underline" href="https://docs.python.org/3/tutorial/datastructures.html" rel="noopener noreferrer" target="_blank">Further reading</a>
+</div><p>To count repeated tags, increment a value in a dictionary. A set would tell you which tags occurred but would discard their frequencies.</p></section>
+<!-- 3. Sample interview questions -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md" id="sample-questions"><div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<span class="w-7 h-7 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center shrink-0 font-mono text-mono-sm">3</span>
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. Sample interview questions</h2>
+</div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">3 QUESTIONS</span>
+</div><div class="ic15-question-list"><details class="ic15-question"><summary><span>1. How do Python lists, sets and dictionaries handle repeated tags?</span></summary><div><strong>Answer outline</strong><p>Lists retain occurrences, sets keep unique members and a dictionary can store a count per tag.</p></div></details><details class="ic15-question"><summary><span>2. How would you count red, blue, red while preserving the first appearance of each tag?</span></summary><div><strong>Answer outline</strong><p>Increment a dictionary entry from zero for each tag. Iteration yields red twice by count, then blue once.</p></div></details><details class="ic15-question"><summary><span>3. Why can converting a list to a set and back break a tag display?</span></summary><div><strong>Answer outline</strong><p>It loses repetitions and does not guarantee arrival order. Keep a list plus a seen set when order matters.</p></div></details></div></section>
+<!-- 4. Common mistake -->
+<section class="rounded-md border border-light-outline-variant bg-warning-container/40 p-gutter-lg flex items-start justify-between gap-gutter-md" id="common-mistake">
+<div class="flex items-start gap-gutter-sm">
+<div class="flex flex-col gap-1">
+<h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">4. Common mistake</h2>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Using a set when you must preserve arrival order or repeated values.</p>
+</div>
+</div>
+<a class="font-label text-label-sm text-light-primary hover:underline shrink-0" href="/v2-static/public-tracks/software-engineering.html">Explore track</a>
+</section>
+<!-- 5. Quick self-check -->
+<section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-sm" id="quick-check">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">QUICK SELF-CHECK</span>
+<a class="font-label text-label-sm text-light-primary hover:underline" href="#sample-questions">Review the answer outlines</a>
+</div>
+<h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How would you preserve the first occurrence of each tag?</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">Try explaining your answer aloud, then compare with the practice question outlines.</p><a class="ic15-text-link" href="#sample-questions">Review the answer outlines</a></section>
+<!-- Voice Practice CTA Card (Premium Navy) -->
+<section aria-label="Voice practice call to action" class="bg-premium-navy rounded-md border border-navy-border p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+<div class="flex flex-col gap-1">
+<span class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">VOICE PRACTICE</span>
+<h2 class="font-title text-title-lg text-navy-text" data-design-text-token="title-lg">Ready to explain it aloud?</h2>
+<p class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">Practice three questions on Python. Sign in only when you start.</p>
+</div>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-11 px-gutter-xl rounded bg-royal-blue text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors shrink-0" href="/topic-interview?topic=software-engineering/python">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Start topic interview</span>
+</a>
+</section>
+<!-- Bottom Pagination Footer -->
+<footer class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+<a class="inline-flex items-center gap-gutter-xs h-10 px-gutter-md rounded border border-light-outline-variant bg-light-surface-alt text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors" href="/v2-static/public-guides/software-engineering/stacks-and-queues.html">Previous: Stacks and queues</a>
+<a class="inline-flex items-center gap-gutter-xs h-10 px-gutter-lg rounded bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary transition-colors" href="/v2-static/public-guides/software-engineering/relational-databases.html">Next: Relational databases</a>
+</footer>
+</div>
+</div>
+</main><nav aria-label="Public website navigation" class="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs ic15-mobile-dock">
+<a class="flex flex-col items-center justify-center py-gutter-xs text-light-on-surface-variant" href="/">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<rect height="9" rx="1" width="7" x="3" y="3"></rect>
+<rect height="5" rx="1" width="7" x="14" y="3"></rect>
+<rect height="9" rx="1" width="7" x="14" y="12"></rect>
+<rect height="5" rx="1" width="7" x="3" y="16"></rect>
+</svg>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center py-gutter-xs text-light-primary" href="/learning-introduction">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center py-gutter-xs text-light-on-surface-variant" href="/live-interview">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Interviews</span>
+</a>
+<a class="flex flex-col items-center justify-center py-gutter-xs text-light-on-surface-variant" href="/login">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+<polyline points="10 17 15 12 10 7"></polyline>
+<line x1="15" x2="3" y1="12" y2="12"></line>
+</svg>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Sign in</span>
+</a>
+</nav><script defer="" src="/v2-static/ic15-public-guide.js"></script><script defer="" src="/v2-static/public-guide-access.js"></script><script defer="" src="/v2-static/partial-navigation.js?v=1"></script></body></html>

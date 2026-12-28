@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict');
+const {lookup,scoreAnswer}=require('../app/static/automatic-rubrics.js');
+const question='What belongs to a cart class and what belongs to each cart instance?';
+const rule=lookup('software-engineering/classes-and-objects',0,false,question);
+assert(rule);
+assert.equal(scoreAnswer('I have no idea',rule,question).score,0);
+assert.equal(scoreAnswer(question,rule,question).score,0);
+assert.equal(scoreAnswer('The class defines shared methods; each instance has its own items and total.',rule,question).score,100);
+assert(scoreAnswer('Each instance has its own items.',rule,question).score<100);
+assert.equal(lookup('software-engineering/classes-and-objects',1,false,question),null);
+const join='How would you find customers with no orders, including customers who just registered?';
+const joins=lookup('data-science-ai/joins',1,false,join);
+assert(joins);
+assert.equal(scoreAnswer('Start with customers, LEFT JOIN orders on customer ID, WHERE order ID IS NULL.',joins,join).score,100);
+assert(scoreAnswer('I would INNER JOIN orders.',joins,join).score<100);
+const count='Why might counting scores understate the number of completed sessions?';
+const query=lookup('data-science-ai/queries',2,false,count);
+assert.equal(scoreAnswer('COUNT(score) skips NULL values. COUNT(*) counts all rows, including missing evaluations.',query,count).score,100);
+for(const text of ['','I dont know','pass','no idea','<script>alert(1)</script>'])assert.equal(scoreAnswer(text,rule,question).score,0,text);
+console.log('PASS: question-specific full, partial, unrelated, unknown-question and SQL symbol checks.');
+const fs=require('node:fs');
+const data=JSON.parse(fs.readFileSync(require.resolve('../app/static/automatic-rubrics.js'),'utf8').split('\n')[1].trim().replace(/^const DATA=/,'').replace(/;$/,''));
+let outlineCount=0;
+for(const [slug,item] of Object.entries(data))for(const [i,q] of item.topic.entries()){
+ const r=lookup(slug,i,false,q.question);
+ assert.equal(scoreAnswer(q.outline,r,q.question).score,100,slug+' Q'+(i+1)+' expected outline coverage');
+ assert.equal(scoreAnswer('I have no idea',r,q.question).score,0,slug+' Q'+(i+1)+' no-answer coverage');
+ outlineCount++;
+}
+assert.equal(outlineCount,72);
+console.log('PASS: 72 expected topic outlines and no-answer cases.');

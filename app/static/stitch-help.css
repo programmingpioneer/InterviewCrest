@@ -1,0 +1,37 @@
+/* Local responsive adaptation of the approved Help & FAQ export. */
+body[data-public-page=help-center]{background:#f0f5fa}
+#help-center{overflow-wrap:anywhere;color:#181c1f}#help-center [hidden]{display:none!important}
+#help-center .faq-icon{width:1em;height:1em;vertical-align:middle;display:inline-block;flex:none}
+#help-center>section:first-child>div{padding:clamp(26px,4vw,48px) clamp(14px,3vw,32px)!important}
+#help-center h1{font-size:clamp(29px,4vw,44px)!important;line-height:1.18!important;text-wrap:balance}
+#help-center>section:first-child p{font-size:16px!important;line-height:1.6!important}
+#help-center>section:nth-child(2){padding:clamp(20px,3vw,40px) clamp(14px,3vw,32px) 0!important}
+#help-center #faq-search{width:100%;min-width:0;min-height:48px;border:1px solid #cbd5e1;border-radius:999px;outline:none;background:#f7f9fd;padding:12px 16px 12px 44px;font:400 15px/1.5 Inter,sans-serif;color:#181c1f}
+#help-center #faq-search::placeholder{color:#64748b}
+#help-center :is(a,button,input):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#help-center #faq-layout{display:grid!important;grid-template-columns:minmax(240px,1fr) minmax(0,2.05fr)!important;max-width:1280px;margin-inline:auto;padding:clamp(22px,3vw,40px) clamp(14px,3vw,32px)!important;gap:clamp(18px,2.5vw,32px)!important;align-items:start}
+#help-center #faq-sidebar,#help-center #faq-list{grid-column:auto!important;min-width:0}
+#help-center #faq-sidebar{position:sticky;top:calc(var(--ic-shared-nav-height,76px) + 16px);max-height:calc(100dvh - var(--ic-shared-nav-height,76px) - 24px);overflow:auto;scrollbar-width:thin;padding-bottom:3px}
+#help-center #faq-list{display:flex!important;flex-direction:column;gap:20px!important}
+#help-center .faq-section{padding:clamp(16px,2.4vw,28px)!important;min-width:0}
+#help-center .faq-section h2{font-size:clamp(17px,1.75vw,21px)!important;line-height:1.35!important;text-wrap:balance}
+#help-center .faq-section>div:first-child{flex-wrap:wrap;gap:10px!important}
+#help-center .faq-toggle{min-height:44px;border:0;background:transparent;cursor:pointer;line-height:1.5!important;font-size:15px!important;text-align:left}
+#help-center .faq-toggle span:first-child{min-width:0}
+#help-center .faq-toggle[aria-expanded=true]{color:#1e40af!important}
+#help-center .faq-toggle[aria-expanded=true] svg{transform:rotate(180deg);color:#1e40af!important}
+#help-center .faq-answer{font-size:15px!important;line-height:1.65!important;color:#334155!important}
+#help-center .faq-answer a{text-decoration:underline!important;text-underline-offset:3px}
+#help-center #faq-filter-pills button,#help-center #faq-expand-all-btn,#help-center #faq-reset-btn{min-height:40px;cursor:pointer;border:1px solid #d8dfec}
+#help-center .faq-filter-btn[aria-pressed=true]{background:#1e40af!important;border-color:#1e40af;color:white!important}
+#help-center .faq-filter-btn[aria-pressed=false]{background:#f7f9fd!important;color:#334155!important}
+#help-center .faq-topic-link[aria-current=true],#help-center .faq-sub-link[aria-current=true]{background:#e8eeff!important;color:#1e40af!important;font-weight:650}
+#help-center .faq-topic-link:not([aria-current=true]),#help-center .faq-sub-link:not([aria-current=true]){background:transparent!important;color:#475569!important}
+#help-center .faq-topic-link,#help-center .faq-sub-link{min-height:34px;align-items:center;line-height:1.4!important}
+#help-center .faq-sub-link{display:flex}
+#help-center [id]{scroll-margin-top:calc(var(--ic-shared-nav-height,76px) + 20px)}
+#help-center .faq-mobile-topics{display:none;min-height:44px;border:1px solid #d8dfec;border-radius:12px;background:#fff;text-align:left;color:#1e40af;font-weight:650;padding:10px 14px;cursor:pointer}
+#help-center .faq-section .text-label-sm{overflow-wrap:anywhere}
+@media(max-width:900px){#help-center #faq-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}#help-center #faq-sidebar{position:static;max-height:none;overflow:visible}#help-center .faq-mobile-topics{display:block}#help-center[data-topics-open=false] #faq-sidebar{display:none!important}#help-center>section:nth-child(2) .grid-cols-3{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:550px){#help-center #faq-search{font-size:16px}#help-center>section:nth-child(2) .grid-cols-3{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}#help-center>section:nth-child(2) .grid-cols-3>div{padding:14px!important;gap:10px!important}#help-center #faq-list>div:first-child{flex-wrap:wrap!important;gap:8px!important;padding:12px!important}#help-center #faq-filter-pills{display:flex!important;gap:6px!important}#help-center #faq-filter-pills button,#help-center #faq-expand-all-btn,#help-center #faq-reset-btn{min-height:44px}#help-center .faq-topic-link,#help-center .faq-sub-link{min-height:44px}#help-center .faq-section{padding:15px!important}#help-center .faq-answer{font-size:14.5px!important}#help-center #faq-empty{padding:20px!important}}
+@media(prefers-reduced-motion:reduce){#help-center *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

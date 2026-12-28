@@ -1,0 +1,17 @@
+<section class="call-stage" aria-label="Device readiness">
+<div id="camera-frame"><video id="camera-preview" autoplay muted playsinline hidden></video><span class="camera-guide"></span></div>
+<p id="preview-off"><img class="ic-placeholder" src="/v2-static/stitch-interviewer.webp" width="1024" height="572" alt=""><span>Interviewer preview · Your camera is off</span></p>
+<div class="checks"><button id="mic-toggle" type="button" aria-pressed="false">Test microphone</button><button type="button" id="check-speaker"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/interface-icons.svg#volume-2"></use></svg>Test speaker</button><button type="button" id="camera-toggle" aria-pressed="false">Enable camera</button></div>
+<label for="mic-level">Microphone level</label><progress id="mic-level" max="1" value="0"></progress><p id="device-status" role="status">Optional device checks. No recording or upload.</p>
+<p id="camera-status" role="status">Camera off</p><section id="camera-coaching" class="camera-coaching" hidden><h3>Camera setup</h3><p>Keep your face and shoulders inside the guide. Place your camera at eye level and use a comfortable posture.</p><button id="camera-guide-toggle" type="button" aria-pressed="true">Hide framing guide</button><button id="camera-check" type="button" aria-pressed="false">Check lighting</button><p id="camera-light" role="status">Not checked</p><p>Optional 30-second scene brightness check. The framing guide is manual, not face detection. Camera frames are never stored or uploaded by this feature. No face, emotion or movement scoring.</p></section>
+<button type="button" id="install-pack" hidden>Download English speech pack</button>
+<p id="speaker-result" role="status"></p>
+<p id="voice-ready" role="status"></p>
+<details class="ic-permission"><summary>Microphone or camera blocked?</summary>
+<ol><li>Open the site settings beside the address bar.</li><li>Allow the device you want to use, then retry the check.</li><li>Keep the camera off or type your responses if you prefer.</li></ol>
+<p><a href="/interview/permissions" target="_blank" rel="noopener">Microphone permissions help (new tab)</a></p>
+<p><a href="/interview/devices" target="_blank" rel="noopener">Device setup guide (new tab)</a></p></details></section>
+<script src="/v2-static/voice-turns.js" defer></script>
+<script src="/v2-static/call-room.js?v=20261228-guidance-1" defer></script>
+<script src="/v2-static/camera-preview.js?v=20261228-guidance-1" defer></script>
+<script src="/v2-static/camera-coaching.js" defer></script>

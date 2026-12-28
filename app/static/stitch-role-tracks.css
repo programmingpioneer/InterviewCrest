@@ -1,0 +1,71 @@
+﻿/* Source Role Tracks cards and dark configure panel. Only page-local overrides. */
+#role-tracks-page{color:#181c1f;overflow-wrap:anywhere}
+#role-tracks-page [hidden]{display:none!important}
+#role-tracks-page .role-track-icon{width:1em;height:1em;display:inline-block;vertical-align:middle;flex-shrink:0}
+#role-tracks-page .text-display{font-size:clamp(30px,4vw,44px)!important;line-height:1.16!important}
+#role-tracks-page .text-h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.25!important}
+#role-tracks-page .text-h3{font-size:19px!important;line-height:1.36!important}
+#role-tracks-page .text-body-lg{font-size:17px!important;line-height:1.6!important}
+#role-tracks-page .grid>*,#role-tracks-page .flex>*{min-width:0}
+#role-tracks-page .border,#role-tracks-page .border-2{border-style:solid}
+#role-tracks-page .border-t{border-top-style:solid}
+#role-tracks-page .pb-20{padding-bottom:56px!important}
+#role-tracks-page .pt-14{padding-top:42px!important}
+#role-tracks-page .whitespace-nowrap{white-space:normal!important}
+#role-tracks-page .role-card .flex.flex-wrap.gap-2>span{overflow-wrap:anywhere;white-space:normal}
+#role-tracks-page .role-card .level-badge{flex-shrink:0;text-align:center}
+#role-tracks-page .role-card [data-role-start]{min-height:40px;flex-shrink:0}
+#role-tracks-page .role-filter-btn,#role-tracks-page .level-btn{min-height:38px;cursor:pointer;border:1px solid transparent}
+#role-tracks-page .role-filter-btn[aria-pressed=true]{background:#1e40af!important;color:#fff!important;border-color:#1e40af!important}
+#role-tracks-page .role-filter-btn[aria-pressed=false]{background:#f7f9fd!important;color:#4b5563!important;border-color:#d8dfec!important}
+#role-tracks-page .role-filter-btn[aria-pressed=false]:hover{background:#e8eeff!important;color:#1e40af!important}
+#role-tracks-page .level-btn[aria-pressed=true]{background:#e8eeff!important;color:#1e40af!important}
+#role-tracks-page .level-btn[aria-pressed=false]{background:transparent!important;color:#4b5563!important}
+#role-tracks-page [role=group]{flex-wrap:wrap}
+#role-tracks-page .role-search-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid #d8dfec;border-radius:16px;margin-top:12px;font-size:13px}
+#role-tracks-page .role-search-row label{font-weight:600;flex:none}
+#role-track-search{border:1px solid #d8dfec;border-radius:10px;padding:9px 13px;min-height:42px;flex:1;min-width:0;background:#f7f9fd;color:#181c1f;font:400 14px Inter,sans-serif}
+#role-track-status{color:#4b5563;min-width:max-content;font:500 12px/18px "Red Hat Mono",monospace}
+#role-tracks-page .role-reset{margin-top:14px;border:1px solid #d8dfec;padding:9px 16px;border-radius:999px;color:#1e40af;font-size:13px;font-weight:600;min-height:40px}
+#role-tracks-page .role-custom-select{width:100%;min-height:44px;max-width:100%;font:400 15px/1.5 Inter,sans-serif;color:#fff;background:#181c1f;color-scheme:dark}
+#role-tracks-page form button[type=submit]{min-height:44px}
+#role-tracks-page :is(input,button,a,select):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#role-tracks-page .role-card:hover{border-color:#9daed9}
+@media(max-width:1023px){
+ #role-tracks-page .px-8{padding-inline:24px!important}
+ #role-tracks-page .grid-cols-12{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ #role-tracks-page .grid-cols-12>[class*="col-span-"]{grid-column:1/-1!important}
+ #role-tracks-page .mt-10.flex.items-center.justify-between{flex-wrap:wrap!important}
+ #role-tracks-page .gap-10{gap:24px!important}
+ #role-tracks-page .p-10{padding:28px!important}
+ #role-tracks-page .pb-20{padding-bottom:40px!important}
+}
+@media(max-width:720px){
+ #role-tracks-page .px-8{padding-inline:14px!important}
+ #role-tracks-page #roles-grid,#role-tracks-page .grid-cols-3{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #role-tracks-page .p-10,#role-tracks-page .p-6{padding:18px!important}
+ #role-tracks-page .gap-5,#role-tracks-page .gap-4{gap:12px!important}
+ #role-tracks-page .mt-10{margin-top:24px!important}
+ #role-tracks-page .pt-14{padding-top:28px!important}
+ #role-tracks-page .pb-20{padding-bottom:34px!important}
+ #role-tracks-page .text-body-lg{font-size:15px!important;line-height:1.55!important}
+ #role-tracks-page .flex.justify-between{flex-wrap:wrap!important}
+ #role-tracks-page .role-filter-btn,#role-tracks-page .level-btn{min-height:40px}
+ #role-tracks-page .role-search-row{flex-wrap:wrap;gap:6px;padding:12px}
+ #role-tracks-page .role-search-row label{width:100%}
+ #role-tracks-page .role-search-row input{flex:1 1 100%;font-size:16px}
+ #role-tracks-page .role-custom-select{font-size:16px}
+ #role-tracks-page .role-card [data-role-start]{min-height:44px}
+ #role-tracks-page .role-card .level-badge{font-size:11px}
+}
+@media(max-width:390px){
+ #role-tracks-page form .grid-cols-2{grid-template-columns:minmax(0,1fr)!important}
+ #role-tracks-page .role-card [data-role-start]{width:100%;justify-content:center}
+ #role-tracks-page .role-card .level-badge{max-width:100%;overflow-wrap:anywhere}
+ #role-tracks-page .role-filter-btn{padding-inline:12px!important}
+ #role-tracks-page .text-h2{font-size:25px!important}
+}
+@media(prefers-reduced-motion:reduce){#role-tracks-page *{animation:none!important;transition:none!important}}
+#role-tracks-page .role-custom-select{appearance:auto!important;-webkit-appearance:menulist!important;padding-right:12px!important;cursor:pointer}
+
+@media(max-width:480px){#role-tracks-page .role-card [data-role-start]{width:100%;justify-content:center}#role-tracks-page .role-filter-btn,#role-tracks-page .level-btn{min-height:44px}#role-tracks-page .role-filter-btn{padding-inline:10px!important}}

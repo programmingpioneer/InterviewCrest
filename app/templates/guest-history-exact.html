@@ -1,0 +1,198 @@
+<div id="history-archive"><section class="archive-shell max-w-7xl mx-auto px-8 py-8 flex flex-col gap-6"><div class="archive-hero rounded-xl bg-surface-white border border-border-hairline p-7 grid grid-cols-12 gap-8 items-center">
+          <div class="col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">history</span>
+                <span>{{RUNS_BADGE}}</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">work</span>
+                <span>{{LATEST_ROLE}}</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-alt text-ink-muted font-mono text-mono-sm tabular-nums whitespace-nowrap">
+                <svg class="archive-svg-icon text-sm text-ink-muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                <span>{{DATE_RANGE}}</span>
+              </span>
+            </div>
+
+            <div>
+              <h1 class="font-heading text-h2 text-ink">Interview History &amp; Session Archive</h1>
+              <p class="mt-2 font-body text-body-md text-ink-muted leading-relaxed max-w-2xl">
+                Review saved interviews, compare matching practice plans, and revisit your Quick Score or Complete Report.</p>
+            </div>
+
+            <!-- Telemetry Strip -->
+            <div class="archive-telemetry grid grid-cols-4 divide-x divide-border-hairline rounded-xl bg-canvas border border-border-hairline py-3">
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <svg class="archive-svg-icon text-base" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v2"/><path d="M3 19l3-9h16l-3 9z"/></svg>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Total Runs</span>
+                  <span class="font-mono text-mono-sm font-semibold text-ink whitespace-nowrap">{{TOTAL}}</span>
+                </div>
+              </div>
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">analytics</span>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Comparable Average</span>
+                  <span class="font-mono text-mono-sm font-semibold text-cobalt whitespace-nowrap">{{AVERAGE}}</span>
+                </div>
+              </div>
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">emoji_events</span>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Comparable Peak</span>
+                  <span class="font-mono text-mono-sm font-semibold text-teal whitespace-nowrap">{{PEAK}}</span>
+                </div>
+              </div>
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">videocam</span>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Camera observations</span>
+                  <span class="font-mono text-mono-sm font-semibold text-teal whitespace-nowrap">{{LIGHTING}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Growth Ring Panel -->
+          <div class="archive-growth col-span-4 rounded-xl bg-ink text-surface-white p-6 flex flex-col gap-4 border border-dark-border">
+            <div class="flex items-center gap-5">
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" stroke="#2D3339" stroke-width="8" fill="none"></circle>
+                  <circle cx="50" cy="50" r="42" stroke="#2DD4BF" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="263.89" data-archive-ring="" stroke-dashoffset="{{RING_OFFSET}}"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span data-archive-growth="{{GROWTH_DATA}}" class="font-mono text-xl font-bold text-teal-soft tabular-nums">{{GROWTH}}</span>
+                  <span class="font-mono text-mono-sm text-dark-text-muted">{{RING_UNIT}}</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-dark-panel border border-dark-border text-teal-soft font-body text-label-sm whitespace-nowrap">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">trending_up</span>
+                  <span>Comparable Growth</span>
+                </span>
+                <p class="font-body text-body-sm text-dark-text-muted flex items-start gap-1.5">
+                  <span class="material-symbols-outlined text-sm text-teal-soft shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>{{GROWTH_NOTE}}</span>
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-dark-border font-mono text-mono-sm tabular-nums">
+              <div class="px-2.5 py-1.5 rounded-lg bg-dark-panel border border-dark-border flex items-center justify-between">
+                <span class="text-dark-text-muted">Base</span>
+                <span class="font-semibold text-surface-white">{{BASE}}</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-dark-panel border border-dark-border flex items-center justify-between">
+                <span class="text-dark-text-muted">Peak</span>
+                <span class="font-semibold text-teal-soft">{{GROUP_PEAK}}</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-dark-panel border border-dark-border flex items-center justify-between">
+                <span class="text-dark-text-muted">Now</span>
+                <span class="font-semibold text-teal-soft">{{NOW}}</span>
+              </div>
+            </div>
+          </div>
+        </div><div class="archive-trajectory rounded-xl bg-surface-white border border-border-hairline p-6 grid grid-cols-12 gap-6 items-center">
+          <div class="col-span-8 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">show_chart</span>
+                </span>
+                <div>
+                  <h2 class="font-heading text-h3 text-ink">Score Trajectory Across Sessions</h2>
+                  <p class="font-body text-body-sm text-ink-muted">{{TREND_NOTE}}</p>
+                </div>
+              </div>
+              <a href="/my-progress" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas border border-border-hairline text-cobalt font-body text-label-sm hover:border-cobalt transition-colors whitespace-nowrap">
+                <svg class="archive-svg-icon text-sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chart-line"/></svg>
+                <span>Deep Trend View</span>
+              </a>
+            </div>
+
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4">
+              {{CHART}}
+            </div>
+          </div>
+
+          <div class="col-span-4 flex flex-col gap-3">
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">speed</span>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Latest Pace</span>
+                  <span class="font-mono text-mono-md font-bold text-ink">{{PACE}}</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">{{PACE_BADGE}}</span>
+            </div>
+
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <svg class="archive-svg-icon text-base" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mic"/></svg>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Filler Tokens</span>
+                  <span class="font-mono text-mono-md font-bold text-ink">{{FILLERS}}</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm whitespace-nowrap">{{FILLER_BADGE}}</span>
+            </div>
+
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">center_focus_strong</span>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Camera lighting</span>
+                  <span class="font-mono text-mono-md font-bold text-ink">{{CAMERA}}</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">{{CAMERA_STATUS}}</span>
+            </div>
+          </div>
+        </div><p class="archive-compare-note text-body-sm text-ink-muted">Comparable repeat sessions: <strong data-comparable-count>{{REPEAT_COUNT}}</strong>. Scores across different plans are not averaged. Camera lighting observations only; no face tracking or gaze score is measured.</p><div class="archive-filters rounded-xl bg-surface-white border border-border-hairline p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter sessions by format">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-pill px-4 py-1.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm transition-colors whitespace-nowrap">
+              All Sessions ({{TOTAL_COUNT}})
+            </button>
+            <button type="button" data-filter="full" aria-pressed="false" class="filter-pill px-4 py-1.5 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap">
+              Full Interview · 15m ({{FULL_COUNT}})
+            </button>
+            <button type="button" data-filter="quick" aria-pressed="false" class="filter-pill px-4 py-1.5 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap">
+              Quick Practice · 5m ({{QUICK_COUNT}})
+            </button>
+            <button type="button" data-filter="drill" aria-pressed="false" class="filter-pill px-4 py-1.5 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap">
+              Drill · 1m ({{DRILL_COUNT}})
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label for="account-history-search" class="sr-only">Search sessions</label>
+            <div class="relative">
+              <svg class="archive-svg-icon text-base text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#search"/></svg>
+              <input id="account-history-search" type="search" placeholder="Search role or topic..." class="pl-9 pr-4 py-1.5 rounded-full bg-canvas border border-border-hairline font-body text-body-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-0 w-60">
+            </div>
+          </div>
+        </div><p id="account-history-results" class="text-body-sm text-ink-muted" role="status">{{TOTAL_COUNT}} saved interviews</p><div id="session-list" class="grid grid-cols-2 gap-5">{{CARDS}}</div><div id="account-history-empty" {{EMPTY_HIDDEN}} class="rounded-xl bg-surface-white border border-border-hairline p-10 text-center flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center">
+            <svg class="archive-svg-icon text-2xl" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 8l5 5m0-5-5 5"/></svg>
+          </span>
+          <h3 class="font-heading text-h3 text-ink">{{EMPTY_TITLE}}</h3>
+          <p class="font-body text-body-sm text-ink-muted max-w-md">
+            {{EMPTY_COPY}}
+          </p><a class="archive-empty-action" href="/guest/setup">Start a new practice</a><button class="archive-clear" id="archive-clear" type="button">Clear filters</button>
+        </div><details class="archive-legacy text-body-sm"><summary>Earlier interview records</summary><a href="/interview/history">Earlier role interviews</a> <a href="/topic-interview/history">Earlier topic interviews</a></details><div class="archive-footer flex flex-wrap items-center justify-between gap-4 text-body-sm text-ink-muted"><span>InterviewCrest · Workspace Session Archive</span><nav aria-label="Archive links"><a href="/profile">Profile &amp; Calibration</a>{{LATEST_LINK}}<a href="/guest/setup">Start New Practice</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav></div></section></div>

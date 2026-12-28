@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:1.5b",
+  "synthetic_examples_only": true,
+  "results": [
+    {
+      "case": "partial",
+      "coverage": 67,
+      "elapsed_seconds": 14.71,
+      "tip": {
+        "evidence": "",
+        "feedback": "Consider using DISTINCT to avoid counting the same interview multiple times."
+      },
+      "followup_source": "reference",
+      "followup": "How would you include candidates with zero interviews when counting interviews per candidate in SQL?",
+      "model_evidence": []
+    },
+    {
+      "case": "complete",
+      "coverage": 100,
+      "elapsed_seconds": 5.72,
+      "tip": {
+        "evidence": "",
+        "feedback": "Use COUNT(*) for all rows and COUNT(score) for non-null scores to avoid missing counts."
+      },
+      "followup_source": "reference",
+      "followup": "How would you include candidates with zero interviews when counting interviews per candidate in SQL?",
+      "model_evidence": []
+    },
+    {
+      "case": "wrong",
+      "coverage": 0,
+      "elapsed_seconds": 5.14,
+      "tip": {
+        "evidence": "",
+        "feedback": "Consider NULL values and their impact on row count and non-null count."
+      },
+      "followup_source": "reference",
+      "followup": "How would you include candidates with zero interviews when counting interviews per candidate in SQL?",
+      "model_evidence": []
+    }
+  ]
+}

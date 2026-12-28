@@ -1,0 +1,56 @@
+<div class="grid grid-cols-12 gap-8 items-start" role="tabpanel" id="fb-panel-{{KEY}}" aria-labelledby="fb-tab-{{KEY}}" tabindex="0" {{HIDDEN}}>
+            <!-- Left: Question + Transcript Evidence (6 cols) -->
+            <div class="col-span-6 flex flex-col gap-4">
+              <div class="p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-cobalt">INTERVIEW QUESTION</span>
+                <p data-example-field="question" class="font-heading text-h3 text-ink text-pretty">{{QUESTION}}</p>
+              </div>
+
+              <div class="p-5 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-ink-muted">SAMPLE ANSWER TRANSCRIPT</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-soft text-teal font-mono text-mono-sm">Illustrative</span>
+                </div>
+                <p data-example-field="transcript" class="font-body text-body-md text-ink text-pretty">{{ANSWER}}</p>
+                <div class="flex items-center gap-4 pt-2 border-t border-border-hairline font-mono text-mono-sm text-ink-muted tabular-nums">
+                  <span data-example-field="wpm">Pace: N/A</span>
+                  <span data-example-field="gaze">Camera: N/A</span>
+                  <span data-example-field="fillers">Audio not recorded</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Scored Rubric Card (6 cols) -->
+            <div class="col-span-6 flex flex-col gap-4">
+              <div class="p-5 rounded-lg bg-canvas border border-border-hairline flex items-center justify-between gap-4">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-body text-label-sm text-ink-muted">Rubric Criteria Met</span>
+                    <span data-example-field="criteria" class="font-mono text-mono-sm text-teal tabular-nums">{{CRITERIA}}</span>
+                  </div>
+                  <progress class="fb-meter" max="100" value="{{SCORE}}" aria-label="Reference coverage">{{SCORE}}%</progress>
+                </div>
+                <div class="pl-5 border-l border-border-hairline text-right shrink-0">
+                  <span data-example-field="score" class="font-mono text-score-lg text-ink tabular-nums">{{SCORE}}</span><span class="font-mono text-mono-md text-ink-muted tabular-nums">/100</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-lg bg-teal-soft flex flex-col gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-teal">
+                    <svg class="fb-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#circle-check"></use></svg>
+                    <span>What Landed</span>
+                  </span>
+                  <p data-example-field="strength" class="font-body text-body-sm text-ink text-pretty">{{STRENGTH}}</p>
+                </div>
+
+                <div class="p-4 rounded-lg bg-cobalt-soft flex flex-col gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-cobalt">
+                    <svg class="fb-icon text-base" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><use href="/v2-static/ic-lucide-icons.svg#lightbulb"></use></svg>
+                    <span>Next Improvement</span>
+                  </span>
+                  <p data-example-field="improve" class="font-body text-body-sm text-ink text-pretty">{{IMPROVEMENT}}</p>
+                </div>
+              </div>
+            </div>
+          </div>

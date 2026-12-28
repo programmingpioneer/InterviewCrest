@@ -1,0 +1,18 @@
+const assert=require("node:assert/strict");
+const {normalizeFilter,sessionFilter,sceneMonitor}=require("../app/static/camera-look.js");
+assert.equal(normalizeFilter("natural"),"natural");
+assert.equal(normalizeFilter("url(https://invalid.example)"),"original");
+assert.equal(sessionFilter({id:"one",filter:"warm"},"one"),"warm");
+assert.equal(sessionFilter({id:"one",filter:"warm"},"two"),"original");
+const pixels=(values)=>new Uint8ClampedArray(values.flatMap(x=>[x,x,x,255]));
+const monitor=sceneMonitor();
+const a=pixels([30,220,30,220,30,220,30,220]),b=pixels([220,30,220,30,220,30,220,30]);
+monitor.observe(a,0);monitor.observe(a,1000);monitor.observe(a,2000);
+assert.equal(monitor.latest(2000),null);
+monitor.observe(a,3000);assert.equal(monitor.latest(3000),"steady");
+monitor.observe(pixels([40,230,40,230,40,230,40,230]),4000);
+assert.equal(monitor.latest(4000),"steady");
+monitor.observe(b,5000);monitor.observe(a,6000);assert.equal(monitor.latest(6000),"movement");
+assert.equal(monitor.latest(11000),null);
+monitor.reset();assert.equal(monitor.latest(6000),null);
+console.log("CAMERA LOOK: whitelist, session isolation, stable raw scene change and stale/reset checks PASS");

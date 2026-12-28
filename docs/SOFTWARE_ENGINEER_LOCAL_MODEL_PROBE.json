@@ -1,0 +1,11 @@
+{
+  "synthetic_only": true,
+  "model": "qwen2.5:1.5b",
+  "elapsed_seconds": 11.41,
+  "reference_score": 33,
+  "reference_tip_preserved": true,
+  "review_returned": true,
+  "clarity_available": false,
+  "next_source": "reference",
+  "next_question": "A scholarship accepts scores of at least 80. Which boundary test catches a mistaken greater-than comparison, and what should it assert?"
+}

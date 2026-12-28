@@ -1,0 +1,67 @@
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:100 700;font-display:block;src:url(stitch-score-material-symbols.woff2)}
+.ic-review-pending{display:none;align-items:center;gap:8px;background:#e8eeff;border:1px solid #d8dfec;color:#1e40af;font-size:13px;padding:10px 14px;border-radius:12px}
+#guest-score[data-pending=true] .ic-review-pending{display:flex}.ic-loader-dot{width:8px;height:8px;border-radius:50%;background:#1e40af;animation:ic-score-pulse 1.5s ease infinite}@keyframes ic-score-pulse{50%{opacity:.35}}
+#quick-metric-cards>div{min-width:0;padding:14px;border:1px solid #d8dfec;background:#f7f9fd;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.ic-score-metric-head{display:flex;justify-content:space-between;gap:6px;align-items:center;font:600 12px/16px Inter,sans-serif;color:#4b5563}
+.ic-score-metric-value{font:600 14px/20px "Red Hat Mono",monospace;color:#006a61;overflow-wrap:anywhere;text-align:right}
+.ic-score-meter{width:100%;height:6px;border:0;border-radius:999px;overflow:hidden;background:#eef2f8;appearance:none}.ic-score-meter::-webkit-progress-bar{background:#eef2f8;border-radius:999px}.ic-score-meter::-webkit-progress-value{background:#006a61;border-radius:999px}.ic-score-meter::-moz-progress-bar{background:#006a61}
+.ic-score-metric-note{font:500 12px/16px Inter,sans-serif;color:#4b5563}
+.ic-score-data-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #d8dfec;color:#4b5563}.ic-score-data-row:last-child{border:0}.ic-score-data-row strong{font:600 12px/18px "Red Hat Mono",monospace;color:#006a61;text-align:right}
+.ic-score-evidence-card{display:flex;align-items:flex-start;gap:12px;border:1px solid #d8dfec;background:#f7f9fd;border-radius:12px;padding:14px;font:400 13px/20px Inter,sans-serif;color:#181c1f}.ic-score-evidence-card .material-symbols-outlined{font-size:18px;color:#006a61;flex:none}.ic-score-evidence-card.ic-fix .material-symbols-outlined{color:#1e40af}
+.graph-tab-btn[aria-selected=true]{background:#1e40af!important;color:white!important}
+.ic-graph-question-controls{display:flex;flex-wrap:wrap;gap:5px}.ic-graph-question-controls button{font:500 12px/17px "Red Hat Mono",monospace;border:1px solid #d8dfec;background:#fff;border-radius:8px;padding:4px 8px;color:#4b5563}.ic-graph-question-controls button[aria-pressed=true]{background:#e8eeff;border-color:#1e40af;color:#1e40af}
+.ic-score-graph-point{cursor:pointer}.ic-score-graph-point:focus-visible{outline:2px solid #1e40af;outline-offset:3px}
+#guest-score svg text{font-family:Inter,sans-serif}.ic-score-svg-label{font-size:11px;fill:#4b5563}.ic-score-svg-value{font-size:10px;font-weight:600;fill:#181c1f}
+#guest-score #inspector-note{overflow-wrap:anywhere}
+header.ic-exact-header .ic-score-header-actions{justify-self:end}
+#auth-modal[hidden]{display:none!important}:focus-visible{outline:2px solid #1e40af;outline-offset:3px}
+@media(min-width:1230px){body[data-stitch-exact=score] header.ic-exact-header>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px}body[data-stitch-exact=score] header .ic-score-header-actions{gap:7px}body[data-stitch-exact=score] header .ic-score-header-actions>a,body[data-stitch-exact=score] header .ic-score-header-actions>button{padding:8px 10px;font-size:12px}}
+@media(max-width:1229px){body[data-stitch-exact=score] header.ic-exact-header>div{display:flex!important;flex-wrap:wrap;height:auto!important;min-height:72px;gap:8px;padding-block:10px}body[data-stitch-exact=score] header.ic-exact-header>div>nav{order:3;flex:1 1 100%;justify-content:center;max-width:100%;flex-wrap:wrap}}
+@media(max-width:1000px){body[data-stitch-exact=score] #guest-score .grid.grid-cols-12{grid-template-columns:minmax(0,1fr);gap:16px}body[data-stitch-exact=score] #guest-score .grid.grid-cols-12>*{grid-column:1}}
+@media(max-width:550px){body[data-stitch-exact=score] header.ic-exact-header>div{padding-inline:12px}body[data-stitch-exact=score] header .ic-owner-logo{width:130px}body[data-stitch-exact=score] header .ic-score-header-actions{gap:5px;margin-left:auto}body[data-stitch-exact=score] header .ic-score-header-actions>a,body[data-stitch-exact=score] header .ic-score-header-actions>button{padding:7px 9px;font-size:11px}body[data-stitch-exact=score] header .ic-score-header-actions .material-symbols-outlined{display:none}body[data-stitch-exact=score] header nav{font-size:10px}body[data-stitch-exact=score] header nav .material-symbols-outlined{display:none}body[data-stitch-exact=score] header nav>span,body[data-stitch-exact=score] header nav>a{padding-inline:3px}
+ body[data-stitch-exact=score] #guest-score>section{padding:16px 12px;gap:14px}
+ body[data-stitch-exact=score] #guest-score .rounded-xl.p-6,body[data-stitch-exact=score] #guest-score .rounded-xl.p-5{padding:14px}
+ body[data-stitch-exact=score] #guest-score h1.text-h2,body[data-stitch-exact=score] #guest-score h2.text-h2{font-size:25px;line-height:31px}
+ body[data-stitch-exact=score] #guest-score .flex.items-center.gap-6{flex-wrap:wrap;gap:14px}
+ body[data-stitch-exact=score] #quick-metric-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body[data-stitch-exact=score] #quick-metric-cards>div{padding:10px}
+ body[data-stitch-exact=score] #quick-metric-cards .ic-score-metric-head{flex-wrap:wrap;gap:4px}
+ body[data-stitch-exact=score] [role=tablist]{flex-wrap:wrap;justify-content:center;gap:3px}
+ body[data-stitch-exact=score] .graph-tab-btn{font-size:11px;padding:6px 9px}
+ body[data-stitch-exact=score] #guest-score svg.h-56{height:auto;min-height:150px}
+ body[data-stitch-exact=score] footer>div{padding:14px}body[data-stitch-exact=score] footer>div>div{flex-wrap:wrap}body[data-stitch-exact=score] #auth-modal{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.ic-score-graph-point[data-active=true]{stroke:#1e40af;stroke-width:3;filter:drop-shadow(0 1px 2px #1e40af33)}
+
+.ic-score-metric-value{flex-shrink:0;white-space:nowrap;overflow-wrap:normal}.ic-score-metric-head>span:first-child{min-width:0;overflow-wrap:anywhere}
+/* Planned feedback is visible but visually distinct from measured results. */
+.ic-score-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ic-plan-card{min-width:0}
+.ic-plan-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ic-plan-status{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:5px 9px;border-radius:9px;background:#e8edf4;color:#475569;font:600 12px/1.4 Inter,sans-serif}
+.ic-plan-card-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;background:#fff;border:1px solid #d8dfec;border-radius:10px}
+.ic-plan-card-metrics>div{min-width:0}.ic-plan-card-metrics span{display:block;font:500 12px/1.4 Inter,sans-serif;color:#475569}.ic-plan-card-metrics strong{display:block;font:600 13px/1.5 "Red Hat Mono",monospace;overflow-wrap:anywhere}
+.ic-plan-inspect{min-height:44px;align-self:flex-start;padding:9px 14px;border:1px solid #d8dfec;border-radius:10px;background:#fff;color:#1e40af;font:600 13px/1.4 Inter,sans-serif}
+.ic-plan-neutral .material-symbols-outlined{color:#64748b!important}
+#guest-score #inspector-note{overflow-wrap:anywhere}
+@media(max-width:1000px){.ic-score-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ic-score-plan-grid{grid-template-columns:minmax(0,1fr)}.ic-plan-card-metrics{gap:8px}}
+.ic-score-metric-head{flex-wrap:wrap;align-items:baseline}
+.ic-score-metric-head>span:first-child{word-break:normal;overflow-wrap:normal;min-width:0}
+.ic-score-metric-value{margin-left:auto;word-break:normal}

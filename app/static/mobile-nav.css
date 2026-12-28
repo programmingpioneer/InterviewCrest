@@ -1,0 +1,78 @@
+/* Mobile website navigation, separate from the dedicated interview flow. */
+.ic-mobile-hamburger,.ic-mobile-bottom{display:none}
+.ic-mobile-menu[hidden],.ic-mobile-menu [hidden]{display:none!important}
+@media(max-width:1023px){
+ body[data-ic-bottom-nav=true]{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ html:has(body[data-ic-bottom-nav=true]){scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ body[data-ic-bottom-nav=true] .ic-account-tabs{display:none}
+ .ic-mobile-bottom{position:fixed;z-index:110;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:stretch;padding:7px max(8px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-sizing:border-box;background:#fff;border-top:1px solid #d9dde8;box-shadow:0 -6px 20px #181c1f0d;color:#444653;font-family:Inter,system-ui,sans-serif}
+ .ic-mobile-bottom-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:54px;min-width:0;text-decoration:none!important;color:#444653;border-radius:10px;font:600 12px/1.25 Inter,system-ui,sans-serif;text-align:center;padding:4px 2px}
+ .ic-mobile-bottom-link svg,.ic-mobile-menu-link svg,.ic-mobile-hamburger svg{width:21px;height:21px;flex:none;display:block}
+ .ic-mobile-bottom-link[aria-current=page]{color:#1e40af;background:#e8eeff}
+ .ic-mobile-bottom-link:focus-visible,.ic-mobile-menu-link:focus-visible,.ic-mobile-hamburger:focus-visible{outline:2px solid #1e40af;outline-offset:2px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner{display:flex!important;flex-wrap:nowrap!important;min-height:70px;height:auto!important;padding:8px 16px;gap:8px;justify-content:space-between}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>nav[aria-label="Primary navigation"]{display:none!important}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-account-actions{display:flex!important;flex:0 0 auto;align-items:center;flex-wrap:nowrap!important;gap:6px;margin-left:auto}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-account-actions>[data-ic-session-link]{display:none!important}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a{max-width:calc(100% - 96px);min-width:0}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{max-width:100%;width:176px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-mobile-hamburger{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #d9dde8;border-radius:12px;background:#f7f9fd;color:#181c1f;flex:none}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-account-menu{top:calc(100% + 8px)}
+ .ic-mobile-menu:not([hidden]){position:absolute;display:grid!important;grid-template-columns:minmax(0,1fr);gap:3px;top:calc(100% + 6px);right:10px;left:auto;width:min(292px,calc(100vw - 20px));max-height:calc(100dvh - 150px);overflow-y:auto;box-sizing:border-box;background:#fff;color:#181c1f;border:1px solid #d9dde8;border-radius:14px;box-shadow:0 12px 30px #181c1f20;padding:6px;z-index:170}
+ .ic-mobile-menu .ic-mobile-menu-link{display:flex;align-items:center;gap:11px;min-height:44px;padding:9px 11px;border-radius:8px;color:#181c1f;text-decoration:none;font:550 14px/1.4 Inter,system-ui,sans-serif}
+ .ic-mobile-menu .ic-mobile-menu-link svg{color:#444653;width:19px;height:19px}
+ .ic-mobile-menu .ic-mobile-menu-link[aria-current=page]{color:#1e40af;background:#e8eeff}
+ .ic-mobile-menu .ic-mobile-practice{background:#edf1fd;color:#1e40af;font-weight:650}
+ .ic-mobile-menu .ic-mobile-practice svg{color:#1e40af}
+ body .ic-shared-nav .ic-shared-mobile #ic-shared-menu.ic-mobile-menu{max-height:calc(100dvh - 124px);padding:6px}
+}
+@media(max-width:550px){
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner{padding-inline:12px;min-height:64px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:172px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-account-actions>a[href="/guest/setup"]{display:none!important}
+ body .ic-shared-nav .ic-shared-mobile .ic-mobile-actions>a[data-ic-session-link]{display:none!important}
+ body .ic-shared-nav .ic-shared-mobile .ic-mobile-actions>a[href="/guest/setup"]{display:none!important}
+}
+@media(min-width:1024px){.ic-mobile-menu{display:none!important}}
+@media(prefers-reduced-motion:reduce){.ic-mobile-bottom *,.ic-mobile-menu *{animation:none!important;transition:none!important}}
+@media(max-width:1023px){
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-account-disclosure{position:static}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-account-menu{position:absolute;top:calc(100% + 6px);right:10px;left:auto;width:min(292px,calc(100vw - 20px));max-height:calc(100dvh - 150px);overflow:auto}
+ .ic-mobile-menu .ic-mobile-menu-link[aria-current=location]{color:#1e40af;background:#e8eeff}
+}
+
+/* Phone-first sheet: clear full-width choices, a calm overlay and generous touch targets. */
+.ic-mobile-menu-backdrop,.ic-mobile-close-icon{display:none}
+@media(max-width:1023px){
+ [data-shared-navbar][data-mobile-open=true]{z-index:200!important}
+ [data-shared-navbar][data-mobile-open=true] .ic-mobile-menu-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#0f172a36;z-index:150;touch-action:none}
+ [data-shared-navbar][data-mobile-open=true]>.ic-exact-nav-inner,
+ [data-shared-navbar][data-mobile-open=true]>.ic-shared-mobile>div:first-child{position:relative;z-index:160;background:#fff}
+ [data-shared-navbar] #ic-shared-toggle{width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;flex:none}
+ [data-shared-navbar] #ic-shared-toggle[aria-expanded=true]{color:#1e40af;background:#e8eeff;border-color:#b9c6f2}
+ [data-shared-navbar] #ic-shared-toggle[aria-expanded=true]>svg:not(.ic-mobile-close-icon){display:none}
+ [data-shared-navbar] #ic-shared-toggle[aria-expanded=true]>.ic-mobile-close-icon{display:block;width:21px;height:21px}
+ [data-shared-navbar] #ic-shared-toggle[aria-expanded=false]>.ic-mobile-close-icon{display:none}
+ [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){left:auto;right:max(12px,env(safe-area-inset-right));width:min(392px,calc(100vw - 24px));max-height:calc(100dvh - 92px);padding:12px;gap:4px;border-radius:16px;z-index:170;overscroll-behavior:contain;box-shadow:0 18px 40px #0f172a24}
+ [data-shared-navbar] .ic-mobile-menu-title{font:700 11px/1.4 Inter,sans-serif;letter-spacing:.055em;text-transform:uppercase;color:#64748b;padding:3px 12px 7px;margin:0}
+ [data-shared-navbar] .ic-mobile-menu .ic-mobile-menu-link{min-height:46px;gap:13px;padding:11px 12px;font-size:15px;line-height:1.3;border-radius:10px}
+ [data-shared-navbar] .ic-mobile-menu .ic-mobile-menu-link[aria-current]{color:#1e40af;background:#e8eeff;font-weight:650}
+ [data-shared-navbar] .ic-mobile-menu .ic-mobile-practice{margin-top:5px;background:#1e40af!important;color:#fff!important;justify-content:center;min-height:48px}
+ [data-shared-navbar] .ic-mobile-menu .ic-mobile-practice svg{color:#fff}
+ body[data-ic-bottom-nav=true] [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){max-height:calc(100dvh - 148px)}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(148px,46vw,190px)}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-account-menu{width:min(392px,calc(100vw - 24px));right:12px;border-radius:16px}
+ .ic-mobile-bottom-link{font-size:12px}
+ .ic-mobile-bottom-link svg{width:21px;height:21px}
+}
+@media(max-width:550px){
+ [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){left:12px;right:12px;width:auto}
+}
+@media(max-height:440px) and (max-width:1023px){[data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){max-height:calc(100dvh - 88px)}body[data-ic-bottom-nav=true] [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){max-height:calc(100dvh - 144px)}}
+@media(prefers-reduced-motion:no-preference){.ic-mobile-menu:not([hidden]){animation:ic-mobile-menu-in .24s ease-out both}@keyframes ic-mobile-menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}}
+
+@media(max-width:1023px){.ic-shared-nav[data-mobile-open=true] .ic-shared-mobile{z-index:200!important}}
+
+/* The density stylesheet treats direct header divs as rows; an invisible backdrop must not occupy one. */
+body[data-stitch-exact] header[data-shared-navbar]>.ic-mobile-menu-backdrop[hidden],[data-shared-navbar] .ic-mobile-menu-backdrop[hidden]{display:none!important;min-height:0!important;height:0!important;padding:0!important}
+body[data-stitch-exact] header[data-shared-navbar]>.ic-mobile-menu-backdrop:not([hidden]){position:fixed!important;min-height:0!important;height:auto!important;padding:0!important;display:block!important}

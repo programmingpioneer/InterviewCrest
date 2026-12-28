@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings
 from app.db.session import build_engine
 from app.db.models import Base, User, OTPChallenge, utcnow
-from app.modules.auth.otp import issue_code, verify_code
+from app.modules.auth.otp import issue_code, verify_code, challenge_handle, verify_handle
 
 class OTPTests(unittest.TestCase):
     def setUp(self):
@@ -39,3 +39,18 @@ class OTPTests(unittest.TestCase):
         new_id,new_code=issue_code(self.db,self.uid,self.secret)
         self.assertFalse(verify_code(self.db,self.uid,cid,code,self.secret))
         self.assertTrue(verify_code(self.db,self.uid,new_id,new_code,self.secret))
+
+    def test_handle_is_bound_to_current_challenge_and_user(self):
+        cid,code=issue_code(self.db,self.uid,self.secret)
+        handle=challenge_handle(self.secret,self.uid,cid)
+        self.assertFalse(verify_handle(self.db,self.uid,"f"*64 if handle!="f"*64 else "e"*64,code,self.secret))
+        self.assertEqual(self.db.get(OTPChallenge,cid).attempts,0)
+        other=User(email="other@example.com",name="Other",password_hash="dummy")
+        self.db.add(other)
+        self.db.flush()
+        other_id,other_code=issue_code(self.db,other.id,self.secret)
+        self.assertFalse(verify_handle(self.db,other.id,handle,other_code,self.secret))
+        self.assertEqual(self.db.get(OTPChallenge,other_id).attempts,0)
+        fresh,new_code=issue_code(self.db,self.uid,self.secret)
+        self.assertFalse(verify_handle(self.db,self.uid,handle,code,self.secret))
+        self.assertTrue(verify_handle(self.db,self.uid,challenge_handle(self.secret,self.uid,fresh),new_code,self.secret))

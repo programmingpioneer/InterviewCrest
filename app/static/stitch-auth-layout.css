@@ -1,0 +1,183 @@
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:100 700;font-display:block;src:url(stitch-auth-material-symbols.woff2)}
+body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-shell{min-height:100vh!important;min-height:100dvh!important}
+.ic-signup-skip{position:absolute;left:12px;top:8px;transform:translateY(-180%);padding:10px;border-radius:8px;background:white;color:#1e40af;z-index:100}.ic-signup-skip:focus{transform:none}
+:is(#connected-register,#connected-login) input[aria-invalid=true]{border-color:#ba1a1a;background:#fff9f9}
+:is(#connected-register,#connected-login) button:disabled{opacity:.55;cursor:not-allowed}
+#register-status:empty{display:none}
+#register-status{overflow-wrap:anywhere}
+:is(#connected-register,#connected-login) [data-rule-met=true]{color:#006a61}
+:focus-visible{outline:2px solid #1e40af;outline-offset:3px}
+@media(min-width:960px) and (max-height:900px){
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div{height:64px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main{padding-block:18px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside{padding:20px;gap:16px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside>div:first-child{gap:14px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside .text-h2{font-size:27px;line-height:33px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside li{padding:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside ul{gap:8px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main section:is([aria-labelledby="signup-heading"],[aria-labelledby="signin-heading"],[aria-labelledby="verify-heading"]){padding:22px;gap:16px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-form-view,#signin-form-view){gap:15px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login){gap:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login) input:not([type=checkbox]){padding-block:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-heading,#signin-heading){font-size:28px;line-height:34px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) #signin-switch{padding-top:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) footer>div{padding-block:10px}
+}
+@media(max-width:959px){
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside,body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main section:is([aria-labelledby="signup-heading"],[aria-labelledby="signin-heading"],[aria-labelledby="verify-heading"]){grid-column:1;min-width:0}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside{padding:18px;gap:0}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside ul,body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside>div:last-child{display:none}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside>div:first-child{gap:10px}body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside h1{font-size:22px;line-height:28px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside p{font-size:13px;line-height:19px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main{padding-block:20px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section{max-width:620px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main section:is([aria-labelledby="signup-heading"],[aria-labelledby="signin-heading"],[aria-labelledby="verify-heading"]){padding:24px}
+}
+@media(max-width:550px){
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div{padding-inline:12px;height:auto;min-height:64px;gap:6px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header .ic-owner-logo{width:130px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div{gap:5px;min-width:0}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div>a{padding:7px 8px;font-size:11px;white-space:normal;text-align:center}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div>a .material-symbols-outlined{display:none}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section{padding-inline:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main section:is([aria-labelledby="signup-heading"],[aria-labelledby="signin-heading"],[aria-labelledby="verify-heading"]){padding:18px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-heading,#signin-heading){font-size:26px;line-height:32px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-form-view,#signin-form-view){gap:16px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login){gap:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login) input:not([type=checkbox]){padding-block:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) #password-rules>div{flex-wrap:wrap;gap:6px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) #signin-switch{flex-wrap:wrap;gap:8px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) footer>div{padding:12px;gap:10px}
+}
+@media(max-width:350px){body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header .ic-owner-logo{width:110px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Shared exact sign-in / sign-up geometry and real option styling. */
+.ic-google-option{min-height:40px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid #d8dfec;border-radius:999px;background:#fff;color:#4b5563;font:600 13px/19px Inter,sans-serif;padding:7px 12px;opacity:1!important;cursor:not-allowed!important;flex-wrap:wrap}
+.ic-google-option svg{flex:0 0 18px;opacity:.85}.ic-google-unavailable{font:500 11px/16px Inter,sans-serif;color:#6b7280;background:#eef2f8;border-radius:999px;padding:2px 7px;white-space:nowrap}
+#connected-login input[aria-invalid=true]{border-color:#ba1a1a;background:#fff9f9}
+@media(min-width:960px){body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>aside,body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>section{min-height:710px}#signin-form-view{flex:1}#signin-form-view #signin-switch{margin-top:auto}}
+@media(min-width:960px) and (max-height:900px){
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main{padding-block:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>aside,body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>section{min-height:min(710px,calc(100dvh - 132px));padding:18px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-form-view,#signin-form-view){gap:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login){gap:9px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login) input:not([type=checkbox]){padding-block:8px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login) button[type=submit]{padding-block:11px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside>div:first-child{gap:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside li{padding:8px;gap:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside>div:last-child{padding:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) #signin-switch{padding-top:9px}
+}
+@media(max-width:550px){.ic-google-option{font-size:12px;gap:5px}.ic-google-unavailable{font-size:10px}}
+@media(min-width:960px) and (min-height:901px){body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>aside,body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>section{min-height:724px}}
+@media(max-width:550px){body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div{flex:1 1 auto;min-width:0;justify-content:flex-end}body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div>a{min-width:0;white-space:normal;line-height:15px}body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div>a>span{min-width:0;overflow-wrap:normal;white-space:normal}}
+@media(max-width:350px){body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) .ic-signup-header>div>div>a{padding:6px;font-size:10px}}
+#signin-form-view #signin-switch{margin-top:0}
+.ic-mobile-score{display:none}
+@media(max-width:550px){
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify])[data-has-report=false] main aside{display:none}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify])[data-has-report=true] main aside{padding:12px 14px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main aside>div:first-child>div:nth-child(2){display:none}
+ .ic-auth-context-badge{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .ic-mobile-score{display:inline-flex;background:#21262b;border:1px solid #2d3339;border-radius:999px;padding:5px 8px;font:500 11px/17px "Red Hat Mono",monospace;color:#e3f4f1;white-space:nowrap}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main{padding-block:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main section:is([aria-labelledby="signup-heading"],[aria-labelledby="signin-heading"],[aria-labelledby="verify-heading"]){padding:16px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-form-view,#signin-form-view){gap:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login){gap:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) #signin-switch{padding-top:9px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) footer>div{padding-block:10px}
+}
+@media(max-width:550px){
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main{align-items:flex-start;padding-block:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid{gap:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main section:is([aria-labelledby="signup-heading"],[aria-labelledby="signin-heading"],[aria-labelledby="verify-heading"]){padding:14px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-form-view,#signin-form-view){gap:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login){gap:8px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login) input:not([type=checkbox]){padding-block:8px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#connected-register,#connected-login) button[type=submit]{padding-block:12px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-heading,#signin-heading){font-size:24px;line-height:30px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) :is(#signup-form-view,#signin-form-view)>div:first-child{padding-bottom:10px}
+ body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) footer>div{padding-block:8px}
+}
+/* Sign-in refinement: retain the exact Stitch two-card grid and shared auth height.
+   Balance the shorter form inside its card; fields and controls have real 44px targets. */
+body[data-stitch-exact=signin] #signin-form-view{flex:0 1 auto;gap:18px;width:100%;min-width:0}
+body[data-stitch-exact=signin] section[aria-labelledby=signin-heading]{justify-content:center;padding:clamp(20px,2.2vw,32px);gap:0}
+body[data-stitch-exact=signin] #signin-form-view>div:first-child{padding-bottom:16px}
+body[data-stitch-exact=signin] #connected-login{gap:14px}
+body[data-stitch-exact=signin] #connected-login>div:first-child,body[data-stitch-exact=signin] #connected-login>div:nth-child(2){gap:7px}
+body[data-stitch-exact=signin] :is(#signin-email,#signin-pw){min-height:48px;padding:10px 48px 10px 44px;border-radius:999px;font-size:15px;line-height:24px;transition:border-color .18s,box-shadow .18s,background .18s}
+body[data-stitch-exact=signin] :is(#signin-email,#signin-pw):hover{border-color:#a8b7cf}
+body[data-stitch-exact=signin] :is(#signin-email,#signin-pw):focus{background:white;border-color:#1e40af;box-shadow:0 0 0 3px #1e40af18}
+body[data-stitch-exact=signin] #connected-login .relative>span.material-symbols-outlined{font-size:20px;left:14px;color:#66758a}
+body[data-stitch-exact=signin] #connected-login #signin-email-valid{left:auto;right:14px;color:#006a61}
+body[data-stitch-exact=signin] #toggle-signin-pw{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;right:2px;border-radius:999px}
+body[data-stitch-exact=signin] #toggle-signin-pw:hover{background:#e9eef7;color:#1e40af}
+body[data-stitch-exact=signin] #toggle-signin-pw-icon{font-size:21px}
+body[data-stitch-exact=signin] #signin-submit-btn{min-height:48px}
+body[data-stitch-exact=signin] .ic-google-option{min-height:44px}
+body[data-stitch-exact=signin] #signin-switch{padding-top:16px;gap:12px}
+body[data-stitch-exact=signin] main aside li>span{width:38px;height:38px;border-radius:12px}
+body[data-stitch-exact=signin] main aside li>span .material-symbols-outlined{font-size:20px}
+@media(min-width:960px) and (max-height:770px){
+ body[data-stitch-exact=signin] #signin-form-view{gap:15px}
+ body[data-stitch-exact=signin] #connected-login{gap:12px}
+ body[data-stitch-exact=signin] #signin-switch{padding-top:12px}
+}
+@media(max-width:959px){
+ body[data-stitch-exact=signin][data-has-report=false] main aside{display:none}
+ body[data-stitch-exact=signin] main{align-items:center}
+ body[data-stitch-exact=signin] main>section{max-width:560px}
+ body[data-stitch-exact=signin] #signin-form-view{gap:16px}
+}
+@media(max-width:550px){
+ body[data-stitch-exact=signin] main{padding-block:10px}
+ body[data-stitch-exact=signin] section[aria-labelledby=signin-heading]{padding:16px}
+ body[data-stitch-exact=signin] #signin-form-view{gap:12px}
+ body[data-stitch-exact=signin] #signin-form-view>div:first-child{padding-bottom:12px}
+ body[data-stitch-exact=signin] #connected-login{gap:10px}
+ body[data-stitch-exact=signin] :is(#signin-email,#signin-pw){min-height:46px;padding-block:8px;font-size:16px}
+ body[data-stitch-exact=signin] #signin-switch{padding-top:10px;gap:8px;flex-wrap:wrap}
+}
+@media(max-height:500px){body[data-stitch-exact=signin] main{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){body[data-stitch-exact=signin] :is(#signin-email,#signin-pw){transition:none}}
+@media(max-width:350px){
+ body[data-stitch-exact=signin] section[aria-labelledby=signin-heading]{padding:12px}
+ body[data-stitch-exact=signin] #signin-form-view{gap:8px}
+ body[data-stitch-exact=signin] #connected-login{gap:8px}
+ body[data-stitch-exact=signin] #signin-form-view>div:first-child{padding-bottom:8px}
+ body[data-stitch-exact=signin] #signin-switch{padding-top:8px}
+ body[data-stitch-exact=signin] main{padding-block:7px}
+}
+
+/* 768px desktop: remove the 10px artificial scroll from equal-height auth cards. */
+@media(min-width:960px) and (min-height:700px) and (max-height:800px){body:is([data-stitch-exact=signup],[data-stitch-exact=signin],[data-stitch-exact=verify]) main>section>.grid>:is(aside,section[aria-labelledby]){min-height:624px!important}}
+
+a.ic-google-option{cursor:pointer!important;text-decoration:none;color:#181c1f;min-height:44px}
+a.ic-google-option:hover{border-color:#1e40af;background:#f7f9fd}
+a.ic-google-option:focus-visible{outline:2px solid #1e40af;outline-offset:2px}
+.ic-google-consent{font:400 11px/1.45 Inter,sans-serif;color:#475569;text-align:center;margin:5px 0 0}
+.ic-google-consent a{color:#1e40af;text-decoration:underline}
+
+/* Provider first, then conventional credentials, without additional card chrome. */
+.ic-auth-google-first{display:grid;gap:5px;min-width:0}
+.ic-auth-google-first .ic-google-consent{margin:0;text-align:center}
+.ic-auth-email-divider{display:flex;align-items:center;gap:10px;color:#586579;font:500 12px/1.35 Inter,sans-serif;text-align:center}
+.ic-auth-email-divider::before,.ic-auth-email-divider::after{content:"";height:1px;background:#dce3ee;flex:1}
+@media(max-height:790px){.ic-auth-google-first{gap:3px}}

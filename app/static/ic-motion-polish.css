@@ -1,0 +1,110 @@
+/* Quiet ambient surface, continuous grid flow and state feedback.
+   No filled squares behind copy; do not restyle cards or replace native cursor. */
+.ic-ambient-surface{
+ --ic-ambient-tint:rgba(37,99,235,.075);
+ --ic-ambient-secondary:rgba(0,106,97,.045);
+ background-image:radial-gradient(ellipse 650px 380px at 15% 0,var(--ic-ambient-tint),transparent 100%),radial-gradient(ellipse 600px 360px at 90% 100px,var(--ic-ambient-secondary),transparent 100%);
+ background-repeat:no-repeat;
+}
+body:is([data-public-page=role-tracks],[data-stitch-exact=score]) .ic-ambient-surface{--ic-ambient-tint:rgba(0,106,97,.075)}
+body:is([data-public-page=articles-directory],[data-public-page=guide-reader]) .ic-ambient-surface{--ic-ambient-tint:rgba(37,99,235,.065);--ic-ambient-secondary:rgba(0,106,97,.045)}
+body[data-stitch-exact=live] .ic-ambient-surface{--ic-ambient-tint:rgba(37,99,235,.025)}
+body[data-public-page="home"] #studio{position:relative;isolation:isolate}
+body[data-public-page="home"] #studio>.ic-motion-grid{
+ --ic-grid-step:40px;
+ position:absolute;z-index:-1;inset:0 0 auto;height:min(530px,82%);pointer-events:none;overflow:hidden;
+ -webkit-mask-image:radial-gradient(ellipse 92% 98% at 50% 8%,#000 0%,#000c 60%,transparent 100%);
+ mask-image:radial-gradient(ellipse 92% 98% at 50% 8%,#000 0%,#000c 60%,transparent 100%);
+}
+.ic-motion-grid::before{
+ content:"";position:absolute;inset:calc(-1 * var(--ic-grid-step));pointer-events:none;
+ background-image:linear-gradient(to right,rgba(30,64,175,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,64,175,.09) 1px,transparent 1px);
+ background-size:var(--ic-grid-step) var(--ic-grid-step);
+}
+@keyframes ic-grid-flow{from{transform:translate(0,0)}to{transform:translate(var(--ic-grid-step),var(--ic-grid-step))}}
+@media(prefers-reduced-motion:no-preference){
+ .ic-motion-grid::before{animation:ic-grid-flow 4s linear infinite paused}
+ .ic-motion-grid[data-motion-grid-active="true"]::before{animation-play-state:running}
+}
+@media(max-width:550px){
+ body[data-public-page="home"] #studio>.ic-motion-grid{--ic-grid-step:32px;height:420px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .ic-ambient-surface :is(a,button):not([disabled]):not([aria-disabled=true]){transition-property:color,background-color,border-color,box-shadow;transition-duration:.2s;transition-timing-function:ease-out}
+}
+.ic-selection-group{position:relative}
+.ic-selection-marker{position:absolute;top:0;left:0;pointer-events:none;z-index:3;height:2px;width:0;border-radius:3px;background:#60a5fa;transform:translate(0,0);opacity:.95}
+.ic-selection-marker[hidden]{display:none!important}
+body[data-stitch-exact=configure] :is(.level-card,.mode-card){border-width:1px!important;transition:border-color .28s ease,box-shadow .28s ease,background-color .28s ease}
+body[data-stitch-exact=configure] :is(.level-card,.mode-card)[aria-pressed=true]{box-shadow:inset 0 0 0 1px #1e40af,inset 3px 0 #1e40af}
+body[data-stitch-exact=configure] :is(.focus-chip,.role-chip,.quick-min-btn,.speed-btn){transition:box-shadow .25s ease,border-color .25s ease}
+body[data-stitch-exact=configure] .focus-chip[aria-pressed=true]{box-shadow:inset 3px 0 #1e40af}
+:is(.ic-answer-tab,.ic-camera-look-grid button,.ic-profile-tab,.ic-mobile-bottom-link){transition:box-shadow .25s ease,border-color .25s ease}
+:is(.ic-answer-tab,.ic-profile-tab)[aria-pressed=true]{box-shadow:inset 2px 0 #1e40af}
+@media(prefers-reduced-motion:reduce){
+ .ic-motion-grid::before{animation:none!important}
+ .ic-selection-marker,:is(.level-card,.mode-card,.focus-chip,.role-chip,.quick-min-btn,.speed-btn,.ic-answer-tab,.ic-camera-look-grid button,.ic-profile-tab,.ic-mobile-bottom-link){transition:none!important}
+ html{scroll-behavior:auto!important}
+}
+
+/* More visible on the landing page only; keep the steady background quiet. */
+body[data-public-page="home"] .ic-pointer-glow{--ic-glow-color:rgba(37,99,235,.15);--ic-glow-size:330px}
+body[data-public-page="home"] .ic-motion-grid::before{background-image:linear-gradient(to right,rgba(30,64,175,.135) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,64,175,.135) 1px,transparent 1px)}
+.ic-pointer-pulse{position:fixed;left:var(--ic-pulse-x);top:var(--ic-pulse-y);width:24px;height:24px;border:2px solid #2563eb;border-radius:50%;pointer-events:none;z-index:35;animation:ic-pointer-pop .52s cubic-bezier(.16,.76,.32,1) forwards}
+@keyframes ic-pointer-pop{from{transform:translate(-50%,-50%) scale(.45);opacity:.65}to{transform:translate(-50%,-50%) scale(2.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ic-pointer-pulse,.ic-pointer-glow{display:none!important}}
+
+/* Related public mastheads echo the Home studio grid without repeating its
+   moving visual everywhere. Transparent, restrained accents leave copy/cards clear. */
+body[data-public-page]{--ic-hero-wash:#f7f9fd;--ic-hero-blue:rgba(37,99,235,.10);--ic-hero-teal:rgba(0,106,97,.065);--ic-hero-grid:rgba(30,64,175,.105)}
+body[data-public-page=role-tracks]{--ic-hero-wash:#f5faf9;--ic-hero-blue:rgba(37,99,235,.065);--ic-hero-teal:rgba(0,106,97,.115);--ic-hero-grid:rgba(0,106,97,.105)}
+body[data-public-page=feedback]{--ic-hero-wash:#f5f8fd;--ic-hero-blue:rgba(37,99,235,.11);--ic-hero-teal:rgba(0,106,97,.07)}
+body:is([data-public-page=articles-directory],[data-public-page=guide-reader]){--ic-hero-wash:#f8faff;--ic-hero-blue:rgba(37,99,235,.085);--ic-hero-teal:rgba(0,106,97,.055);--ic-hero-grid:rgba(30,64,175,.075)}
+:is(#capabilities-page>section:first-child,#role-tracks-page>section:first-child,#feedback-page>section:first-child,#articles-directory>section:first-child,#guide-header,#help-center>section:first-child,#legal-top,#public-info>section:first-child){
+ position:relative;isolation:isolate;background-color:var(--ic-hero-wash,#f7f9fd)!important;
+ background-image:radial-gradient(ellipse at 12% 3%,var(--ic-hero-blue),transparent 62%),radial-gradient(ellipse at 94% 4%,var(--ic-hero-teal),transparent 59%);
+}
+:is(#capabilities-page>section:first-child,#role-tracks-page>section:first-child,#feedback-page>section:first-child,#articles-directory>section:first-child,#guide-header,#help-center>section:first-child,#legal-top,#public-info>section:first-child)::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(to right,var(--ic-hero-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--ic-hero-grid) 1px,transparent 1px);background-size:40px 40px;
+ mask-image:radial-gradient(ellipse 92% 92% at 50% 0,#000 0%,#000b 58%,transparent 100%);
+}
+@media(max-width:550px){:is(#capabilities-page>section:first-child,#role-tracks-page>section:first-child,#feedback-page>section:first-child,#articles-directory>section:first-child,#guide-header,#help-center>section:first-child,#legal-top,#public-info>section:first-child)::before{background-size:32px 32px;opacity:.8}}
+
+/* Let bounded hero content sit on the page surface rather than a rectangular
+   color block. Fade the decorative grid at both sides as well as the bottom. */
+:is(#capabilities-page,#role-tracks-page,#feedback-page)>section:first-child{
+ background-color:transparent!important;
+ background-image:radial-gradient(ellipse 64% 78% at 48% 0,var(--ic-hero-blue),transparent 100%),radial-gradient(ellipse 58% 74% at 75% 0,var(--ic-hero-teal),transparent 100%);
+}
+:is(#capabilities-page,#role-tracks-page,#feedback-page)>section:first-child::before{
+ mask-image:radial-gradient(ellipse 71% 91% at 50% 0,#000 0%,#000c 45%,transparent 100%);
+}
+
+/* Restrained global feedback: small fixed surface, transform and opacity only.
+   Fine pointer glow never sits on top of camera or input fields. */
+.ic-pointer-glow{--ic-glow-size:260px;--ic-glow-color:rgba(37,99,235,.10);position:fixed;inset:0 auto auto 0;width:var(--ic-glow-size);height:var(--ic-glow-size);border-radius:50%;background:radial-gradient(circle,var(--ic-glow-color),transparent 68%);opacity:0;pointer-events:none;z-index:1;transform:translate3d(-400px,-400px,0);transition:opacity .16s ease-out}
+.ic-pointer-glow[data-visible=true]{opacity:1;will-change:transform,opacity}
+body[data-stitch-exact=live] .ic-pointer-glow{--ic-glow-color:rgba(37,99,235,.055);--ic-glow-size:220px}
+.ic-pointer-pulse[data-touch=true]{width:19px;height:19px;border-width:1.5px;animation-duration:.42s}
+@media(hover:none),(pointer:coarse){.ic-pointer-glow{display:none!important}.ic-pointer-pulse:not([data-touch=true]){display:none!important}}
+/* Cards with a real action, not arbitrary decorative containers: no reflow,
+   no scale jumps, no pointer cursor on a non-interactive surface. */
+.ic-ambient-surface :is(a[href],button,[role=button],[role=option],summary,label:has(input:is([type=radio],[type=checkbox]))):is([class*="card"],[class*="tile"],[class*="chip"],[class*="tab"],[class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-lg"],.level-card,.mode-card):not([disabled]):not([aria-disabled=true]){
+ transition-property:color,background-color,border-color,box-shadow,outline-color;transition-duration:.23s;transition-timing-function:ease-out;
+}
+@media(hover:hover) and (pointer:fine){
+ .ic-ambient-surface :is(a[href],button,[role=button],[role=option],summary,label:has(input:is([type=radio],[type=checkbox]))):is([class*="card"],[class*="tile"],[class*="chip"],[class*="tab"],[class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-lg"],.level-card,.mode-card):not([disabled]):not([aria-disabled=true]):hover:not(:focus-visible){
+  outline:1px solid #60a5fa;outline-offset:-1px;
+ }
+}
+.ic-ambient-surface :is(a[href],button,[role=button],[role=option],summary,label:has(input:is([type=radio],[type=checkbox]))):is([class*="card"],[class*="tile"],[class*="chip"],[class*="tab"],[class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-lg"],.level-card,.mode-card):not([disabled]):not([aria-disabled=true]):active:not(:focus-visible){outline:2px solid #2563eb;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.ic-pointer-glow,.ic-pointer-pulse{display:none!important}.ic-ambient-surface :is(a,button,[role=button],[role=option],summary,label){transition:none!important}}
+
+/* Content cards carrying an actual link or action receive the same subtle
+   outline on hover/focus-within, without pretending the whole card is a link. */
+.ic-ambient-surface :is(article.article-card,article.role-card,article[data-history-row],article[class*="rounded-xl"]):has(a[href],button:not([disabled])){transition:outline-color .23s ease,border-color .23s ease}
+@media(hover:hover) and (pointer:fine){
+ .ic-ambient-surface :is(article.article-card,article.role-card,article[data-history-row],article[class*="rounded-xl"]):has(a[href],button:not([disabled])):hover{outline:1px solid #93b8f5;outline-offset:-1px}
+}
+@media(prefers-reduced-motion:reduce){.ic-ambient-surface article{transition:none!important}}

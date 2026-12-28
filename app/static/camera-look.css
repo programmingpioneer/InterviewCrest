@@ -1,0 +1,30 @@
+/* Cosmetic self-view only: media stream and raw measurements remain unchanged. */
+#camera-preview[data-camera-filter="natural"]{filter:brightness(1.045) contrast(1.015) saturate(1.01)}
+#camera-preview[data-camera-filter="soft"]{filter:brightness(1.035) contrast(.985) saturate(1)}
+#camera-preview[data-camera-filter="warm"]{filter:brightness(1.12) contrast(.98) saturate(1.015)}
+#camera-preview{transition:filter .32s ease}
+.ic-camera-looks{display:grid;gap:8px;min-width:0}
+.ic-camera-looks-label{font-size:12px;font-weight:700;color:#24344a}
+.ic-camera-look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ic-camera-look-grid button{display:flex;align-items:center;gap:7px;min-width:0;min-height:40px;padding:7px 9px;border:1px solid #d8dfec;background:#fff;color:#34435b;border-radius:9px;font-size:12px;font-weight:600;text-align:left;transition:border-color .25s,background .25s,color .25s;overflow-wrap:anywhere}
+.ic-camera-look-grid button[aria-pressed=true]{border-color:#1e40af;box-shadow:inset 3px 0 #1e40af;background:#e8eeff;color:#1e40af}
+.ic-camera-look-grid button:focus-visible{outline:2px solid #1e40af;outline-offset:2px}
+.ic-camera-swatch{width:13px;height:13px;flex:0 0 13px;border-radius:50%;background:#9baac2;border:1px solid #61748e}
+[data-camera-look="natural"] .ic-camera-swatch{background:#b8c8d4}
+[data-camera-look="soft"] .ic-camera-swatch{background:#f2e8d9}
+[data-camera-look="warm"] .ic-camera-swatch{background:#e7c29f}
+.ic-camera-look-note{font-size:11px;line-height:1.45;color:#53637b;margin:0}
+.ic-self-guide{display:none;pointer-events:none;position:absolute;z-index:14;top:17%;left:50%;transform:translateX(-50%);width:min(39%,104px);height:57%;border-radius:48% 48% 33% 33%;border:1px dashed #b8f0e2a6;box-shadow:0 0 0 1px #10252b45}
+:is(#camera-preview-box,#room-cam-frame) .ic-self-guide{display:none!important}
+#camera-preview-box:has(video:not([hidden])) #camera-placeholder-icon{visibility:hidden}
+#camera-preview-box:has(video:not([hidden])) #camera-preview-caption{position:relative;max-width:100%;background:#101827dd;color:white;padding:5px 8px;border-radius:8px;font-size:11px;line-height:15px}
+#room-cam-frame:has(video:not([hidden])) #cam-preview-label{border-radius:8px;line-height:15px}
+@media(min-width:1200px){.ic-camera-look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#camera-preview,.ic-camera-look-grid button{transition:none}}
+
+.ic-soft-face-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);pointer-events:none;z-index:6;filter:brightness(1.035) contrast(.985) saturate(1)}
+.ic-soft-face-overlay[hidden],#ic-camera-tip[hidden],#cam-preview-label[hidden]{display:none!important}
+#camera-preview-box>.pointer-events-none,#room-cam-frame .pointer-events-none{display:none}
+#ic-camera-tip:not([hidden]),#cam-preview-label:not([hidden]){font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#camera-preview-box #ic-camera-tip:not([hidden]){position:absolute;left:8px;right:8px;bottom:8px;z-index:18;color:#fff;background:#152738eb;border:1px solid #41647a;padding:7px 9px;border-radius:8px;text-align:center}
+@media(prefers-reduced-motion:no-preference){#camera-preview-box #ic-camera-tip:not([hidden]),#cam-preview-label:not([hidden]){animation:ic-camera-tip-in .3s ease-out both}@keyframes ic-camera-tip-in{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}}

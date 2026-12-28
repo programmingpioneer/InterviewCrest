@@ -1,3 +1,4 @@
+from pydantic import ValidationError
 import unittest
 from sqlalchemy.orm import Session
 from sqlalchemy import select
@@ -14,7 +15,9 @@ class RegistrationTests(unittest.TestCase):
         try:
             Base.metadata.create_all(engine)
             with Session(engine) as db:
-                data=RegistrationInput(name=" Test User ",email="TEST@example.com",password="long password 123",role="admin")
+                with self.assertRaises(ValidationError):
+                    RegistrationInput(name=" Test User ",email="TEST@example.com",password="long password 123",role="admin")
+                data=RegistrationInput(name=" Test User ",email="TEST@example.com",password="long password 123")
                 self.assertTrue(register_candidate(db,data))
                 self.assertFalse(register_candidate(db,data))
                 user=db.scalar(select(User))

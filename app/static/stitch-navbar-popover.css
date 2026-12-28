@@ -1,0 +1,110 @@
+/* Original Stitch 320px profile popover — scoped to shared verified account disclosure. */
+body [data-shared-navbar] .ic-account-menu{width:min(320px,calc(100vw - 20px));padding:16px;border-radius:24px;border:1px solid #d8dfec;box-shadow:0 8px 16px #181c1f20;max-height:calc(100dvh - var(--ic-shared-nav-height,80px) - 16px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#181c1f}
+body [data-shared-navbar] .ic-account-menu .ic-account-menu-identity{display:flex;align-items:center;gap:12px;padding:0 0 12px;border-bottom:1px solid #d8dfec;min-width:0}
+[data-shared-navbar] .ic-popover-portrait{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;overflow:hidden;background:#1e40af;color:#fff;font:700 14px/1 "Plus Jakarta Sans",Inter,sans-serif}
+[data-shared-navbar] .ic-popover-portrait img{width:100%;height:100%;object-fit:cover}
+[data-shared-navbar] .ic-popover-identity-text{display:grid;gap:2px;min-width:0;flex:1}
+body [data-shared-navbar] .ic-account-menu-identity .ic-popover-identity-text strong{font:700 14px/20px "Plus Jakarta Sans",Inter,sans-serif;color:#181c1f;overflow-wrap:anywhere}
+body [data-shared-navbar] .ic-account-menu-identity .ic-popover-identity-text span{font:500 12px/18px "Red Hat Mono",ui-monospace,monospace;color:#4b5563;overflow-wrap:anywhere}
+[data-shared-navbar] .ic-popover-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px;background:#f7f9fd;border:1px solid #d8dfec;border-radius:16px;padding:10px;text-align:center}
+[data-shared-navbar] .ic-popover-stat{display:grid;justify-items:center;gap:2px;min-width:0}
+[data-shared-navbar] .ic-popover-caption{font:600 12px/16px Inter,sans-serif;color:#4b5563}
+[data-shared-navbar] .ic-popover-value{font:700 14px/20px "Red Hat Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#181c1f;overflow-wrap:anywhere}
+[data-shared-navbar] .ic-popover-value[data-metric="latest"]{color:#006a61}
+[data-shared-navbar] .ic-popover-value[data-metric="growth"]{color:#1e40af}
+[data-shared-navbar] .ic-popover-snapshot[data-loading] .ic-popover-value{height:15px;width:75%;max-width:62px;color:transparent;border-radius:5px;background:#dfe5ef;position:relative;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){[data-shared-navbar] .ic-popover-snapshot[data-loading] .ic-popover-value::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:translateX(-100%);animation:ic-popover-shimmer 1.5s ease-in-out infinite}@keyframes ic-popover-shimmer{to{transform:translateX(100%)}}}
+[data-shared-navbar] .ic-popover-summary-status{font:500 12px/18px Inter,sans-serif;margin:4px 0;color:#4b5563}
+[data-shared-navbar] .ic-popover-retry{font-size:12px;color:#1e40af;border:1px solid #d8dfec;border-radius:999px;padding:6px 10px;background:#fff;min-height:36px}
+body [data-shared-navbar] .ic-account-menu nav.ic-account-menu-links{display:grid;gap:3px;padding:5px 0 9px}
+body [data-shared-navbar] .ic-account-menu-links .ic-account-menu-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;min-height:44px;border-radius:8px;font:600 12px/16px Inter,sans-serif;white-space:normal;color:#181c1f}
+[data-shared-navbar] .ic-popover-link-label{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+body [data-shared-navbar] .ic-popover-link-label svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-shared-navbar] .ic-popover-link-label [data-ic-icon="user-round"]{color:#1e40af}
+[data-shared-navbar] .ic-popover-link-label [data-ic-icon="history"]{color:#006a61}
+[data-shared-navbar] .ic-popover-handle,[data-shared-navbar] .ic-popover-count{flex:0 1 auto;min-width:0;max-width:52%;padding:2px 8px;border-radius:999px;font:500 12px/18px "Red Hat Mono",ui-monospace,monospace;overflow-wrap:anywhere;background:#e8eeff;color:#1e40af;text-align:center}
+[data-shared-navbar] .ic-popover-count{background:#eef2f8;color:#4b5563;min-width:24px}
+body [data-shared-navbar] .ic-popover-chevron{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:2}
+body [data-shared-navbar] .ic-account-menu-footer{border-top:1px solid #d8dfec;padding-top:8px}
+body [data-shared-navbar] .ic-account-signout{display:flex;justify-content:center;gap:6px;min-height:40px;background:#f7f9fd;border:1px solid #d8dfec;border-radius:999px;font:600 12px/16px Inter,sans-serif;color:#4b5563}
+body [data-shared-navbar] .ic-account-signout svg{width:15px;height:15px;flex:0 0 15px;color:#4b5563;fill:none;stroke:currentColor;stroke-width:2}
+body [data-shared-navbar] .ic-account-signout:hover{color:#181c1f;border-color:#1e40af;background:#eef2f8}
+@media(max-width:360px){body [data-shared-navbar] .ic-account-menu{padding:12px;border-radius:20px}body [data-shared-navbar] .ic-account-menu-links .ic-account-menu-item{padding-inline:8px}[data-shared-navbar] .ic-popover-handle{max-width:46%}}
+
+body [data-shared-navbar] .ic-account-menu-identity .ic-popover-portrait{display:grid;place-items:center;color:#fff;font:700 14px/1 'Plus Jakarta Sans',Inter,sans-serif}
+body [data-shared-navbar] .ic-account-menu-links a.ic-account-menu-item{justify-content:space-between}
+body [data-shared-navbar] .ic-account-menu-links a.ic-account-menu-item:hover{background:#f7f9fd}
+body [data-shared-navbar] .ic-account-signout{justify-content:center}
+body[data-stitch-exact] [data-shared-navbar] .ic-account-menu{width:min(320px,calc(100vw - 20px))!important;max-height:calc(100dvh - 96px)!important}
+@media(max-width:1023px){body[data-stitch-exact] [data-shared-navbar] .ic-account-menu{max-height:calc(100dvh - 90px)!important}}
+[data-shared-navbar] .ic-popover-handle{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1023px){body[data-ic-bottom-nav] [data-shared-navbar] .ic-account-menu{max-height:calc(100dvh - var(--ic-shared-nav-height,70px) - 84px)!important}}
+
+/* Verified account control: the same circular crop on exact and legacy headers.
+   The public practice button is independent of identity and remains available. */
+body [data-shared-navbar] .ic-account-disclosure{flex:0 0 auto;min-width:0}
+body [data-shared-navbar] .ic-account-avatar{
+ position:relative;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+ width:44px;height:44px;min-width:44px;max-width:44px;flex:0 0 44px;padding:0!important;
+ border-radius:50%;border:1px solid #a9b9ed;background:#e8eeff;color:#1e40af;
+ font:650 13px/1 "Plus Jakarta Sans",Inter,sans-serif;overflow:visible;cursor:pointer
+}
+body [data-shared-navbar] .ic-account-avatar .ic-account-photo{
+ display:block!important;width:100%!important;height:100%!important;min-width:0;min-height:0;
+ max-width:100%!important;max-height:100%!important;flex:0 0 100%;border-radius:50%;
+ object-fit:cover!important;object-position:center;aspect-ratio:1/1
+}
+body [data-shared-navbar][data-account-state=authenticated] .ic-account-avatar::after{
+ content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border:2px solid #fff;
+ background:#006a61;border-radius:50%;box-sizing:border-box;pointer-events:none
+}
+body [data-shared-navbar] .ic-account-avatar:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+body[data-stitch-exact=home] [data-shared-navbar] [data-public-practice]{
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;
+ min-height:40px;border-radius:999px
+}
+body[data-stitch-exact=home] [data-shared-navbar] .ic-exact-account-actions{flex-wrap:nowrap!important;gap:10px}
+@media(min-width:1024px) and (max-width:1199px){
+ body[data-stitch-exact=home] [data-shared-navbar] [data-public-practice]{padding-inline:12px;font-size:12px;gap:5px}
+ body[data-stitch-exact=home] [data-shared-navbar] .ic-exact-account-actions{gap:8px}
+ body[data-stitch-exact=home] [data-shared-navbar] nav[aria-label="Primary navigation"]>a{padding-inline:10px}
+}
+@media(max-width:1023px){
+ body[data-stitch-exact=home] [data-shared-navbar] .ic-exact-account-actions{gap:6px}
+}
+@media(max-width:550px){
+ body[data-stitch-exact=home] [data-shared-navbar] [data-public-practice]{display:none!important}
+}
+
+/* Account pages share one intentional workspace navigation, not the retired product nav. */
+body .ic-workspace-header .ic-header-brand>.ic-archive-hd-logo{display:block!important;width:210px;max-width:100%;height:auto}
+body .ic-workspace-header .ic-archive-shell-nav{display:inline-flex!important;align-items:center;flex-wrap:wrap;justify-content:center;gap:3px;background:#f7f9fd;border:1px solid #d8dfec;border-radius:999px;padding:4px;min-width:0}
+body .ic-workspace-header .ic-archive-shell-nav a{font:600 12px/1.4 Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;text-decoration:none;color:#4b5563;border-radius:999px;min-height:36px}
+body .ic-workspace-header .ic-archive-shell-nav a[aria-current=page]{background:#1e40af;color:#fff!important}
+body .ic-workspace-header .ic-archive-shell-nav svg,body .ic-workspace-header .ic-archive-new-practice svg{width:15px;height:15px}
+body .ic-workspace-header .ic-archive-new-practice{display:inline-flex!important;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1e40af;color:#fff;font:600 13px/1.4 Inter,sans-serif;white-space:nowrap;text-decoration:none;min-height:40px}
+body .ic-workspace-header .ic-shared-desktop>div{max-width:1280px;min-height:76px;height:auto;padding-block:4px}
+@media(max-width:1023px){body .ic-workspace-header .ic-shared-mobile>.w-full{min-height:64px;height:auto;padding-block:6px}body .ic-workspace-header .ic-header-brand>.ic-archive-hd-logo{width:176px}}
+@media(max-width:390px){body .ic-workspace-header .ic-header-brand>.ic-archive-hd-logo{width:148px}}
+
+/* Keep a round, same-size avatar placeholder visible until the private binary decodes. */
+body [data-shared-navbar] .ic-account-checking>span{box-sizing:border-box;width:44px;height:44px;border-radius:50%;background:#e8eeff;border:1px solid #a9b9ed}
+/* The placeholder sits where the verified avatar is inserted (after practice). */
+body [data-shared-navbar][data-account-state="pending"] .ic-exact-account-actions>[data-public-practice],body [data-shared-navbar][data-account-state="unavailable"] .ic-exact-account-actions>[data-public-practice]{order:-1}
+.ic-account-avatar,.ic-popover-portrait,[data-private-avatar-url]{position:relative}
+[data-account-initials],[data-profile-initials]{display:grid;place-items:center;width:100%;height:100%}
+.ic-account-avatar .ic-account-photo,.ic-popover-portrait .ic-account-photo,[data-private-avatar-url] .ic-account-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:0;pointer-events:none}
+[data-private-avatar-ready="true"] .ic-account-photo{opacity:1}
+[data-private-avatar-ready="true"] :is([data-account-initials],[data-profile-initials]){visibility:hidden}
+.ic-owner-avatar-slot{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;border-radius:50%;background:#e8eeff;color:#1e40af}
+
+
+/* Compact visible chip keeps the complete 44px touch target. */
+body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;max-width:88px;padding:0;border:0;border-radius:8px;background:transparent;color:#1e40af;cursor:pointer}
+body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 7px;min-height:27px;border:1px solid #9fb4e6;border-radius:7px;background:#f4f7fd;color:#1e40af;font:650 11px/1.3 Inter,sans-serif;text-align:center;white-space:nowrap;transition:background-color .18s,border-color .18s}
+body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour-chip svg{width:12px;height:12px;flex:0 0 12px}
+body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour:hover .ic-account-tour-chip{background:#e8eeff;border-color:#1e40af}
+body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+@media(max-width:350px){body [data-shared-navbar] .ic-account-menu .ic-account-menu-identity{gap:7px}body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour-chip{gap:3px;padding-inline:5px;font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour-chip{transition:none}}
+body [data-shared-navbar] .ic-account-menu-identity .ic-account-tour-chip>span{font:inherit;color:inherit;line-height:inherit}

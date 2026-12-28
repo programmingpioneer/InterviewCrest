@@ -78,3 +78,16 @@
 @media(max-width:800px){.public-v3 .public-wrap{width:calc(100% - 36px)}.public-v3 .public-hero{grid-template-columns:minmax(0,1fr);padding-block:34px;gap:28px}.public-v3 .path-grid{grid-template-columns:minmax(0,1fr)}.public-v3 .path-grid article,.public-v3 .path-grid article:first-child,.public-v3 .path-grid article:last-child{padding:16px 0;border-left:0;border-top:1px solid var(--line)}.public-v3 .feature-rows article{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.public-v3 .feature-rows .button{justify-self:start}.public-v3 .public-navigation nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}}
 @media(max-width:480px){.public-v3 .public-wrap{width:calc(100% - 28px)}.public-v3 .public-navigation{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.public-v3 .public-auth{grid-column:1/-1;grid-row:2;justify-content:space-between}.public-v3 .public-navigation nav{grid-row:3}.public-v3 .public-navigation .brand{font-size:21px}.public-v3 .public-actions .button{width:100%}.public-v3 .public-hero{padding-block:28px}.public-v3 .example-header{padding:14px}.public-v3 .journey-list li{grid-template-columns:32px minmax(0,1fr);gap:12px}}
 @media(prefers-reduced-motion:reduce){.public-v3 .button{transition:none}.public-v3 .button:active:not(:disabled){transform:none}}
+
+.public-v3 .public-footer{background:#101f38;color:#fff;padding:40px 0 22px}
+.public-v3 .public-footer-inner{display:grid;grid-template-columns:2fr repeat(3,1fr);align-items:start;gap:24px}
+.public-v3 .public-footer nav{display:grid;gap:0}
+.public-v3 .public-footer strong{margin:12px 0}
+.public-v3 .public-footer .brand{color:white}
+.public-v3 .public-footer .brand span{color:#8fb7ff}
+.public-v3 .public-footer nav a,.public-v3 .public-footer p,.public-v3 .copyright{color:#c7d5ed;font-size:14px;line-height:1.65}
+.public-v3 .copyright{border-top:1px solid #354863;margin-top:24px;padding-top:18px}
+.public-v3 #public-nav a[aria-current]{box-shadow:inset 0 -2px #244fe1}
+.public-v3 .public-navigation{padding-block:12px}
+@media(max-width:800px){.public-v3 .public-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.public-v3 .public-footer-inner>div{grid-column:1/-1}}
+@media(max-width:380px){.public-v3 .public-footer-inner{grid-template-columns:1fr}}

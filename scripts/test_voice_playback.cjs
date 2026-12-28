@@ -9,7 +9,7 @@ question.textContent="Explain your project.";
 const turns=create(),synth={getVoices:()=>voiceList,speak:u=>spoken.push(u),cancel:()=>cancelled++,addEventListener(k,f){listeners[k]=f}};
 class Utterance{constructor(text){this.text=text;}}
 const map={".call-stage":stage,"#read-question":button,"#local-voice":choice,"#voice-rate":rate,"#playback-status":notice,"#answer":answer,"#question-text":question,"#answer-form":form};
-vm.runInNewContext(code,{window:{icVoiceTurns:turns,speechSynthesis:synth,SpeechSynthesisUtterance:Utterance,addEventListener(k,f){listeners[k]=f}},document:{hidden:false,querySelector:k=>map[k]},Option:class{constructor(text,value){this.text=text;this.value=value}},MutationObserver:class{observe(){}},setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id},clearTimeout:n=>timers.delete(n)});
+vm.runInNewContext(code,{Event,window:{dispatchEvent(e){listeners[e.type]?.(e)},icVoiceTurns:turns,speechSynthesis:synth,SpeechSynthesisUtterance:Utterance,addEventListener(k,f){listeners[k]=f}},document:{hidden:false,querySelector:k=>map[k]},Option:class{constructor(text,value){this.text=text;this.value=value}},MutationObserver:class{observe(){}},setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id},clearTimeout:n=>timers.delete(n)});
 function fire(ms){const item=[...timers].find(([,v])=>v.ms===ms);assert.ok(item);timers.delete(item[0]);item[1].fn();}
 assert.equal(choice.options.length,1);assert.equal(choice.options[0].text,"Local (en-GB)");
 button.handlers.click();assert.equal(spoken[0].voice.voiceURI,"local");assert.equal(spoken[0].rate,.8);assert.equal(turns.acquire("dictation"),null);

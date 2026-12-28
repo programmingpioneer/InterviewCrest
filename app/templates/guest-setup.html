@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>InterviewCrest | Configure Your Interview</title>{{META}}<link rel="icon" href="/v2-static/favicon.svg"><link rel="stylesheet" href="/v2-static/stitch-home-exact-fonts.css?v=dedup-20261227"><link rel="stylesheet" href="/v2-static/stitch-configure-tailwind.css"><link rel="stylesheet" href="/v2-static/stitch-configure.css?v=phase2-voice-2"><link rel="stylesheet" href="/v2-static/stitch-owner-logo.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-density.css?v=4">
+<link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=5"><script src="/v2-static/stitch-loading.js?v=7"></script><link rel="stylesheet" href="/v2-static/stitch-navbar-popover.css?v=20261228-menu-tour-3"><link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/camera-look.css?v=natural-face-20261227"><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261228-shared-4"><script src="/v2-static/ic-motion-polish.js?v=20261228-shared-4" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=phone-layout-20261227-2"><link rel="stylesheet" href="/v2-static/interviewer-avatar.css?v=phase2-voice-2"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head>
+<body class="guest bg-canvas text-ink font-body antialiased" data-stitch-exact="configure"><a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation (Consistent with Live Room & Feedback Flow) -->
+    <header class="sticky top-0 z-30 bg-surface-white border-b border-border-hairline ic-exact-header" data-shared-navbar data-account-state="pending">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-4">
+        <a href="/" class="inline-flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt rounded-sm">
+          <img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest" width="237" height="69" class="ic-owner-logo">
+        </a>
+
+        <!-- Interview Flow Progress Stepper (Top Nav) -->
+        <nav aria-label="Interview flow progress" class="inline-flex items-center gap-0.5 p-1 rounded-full bg-canvas border border-border-hairline font-body text-label-sm shrink-0">
+          <span aria-current="step" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cobalt text-surface-white font-semibold whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">tune</span>
+            <span class="ic-step-label"><span class="ic-step-full">1. Configure</span><span class="ic-step-short" aria-hidden="true">1. Setup</span></span>
+          </span>
+          <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">chevron_right</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-ink-muted whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">mic</span>
+            <span class="ic-step-label"><span class="ic-step-full">2. Live Room</span><span class="ic-step-short" aria-hidden="true">2. Live</span></span>
+          </span>
+          <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">chevron_right</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-ink-muted whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">insights</span>
+            <span class="ic-step-label"><span class="ic-step-full">3. Feedback</span><span class="ic-step-short" aria-hidden="true">3. Score</span></span>
+          </span>
+          <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">chevron_right</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-ink-muted whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">assignment_turned_in</span>
+            <span class="ic-step-label"><span class="ic-step-full">4. Complete Report</span><span class="ic-step-short" aria-hidden="true">4. Report</span></span>
+          </span>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0 ic-shared-desktop">
+          <a data-ic-session-link hidden href="/login" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-surface-white text-ink border border-border-hairline font-body text-label-md hover:bg-canvas transition-colors whitespace-nowrap">
+            Sign In
+          </a><span data-account-checking class="ic-account-checking" role="status" aria-label="Checking account"><span aria-hidden="true"></span></span><button type="button" data-account-retry hidden>Retry</button>
+          <a data-public-practice href="#enter-room-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+            <span>Start Session</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1">
+      <section class="max-w-7xl mx-auto px-8 pt-6 pb-20">
+        <!-- Page Header: Back Link + Centered Title -->
+        <div class="pb-6 border-b border-border-hairline flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-white border border-border-hairline font-body text-label-sm text-ink-muted hover:text-cobalt hover:border-cobalt/40 transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+              <span>Back to home</span>
+            </a>
+          </div>
+
+          <!-- Centered Title & Icon Pills -->
+          <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-3">
+            <div class="flex flex-col gap-1.5">
+              <h1 class="font-heading text-display text-ink tracking-tight">
+                Configure Your <span class="text-cobalt">Interview</span>
+              </h1>
+              <p class="font-body text-body-md text-ink-muted text-pretty max-w-xl mx-auto">
+                Choose your target role, experience level, and session length, then verify your audio before entering the live room.
+              </p>
+            </div>
+
+            <!-- Centered Inline Feature Strip (No pill borders so it doesn't compete with interactive chips) -->
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 font-body text-body-sm text-ink-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">mic</span>
+                <span>Voice-first studio</span>
+              </span>
+              <span class="w-px h-3.5 bg-border-hairline" aria-hidden="true"></span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">record_voice_over</span>
+                <span>Adaptive follow-ups</span>
+              </span>
+              <span class="w-px h-3.5 bg-border-hairline" aria-hidden="true"></span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">schedule</span>
+                <span>1, 5, or 15 min</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Configuration Workspace -->
+        <div class="grid grid-cols-12 gap-8 pt-8 items-stretch">
+
+          <!-- Left Column: Configuration Steps (7 cols) -->
+          <form id="guest-setup" class="col-span-7 flex flex-col gap-6"><input type="hidden" name="article" value="{{ARTICLE}}">{{FOCUS_NOTE}}
+
+            <!-- 1. Target Job Title & Popular Roles -->
+            <section aria-labelledby="role-heading" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h2 id="role-heading" class="font-heading text-h3 text-ink">Target job title</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Search any job title or pick a curated interview track.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm shrink-0">Any job title</span>
+              </div>
+
+              <!-- Search Input -->
+              <div class="relative ic-role-search-wrap">
+                <div class="ic-role-input"><label for="guest-role-search" class="sr-only">Search target job title</label>
+                <span class="material-symbols-outlined text-xl text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="guest-role-search" type="search" maxlength="100" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="guest-role-results" aria-expanded="false" aria-describedby="guest-role-search-status" placeholder="Search any job title" class="w-full pl-11 pr-24 py-3.5 rounded-xl bg-canvas border border-border-hairline font-body text-body-md text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none">
+                <button type="button" id="clear-role-btn" class="px-3 py-1 rounded-full bg-surface-white border border-border-hairline font-body text-label-sm text-ink-muted hover:text-ink absolute right-3 top-1/2 -translate-y-1/2 transition-colors">
+                  Clear
+                </button></div><div id="guest-role-results" role="listbox" aria-label="Matching job titles" hidden></div>
+              </div>
+
+              <select hidden id="guest-role" name="role"><option value=""></option>{{ROLES}}</select>
+              <input type="hidden" name="custom_role" id="custom-role" value="">
+              <div id="custom-interview-context" class="ic-custom-context" hidden>
+                <div class="ic-context-heading"><label for="interview-context" class="font-heading text-label-md text-ink">Interview context <span class="font-body text-body-sm text-ink-subtle">(optional)</span></label><span id="custom-context-count" aria-hidden="true">0 / 400</span></div>
+                <textarea id="interview-context" name="interview_context" rows="2" maxlength="400" placeholder="What should your interviewer focus on?" aria-describedby="custom-context-note"></textarea>
+                <p id="custom-context-note" class="font-body text-body-sm text-ink-muted">Add relevant responsibilities or goals. Avoid confidential information.</p>
+              </div><!-- Popular Role Suggestions -->
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-sm text-ink-subtle">Popular role suggestions</span>
+                  <span id="guest-role-search-status" role="status" class="font-body text-body-sm text-ink-subtle">Showing all curated tracks</span>
+                </div>
+                <div id="role-suggestions" class="flex flex-wrap gap-2">{{EXACT_QUICK_ROLES}}</div>
+              </div>
+            </section>
+
+            <!-- 2. Experience Level & Interview Focus -->
+            <section aria-labelledby="level-focus-heading" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-6">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h2 id="level-focus-heading" class="font-heading text-h3 text-ink">Experience level &amp; interview focus</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Choose the focus for your role-specific questions and follow-ups.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm shrink-0">Adaptive rubric</span>
+              </div>
+
+              <!-- Experience Level -->
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-sm text-ink-subtle">Experience level</span>
+                  <span class="font-body text-body-sm text-ink-subtle">Choose 1 seniority tier</span>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                  <button type="button" data-level="student" class="level-card p-4 rounded-xl bg-canvas border border-border-hairline text-left flex flex-col gap-3 hover:bg-surface-alt transition-colors">
+                    <div class="flex items-center justify-between w-full">
+                      <span class="level-icon-wrap w-8 h-8 rounded-lg bg-surface-white border border-border-hairline text-ink-muted flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">school</span>
+                      </span>
+                      <span class="level-check material-symbols-outlined text-lg text-border-hairline" aria-hidden="true">radio_button_unchecked</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="level-title font-heading text-label-md text-ink">Student / Grad</span>
+                      <span class="font-body text-body-sm text-ink-muted">Foundations &amp; clarity</span>
+                    </div>
+                  </button>
+
+                  <button type="button" data-level="mid" class="level-card p-4 rounded-xl bg-cobalt-soft/60 border-2 border-cobalt text-left flex flex-col gap-3 transition-colors">
+                    <div class="flex items-center justify-between w-full">
+                      <span class="level-icon-wrap w-8 h-8 rounded-lg bg-cobalt text-surface-white flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">trending_up</span>
+                      </span>
+                      <span class="level-check material-symbols-outlined text-lg text-cobalt" aria-hidden="true">check_circle</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="level-title font-heading text-label-md text-cobalt">Mid-Level</span>
+                      <span class="font-body text-body-sm text-ink-muted">Execution &amp; trade-offs</span>
+                    </div>
+                  </button>
+
+                  <button type="button" data-level="senior" class="level-card p-4 rounded-xl bg-canvas border border-border-hairline text-left flex flex-col gap-3 hover:bg-surface-alt transition-colors">
+                    <div class="flex items-center justify-between w-full">
+                      <span class="level-icon-wrap w-8 h-8 rounded-lg bg-surface-white border border-border-hairline text-ink-muted flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">workspace_premium</span>
+                      </span>
+                      <span class="level-check material-symbols-outlined text-lg text-border-hairline" aria-hidden="true">radio_button_unchecked</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="level-title font-heading text-label-md text-ink">Senior / Lead</span>
+                      <span class="font-body text-body-sm text-ink-muted">Scope, scale &amp; ownership</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div hidden id="level-values">{{LEVELS}}</div><!-- Interview Focus -->
+              <div class="pt-5 border-t border-border-hairline flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-sm text-ink-subtle">Interview focus</span>
+                  <span id="focus-count-label" class="px-2.5 py-0.5 rounded-full bg-teal-soft font-mono text-mono-sm text-teal">Select one</span>
+                </div>
+                <select hidden name="focus" aria-label="Interview focus">{{FOCUSES}}</select>
+                <input type="hidden" id="selected-focus-tracks" name="focus_tracks" value="{{SELECTED_TRACKS}}">
+                <div id="role-focus-options" class="ic-focus-grid" role="group" aria-label="Role-specific interview focus"></div>
+                <p id="focus-options-status" role="status" class="ic-focus-status">Select a job title to see relevant focus options.</p>
+                <button type="button" id="focus-options-retry" class="ic-focus-retry" hidden>Retry loading focus options</button>
+              </div>
+            </section>
+
+            <!-- 3. Session Mode & Duration -->
+            <section aria-labelledby="mode-heading" class="flex-1 rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex flex-col gap-1">
+                    <h2 id="mode-heading" class="font-heading text-h3 text-ink">Interview mode &amp; duration</h2>
+                    <p class="font-body text-body-sm text-ink-muted">Choose a focused warm-up sprint or a full multi-round adaptive interview.</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm shrink-0">Flexible pacing</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div hidden><label><input type="radio" name="duration_seconds" value="60" {{CHECK_QUICK_ONE}}>1 minute</label><label><input type="radio" name="duration_seconds" value="300" {{CHECK_QUICK_FIVE}}>5 minutes</label><label><input type="radio" name="duration_seconds" value="900" {{CHECK_FULL}}>15 minutes</label></div><!-- Quick Practice Card -->
+                  <div id="mode-quick-card" role="button" tabindex="0" class="mode-card p-5 rounded-xl bg-cobalt-soft/60 border-2 border-cobalt flex flex-col justify-between gap-4 cursor-pointer transition-colors">
+                    <div class="flex flex-col gap-3.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          <span class="mode-icon-wrap w-9 h-9 rounded-lg bg-cobalt text-surface-white flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg" aria-hidden="true">bolt</span>
+                          </span>
+                          <div class="flex flex-col">
+                            <span class="mode-title font-heading text-label-md text-cobalt">Quick Practice</span>
+                            <span class="font-mono text-mono-sm text-ink-muted">Warm-up · 1 or 5 min</span>
+                          </div>
+                        </div>
+                        <span class="mode-check material-symbols-outlined text-xl text-cobalt shrink-0" aria-hidden="true">check_circle</span>
+                      </div>
+
+                      <p class="font-body text-body-sm text-ink-muted">
+                        Focused prompts and adaptive follow-ups with instant Quick Score.
+                      </p>
+
+                      <ul class="flex flex-col gap-2 pt-1">
+                        <li class="flex items-center gap-2 font-body text-body-sm text-ink">
+                          <span class="material-symbols-outlined text-base text-teal shrink-0" aria-hidden="true">done</span>
+                          <span>Role-specific questions</span>
+                        </li>
+                        <li class="flex items-center gap-2 font-body text-body-sm text-ink">
+                          <span class="material-symbols-outlined text-base text-teal shrink-0" aria-hidden="true">done</span>
+                          <span>Instant reference feedback</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-3.5 border-t border-cobalt/15">
+                      <span class="font-body text-label-sm text-ink-muted">Length</span>
+                      <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-white border border-border-hairline">
+                        <button type="button" data-quick-min="1 min" class="quick-min-btn px-3 py-1 rounded-full text-ink hover:bg-canvas font-mono text-mono-sm transition-colors">1 min</button>
+                        <button type="button" data-quick-min="5 min" class="quick-min-btn px-3 py-1 rounded-full bg-cobalt text-surface-white font-mono text-mono-sm transition-colors">5 min</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Full Interview Card -->
+                  <div id="mode-full-card" role="button" tabindex="0" class="mode-card p-5 rounded-xl bg-canvas border border-border-hairline flex flex-col justify-between gap-4 cursor-pointer hover:bg-surface-alt transition-colors">
+                    <div class="flex flex-col gap-3.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          <span class="mode-icon-wrap w-9 h-9 rounded-lg bg-surface-white border border-border-hairline text-ink-muted flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg" aria-hidden="true">record_voice_over</span>
+                          </span>
+                          <div class="flex flex-col">
+                            <span class="mode-title font-heading text-label-md text-ink">Full Interview</span>
+                            <span class="font-mono text-mono-sm text-ink-muted">Deep dive · 15 min</span>
+                          </div>
+                        </div>
+                        <span class="mode-check material-symbols-outlined text-xl text-border-hairline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                      </div>
+
+                      <p class="font-body text-body-sm text-ink-muted">
+                        Multi-round voice conversation probing technical depth, structure, and ownership.
+                      </p>
+
+                      <ul class="flex flex-col gap-2 pt-1">
+                        <li class="flex items-center gap-2 font-body text-body-sm text-ink">
+                          <span class="material-symbols-outlined text-base text-teal shrink-0" aria-hidden="true">layers</span>
+                          <span>Adaptive interview questions</span>
+                        </li>
+                        <li class="flex items-center gap-2 font-body text-body-sm text-ink">
+                          <span class="material-symbols-outlined text-base text-teal shrink-0" aria-hidden="true">analytics</span>
+                          <span>Full rubric &amp; STAR breakdown</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-3.5 border-t border-border-hairline">
+                      <span class="font-body text-label-sm text-ink-muted">Length</span>
+                      <span class="px-3.5 py-1.5 rounded-full bg-surface-white border border-border-hairline font-mono text-mono-sm text-ink">15 min fixed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pacing & Live Room Guarantee Strip -->
+              <div class="rounded-xl bg-canvas border border-border-hairline px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2 font-body text-body-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">graphic_eq</span>
+                  <span>Natural voice turn-taking · End anytime</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-teal">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">verified</span>
+                  <span>Role-specific reference rubric</span>
+                </span>
+              </div>
+            <section class="ic-voice-settings" aria-labelledby="voice-settings-heading">
+  <div class="ic-voice-heading">
+    <div class="ic-voice-title">
+      <span class="ic-voice-icon material-symbols-outlined" aria-hidden="true">record_voice_over</span>
+      <div><h3 id="voice-settings-heading">Language &amp; interviewer voice</h3><p>Choose your voice and speaking pace.</p></div>
+    </div>
+    <span class="ic-voice-language" id="language-options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>English</span>
+  </div>
+  <div class="ic-interviewer-choice" aria-label="Interviewer identity"><div data-interviewer-avatar class="ic-avatar-frame"></div><div class="ic-interviewer-choice-copy"><strong data-interviewer-name>Interviewer</strong><span id="ic-interviewer-voice-description">Select a voice to preview your interviewer.</span></div></div>
+    <div class="ic-voice-controls">
+    <div class="ic-voice-select-group">
+      <label for="voice-select" id="voice-picker-label">Interviewer voice</label>
+      <div class="ic-voice-select-row">
+        <select id="voice-select" aria-describedby="voice-selection-note voice-preview-status"><option value="">Loading voices...</option></select>
+          <div class="ic-voice-picker" hidden id="voice-picker">
+            <button type="button" id="voice-picker-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="voice-picker-list" aria-labelledby="voice-picker-label voice-picker-value" aria-describedby="voice-selection-note voice-preview-status" class="ic-voice-picker-trigger">
+              <span id="voice-picker-value">Loading voices...</span><svg class="ic-voice-picker-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="voice-picker-list" role="listbox" tabindex="0" aria-labelledby="voice-picker-label" hidden class="ic-voice-picker-list"></div>
+          </div>
+        <button id="btn-preview-voice" data-voice-preview="true" type="button" aria-pressed="false" class="ic-voice-preview"><span class="material-symbols-outlined" aria-hidden="true">volume_up</span><span data-device-label>Preview</span></button>
+      </div>
+      <p id="voice-selection-note" class="ic-voice-selection-note">Choose an English voice.</p>
+      <p id="voice-preview-status" role="status" hidden></p>
+    </div>
+    <div class="ic-voice-speed-group">
+      <div class="ic-voice-speed-label"><span id="voice-speed-label">Playback speed</span><span id="speed-readout">1.0x Normal</span></div>
+      <div id="speed-options" role="group" aria-labelledby="voice-speed-label">
+        <button type="button" class="speed-btn" data-speed="0.85x" data-label="0.85x Slow" aria-pressed="false">0.85x</button>
+        <button type="button" class="speed-btn" data-speed="1.0x" data-label="1.0x Normal" aria-pressed="true">1.0x</button>
+        <button type="button" class="speed-btn" data-speed="1.15x" data-label="1.15x Brisk" aria-pressed="false">1.15x</button>
+        <button type="button" class="speed-btn" data-speed="1.25x" data-label="1.25x Fast" aria-pressed="false">1.25x</button>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+
+          <div class="font-body text-body-sm text-ink-muted">{{AGENT_NOTICE}}{{BETA_NOTICE}}</div></form>
+
+          <!-- Right Column: Device & Camera Check above Session Summary (5 cols) -->
+          <aside id="summary-panel" data-camera-required="true" class="col-span-5 flex flex-col gap-6 call-stage">
+            <!-- Audio & Camera Check Card (Above Session Summary) -->
+            <section id="ic-device-check-panel" aria-labelledby="device-heading" class="rounded-2xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4 shadow-sm">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h2 id="device-heading" class="font-heading text-h3 text-ink">Device checks</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Test your devices before entering. Camera and microphone stay on this device.</p>
+                </div>
+                <span id="audio-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-teal"></span>
+                  <span>0 of 4 ready</span>
+                </span>
+              </div>
+
+              <div id="ic-speech-card" class="ic-speech-card" tabindex="-1" aria-labelledby="ic-speech-title" data-state="checking">
+                <div class="ic-speech-header"><svg class="ic-speech-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10H8a2 2 0 0 0 0 4h2m8-4h-2a2 2 0 0 0 0 4h2"/></svg><h3 id="ic-speech-title">Voice captions</h3><span id="ic-speech-state" class="ic-device-state">Checking</span></div>
+                <p id="ic-speech-readiness" role="status">Checking voice captions...</p>
+                <div class="ic-speech-actions"><button id="ic-speech-enable" hidden type="button" class="ic-speech-action">Enable voice captions</button><button id="ic-speech-recheck" hidden type="button" class="ic-device-help-link">Check again</button><a id="ic-speech-help" hidden href="/interview/permissions#voice-captions-help" class="ic-device-help-link">Help</a></div>
+              </div>
+
+              <!-- Camera Testing Box -->
+              <div id="ic-camera-check-card" class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 font-heading text-label-md text-ink">
+                    <span class="material-symbols-outlined text-lg text-cobalt" aria-hidden="true">videocam</span>
+                    <span>Camera</span>
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <span id="camera-pill" class="px-2.5 py-0.5 rounded-full bg-canvas font-mono text-mono-sm text-ink-muted">Not tested</span>
+                    <button type="button" id="camera-toggle" aria-pressed="false" class="px-3 py-1 rounded-full bg-surface-white border border-border-hairline font-body text-label-sm text-cobalt hover:bg-cobalt-soft transition-colors">
+                      <span data-device-label>Test camera</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Camera Preview Frame (16:9-style box so user fits naturally) -->
+                <div id="camera-preview-box" class="relative h-52 rounded-xl bg-ink overflow-hidden border border-dark-border flex flex-col items-center justify-between p-3.5">
+                  <video hidden id="camera-preview" aria-label="Local camera preview" muted autoplay playsinline></video><p id="ic-camera-tip" role="status" hidden></p><!-- Corner Framing Guides --><span class="ic-self-guide" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-teal/40 rounded-tl-sm" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-teal/40 rounded-tr-sm" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-teal/40 rounded-bl-sm" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-teal/40 rounded-br-sm" aria-hidden="true"></span>
+
+                  <!-- Top Status Bar -->
+                  <div class="w-full flex items-center justify-between gap-2 z-10">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dark-panel border border-dark-border">
+                      <span id="camera-live-dot" class="w-2 h-2 rounded-full bg-teal"></span>
+                      <span id="camera-preview-badge" class="font-mono text-mono-sm text-surface-white">Preview off</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-dark-panel border border-dark-border font-mono text-mono-sm text-dark-text-muted">LOCAL</span>
+                  </div>
+
+                  <!-- Center User Framing Silhouette -->
+                  <div class="flex flex-col items-center justify-center gap-2 z-10">
+                    <div id="camera-placeholder-icon" class="w-20 h-20 rounded-full border border-dashed border-teal/45 bg-dark-panel/80 flex items-center justify-center">
+                      <span id="camera-icon-box" class="w-12 h-12 rounded-full bg-dark-panel border border-dark-border text-surface-white flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-teal" aria-hidden="true">videocam</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Framing Caption -->
+                  <span id="camera-preview-caption" class="font-body text-body-sm text-dark-text-muted text-center z-10">
+                    Test camera to check framing
+                  </span>
+                </div>
+
+                <div class="ic-camera-looks" role="group" aria-labelledby="camera-look-title">
+                  <span id="camera-look-title" class="ic-camera-looks-label">Camera filter</span>
+                  <div class="ic-camera-look-grid">
+                    <button type="button" data-camera-look="original" aria-pressed="true"><span class="ic-camera-swatch" aria-hidden="true"></span>Original</button>
+                    <button type="button" data-camera-look="natural" aria-pressed="false"><span class="ic-camera-swatch" aria-hidden="true"></span>Natural</button>
+                    <button type="button" data-camera-look="soft" aria-pressed="false"><span class="ic-camera-swatch" aria-hidden="true"></span>Soft Skin</button>
+                    <button type="button" data-camera-look="warm" aria-pressed="false"><span class="ic-camera-swatch" aria-hidden="true"></span>Studio Light</button>
+                  </div>
+                  <p class="ic-camera-look-note">Filters affect your local preview only, not your feedback.</p>
+                </div>
+                <label for="camera-select" class="sr-only">Select camera</label>
+                <select id="camera-select" class="w-full rounded-lg bg-surface-white border border-border-hairline font-body text-body-sm text-ink py-2 px-3 focus:border-cobalt focus:ring-2 focus:ring-cobalt/15"><option>System camera</option></select>
+                <p id="camera-status" class="ic-device-detail" role="status">Test your camera to continue.</p>
+              </div>
+
+              <!-- Microphone & Speaker Side-by-Side -->
+              <div class="grid grid-cols-2 gap-3 ic-mobile-device-grid">
+                <!-- Microphone Check -->
+                <div id="ic-mic-check-card" class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="inline-flex items-center gap-1.5 font-heading text-label-md text-ink">
+                      <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">mic</span>
+                      <span>Microphone</span>
+                    </span>
+                    <button type="button" id="mic-toggle" aria-pressed="false" class="px-2.5 py-1 rounded-full bg-surface-white border border-border-hairline font-body text-label-sm text-cobalt hover:bg-cobalt-soft transition-colors">
+                      <span data-device-label>Test Mic</span>
+                    </button>
+                  </div>
+                  <label for="mic-select" class="sr-only">Select microphone</label>
+                  <select id="mic-select" class="w-full rounded-lg bg-surface-white border border-border-hairline font-body text-body-sm text-ink py-1.5 px-2.5 focus:border-cobalt focus:ring-2 focus:ring-cobalt/15"><option>System microphone</option></select>
+                  <progress id="mic-level" max="1" value="0" hidden></progress><!-- Signal Meter -->
+                  <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <div id="mic-bars" class="flex items-center gap-1 flex-1" aria-hidden="true">
+                      <span class="h-1.5 flex-1 rounded-full bg-teal"></span>
+                      <span class="h-1.5 flex-1 rounded-full bg-teal"></span>
+                      <span class="h-1.5 flex-1 rounded-full bg-teal"></span>
+                      <span class="h-1.5 flex-1 rounded-full bg-teal/60"></span>
+                      <span class="h-1.5 flex-1 rounded-full bg-surface-alt"></span>
+                    </div>
+                    <span id="mic-db-label" class="font-mono text-mono-sm text-teal">IDLE</span>
+                  </div>
+                  <span id="mic-check-state" class="ic-device-state">Not tested</span><p id="device-status" class="ic-device-detail" role="status">Test your microphone.</p>
+                </div>
+
+                <!-- Speaker Check -->
+                <div id="ic-speaker-check-card" class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="inline-flex items-center gap-1.5 font-heading text-label-md text-ink">
+                      <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">volume_up</span>
+                      <span>Speaker</span>
+                    </span>
+                    <button type="button" id="check-speaker" aria-pressed="false" class="px-2.5 py-1 rounded-full bg-surface-white border border-border-hairline font-body text-label-sm text-ink hover:bg-surface-alt transition-colors">
+                      <span data-device-label>Test speaker</span>
+                    </button>
+                  </div>
+                  <label for="speaker-select" class="sr-only">Select speaker output</label>
+                  <select id="speaker-select" class="w-full rounded-lg bg-surface-white border border-border-hairline font-body text-body-sm text-ink py-1.5 px-2.5 focus:border-cobalt focus:ring-2 focus:ring-cobalt/15"><option>System speaker</option></select>
+                  <div class="flex items-center gap-1 pt-0.5 font-body text-body-sm text-ink-muted">
+                    <span class="material-symbols-outlined text-sm text-teal shrink-0" aria-hidden="true">check_circle</span>
+                    <span id="speaker-result" role="status">Play a test sound.</span>
+                  </div>
+                  <span id="speaker-check-state" class="ic-device-state">Not tested</span>
+                </div>
+              </div>
+            <div class="ic-device-permissions font-body text-body-sm text-ink-muted"><p id="ic-device-permission-note" role="status">Allow device access when prompted.</p><a id="ic-device-help-button" href="/interview/permissions" class="ic-device-help-link">Device help</a><span id="mic-badge" hidden></span><span id="cam-badge" hidden></span></div>
+
+  </section>
+
+            <!-- Session Summary (Below Device Check, stretches flush with left column) -->
+            <div id="ic-config-summary" class="flex-1 rounded-2xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-5 shadow-sm">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-border-hairline">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-lg bg-cobalt text-surface-white flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-lg" aria-hidden="true">graphic_eq</span>
+                    </span>
+                    <div>
+                      <h2 class="font-heading text-label-md text-ink">Session Summary</h2>
+                      <p class="font-body text-body-sm text-ink-muted">Your interview selections</p>
+                    </div>
+                  </div>
+                  <span id="summary-duration-badge" class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-mono text-mono-sm">5 min</span>
+                </div>
+
+                <!-- Configuration Readout -->
+                <dl class="flex flex-col gap-3">
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="font-body text-body-sm text-ink-subtle">Target role</dt>
+                    <dd id="summary-role" class="font-heading text-label-md text-ink text-right">Data Analyst</dd>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="font-body text-body-sm text-ink-subtle">Experience level</dt>
+                    <dd id="summary-level" class="font-body text-label-md text-ink text-right">Mid-Level</dd>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="font-body text-body-sm text-ink-subtle">Mode</dt>
+                    <dd id="summary-mode" class="font-body text-label-md text-ink text-right">Quick Practice (5 min)</dd>
+                  </div>
+                  <div class="flex flex-col gap-1.5 pt-0.5">
+                    <dt class="font-body text-body-sm text-ink-subtle">Interview focus</dt>
+                    <dd id="summary-focus-list" class="flex flex-wrap gap-1.5">
+                      <span class="px-2.5 py-1 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink">Role Core &amp; Problem Solving</span>
+                      <span class="px-2.5 py-1 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink">Metrics &amp; SQL Reasoning</span>
+                    </dd>
+                  </div>
+                </dl>
+
+                <div class="ic-interview-instructions rounded-xl bg-canvas border border-border-hairline p-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-cobalt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg#list-checks"/></svg>Interview instructions</span>
+                  <p id="summary-interview-instructions" class="font-body text-body-sm text-ink"></p>
+                  <p id="custom-plan-note" class="font-body text-body-sm text-ink-muted" hidden>Tailored coaching is available; a calibrated role score is not.</p>
+                </div>
+
+                <!-- Sample Opening Prompt Preview -->
+                <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex flex-col gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-cobalt">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">record_voice_over</span>
+                    <span>Sample prompt preview</span>
+                  </span>
+                  <p id="summary-prompt-preview" class="font-body text-body-sm text-ink text-pretty">
+                    &#34;How would you diagnose a sudden 15% drop in checkout conversion?&#34;
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <!-- Device Readiness Strip -->
+                <div id="summary-device-grid" class="grid grid-cols-2 gap-2 text-center">
+                  <div class="p-2.5 rounded-lg bg-teal-soft/70 flex flex-col items-center gap-1">
+                    <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">mic</span>
+                    <span class="font-body text-label-sm text-teal">Mic not tested</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-teal-soft/70 flex flex-col items-center gap-1">
+                    <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">volume_up</span>
+                    <span class="font-body text-label-sm text-teal">Speaker not tested</span>
+                  </div>
+                  <div id="summary-cam-tile" class="p-2.5 rounded-lg bg-teal-soft/70 flex flex-col items-center gap-1">
+                    <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">videocam</span>
+                    <span id="summary-cam-label" class="font-body text-label-sm text-teal">Camera not tested</span>
+                  </div><div id="summary-speech-tile" class="p-2.5 rounded-lg bg-canvas flex flex-col items-center gap-1"><svg class="ic-speech-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10H8a2 2 0 0 0 0 4h2m8-4h-2a2 2 0 0 0 0 4h2"/></svg><span class="font-body text-label-sm text-ink-muted">Captions checking</span></div>
+                </div>
+
+                <!-- Primary Action: Enter Live Interview Room -->
+                <div class="flex flex-col gap-2.5">
+                  <p id="setup-ready-note" class="font-body text-body-sm text-ink-muted" role="status">Complete the device checks to enter.</p><button type="submit" id="enter-room-btn" form="guest-setup" disabled aria-describedby="setup-ready-note" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">mic</span>
+                    <span>Enter Live Interview Room</span>
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <p id="room-launch-note" class="text-center font-body text-body-sm text-ink-subtle">
+                    Voice practice · Reference feedback after the session
+                  </p>
+                </div>
+
+                <div id="interview-preparation" class="ic-prepare-state" hidden><span class="ic-prepare-spinner" aria-hidden="true"></span><div><strong>Preparing your interview</strong><p>Organizing your questions and evaluation plan before the live room.</p></div></div><p id="guest-message" class="font-body text-body-sm text-ink-muted" role="status"></p><span id="guest-selection" hidden></span><span id="guest-detail" hidden></span><!-- Launch Confirmation State (Hidden until clicked) -->
+
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Matched to Approved Homepage) -->
+    <footer id="footer" class="bg-ink text-surface-white border-t border-dark-border">
+      <div class="max-w-7xl mx-auto px-8 py-14 flex flex-col gap-10">
+        <div class="grid grid-cols-12 gap-8">
+          <div class="col-span-4 flex flex-col gap-4 pr-4">
+            <a href="/" class="inline-flex items-center gap-3 self-start">
+              <svg width="30" height="32" viewBox="0 0 36 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 1.5L32.5 9.2V22.8C32.5 29.6 25.9 34.9 18 36.8C10.1 34.9 3.5 29.6 3.5 22.8V9.2L18 1.5Z" fill="#0F2D6B"></path>
+                <path d="M18 1.5L32.5 9.2V22.8C32.5 29.6 25.9 34.9 18 36.8V1.5Z" fill="#1E40AF"></path>
+                <path d="M18 4.2L29.8 10.5V22.3C29.8 27.9 24.4 32.3 18 34C11.6 32.3 6.2 27.9 6.2 22.3V10.5L18 4.2Z" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"></path>
+                <rect x="10.2" y="16.5" width="2.4" height="6.5" rx="1.2" fill="#FFFFFF"></rect>
+                <rect x="14.1" y="12.5" width="2.4" height="14.5" rx="1.2" fill="#FFFFFF"></rect>
+                <rect x="18" y="9.5" width="2.4" height="20.5" rx="1.2" fill="#FFFFFF"></rect>
+                <rect x="21.9" y="13.5" width="2.4" height="12.5" rx="1.2" fill="#FFFFFF"></rect>
+                <rect x="25.8" y="17" width="2.4" height="5.5" rx="1.2" fill="#FFFFFF"></rect>
+              </svg>
+              <span class="font-heading text-h3 text-surface-white">InterviewCrest</span>
+            </a>
+            <p class="font-body text-body-sm text-dark-text-muted text-pretty max-w-xs">
+              Voice-first AI interview practice across technical, business, healthcare, and support roles — with transparent rubric feedback.
+            </p>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-3">
+            <h3 class="font-heading text-label-md text-surface-white">Product</h3>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-text-muted">
+              <li><a href="#main" class="hover:text-surface-white transition-colors">Configure Session</a></li>
+              <li><a href="/how-it-works" class="hover:text-surface-white transition-colors">How It Works</a></li>
+              <li><a href="/#feedback" class="hover:text-surface-white transition-colors">Live Rubric Preview</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-3">
+            <h3 class="font-heading text-label-md text-surface-white">Role Tracks</h3>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-text-muted">
+              <li><a href="#role-heading" data-footer-role="Software Engineer" class="hover:text-surface-white transition-colors">Software Engineer</a></li>
+              <li><a href="#role-heading" data-footer-role="Data Analyst" class="hover:text-surface-white transition-colors">Data Analyst</a></li>
+              <li><a href="#role-heading" data-footer-role="Product Manager" class="hover:text-surface-white transition-colors">Product Manager</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-3">
+            <h3 class="font-heading text-label-md text-surface-white">Resources</h3>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-text-muted">
+              <li><a href="/articles" class="hover:text-surface-white transition-colors">Articles</a></li>
+              <li><a href="/articles" class="hover:text-surface-white transition-colors">STAR Method Guide</a></li>
+              <li><a href="/interview/permissions" class="hover:text-surface-white transition-colors">Audio Check Help</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-3">
+            <h3 class="font-heading text-label-md text-surface-white">Legal &amp; Contact</h3>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-text-muted">
+              <li><a href="/privacy" class="hover:text-surface-white transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms" class="hover:text-surface-white transition-colors">Terms of Service</a></li>
+              <li><a href="/contact" class="hover:text-surface-white transition-colors">Contact Support</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-dark-border flex items-center justify-between gap-4 font-body text-body-sm text-dark-text-muted">
+          <span>© 2026 InterviewCrest. All rights reserved.</span>
+          <span class="font-mono text-mono-sm">1, 5, or 15 min speaking budgets · English</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+
+<script defer src="/v2-static/cloud-voice.js?v=beta-access-1"></script><script defer src="/v2-static/voice-turns.js"></script><script defer src="/v2-static/interviewer-avatar.js?v=phase2-voice-2"></script><script defer src="/v2-static/studio-voice-client.js?v=1"></script><script defer src="/v2-static/call-room.js?v=20261228-device-check-1"></script><script defer src="/v2-static/camera-look.js?v=1"></script><script defer src="/v2-static/face-camera.js?v=1"></script><script defer src="/v2-static/camera-preview.js?v=20261228-device-check-1"></script><script defer src="/v2-static/local-speech.js?v=1"></script><script defer src="/v2-static/guest-preflight.js?v=phase2-voice-2"></script><script defer src="/v2-static/voice-picker.js?v=20261228-3"></script><script defer src="/v2-static/guest.js?v=beta-access-1"></script><script defer src="/v2-static/stitch-configure.js?v=phase2-voice-2"></script><script defer src="/v2-static/shared-nav.js?v=20261228-menu-tour-2"></script></body></html>

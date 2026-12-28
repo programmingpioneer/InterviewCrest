@@ -1,0 +1,66 @@
+﻿.practice-progress-panel{display:grid;gap:10px;min-width:0;margin-block:14px;padding:clamp(14px,2.4vw,22px);border:1px solid #dbe4f0;border-radius:12px;background:#fff;color:#181c1f}
+.practice-progress-panel[hidden]{display:none}
+.practice-progress-panel :is(h2,h3,p),.practice-answer-rubric h3{margin:0}
+.practice-progress-score{font-weight:700;color:#00288e}
+.practice-rubric-form{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.practice-rubric-form>p:first-child{flex:1 1 260px}
+.practice-answer-rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px;padding-top:12px;margin-top:12px;border-top:1px solid #d9dde8}
+.practice-answer-rubric h3{grid-column:1/-1}
+.practice-rubric-field{display:grid;gap:4px;align-content:start;min-width:0}
+.practice-rubric-field small{color:#444653}
+.practice-rubric-field select{min-height:44px;max-width:100%;padding:4px 7px;border:1px solid #94a3b8;border-radius:6px;background:#fff;color:#181c1f;font:inherit}
+.practice-progress-link{display:inline-flex;align-items:center;min-height:44px;color:#00288e;text-decoration:underline;width:fit-content}
+.practice-next-list,.practice-results-list{display:grid;gap:7px;padding:0;margin:0;list-style:none}
+.practice-next-list:empty{display:none}
+.practice-next-list li,.practice-results-list li,.practice-progress-metrics>div{padding:9px 11px;border:1px solid #dbe4f0;border-radius:8px;background:#f7f9fd;min-width:0;overflow-wrap:anywhere}
+.practice-results-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.practice-progress-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px;margin:0}
+.practice-progress-metrics dd{margin:4px 0 0;font-size:22px;font-weight:700;color:#00288e}
+.practice-progress-panel :focus-visible,.practice-answer-rubric :focus-visible{outline:3px solid #1e40af;outline-offset:2px}
+
+.personal[data-view="saved"] .study-progress-heading{display:none}
+.practice-progress-content{display:grid;gap:10px}
+.practice-save-bottom{margin-block:12px}
+
+/* Compact report layout; learning progress keeps its existing layout. */
+.demo-review .practice-report-score{gap:8px;margin-block:14px 0;background:#fff}
+.demo-review .practice-report-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,auto);align-items:center;gap:16px}
+.demo-review .practice-report-intro{display:grid;gap:4px}
+.demo-review .practice-report-intro .eyebrow{color:#00288e}
+.demo-review .practice-report-metric{min-width:0;background:#eef1fc;border:1px solid #e0e6fb;border-radius:9px;padding:10px 13px}
+.demo-review .practice-progress-score{font-size:clamp(15px,2vw,20px);line-height:1.3}
+.demo-review .practice-rated-count,.demo-review .practice-save-hint{color:#444653;font-size:13px}
+.demo-review .practice-review-meter{display:block;width:100%;height:7px;margin-top:7px;accent-color:#1e40af}
+.demo-review .practice-report-links{display:flex;flex-wrap:wrap;gap:5px 16px}
+.demo-review .practice-report-links a{min-height:44px;text-underline-offset:2px}
+.demo-review .practice-answer-review{margin-top:10px;border-top:1px solid #dbe4f0}
+.demo-review .practice-answer-review>summary{gap:8px;font-weight:650}
+.demo-review .practice-question-rated{margin-inline-start:auto;color:#444653;font:500 12px/1.4 "Red Hat Mono",monospace;white-space:nowrap}
+.demo-review .practice-answer-rubric{margin:0;padding:2px 0 10px;border:0;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+.demo-review .practice-rubric-field{display:grid;grid-template-rows:auto 1fr auto;align-content:stretch;gap:4px;border:1px solid #dbe4f0;border-radius:8px;padding:8px;background:#f7f9fd;margin:0;min-width:0}
+.demo-review .practice-rubric-field strong,.demo-review .practice-rubric-prompt{display:block;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}
+.demo-review .practice-rubric-field strong{color:#181c1f;font:650 13px/1.4 Inter,sans-serif}
+.demo-review .practice-rubric-prompt{color:#444653;font:400 12px/1.45 Inter,sans-serif}
+.demo-review .practice-rubric-field select{width:100%;font:500 13px/1.35 Inter,sans-serif}
+.demo-review .practice-rubric-form{margin-top:12px;gap:6px 12px}
+.demo-review .practice-rubric-form .button{width:auto;min-height:44px;margin:0}
+.demo-review .practice-rubric-form [role=status]{flex-basis:100%;color:#1e40af}
+.demo-review .practice-rubric-form [role=status]:empty{display:none}
+.demo-review .practice-report-next{padding:14px}
+.demo-review .practice-report-next h2{margin-bottom:5px}
+.demo-review .practice-report-next ul{margin:8px 0 0;padding:0}
+.demo-review .practice-report-next .practice-next-list:empty{display:none}
+.demo-review .review-turn{scroll-margin-top:82px}
+@media(max-width:550px){.demo-review .practice-report-heading{grid-template-columns:minmax(0,1fr);gap:9px}.demo-review .practice-rubric-form .button{max-width:100%}}
+
+.demo-review .review-focus[hidden]{display:none!important}
+.demo-review #practice-report-next{scroll-margin-top:82px}
+@media(max-width:900px){.demo-review .ic-review-grid.review-with-rubric{grid-template:"questions" "next"/minmax(0,1fr)}}
+
+.personal[data-view="progress"] .personal-tabs,.personal[data-view="progress"] .study-progress-heading,.personal[data-view="progress"] #personal-status,.personal[data-view="progress"] #personal-list,.personal[data-view="progress"] #personal-more{display:none!important}
+
+.topic-progress-view .workspace-nav,.topic-progress-view .ic-dock,.topic-progress-view .ic-bar{display:none!important}
+.topic-progress-view .workspace-shell{display:block!important;min-height:calc(100dvh - 64px)}
+.topic-progress-view .ic-page{width:100%;margin:0}
+.topic-progress-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px clamp(14px,3vw,32px);background:white;border-bottom:1px solid #d9dde8}
+.topic-progress-header a{color:#1e40af}

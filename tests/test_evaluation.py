@@ -49,7 +49,7 @@ class EvaluationTest(unittest.TestCase):
                     self.assertEqual(page.headers["cache-control"],"no-store")
                     self.assertIn(f'data-session="{sid}"',page.text)
                     self.assertEqual(client.get("/v2-static/results.js").status_code,200)
-                    self.assertIn(page_url,client.get("/dashboard").text)
+                    self.assertNotIn(page_url,client.get("/dashboard").text) # Legacy non-role report remains directly owner-accessible.
                     with app.state.session_factory() as db:
                         for invalid in (dict(fixture,overall=101),dict(fixture,technical=90),dict(fixture,overall="65"),dict(fixture,answers=fixture["answers"][:2])):
                             with self.assertRaises(ValueError): save_report(db,sid,aid,invalid)

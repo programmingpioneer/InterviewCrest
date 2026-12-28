@@ -1,0 +1,73 @@
+/* Owner-supplied IC-15 public adaptation; no candidate workspace chrome. */
+.ic15-public-guide{min-height:100dvh;display:flex;flex-direction:column;background:#f8fafc;color:#0f172a;font:400 14px/1.5 Inter,sans-serif}
+.ic15-public-guide [hidden]{display:none!important}
+.ic15-main{width:100%;max-width:1200px;margin-inline:auto;min-width:0}
+.ic15-main :where(p,h1,h2,h3,a,small){overflow-wrap:anywhere}
+.ic15-mobile-header,.ic15-mobile-dock,.ic15-mobile-tabs{display:none}
+.ic15-desktop-header{width:100%;padding-inline:max(24px,calc((100% - 1200px)/2 + 24px))}
+.ic15-desktop-header nav{overflow:hidden;min-width:0}
+.ic15-desktop-header nav a{flex-shrink:0}
+.ic15-main .ic15-track-banner{min-width:0}
+.ic15-course-grid{min-width:0}
+.ic15-course-side{min-width:0;max-height:calc(100dvh - 112px);overflow:auto;scrollbar-width:thin}
+.ic15-course-side nav{display:grid;gap:7px}
+.ic15-course-side input{width:100%;min-width:0;min-height:42px;padding-left:34px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc}
+.ic15-course-chapter{min-width:0;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden;background:#fff}
+.ic15-course-chapter summary{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600;color:#334155;padding:10px;background:#f8fafc}
+.ic15-course-chapter summary::before{content:'›';font-size:17px;color:#64748b}
+.ic15-course-chapter[open] summary::before{transform:rotate(90deg)}
+.ic15-course-chapter summary span{margin-right:auto;overflow-wrap:anywhere}
+.ic15-course-chapter summary small{font:500 10px/1.3 "Red Hat Mono",monospace;white-space:nowrap;color:#64748b}
+.ic15-course-chapter>div{display:grid;gap:3px;padding:5px}
+.ic15-course-topic{display:flex;align-items:center;min-height:37px;padding:7px 9px;font-size:13px;line-height:1.35;border-radius:5px;color:#475569;text-decoration:none}
+.ic15-course-topic:hover,.ic15-track-back{background:#f8fafc;color:#1d4ed8}
+.ic15-course-topic[aria-current=page]{background:#eaf1ff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:600}
+.ic15-guide-article{min-width:0}
+.ic15-guide-article>section{min-width:0;scroll-margin-top:88px}
+.ic15-guide-hero .public-guide-save{min-height:40px;padding:7px 11px;font-size:13px}
+.ic15-guide-article section p{color:#475569;line-height:1.6}
+.ic15-guide-article section.bg-premium-navy p{color:#94a3b8}
+.ic15-guide-article section.bg-premium-navy a{color:#fff}
+.ic15-guide-article .ic15-question-list{display:grid;gap:10px}
+.ic15-question{border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;min-width:0;overflow:hidden}
+.ic15-question summary{cursor:pointer;font-weight:600;padding:12px 14px;color:#0f172a;font-size:14px;line-height:1.45}
+.ic15-question summary span{overflow-wrap:anywhere}
+.ic15-question>div{padding:0 14px 14px;display:grid;gap:4px}
+.ic15-question strong{font-size:12px;color:#1d4ed8}
+.ic15-question p{margin:0;line-height:1.6;font-size:14px}
+.ic15-text-link{color:#1d4ed8;text-decoration:underline;font-weight:600;width:fit-content}
+.ic15-guide-article pre{max-width:100%;min-width:0;overflow:auto;white-space:pre;font:500 13px/1.6 "Red Hat Mono",monospace}
+.ic15-guide-article .lesson-code-shell{overflow:hidden;background:#0f172a;border:1px solid #334155;border-radius:7px;color:#e2e8f0}
+.ic15-guide-article .lesson-code-shell pre{padding:12px 16px;white-space:pre;overflow:auto;color:#e2e8f0;font:500 13px/1.6 "Red Hat Mono",monospace}
+.ic15-guide-article .lesson-code-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#f8fafc;padding:8px 12px;border-bottom:1px solid #334155;font:500 12px/1.5 "Red Hat Mono",monospace}
+.ic15-guide-article .lesson-code-bar>span,.ic15-guide-article .lesson-code-bar button{display:flex;align-items:center;gap:5px}
+.ic15-guide-article .lesson-code-bar button{min-height:36px;border:1px solid #475569;padding:3px 9px;border-radius:5px;background:#0f172a}
+.ic15-code-note{font:400 11px/1.4 Inter,sans-serif;color:#cbd5e1}
+.ic15-guide-article .lesson-output,.ic15-guide-article .lesson-tip,.ic15-guide-article .sample-response{border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;margin:0;padding:12px;display:grid;gap:8px;font-size:13px;color:#334155}
+.ic15-guide-article .lesson-output>div{display:flex;gap:6px;align-items:center}
+.ic15-guide-article .lesson-tip{display:flex;align-items:start;background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.ic15-guide-article .lesson-tip svg{flex-shrink:0}
+.ic15-guide-article .ic15-concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.ic15-guide-article .ic15-concept-grid>li{border:1px solid #e2e8f0;border-radius:7px;padding:12px;background:#f8fafc;display:flex;align-items:start;gap:8px;min-width:0}
+.ic15-guide-article .ic15-concept-grid svg{flex-shrink:0;color:#2563eb}
+.ic15-guide-article .ic15-concept-grid p{font-size:12px;margin:4px 0 0}
+.ic15-guide-article .join-example{display:grid;gap:12px;min-width:0}
+.ic15-guide-article .join-example>div{overflow:auto;border-radius:6px;border:1px solid #e2e8f0}
+.ic15-guide-article .join-example table{width:100%;border-collapse:collapse;font-size:13px}
+.ic15-guide-article .join-example :is(td,th){border-bottom:1px solid #e2e8f0;padding:8px 10px;text-align:left;white-space:nowrap}
+.ic15-guide-article .join-example caption{font-weight:600;text-align:left;padding:8px 10px;background:#f8fafc}
+.ic15-guide-article .join-example pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:7px}
+.ic15-guide-article footer a{max-width:49%;white-space:normal;height:auto;min-height:44px;text-align:center}
+.ic15-guide-article [data-ic15-quick]{min-height:44px;cursor:pointer}
+.ic15-guide-article [data-ic15-quick-status]:empty{display:none}
+.ic15-guide-article [data-ic15-quick-status]{padding:9px;border-radius:5px;background:#f1f5f9}
+.ic15-skip{position:fixed;top:0;left:12px;z-index:100;transform:translateY(-120%);padding:10px;background:fff;color:#1d4ed8}
+.ic15-skip:focus{transform:none;background:white}
+.ic15-public-guide :where(a,button,input,summary,pre):focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:1023px){.ic15-desktop-header{display:none!important}.ic15-mobile-header{display:flex}.ic15-mobile-dock{display:grid}.ic15-mobile-tabs{display:grid;position:sticky;top:64px;z-index:15}.ic15-main{max-width:800px;padding:16px;gap:16px}.ic15-course-grid{display:block}.ic15-course-side{max-height:none;overflow:visible}.ic15-guide-article{display:flex;flex-direction:column;gap:14px}.ic15-public-guide:not([data-ic15-pane=topics]) .ic15-course-side{display:none}.ic15-public-guide[data-ic15-pane=topics] .ic15-guide-article{display:none}.ic15-track-banner{padding:12px}.ic15-guide-article>section{padding:16px;gap:12px;scroll-margin-top:120px}.ic15-guide-article h1{font-size:20px}.ic15-guide-article h2{font-size:16px}.ic15-mobile-tabs button[aria-pressed=true]{color:#2563eb;border-bottom-color:#2563eb}.ic15-mobile-tabs button[aria-pressed=false]{color:#475569;border-bottom-color:transparent}}
+@media(max-width:540px){.ic15-guide-article .ic15-concept-grid{gap:7px}.ic15-guide-article .ic15-concept-grid>li{padding:8px;gap:6px}.ic15-guide-article .ic15-concept-grid p{font-size:11px}.ic15-guide-article .ic15-guide-hero h1{font-size:18px}.ic15-mobile-header [aria-label="Back to course topics"]{min-width:36px;min-height:36px}.ic15-track-banner{gap:8px}.ic15-track-banner>div:last-child{gap:4px}.ic15-track-banner>div:last-child span{font-size:10px}.ic15-course-chapter summary{padding-block:12px}.ic15-course-topic{min-height:44px}.ic15-guide-article footer{gap:8px}.ic15-guide-article footer a{font-size:12px}.ic15-mobile-tabs button{min-height:44px}}
+
+.ic15-header-bookmark svg.fill-current{fill:currentColor}
+.ic15-header-bookmark{min-width:40px;min-height:40px}
+@media(max-width:540px){.ic15-guide-article #core-concept>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ic15-guide-article #core-concept>div.grid>div{padding:9px;min-width:0}}
+.ic15-header-bookmark.public-guide-save{padding:0;width:40px;height:40px;min-height:40px}.ic15-header-bookmark svg{flex-shrink:0;width:16px;height:16px}

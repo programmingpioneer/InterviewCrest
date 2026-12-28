@@ -19,17 +19,14 @@ class PlannedTaxonomyTests(unittest.TestCase):
                 self.assertEqual(response.json()["status"],"planned_taxonomy")
                 self.assertEqual([n["title"] for n in response.json()["topics"]],list(c.scope))
                 for node,_,_,_ in flatten(TOPICS[c.slug]):
-                    detail=client.get(f"/learning-hub/{c.slug}/{node.slug}")
-                    self.assertEqual(detail.status_code,200)
-                    self.assertIn("Topic preparation",detail.text)
-                    self.assertIn('id="topic-reader"',detail.text)
-                    self.assertIn("not published lessons or verified interview questions",detail.text)
-            self.assertEqual(client.get("/learning-hub/hr-general/encapsulation").status_code,404)
+                    detail=client.get(f"/learning-hub/{c.slug}/{node.slug}",follow_redirects=False)
+                    self.assertEqual(detail.status_code,308)
+                    dest=detail.headers["location"]
+                    self.assertEqual(dest,"/articles")
+                    self.assertEqual(client.get(dest).status_code,200)
+            self.assertEqual(client.get("/learning-hub/hr-general/encapsulation",follow_redirects=False).headers["location"],"/articles")
             self.assertEqual(client.get("/api/v1/learning-hub/categories/unknown/topics").status_code,404)
             self.assertEqual(client.post("/api/v1/learning-hub/categories/software-engineering/topics",json={}).status_code,405)
-            detail=client.get("/learning-hub/software-engineering/encapsulation").text
-            self.assertIn('class="topic-branch" open',detail)
-            self.assertIn('href="/learning-hub/software-engineering/encapsulation" aria-current="page"',detail)
             self.assertEqual([n.title for n in find_topic("software-engineering","encapsulation")],["Object-oriented programming","Encapsulation"])
 
 class TopicFixtureTests(unittest.TestCase):

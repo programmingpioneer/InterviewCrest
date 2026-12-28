@@ -60,7 +60,37 @@ def study(qid:ID,data:Change,request:Request,user=Depends(current_user),db=Depen
 def saved(after:int=Query(0,ge=0,le=2147483647),limit:int=Query(5,ge=1,le=10),user=Depends(current_user),db=Depends(db_session)):
     return run(db,lambda:state.saved_page(db,user.id,after,limit))
 
+@router.get("/progress")
+def overview(user=Depends(current_user),db=Depends(db_session)):
+    return run(db,lambda:state.progress_overview(db,user.id))
+
 @router.get("/progress/{category}/{topic}")
 def progress(category:str,topic:str,user=Depends(current_user),db=Depends(db_session)):
     if not find_topic(category,topic):raise HTTPException(404,"Unknown learning topic")
     return run(db,lambda:state.topic_progress(db,user.id,category,topic))
+
+class GuideChange(StrictInput):
+    enabled: bool
+
+
+@router.put("/guides/{category}/{topic}")
+def bookmark(category: str, topic: str, data: GuideChange, request: Request,
+             user=Depends(current_user), db=Depends(db_session)):
+    from app.db.models import SavedGuide
+    from .lessons import LESSONS
+
+    key = f"{category}/{topic}"
+    if key not in LESSONS:
+        raise HTTPException(404, "Guide unavailable")
+    limit_write(request, user)
+
+    def action():
+        state.lock_owner(db, user.id)
+        item = db.get(SavedGuide, (user.id, key))
+        if data.enabled and item is None:
+            db.add(SavedGuide(user_id=user.id, topic=key))
+        elif not data.enabled and item is not None:
+            db.delete(item)
+        return {"topic": key, "saved": data.enabled}
+
+    return run(db, action, write=True)

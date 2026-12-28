@@ -40,7 +40,7 @@ class AdaptiveAPITests(unittest.TestCase):
     def test_disabled_by_default_and_no_provider_override(self):
         self.app.state.adaptive_fixture_enabled=False
         self.assertEqual(self.client.post(self.url,json=self.data,headers=self.headers).status_code,503)
-        self.assertIn("Adaptive AI (not available yet)",self.client.get("/interview/setup").text)
+        self.assertEqual(self.client.get("/interview/setup",follow_redirects=False).headers["location"],"/guest/setup")
         self.app.state.adaptive_fixture_enabled=True
         self.assertEqual(self.client.post(self.url,json=dict(self.data,provider="other"),headers=self.headers).status_code,422)
         self.assertEqual(self.client.post(self.url,json=dict(self.data,language="ur"),headers=self.headers).status_code,422)
@@ -99,7 +99,7 @@ class AdaptiveAPITests(unittest.TestCase):
         self.assertEqual(result["source"],"offline_fixture")
         self.assertEqual(result["report"]["overall"],72)
         page=self.client.get("/dashboard").text
-        self.assertIn("Completed (offline test)",page)
+        self.assertNotIn("Completed (offline test)",page) # Offline fixtures are not role interviews.
         self.assertNotIn("72/100",page)
         self.client.cookies.set("ic_session",self.b)
         self.assertEqual(self.client.get(review).status_code,404)

@@ -53,12 +53,30 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
             def create():
                 page.goto("https://testserver/interview/setup")
-                expect(page.locator("#role option")).to_have_text("Engineering")
-                page.locator("#engine").select_option("adaptive")
-                expect(page.locator("#setup-summary")).to_contain_text("Adaptive workflow (local fixture test)")
+                expect(page.get_by_role("radio",name="Engineering")).to_be_checked()
+                page.locator("#camera-toggle").click()
+                expect(page.locator("#camera-preview")).to_be_visible(timeout=12000)
+                expect(page.locator("#camera-coaching")).to_be_visible()
+                page.locator("#camera-guide-toggle").click()
+                expect(page.locator(".camera-guide")).to_be_hidden()
+                page.locator("#camera-guide-toggle").click()
+                expect(page.locator(".camera-guide")).to_be_visible()
+                page.locator("#camera-check").click()
+                expect(page.locator("#camera-light")).to_contain_text("Scene",timeout=12000)
+                page.locator("#mic-toggle").click()
+                expect(page.locator("#mic-toggle")).to_have_text("Stop mic test",timeout=12000)
+                page.locator("#mic-toggle").click()
+                assert page.locator("#mic-level").evaluate("el=>el.value")==0
                 sizes()
-                page.locator("#setup-form button[type=submit]").click()
-                page.wait_for_url("**/interview/room/*")
+                # The offline worker fixture is no longer exposed in candidate setup.
+                sid=page.evaluate("""async data=>{
+                  const r=await fetch("/api/v1/adaptive-interviews",{method:"POST",
+                    headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},
+                    body:JSON.stringify(data)});
+                  if(!r.ok)throw Error("Fixture setup "+r.status);
+                  return (await r.json()).id;
+                }""",case.data)
+                page.goto("https://testserver/interview/room/"+str(sid))
                 expect(page.locator("#room-status")).to_contain_text("Question queued")
                 expect(page.locator("#answer")).to_be_disabled()
                 return int(page.url.rsplit("/",1)[-1])
@@ -92,25 +110,16 @@ def main():
                     expect(page.locator("#studio-state")).to_have_text("Your turn")
                     page.locator("#camera-toggle").click()
                     expect(page.locator("#camera-preview")).to_be_visible(timeout=12000)
-                    expect(page.locator("#camera-coaching")).to_be_visible()
-                    page.locator("#camera-guide-toggle").click()
-                    expect(page.locator(".camera-guide")).to_be_hidden()
-                    page.locator("#camera-guide-toggle").click()
-                    expect(page.locator(".camera-guide")).to_be_visible()
-                    page.locator("#camera-check").click()
-                    expect(page.locator("#camera-light")).to_contain_text("Scene",timeout=12000)
+                    expect(page.locator("#camera-check")).to_have_count(0)
+                    expect(page.locator("#mic-toggle")).to_have_count(0)
                     sizes()
                     for w,h in ((844,390),(1024,768)):
                         page.set_viewport_size({"width":w,"height":h})
                         assert page.evaluate("document.documentElement.scrollWidth")<=w
                         checks+=1
                     page.set_viewport_size({"width":390,"height":844})
-                    page.locator("#mic-toggle").click()
-                    expect(page.locator("#mic-toggle")).to_have_text("Stop mic test",timeout=12000)
                     page.locator("#call-start").click()
-                    expect(page.locator("#mic-toggle")).to_have_text("Test microphone")
                     expect(page.locator("#camera-preview")).to_be_hidden()
-                    assert page.locator("#mic-level").evaluate("el=>el.value") == 0
                     page.locator("#call-start").click()
                     page.locator("#camera-toggle").click()
                     expect(page.locator("#camera-preview")).to_be_visible(timeout=12000)
@@ -118,7 +127,6 @@ def main():
                     expect(page.locator("#camera-preview")).to_be_hidden()
                     expect(page.locator("#camera-coaching")).to_be_hidden()
                     assert page.locator("#camera-preview").evaluate("v=>v.srcObject===null")
-                    page.locator(".studio-device-settings summary").click()
                     expect(page.locator("#voice-rate")).to_be_hidden()
                     page.locator(".studio-device-settings summary").click()
                     expect(page.locator("#voice-rate")).to_be_visible()

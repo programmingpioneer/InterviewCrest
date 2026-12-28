@@ -1,0 +1,50 @@
+﻿/* Original Feedback page, local responsive adaptation. */
+#feedback-page{color:#181c1f;overflow-wrap:anywhere}
+#feedback-page [hidden]{display:none!important}
+#feedback-page .fb-icon{width:1em;height:1em;display:inline-block;vertical-align:middle;flex-shrink:0}
+#feedback-page .text-display{font-size:clamp(30px,4vw,44px)!important;line-height:1.16!important}
+#feedback-page .text-h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.25!important}
+#feedback-page .text-h3{font-size:19px!important;line-height:1.36!important}
+#feedback-page .text-score-lg{font-size:32px!important;line-height:1.2!important}
+#feedback-page .text-body-lg{font-size:17px!important;line-height:1.6!important}
+#feedback-page .grid>*,#feedback-page .flex>*{min-width:0}
+#feedback-page .border,#feedback-page .border-2{border-style:solid}
+#feedback-page .border-b{border-bottom-style:solid}
+#feedback-page .border-t{border-top-style:solid}
+#feedback-page .border-l{border-left-style:solid}
+#feedback-page .pb-20{padding-bottom:56px!important}
+#feedback-page .pt-14{padding-top:42px!important}
+#feedback-page .whitespace-nowrap{white-space:normal!important}
+#feedback-page [role=tablist]{flex-wrap:wrap}
+#feedback-page [role=tab]{min-height:36px;cursor:pointer}
+#feedback-page [role=tab][aria-selected=true]{background:#1e40af!important;color:white!important}
+#feedback-page [role=tab][aria-selected=false]{background:transparent!important;color:#4b5563!important}
+#feedback-page :is(a,button,[role=tabpanel]):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#feedback-page #rubric-explorer{scroll-margin-top:100px}
+#feedback-page .fb-meter{appearance:none;display:block;width:100%;height:10px;border:0;border-radius:999px;background:#eef2f8;overflow:hidden}
+#feedback-page .fb-meter::-webkit-progress-bar{background:#eef2f8;border-radius:999px}
+#feedback-page .fb-meter::-webkit-progress-value{background:#006a61;border-radius:999px}
+#feedback-page .fb-meter::-moz-progress-bar{background:#006a61;border-radius:999px}
+#feedback-page [role=tabpanel] .flex.items-center.gap-4{flex-wrap:wrap}
+@media(max-width:1023px){
+ #feedback-page .px-8{padding-inline:24px!important}
+ #feedback-page .grid-cols-12{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ #feedback-page .grid-cols-12>[class*="col-span-"]{grid-column:1/-1!important}
+ #feedback-page .flex.justify-between{flex-wrap:wrap}
+ #feedback-page .p-10,#feedback-page .p-8{padding:24px!important}
+ #feedback-page .gap-10,#feedback-page .gap-8{gap:24px!important}
+}
+@media(max-width:720px){
+ #feedback-page .px-8{padding-inline:14px!important}
+ #feedback-page .grid-cols-2{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #feedback-page .p-10,#feedback-page .p-8,#feedback-page .p-7{padding:18px!important}
+ #feedback-page .p-5{padding:15px!important}
+ #feedback-page .gap-6,#feedback-page .gap-4{gap:12px!important}
+ #feedback-page .pb-20,#feedback-page .pb-16{padding-bottom:34px!important}
+ #feedback-page .pt-14{padding-top:28px!important}
+ #feedback-page .text-body-lg{font-size:15px!important}
+ #feedback-page [role=tablist]{border-radius:16px!important;width:100%}
+ #feedback-page [role=tab]{flex:1 1 40%;min-height:40px}
+ #feedback-page .pl-5{padding-left:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#feedback-page *{transition:none!important;animation:none!important}}

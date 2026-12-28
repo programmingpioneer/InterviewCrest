@@ -1,0 +1,31 @@
+<article data-category="{{DOMAIN}}" data-role-slug="{{SLUG}}" class="role-card p-6 rounded-xl bg-surface-white border border-border-hairline flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md {{ICON_TONE}} flex items-center justify-center shrink-0">
+                    <svg class="role-track-icon text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#{{ICON}}"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">{{ROLE_NAME}}</h2>
+                    <span class="font-body text-body-sm text-ink-muted">{{ROLE_DESCRIPTION}}</span>
+                  </div>
+                </div>
+                <span class="level-badge px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-mono text-mono-sm whitespace-nowrap">Mid-Level</span>
+              </div>
+
+              <div class="p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-ink-muted">Sample Prompt</span>
+                <p class="font-body text-body-md text-ink text-pretty">{{PROMPT}}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">{{TAGS}}</div>
+            </div>
+
+            <div class="pt-4 border-t border-border-hairline flex items-center justify-between gap-4">
+              <span class="font-mono text-mono-sm text-ink-muted tabular-nums">1m · 5m · 15m</span>
+              <a href="{{SETUP_URL}}" data-role-start class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+                <span>Start Practice</span>
+                <svg class="role-track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+              </a>
+            </div>
+          </article>

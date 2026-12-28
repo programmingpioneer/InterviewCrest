@@ -1,0 +1,33 @@
+﻿[hidden]{display:none!important}
+.candidate-source [data-ref-mode]{min-height:100dvh}
+.candidate-source [data-ref-mode="mobile"]{display:none}
+@media(max-width:900px){.candidate-source [data-ref-mode="desktop"]{display:none}.candidate-source [data-ref-mode="mobile"]{display:flex}}
+.candidate-source :where(button,a,input,select):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.ref-candidate-skip{position:fixed;top:0;left:12px;z-index:1000;background:#fff;color:#1d4ed8;padding:9px 12px;transform:translateY(-130%)}
+.ref-candidate-skip:focus{transform:none}
+.ref-candidate-record{min-width:0;border:1px solid #dbe4f0;border-radius:8px;background:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px}
+.ref-candidate-record-title{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.ref-candidate-muted{font-size:14px;color:#475569}
+.ref-candidate-actions,.ref-candidate-menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ref-candidate-list{display:grid;gap:8px}
+.ref-candidate-state{background:#eaf1ff;color:#1e40af;border-radius:6px;padding:4px 7px;font-size:12px}
+.ref-candidate-link{display:inline-flex;align-items:center;min-height:44px;border:1px solid #cbd5e1;border-radius:7px;padding:6px 10px;background:#eff6ff;color:#1d4ed8;font-weight:650;font-size:14px}
+.ref-candidate-metric{display:block;margin-block:6px;font:600 22px/1.1 'Red Hat Mono',monospace;color:#1d4ed8}
+.ref-candidate-metric-label{display:flex;align-items:center;gap:6px;color:#475569;font-size:13px;font-weight:650}
+.ref-candidate-form{display:grid;gap:8px}
+.ref-candidate-form select{min-height:44px;padding:6px 8px;border:1px solid #94a3b8;border-radius:6px;width:100%;background:#fff}
+.ref-candidate-menu{padding:8px 12px}
+[data-ref-filter][aria-pressed=true]{background:#2563eb;color:white}
+[data-ref-filter][aria-pressed=false]{background:#f8fafc;color:#334155}
+@media(prefers-reduced-motion:reduce){.candidate-source *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+.candidate-source .ref-topic-history{min-height:100dvh;display:block}
+.candidate-source .ref-topic-history aside,.candidate-source .ref-topic-history nav[aria-label="Mobile workspace navigation"]{display:none!important}
+.candidate-source .ref-topic-history header{width:100%;padding-inline:clamp(12px,3vw,32px);justify-content:space-between}
+.candidate-source .ref-topic-history header .ref-candidate-actions{justify-content:flex-end}
+@media(max-width:900px){.candidate-source .ref-topic-history[data-ref-mode=desktop]{display:none}.candidate-source .ref-topic-history[data-ref-mode=mobile]{display:flex}}
+@media(min-width:901px){.candidate-source .ref-topic-history[data-ref-mode=mobile]{display:none}}
+
+.ref-role-prep-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ref-role-prep-heading h2{font-size:17px;font-weight:650;color:#0f172a}
+.ref-role-prep-list .ref-candidate-record{background:#f8fafc;align-items:start}.ref-role-prep-list .ref-candidate-record>div{min-width:0;flex:1 1 180px}.ref-role-prep-list .ref-candidate-record a{white-space:nowrap}

@@ -1,10 +1,412 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparation library | InterviewCrest</title><link rel="stylesheet" href="/v2-static/site.css"><link rel="stylesheet" href="/v2-static/candidate-v2.css"></head>
-<body class="workspace candidate-v2 learning-v2"><a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav"><a class="brand" href="/">Interview<span>Crest</span></a><a href="/dashboard">Dashboard</a><button class="nav-toggle header-toggle" type="button" hidden aria-controls="page-links" aria-expanded="true">Menu</button><nav id="page-links" data-header-navigation aria-label="Candidate navigation"><a href="/dashboard">Overview</a><a href="/interview/setup">Practice</a><a href="/learning" aria-current="page">Guides</a><a href="/settings">Settings</a></nav></div></header><main id="main" class="wrap section"><section class="learning-hero"><div><p class="eyebrow">LEARNING &amp; PREPARATION</p><h1 class="setup-title">Prepare with purpose</h1><p class="lead">Build your interview skills at every career stage. Explore practical guides, then rehearse what you learn.</p><a class="button" href="/interview/setup">Start practice</a> <a class="button secondary" href="/learning-hub">Explore Learning Hub</a></div><div class="learning-mark" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24c-9-8-19-9-29-5v36c10-4 20-3 29 5 9-8 19-9 29-5V19c-10-4-20-3-29 5v36M20 30l11 3M20 40l11 3M49 33l11-3M49 43l11-3"/></svg></div></section><section class="auth-card room-panel learning-filters" aria-label="Filter preparation guides"><div class="setup-fields"><div><label for="search">Search guides</label><input id="search" type="search" placeholder="Search topics"></div><div><label for="category">Category</label><select id="category"><option value="all">All categories</option><option value="behavioral">Behavioral</option><option value="technical">Technical</option><option value="career">Career readiness</option></select></div><div><label for="guide-level">Career stage</label><select id="guide-level"><option value="all">All levels</option><option value="student">Students &amp; graduates</option><option value="experienced">Experienced professionals</option></select></div></div><div class="filter-footer"><p id="guide-count" role="status"></p><button class="button secondary" id="clear-guides" type="button">Clear filters</button></div></section><section class="workspace-section guide-list" aria-label="Preparation guides">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparation library | InterviewCrest</title>
+<link rel="stylesheet" href="/v2-static/stitch-fonts.css">
+<link rel="stylesheet" href="/v2-static/stitch.css?v=editorial-restored-20261225-1">
+<link rel="stylesheet" href="/v2-static/stitch-public.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/crest-motion.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/shared-nav.css?v=20261228-avatar-1"><link rel="stylesheet" href="/v2-static/interviewcrest-theme.css?v=interaction-20261225-1"><link rel="stylesheet" href="/v2-static/stitch-navbar-popover.css?v=20261228-menu-tour-3"></head>
+<body class="candidate-v2 public-v3"><a class="skip" href="#main">Skip to content</a><header class="ic-shared-nav" data-shared-navbar aria-label="InterviewCrest website navigation" data-account-state="pending"><svg class="ic-brand-filter" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs><filter id="ic-nav-logo-alpha" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1.2756 4.2912 .4332 0 -.95"/></filter></defs></svg><div class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant ic-shared-desktop">
+<div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+<a class="ic-header-brand" data-shared-nav-link="" href="/" aria-label="InterviewCrest home"><span class="ic-header-mark"><img src="/v2-static/interviewcrest-logo.jpg" width="220" height="220" alt=""></span><span class="ic-header-wordmark">Interview<span>Crest</span></span></a>
+<nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" href="/how-it-works">How It Works</a>
+
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" href="/articles">Articles</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" href="/help">Help</a>
+</nav>
+<div class="flex items-center gap-gutter-sm shrink-0">
+<a class="inline-flex items-center h-9 px-gutter-md rounded-lg border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change" data-design-text-token="label-md" data-shared-nav-link="" data-ic-session-link="" href="/login" hidden>Sign In</a> <span class="ic-account-checking" data-account-checking role="status" aria-label="Checking account"><span aria-hidden="true"></span></span><button type="button" class="ic-account-retry" data-account-retry hidden aria-label="Retry account status check">Retry</button><noscript><a class="ic-account-noscript" href="/profile">Account</a></noscript>
+<a class="inline-flex items-center gap-gutter-xs h-9 px-gutter-md rounded-lg bg-royal-blue text-light-on-primary font-label text-label-md hover:bg-light-primary transition-colors duration-state-change shadow-sm" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-design-text-token="label-md" data-shared-nav-link="" href="/guest/setup" hidden>
+<span>Get Started</span>
+<svg aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+</div><div class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant ic-shared-mobile">
+<div class="w-full px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+<a class="ic-header-brand" data-shared-nav-link="" href="/" aria-label="InterviewCrest home"><span class="ic-header-mark"><img src="/v2-static/interviewcrest-logo.jpg" width="220" height="220" alt=""></span><span class="ic-header-wordmark">Interview<span>Crest</span></span></a>
+<div class="flex items-center gap-2 shrink-0 ic-mobile-actions">
+<a class="ic-mobile-account-link font-label text-label-sm inline-flex items-center justify-center" data-shared-nav-link="" data-ic-session-link="" href="/login" hidden>Sign In</a> <span class="ic-account-checking" data-account-checking role="status" aria-label="Checking account"><span aria-hidden="true"></span></span><button type="button" class="ic-account-retry" data-account-retry hidden aria-label="Retry account status check">Retry</button><noscript><a class="ic-account-noscript" href="/profile">Account</a></noscript>
+<a class="h-9 px-3 rounded-lg bg-royal-blue text-light-on-primary font-label text-label-sm inline-flex items-center gap-1" data-shared-nav-link="" href="/guest/setup" hidden>
+<svg aria-hidden="true" class="lucide lucide-mic w-3.5 h-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect height="13" rx="3" width="6" x="9" y="2"></rect></svg>
+<span>Get Started</span>
+</a>
+<button aria-controls="ic-shared-menu" aria-expanded="false" aria-label="Toggle menu" class="w-9 h-9 rounded-lg bg-light-surface-container border border-light-outline-variant text-light-on-surface flex items-center justify-center" id="ic-shared-toggle" type="button">
+<svg aria-hidden="true" class="lucide lucide-menu w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+</button>
+</div>
+</div>
+<nav class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-3 flex flex-col gap-2" hidden="" id="ic-shared-menu">
+<a class="py-1.5 font-label text-label-md text-light-on-surface" data-shared-nav-link="" href="/how-it-works">How It Works</a>
+
+<a class="py-1.5 font-label text-label-md text-light-on-surface" data-shared-nav-link="" href="/articles">Articles</a>
+<a class="py-1.5 font-label text-label-md text-light-on-surface" data-shared-nav-link="" href="/help">Help</a>
+<a class="py-1.5 font-label text-label-md text-royal-blue" data-shared-nav-link="" data-ic-session-link="" href="/login" hidden>Sign In</a>
+</nav>
+</div></header>
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+<a class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue rounded" href="/">
+<span class="w-8 h-8 rounded bg-royal-blue text-light-on-primary flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+</span>
+<span class="font-title text-title-md text-light-on-surface">InterviewCrest</span>
+</a>
+<nav aria-label="Primary navigation" class="items-center gap-gutter-lg font-label text-label-md" id="public-nav"><a href="/">Home</a><a href="/learning-hub">Learning Hub</a><a href="/guest/setup">Interviews</a><a href="/features">Features</a><a href="/how-it-works">How it works</a><a class="mobile-login" href="/login">Log in</a></nav>
+<div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+<a class="desktop-login font-label text-label-md" href="/login">Log in</a>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-11 px-gutter-md md:px-gutter-lg shrink-0 rounded bg-royal-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue focus-visible:ring-offset-2" href="/register">
+<span>Get Started</span>
+</a>
+<button aria-controls="public-nav" aria-expanded="false" aria-label="Navigation menu" class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant" hidden="" id="public-menu-toggle" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="6" y2="6"></line>
+<line x1="4" x2="20" y1="18" y2="18"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main"><div class="ic4">
+
+<section class="bg-light-surface py-section-sm lg:py-section-lg">
+<div class="max-w-[1200px] mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-lg">
+<span class="font-label text-label-sm text-light-primary bg-light-surface-container px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant">LEARNING HUB</span>
+
+<h1>Structured Interview Learning, Built for Clarity</h1>
+
+<p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">Study engineering, data and communication concepts before practicing a scripted voice interview.</p>
+<div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+
+<a class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-xl rounded bg-royal-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary" href="/learning-hub">
+<span>Browse Categories</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 5v14"></path>
+<path d="m19 12-7 7-7-7"></path>
+</svg>
+</a>
+
+<a class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-xl rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-alt" href="/learning-hub/software-engineering/encapsulation">
+<span>View Sample Topic</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="bg-light-surface-alt border-y border-light-outline-variant py-section-sm lg:py-section-lg">
+<div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+<div class="flex flex-col gap-gutter-xs max-w-2xl">
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Inside Every Topic Guide</h2>
+<p class="font-body text-body-md text-light-on-surface-variant">Study a concept, work through an example and practice explaining it aloud.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+<div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 7v14"></path>
+<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+</svg>
+</span>
+<h3 class="font-title text-title-lg text-light-on-surface">Concept Breakdown</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Plain-English explanations and mental models without academic filler.</p>
+</div>
+<div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="m18 16 4-4-4-4"></path>
+<path d="m6 8-4 4 4 4"></path>
+<path d="m14.5 4-5 16"></path>
+</svg>
+</span>
+<h3 class="font-title text-title-lg text-light-on-surface">Real-World Examples</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Practical scenarios that connect concepts with decisions.</p>
+</div>
+<div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+<path d="M8 12a2 2 0 0 0 2-2V8H8"></path>
+<path d="M14 12a2 2 0 0 0 2-2V8h-2"></path>
+</svg>
+</span>
+<h3 class="font-title text-title-lg text-light-on-surface">Sample Answers</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Concise, interviewer-ready ways to explain the concept out loud.</p>
+</div>
+<div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+</span>
+<h3 class="font-title text-title-lg text-light-on-surface">Common Mistakes</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Frequent misconceptions and weak phrasing to avoid under pressure.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bg-light-surface py-section-sm lg:py-section-lg" id="categories">
+<div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+<div class="flex flex-col gap-gutter-xs max-w-2xl">
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Explore Learning Categories</h2>
+<p class="font-body text-body-md text-light-on-surface-variant">Choose a category, open a practice guide and try a topic interview.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+<article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path>
+<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
+<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
+</svg>
+</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant">CORE TRACK</span>
+</div>
+<h3 class="font-title text-title-lg text-light-on-surface">Software Engineering</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant">Classes, encapsulation, transactions and software design.</p>
+</div>
+<a class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:underline" href="/learning-hub/software-engineering">
+<span>Explore Topics</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</article>
+
+<article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<line x1="6" x2="6" y1="3" y2="15"></line>
+<circle cx="18" cy="6" r="3"></circle>
+<circle cx="6" cy="18" r="3"></circle>
+<path d="M18 9a9 9 0 0 1-9 9"></path>
+</svg>
+</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant">CORE TRACK</span>
+</div>
+<h3 class="font-title text-title-lg text-light-on-surface">HR &amp; General</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant">Prepare a personal introduction and discuss strengths and goals.</p>
+</div>
+<a class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:underline" href="/learning-hub/hr-general">
+<span>Explore Topics</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</article>
+
+<article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="8" rx="2" ry="2" width="20" x="2" y="2"></rect>
+<rect height="8" rx="2" ry="2" width="20" x="2" y="14"></rect>
+<line x1="6" x2="6.01" y1="6" y2="6"></line>
+<line x1="6" x2="6.01" y1="18" y2="18"></line>
+</svg>
+</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant">ACADEMIC</span>
+</div>
+<h3 class="font-title text-title-lg text-light-on-surface">University &amp; Admission</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant">Prepare for academic interviews, internships and project discussions.</p>
+</div>
+<a class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:underline" href="/learning-hub/university-admission">
+<span>Explore Topics</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</article>
+
+<article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<path d="M3 9h18"></path>
+<path d="M9 21V9"></path>
+</svg>
+</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant">SPECIALIZED</span>
+</div>
+<h3 class="font-title text-title-lg text-light-on-surface">Frontend &amp; Web</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant">HTML, accessibility, HTTP and authentication.</p>
+</div>
+<a class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:underline" href="/learning-hub/web-development">
+<span>Explore Topics</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</article>
+
+<article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant">COMMUNICATION</span>
+</div>
+<h3 class="font-title text-title-lg text-light-on-surface">Behavioral &amp; Leadership</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant">STAR storytelling, ownership, conflict resolution, and engineering trade-off framing.</p>
+</div>
+<a class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:underline" href="/learning-hub/behavioral">
+<span>Explore Topics</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</article>
+
+<article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+<path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+<path d="M3 12A9 3 0 0 0 21 12"></path>
+</svg>
+</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant">DATA TRACK</span>
+</div>
+<h3 class="font-title text-title-lg text-light-on-surface">Data Science &amp; AI</h3>
+<p class="font-body text-body-sm text-light-on-surface-variant">Python, model evaluation, SQL queries and joins.</p>
+</div>
+<a class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary hover:underline" href="/learning-hub/data-science-ai">
+<span>Explore Topics</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path>
+</svg>
+</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="bg-premium-navy text-navy-text py-section-sm lg:py-section-lg" id="sample-topic">
+<div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<div class="lg:col-span-5 flex flex-col gap-gutter-md">
+<span class="font-label text-label-sm text-dark-primary">SAMPLE TOPIC PREVIEW</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-navy-text text-balance">From Reading Directly to Speaking</h2>
+<p class="font-body text-body-md text-navy-muted text-pretty">Open the Encapsulation guide and use its practice button to begin a scripted interview on this concept.</p>
+<div class="pt-gutter-xs">
+<a class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-xl rounded bg-royal-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary" href="/learning-hub/software-engineering/encapsulation">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Open the topic guide</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-7 bg-navy-surface rounded-md border border-navy-border p-gutter-xl flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-navy-border">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-mono text-mono-sm text-dark-primary">SOFTWARE ENGINEERING · OOP</span>
+<h3 class="font-headline text-headline-md text-navy-text">Encapsulation &amp; Access Control</h3>
+</div>
+<span class="font-mono text-mono-sm text-navy-muted shrink-0">SAMPLE GUIDE</span>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<p class="font-body text-body-sm text-navy-muted">Encapsulation bundles internal state with the methods that validate it, preventing external code from putting an object into an invalid state.</p>
+<div class="bg-premium-navy rounded border border-navy-border p-gutter-md flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm text-dark-primary">INTERVIEW-READY SUMMARY</span>
+<p class="font-body text-body-sm text-navy-text">“I use encapsulation to hide internal invariants behind a small public API so callers rely on behavior, not implementation details.”</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<details class="guide-library" open><summary>Search preparation guides</summary><section aria-label="Filter preparation guides" class="auth-card room-panel learning-filters"><div class="setup-fields"><div><label for="search">Search guides</label><input id="search" placeholder="Search topics" type="search"/></div><div><label for="category">Category</label><select id="category"><option value="all">All categories</option><option value="behavioral">Behavioral</option><option value="technical">Technical</option><option value="career">Career readiness</option></select></div><div><label for="guide-level">Career stage</label><select id="guide-level"><option value="all">All levels</option><option value="student">Students &amp; graduates</option><option value="experienced">Experienced professionals</option></select></div></div><div class="filter-footer"><p id="guide-count" role="status"></p><button class="button secondary" id="clear-guides" type="button">Clear filters</button></div></section><section aria-label="Preparation guides" class="workspace-section guide-list">
 <article data-category="behavioral" data-level="all"><p class="guide-meta">Behavioral · All levels</p><h2 id="star-method" tabindex="-1">Answer with the STAR method</h2><details><summary>Read guide</summary><div class="guide-reading"><p>Describe the Situation, your Task, the Action you personally took, and the Result. Use a real example and explain what you learned. Quantify outcomes only when you have reliable evidence.</p><h3>Practice question</h3><p>Tell me about a time you solved a difficult problem.</p></div></details></article>
 <article data-category="technical" data-level="all"><p class="guide-meta">Technical · All levels</p><h2 id="problem-solving" tabindex="-1">Explain your problem-solving process</h2><details><summary>Read guide</summary><div class="guide-reading"><p>Clarify requirements, discuss examples and edge cases, propose a solution, explain its complexity, and test your reasoning. If you get stuck, explain what you know and ask a focused question.</p><h3>Practice question</h3><p>How would you detect duplicate values in an array?</p></div></details></article>
 <article data-category="career" data-level="student"><p class="guide-meta">Career readiness · Students and graduates</p><h2 id="first-interview" tabindex="-1">Prepare for your first interview</h2><details><summary>Read guide</summary><div class="guide-reading"><p>Review the job description and prepare examples from coursework, projects, volunteering or internships. Explain your own contributions without overstating experience.</p><h3>Practice question</h3><p>Which project best demonstrates your skills?</p></div></details></article>
 <article data-category="technical" data-level="experienced"><p class="guide-meta">Technical · Experienced professionals</p><h2 id="architecture-tradeoffs" tabindex="-1">Discuss architecture and trade-offs</h2><details><summary>Read guide</summary><div class="guide-reading"><p>Clarify scale, reliability and security requirements. Compare alternatives, explain constraints, discuss failure modes, and describe how you would verify the design.</p><h3>Practice question</h3><p>How would you design a reliable notification service?</p></div></details></article>
 <article data-category="behavioral" data-level="experienced"><p class="guide-meta">Behavioral · Experienced professionals</p><h2 id="leadership-ownership" tabindex="-1">Communicate leadership and ownership</h2><details><summary>Read guide</summary><div class="guide-reading"><p>Describe decisions, collaboration, disagreements and outcomes. Distinguish your own contribution from team achievements and discuss lessons learned.</p><h3>Practice question</h3><p>Tell me about a difficult decision you made with incomplete information.</p></div></details></article>
 <article data-category="career" data-level="all"><p class="guide-meta">Career readiness · All levels</p><h2 id="interviewer-questions" tabindex="-1">Prepare questions for the interviewer</h2><details><summary>Read guide</summary><div class="guide-reading"><p>Research the organization and ask about expectations, team collaboration, onboarding and how success is measured. Choose questions relevant to the actual role.</p><h3>Practice question</h3><p>What would success look like in the first three months?</p></div></details></article>
-</section><section id="guide-empty" class="empty-panel" hidden><h2>No matching guides</h2><p>Try a different search, category or career stage.</p></section><section class="learning-cta"><div><h2>Put your preparation into practice</h2><p>Use your own examples in a structured interview session.</p></div><a class="button" href="/interview/setup">Configure interview practice</a></section></main><script src="/v2-static/learning.js" defer></script><script src="/v2-static/navigation.js" defer></script></body></html>
+</section><section class="empty-panel" hidden="" id="guide-empty"><h2>No matching guides</h2><p>Try a different search, category or career stage.</p></section></details><section class="bg-light-surface py-section-sm lg:py-section-lg">
+<div class="max-w-[1200px] mx-auto px-page-margin">
+<div class="bg-light-surface-alt rounded-md border border-light-outline-variant p-gutter-xl lg:p-section-sm text-center flex flex-col items-center gap-gutter-md">
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Start Learning Before Your Next Interview</h2>
+<p class="font-body text-body-lg text-light-on-surface-variant">Read a guide and practice your explanation out loud.</p>
+<div class="pt-gutter-xs">
+<a class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-xl rounded bg-royal-blue text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary" href="/learning-hub">
+<span>Open Learning Hub</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div></main>
+<footer class="bg-light-surface border-t border-light-outline-variant py-section-sm">
+<div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+<div class="flex flex-col gap-gutter-sm">
+<a class="inline-flex items-center gap-gutter-sm" href="/">
+<span class="w-7 h-7 rounded bg-royal-blue text-light-on-primary flex items-center justify-center">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+</span>
+<span class="font-title text-title-md text-light-on-surface">InterviewCrest</span>
+</a>
+<p class="font-body text-body-sm text-light-on-surface-variant">Structured study guides and scripted voice practice for your next interview.</p>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-light-on-surface">Product</h3>
+<ul class="flex flex-col gap-gutter-xs">
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/features">Features</a></li>
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/guest/setup">Voice interview</a></li>
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/how-it-works">How It Works</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-light-on-surface">Resources</h3>
+<ul class="flex flex-col gap-gutter-xs">
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/learning-hub">Learning Hub</a></li>
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/learning">Preparation guides</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-light-on-surface">Company</h3>
+<ul class="flex flex-col gap-gutter-xs">
+<li><a class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" href="/about">About Us</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+<p class="font-body text-body-sm text-light-on-surface-variant">© 2026 InterviewCrest. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script src="/v2-static/public-nav.js" defer></script><script src="/v2-static/learning.js" defer></script><script src="/v2-static/partial-navigation.js?v=interaction-20261225-1" defer></script><script src="/v2-static/shared-nav.js?v=20261228-menu-tour-2" defer></script></body></html>

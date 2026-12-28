@@ -1,0 +1,108 @@
+"""Synthetic browser microphone + server-mocked cloud TTS/STT; no live API."""
+from urllib.parse import urlsplit
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+from tests.test_phase2_voice_routes import VoiceRouteTests,FakeVoice
+from tests import test_guest_security_readiness as fx
+from app.integrations.groq_voice import VoiceUnavailable
+
+SIZES=[(320,720),(360,780),(390,844),(430,932),(768,1024),(1024,768),(1366,768),(1440,900),(1920,1080),(844,390),(1024,600)]
+def layouts(page,label):
+    for w,h in SIZES:
+        page.set_viewport_size({"width":w,"height":h})
+        page.wait_for_timeout(80)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(label,w,h)
+    page.set_viewport_size({"width":390,"height":844})
+    print(label, len(SIZES), "layout widths passed")
+
+fixture=VoiceRouteTests();fixture.setUp()
+try:
+    provider=FakeVoice();fixture.fixture.app.state.cloud_voice_provider=provider
+    original_speak=provider.speak
+    calls={"speak":0}
+    async def fail_third(text,voice_id,session_id):
+        calls["speak"]+=1
+        if calls["speak"]==3:raise VoiceUnavailable("unavailable",503)
+        return await original_speak(text,voice_id,session_id)
+    provider.speak=fail_third
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel="msedge",headless=True,args=[
+            "--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream","--autoplay-policy=no-user-gesture-required"])
+        ctx=browser.new_context(viewport={"width":390,"height":844},permissions=["camera","microphone"],is_mobile=True,has_touch=True)
+        ctx.add_init_script("""Object.defineProperty(window,'SpeechRecognition',{value:undefined,configurable:true});
+        Object.defineProperty(window,'webkitSpeechRecognition',{value:undefined,configurable:true});
+        const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+        navigator.mediaDevices.getUserMedia=async function(constraints){if(constraints.audio&&!constraints.video){
+          const ac=new AudioContext();await ac.resume();const osc=ac.createOscillator(),gain=ac.createGain(),dest=ac.createMediaStreamDestination();
+          gain.gain.setValueAtTime(0,ac.currentTime);gain.gain.setValueAtTime(.22,ac.currentTime+.3);gain.gain.setValueAtTime(0,ac.currentTime+1.5);
+          osc.connect(gain);gain.connect(dest);osc.start();osc.stop(ac.currentTime+2);
+          const track=dest.stream.getAudioTracks()[0],stop=track.stop.bind(track);track.stop=()=>{stop();ac.close().catch(()=>{});};
+          return dest.stream;}return original(constraints);};
+        try{localStorage.setItem('ic:cookie-consent:v1',JSON.stringify({version:1,choice:'essential',expires:Date.now()+86400000}));sessionStorage.setItem('ic:guided-tour-dismissed:v1','1')}catch{}""")
+        requests=[]
+        def route(r):
+            u=urlsplit(r.request.url)
+            if u.hostname!="testserver":return r.abort()
+            requests.append((r.request.method,u.path))
+            res=fixture.client.request(r.request.method,u.path+("?"+u.query if u.query else ""),
+                headers=r.request.headers,content=r.request.post_data_buffer,follow_redirects=False)
+            r.fulfill(status=res.status_code,headers={k:v for k,v in res.headers.items() if k not in {"content-length","content-encoding","transfer-encoding"}},body=res.content)
+        ctx.route("**/*",route);p=ctx.new_page();p.set_default_timeout(18000);errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
+        p.goto(fx.ORIGIN+"/guest/setup")
+        expect(p.locator("#ic-speech-readiness")).to_contain_text("Cloud transcription ready")
+        expect(p.locator("#summary-speech-tile")).to_contain_text("Cloud speech")
+        expect(p.locator("#voice-select option[value='cloud:austin']")).to_have_count(1)
+        layouts(p,"Configure")
+        # Use the real Configure readiness and selected provider without browser STT.
+        p.locator("#guest-role-search").click();p.locator("#guest-role-search").fill("Data Analyst")
+        p.get_by_role("option",name="Data Analyst",exact=True).click()
+        p.locator("#voice-picker-trigger").click()
+        p.locator("#voice-picker-list [data-voice-value='cloud:austin']").click()
+        p.locator("#btn-preview-voice").click()
+        expect(p.locator("#voice-preview-status")).to_contain_text("Sample finished",timeout=15000)
+        p.locator("#mic-toggle").click()
+        expect(p.locator("#mic-toggle")).to_have_attribute("data-tested","true",timeout=15000)
+        p.locator("#camera-toggle").click()
+        expect(p.locator("#camera-toggle")).to_have_attribute("aria-pressed","true",timeout=15000)
+        expect(p.locator("#enter-room-btn")).to_have_attribute("aria-disabled","false",timeout=15000)
+        p.locator("#enter-room-btn").click()
+        p.wait_for_url("**/guest/studio/*")
+        expect(p.locator("#call-start")).to_be_enabled()
+        expect(p.locator("#answer[data-role=transcript-buffer]")).to_be_hidden()
+        assert p.locator("textarea:visible,input[type=text]:visible").count()==0
+        assert p.locator("#answer").get_attribute("tabindex")=="-1"
+        layouts(p,"Live room before call")
+        p.locator("#call-start").click()
+        expect(p.locator("#cloud-voice-consent")).to_be_visible()
+        p.locator("#cloud-consent-accept").click()
+        expect(p.locator("#guest-progress")).to_have_js_property("value",1,timeout=30000)
+        assert provider.stt_calls>=1 and provider.tts_calls>=2
+        assert any(path.endswith("/voice/recording-stop") for _,path in requests)
+        assert any(path.endswith("/voice/transcribe") for _,path in requests)
+        assert any(path.endswith("/answer") for _,path in requests)
+        assert not errors,errors
+        sid=p.url.rsplit("/",1)[-1]
+        state=fixture.data(sid)
+        assert state["answers"][0]["text"]=="I verified the artifact condition."
+        assert state["answers"][0]["speech_source"]=="hosted_stt"
+        p.screenshot(path=str(Path.home()/"AppData/Local/Temp/ic-phase2-hosted-room-390.png"))
+        print("Cloud STT readiness, hosted preview, consent, recording-stop, actual WebM, mocked STT/TTS and same-session saved answer passed")
+        expect(p.locator("#cloud-retry")).to_be_visible(timeout=20000)
+        expect(p.locator("#cloud-voice-message")).to_contain_text("voice")
+        p.locator("#cloud-retry").click()
+        expect(p.locator("#cloud-retry")).to_be_hidden(timeout=20000)
+        p.locator("#cloud-revoke-voice").click()
+        expect(p.locator("#cloud-voice-message")).to_contain_text("permission withdrawn",timeout=15000)
+        state=fixture.data(sid)
+        assert not state["voice"]["consent"]["granted"]
+        assert state["answers"][0]["text"]=="I verified the artifact condition."
+        print("Hosted TTS failure, explicit retry and consent withdrawal preserve prior answer")
+        original_caps=provider.capabilities
+        provider.capabilities=lambda: {**original_caps(),"stt_ready":False,"fallback_reason":"quota"}
+        p.goto(fx.ORIGIN+"/guest/setup")
+        expect(p.locator("#ic-speech-recheck")).to_be_visible()
+        expect(p.locator("#enter-room-btn")).to_have_attribute("aria-disabled","true")
+        assert not errors,errors
+        print("Unavailable hosted and browser STT: setup blocked with retry")
+        browser.close()
+finally:fixture.doCleanups()

@@ -1,4 +1,6 @@
 (() => {
+ const start = (signal) => {
+
 "use strict";
 const reader=document.querySelector("#topic-reader");
 if(!reader)return;
@@ -84,7 +86,11 @@ async function load(){
    last=item.id;fragment.append(card(item));
   }
   if(data.next_after!==null&&(!data.items.length||data.next_after!==last||last<=cursors[index]))throw Error("Invalid cursor");
+  if (reader.closest(".guide-view") && !index && !difficulty.value) {
+   reader.hidden = !data.items.length;
+  }
   list.replaceChildren(fragment);nextCursor=data.next_after;
+  if(data.items.length)list.dispatchEvent(new CustomEvent("questionsready",{detail:data.items}));
   status.textContent=data.status==="unmapped"?"Reviewed questions have not been connected to this topic yet.":data.items.length===0?(index?"No further published questions. Return to the previous page or refresh.":difficulty.value?"No published questions at this difficulty. Try another level.":"No reviewed questions published for this topic yet."):data.items.length+" published question"+(data.items.length===1?"":"s")+" on this page.";
  }catch{
   if(token!==serial)return;
@@ -97,7 +103,16 @@ difficulty.addEventListener("change",()=>{cursors=[0];index=0;load();});
 refresh.addEventListener("click",()=>{cursors=[0];index=0;load();});
 previous.addEventListener("click",()=>{if(index>0){index--;cursors=cursors.slice(0,index+1);load();}});
 next.addEventListener("click",()=>{if(nextCursor!==null){cursors=cursors.slice(0,index+1);cursors.push(nextCursor);index++;load();}});
-window.addEventListener("pagehide",()=>{serial++;request?.abort();});
-window.addEventListener("pageshow",event=>{if(event.persisted){cursors=[0];index=0;load();}});
+window.addEventListener("pagehide",()=>{serial++;request?.abort();},{signal});
+ signal.addEventListener("abort",()=>{serial++;request?.abort();},{once:true});
+window.addEventListener("pageshow",event=>{if(event.persisted){cursors=[0];index=0;load();}},{signal});
 load();
+
+ };
+ const registry=window.ICPageInitializers ||= new Map();
+ registry.set("/v2-static/learning-reader.js",start);
+ if(!document.documentElement.hasAttribute("data-ic-loading")) {
+  const scope=window.ICPageScope ||= new AbortController();
+  start(scope.signal);
+ }
 })();

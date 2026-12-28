@@ -13,7 +13,7 @@
 .topic-link,.topic-branch>summary,.topic-back{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;font-size:14px;line-height:1.45}
 .topic-branch>summary{display:list-item;list-style-position:inside;cursor:pointer;font-weight:650;padding-block:12px;color:#253952}
 .topic-link{color:#344b70;text-decoration:none}
-.topic-link[aria-current="page"]{background:#eaf1ff;color:#2148a8;box-shadow:inset 3px 0 #2456d8;font-weight:700}
+.topic-link[aria-current="page"]{background:#eaf1ff;color:#2148a8;box-shadow:inset 3px 0 #1e40af;font-weight:700}
 .topic-overview{margin-bottom:8px}
 .topic-back{margin-top:12px;border-top:1px solid var(--line);color:#2148a8;text-decoration:underline}
 .topic-main{min-width:0;display:grid;gap:16px}
@@ -29,3 +29,66 @@
 @media(hover:hover) and (pointer:fine){.topic-link:hover,.topic-branch>summary:hover{background:#eef3fc}}
 @media(max-width:900px){.topics-v1 .topic-workspace{grid-template-columns:minmax(0,1fr);gap:12px}.topic-menu-content{padding:14px}.topic-main .hub-hero{padding:22px}.topic-sidebar #topic-menu>summary{background:#f7f9fd;border-radius:15px}}
 @media(max-width:430px){.topic-content{padding:16px}.topic-menu-content{padding:12px}.topic-tree ul{margin-inline-start:6px;padding-inline-start:6px}.topic-main{gap:12px}}
+
+
+/* IC-14: category header, filter chips, and numbered guide rows. */
+.topic-workspace.category-browse .curriculum-track-icon:not([hidden]){display:grid;place-items:center;width:44px;height:44px;flex:none;background:#eaf1ff;color:#00288e;border-radius:8px}
+.ic-page .category-browse .hub-category-hero{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(170px,230px);align-items:start;gap:14px;border:1px solid #dbe4f0;border-radius:12px;padding:20px}
+.ic-page .category-browse .hub-category-hero h1{margin:4px 0 6px;line-height:1.15}
+.ic-page .category-browse .curriculum-track-summary:not([hidden]){display:grid;gap:3px;padding:10px 12px;border:1px solid #dbe4f0;border-radius:8px;background:#f7f9fd;color:#444653;font-size:13px}
+.curriculum-track-summary strong{font-size:16px;font-weight:650;color:#181c1f}
+.curriculum-track-summary small{font-size:12px;line-height:1.35}
+.ic-page .category-browse .curriculum-search{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-color:#dbe4f0;background:white}
+.ic-page .category-browse .curriculum-search #topic-search{flex:1 1 240px;min-width:0;min-height:44px}
+.curriculum-filters{display:flex;gap:6px;flex-wrap:wrap}
+.curriculum-filters button{min-height:44px;padding:6px 10px;border:1px solid #c4c5d5;border-radius:7px;background:#f7f9fd;color:#444653;font:inherit;font-size:13px}
+.curriculum-filters button[aria-pressed=true]{background:#1e40af;border-color:#1e40af;color:white}
+.curriculum-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.curriculum-heading h2,.curriculum-result-count{margin:0!important}
+.curriculum-result-count{font:500 12px/1.4 "Red Hat Mono",monospace;color:#444653}
+.curriculum-save-notice{margin:4px 0;color:#1e40af;font-size:14px}
+.ic-page .category-browse .curriculum-card{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;background:white;border-color:#dbe4f0}
+.ic-page .category-browse .curriculum-card[data-saved=true]{border-color:#b8c4ff}
+.curriculum-card-intro,.curriculum-card-title,.curriculum-card-badges,.curriculum-actions{display:flex;align-items:center;gap:6px;min-width:0}
+.curriculum-card-intro{align-items:flex-start;gap:10px}
+.curriculum-card-title,.curriculum-card-badges,.curriculum-actions{flex-wrap:wrap}
+.curriculum-card-overview{min-width:0}
+.ic-page .curriculum-card-overview h3{margin:0;overflow-wrap:anywhere}
+.ic-page .curriculum-card-overview p{margin-top:4px;overflow-wrap:anywhere}
+.curriculum-number{display:grid;place-items:center;min-width:34px;height:34px;border-radius:7px;flex:none;background:#eef1fc;color:#444653;font:500 12px "Red Hat Mono",monospace}
+.curriculum-card-badges>span{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:99px;color:#444653;background:#f2f4f8;font-size:11px}
+.curriculum-card-badges .curriculum-saved-badge{color:#166534;background:#dcfce7}
+.curriculum-saved-badge svg{width:14px;height:14px}
+.curriculum-bookmark{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #c4c5d5;border-radius:7px;background:#f7f9fd;color:#1e40af}
+.curriculum-bookmark:disabled{color:#64748b;opacity:.65}
+.curriculum-bookmark[aria-pressed=true] svg{fill:#c4c5d5}
+.ic-page .category-browse .curriculum-actions .button{min-height:44px;margin:0;justify-content:center;padding:6px 10px;font-size:13px}
+.curriculum-practice-mobile{display:none}
+.curriculum-mobile-title{display:none}
+.category-browse :is(.curriculum-filters button,.curriculum-bookmark,.curriculum-actions a):focus-visible{outline:2px solid #1e40af;outline-offset:2px}
+@media(max-width:1080px){
+ .ic-page .category-browse .curriculum-card{grid-template-columns:minmax(0,1fr)}
+ .ic-page .category-browse .curriculum-card>div{grid-column:1}
+}
+@media(max-width:700px){
+ .workspace-mobile-title .curriculum-mobile-title:not([hidden]){display:flex;align-items:center;gap:6px;min-width:0}
+ .workspace-mobile-title:has(.curriculum-mobile-title:not([hidden])) .ordinary-title{display:none}
+ .curriculum-mobile-title a{display:grid;place-items:center;min-width:44px;min-height:44px}
+ .workspace-mobile-title .curriculum-mobile-title svg{background:#eef1fc;color:#00288e}
+ .curriculum-mobile-title>span{overflow-wrap:anywhere}
+ .ic-page .category-browse .hub-category-hero{grid-template-columns:auto minmax(0,1fr);padding:14px}
+ .ic-page .category-browse .curriculum-track-summary:not([hidden]){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+ .curriculum-track-summary small{display:none}
+ .ic-page .category-browse .curriculum-card{padding:12px;gap:8px}
+ .curriculum-actions{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}
+ .curriculum-practice-desktop{display:none}.curriculum-practice-mobile{display:inline}
+ .curriculum-actions a{text-align:center}
+}
+
+.ic-page .category-browse .curriculum-search{margin-bottom:10px}
+.ic-page .category-browse .hub-category-hero:has(.curriculum-track-summary:not([hidden])) .hub-planned-label{display:none}
+@media(max-width:700px){
+ .topics-v1:has(.category-browse) .hub-breadcrumb{display:none}
+ .ic-page .category-browse .curriculum-search #topic-search{flex-basis:100%}
+ .curriculum-filters{width:100%}
+}

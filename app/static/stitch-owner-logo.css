@@ -1,0 +1,12 @@
+.ic-owner-logo{width:207px;height:auto;display:block;clip-path:inset(5px 5px 4px 5px)}@media(max-width:640px){.ic-owner-logo{width:164px}}
+@media(min-width:1150px){
+ body[data-stitch-exact] header.ic-exact-header>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+ body[data-stitch-exact] header.ic-exact-header>div>a:first-child{justify-self:start}
+ body[data-stitch-exact] header.ic-exact-header>div>nav{justify-self:center}
+ body[data-stitch-exact] header.ic-exact-header>div>.ic-shared-desktop{justify-self:end}
+}
+@media(max-width:1149px){
+ body[data-stitch-exact] header.ic-exact-header>div{display:flex!important;flex-wrap:wrap;height:auto!important;min-height:72px;gap:8px;padding-block:10px}
+ body[data-stitch-exact] header.ic-exact-header>div>nav{order:3;flex:1 1 100%;justify-content:center;max-width:100%;flex-wrap:wrap}
+ body[data-stitch-exact] header.ic-exact-header>div>.ic-shared-desktop{margin-left:auto}
+}

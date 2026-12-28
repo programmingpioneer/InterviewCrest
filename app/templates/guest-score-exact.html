@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InterviewCrest | Quick Score &amp; Feedback</title>{{META}}<link rel="icon" href="/v2-static/favicon.svg"><link rel="stylesheet" href="/v2-static/stitch-home-exact-fonts.css?v=dedup-20261227"><link rel="stylesheet" href="/v2-static/stitch-score-tailwind.css"><link rel="stylesheet" href="/v2-static/stitch-score.css?v=5"><link rel="stylesheet" href="/v2-static/stitch-owner-logo.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-density.css?v=4">
+<link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=5"><script src="/v2-static/stitch-loading.js?v=7"></script><link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261228-shared-4"><script src="/v2-static/ic-motion-polish.js?v=20261228-shared-4" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=phone-layout-20261227-2"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head>
+<body class="guest bg-canvas text-ink font-body antialiased" data-stitch-exact="score" data-score-auth="{{AUTH_STATE}}">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation (Consistent with Live Room & Configure) -->
+    <header class="sticky top-0 z-30 bg-surface-white border-b border-border-hairline ic-exact-header">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Brand Mark -->
+        <a href="/" class="inline-flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt rounded-sm">
+          <img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest" width="237" height="69" class="ic-owner-logo">
+        </a>
+
+        <!-- Interview Flow Progress Stepper -->
+        <nav aria-label="Interview flow progress" class="inline-flex items-center gap-0.5 p-1 rounded-full bg-canvas border border-border-hairline font-body text-label-sm shrink-0">
+          <a href="{{SETUP_LINK}}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-soft/80 text-teal hover:bg-teal-soft transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+            <span class="ic-step-label"><span class="ic-step-full">1. Configure</span><span class="ic-step-short" aria-hidden="true">1. Setup</span></span>
+          </a>
+          <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">chevron_right</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-soft/80 text-teal hover:bg-teal-soft transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+            <span class="ic-step-label"><span class="ic-step-full">2. Live Room</span><span class="ic-step-short" aria-hidden="true">2. Live</span></span>
+          </span>
+          <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">chevron_right</span>
+          <span aria-current="step" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cobalt text-surface-white font-semibold whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">insights</span>
+            <span class="ic-step-label"><span class="ic-step-full">3. Feedback</span><span class="ic-step-short" aria-hidden="true">3. Score</span></span>
+          </span>
+          <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">chevron_right</span>
+          <a href="{{REGISTER_URL}}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-ink-muted hover:text-cobalt transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm text-ink-subtle" aria-hidden="true">assignment_turned_in</span>
+            <span class="ic-step-label"><span class="ic-step-full">4. Complete Report</span><span class="ic-step-short" aria-hidden="true">4. Report</span></span>
+          </a>
+        </nav>
+
+        <!-- Header Actions: Practice Again & Guest Sign In -->
+        <div class="flex items-center gap-3 shrink-0 ic-score-header-actions">
+          <a href="{{SETUP_LINK}}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-white border border-border-hairline text-ink font-body text-label-md hover:bg-canvas transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">replay</span>
+            <span>Practice Again</span>
+          </a>
+          <button type="button" id="header-auth-btn" {{HEADER_AUTH_ATTRIBUTES}} class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">person_add</span>
+            <span>{{HEADER_ACTION}}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Feedback Workspace -->
+    <main id="main" class="flex-1"><div class="ic-score" data-open="{{OPEN}}" data-pending="{{PENDING}}" data-session="{{ID}}" data-chart="{{CHART_DATA}}" id="guest-score">
+      <section class="max-w-7xl mx-auto px-8 py-8 flex flex-col gap-6">
+
+        <div class="ic-review-pending" role="status"><span class="ic-loader-dot" aria-hidden="true"></span><span id="score-review-status">Reviewing saved answers &middot; preliminary score is available.</span><button type="button" id="score-review-retry" hidden>Retry review status</button><div class="ic-pending-skeleton" aria-hidden="true"><span class="ic-skeleton-block"></span><span class="ic-skeleton-block"></span></div></div><!-- AI Deep-Dive Preparation Status Banner -->
+
+
+        <!-- Top 12-Column Summary Row: Left = Overall Quick Score Hero (8 cols) | Right = Interview Summary & Guest Save Card (4 cols) -->
+        <div class="grid grid-cols-12 gap-6 items-stretch">
+
+          <!-- Overall Reference-Based Quick Score Hero (8 cols) -->
+          <section aria-labelledby="score-heading" class="col-span-8 rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-6">
+              <!-- Score Ring & Headline -->
+              <div class="flex items-center gap-6">
+                <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                  <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#EEF2F8" stroke-width="10"></circle>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#006A61" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="{{EXACT_SCORE_OFFSET}}"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="font-mono text-h2 text-ink font-bold tabular-nums leading-none">{{SCORE_VALUE}}</span>
+                    <span class="font-mono text-mono-sm text-ink-subtle mt-1">/ 100</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 max-w-md">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">
+                      <span class="material-symbols-outlined text-sm" aria-hidden="true">verified</span>
+                      <span>Reference-Based Quick Score</span>
+                    </span>
+                  </div>
+                  <h1 id="score-heading" class="font-heading text-h2 text-ink tracking-tight">
+                    {{SCORE_LABEL}}
+                  </h1>
+                  <p class="font-body text-body-md text-ink-muted text-pretty">{{SCORE_SUMMARY}}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Reference-Based Dimension Bars -->
+<div class="pt-5 border-t border-border-hairline grid grid-cols-4 gap-4" id="quick-metric-cards">{{METRIC_CARDS}}</div>
+</section>
+<!-- Interview Summary Card (4 cols) -->
+          <aside aria-labelledby="summary-heading" class="col-span-4 rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border-hairline">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg text-cobalt" aria-hidden="true">assignment</span>
+                <h2 id="summary-heading" class="font-heading text-label-md text-ink">Interview Summary</h2>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-canvas border border-border-hairline font-mono text-mono-sm text-ink-muted">{{ACCOUNT_LABEL}}</span>
+            </div>
+
+            <dl class="flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="inline-flex items-center gap-2 font-body text-body-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">work_outline</span>
+                  <span>Target Role</span>
+                </dt>
+                <dd class="font-heading text-label-sm text-ink">{{ROLE}}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="inline-flex items-center gap-2 font-body text-body-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">trending_up</span>
+                  <span>Level</span>
+                </dt>
+                <dd class="font-heading text-label-sm text-ink">{{LEVEL}}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="inline-flex items-center gap-2 font-body text-body-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">schedule</span>
+                  <span>Duration</span>
+                </dt>
+                <dd class="font-mono text-mono-sm text-ink">{{DURATION_TEXT}}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="inline-flex items-center gap-2 font-body text-body-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">forum</span>
+                  <span>Questions</span>
+                </dt>
+                <dd class="font-mono text-mono-sm text-ink">{{COUNT}} of {{TOTAL}} answered</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="inline-flex items-center gap-2 font-body text-body-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-base text-ink-subtle" aria-hidden="true">record_voice_over</span>
+                  <span>Focus Areas</span>
+                </dt>
+                <dd class="font-body text-label-sm text-ink text-right">{{FOCUS}}</dd>
+              </div>
+            </dl>
+
+            <div class="pt-3 border-t border-border-hairline flex items-center gap-2.5">
+              <a href="{{SETUP_LINK}}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink hover:bg-surface-alt transition-colors">
+                <span class="material-symbols-outlined text-base text-cobalt" aria-hidden="true">replay</span>
+                <span>Practice Again</span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Interactive Quick Preview Analytics (Switchable Bar, Radar & Line Graphs) -->
+        <section aria-labelledby="analytics-heading" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-hairline">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">bar_chart</span>
+              </span>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h2 id="analytics-heading" class="font-heading text-h3 text-ink">Quick Preview Analytics</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-soft font-mono text-mono-sm text-teal">Interactive</span>
+                </div>
+                <p class="font-body text-body-sm text-ink-muted">Switch graph views or select a point to inspect measured reference coverage.</p>
+              </div>
+            </div>
+
+            <!-- Graph Type Switcher -->
+            <div role="tablist" aria-label="Graph view switcher" class="inline-flex items-center gap-1 p-1 rounded-full bg-canvas border border-border-hairline font-body text-label-sm">
+              <button type="button" role="tab" aria-selected="true" data-graph-tab="bar" class="graph-tab-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cobalt text-surface-white font-semibold transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">bar_chart</span>
+                <span>Rubric Bars</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-graph-tab="radar" class="graph-tab-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">radar</span>
+                <span>Coverage Radar</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-graph-tab="line" class="graph-tab-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">show_chart</span>
+                <span>Q-by-Q &amp; Pace</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-6 items-stretch">
+            <!-- Left 8 Cols: Interactive SVG Graph Stage -->
+            <div class="col-span-8 rounded-xl bg-canvas border border-border-hairline p-5 flex flex-col justify-between gap-3">
+
+              <div id="graph-view-bar" role="tabpanel" class="flex flex-col gap-3"><div class="flex flex-wrap items-center justify-between gap-2 text-label-sm"><span class="font-heading text-ink">Question-by-question reference coverage</span><span class="font-body text-body-sm text-ink-muted">0–100% of available criteria</span></div><svg id="score-svg-bar" viewBox="0 0 640 220" class="w-full h-56" aria-label="Bar chart of measured question coverage"></svg></div>
+<div id="graph-view-radar" role="tabpanel" hidden class="flex flex-col gap-3"><div class="flex flex-wrap items-center justify-between gap-2 text-label-sm"><span class="font-heading text-ink">Coverage radar by assessed question</span><span class="font-body text-body-sm text-ink-muted">Not a competency rating</span></div><svg id="score-svg-radar" viewBox="0 0 640 220" class="w-full h-56" aria-label="Radar of available question coverage"></svg></div>
+<div id="graph-view-line" role="tabpanel" hidden class="flex flex-col gap-3"><div class="flex flex-wrap items-center justify-between gap-2 text-label-sm"><span class="font-heading text-ink">Question coverage &amp; capture pace</span><span class="font-body text-body-sm text-ink-muted">Pace estimated including pauses</span></div><svg id="score-svg-line" viewBox="0 0 640 220" class="w-full h-56" aria-label="Line chart of measured question coverage and estimated pace"></svg></div>
+<div id="graph-question-controls" class="ic-graph-question-controls" aria-label="Select question to inspect"></div>
+</div>
+<!-- Right 4 Cols: Selected Data Inspector + All Data Summary -->
+            <div class="col-span-4 rounded-xl bg-canvas border border-border-hairline p-4 flex flex-col justify-between gap-4">
+              <div class="p-3.5 rounded-xl bg-surface-white border border-border-hairline flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="inspector-title" class="font-heading text-label-md text-cobalt">Overall</span>
+                  <span id="inspector-score" class="px-2.5 py-0.5 rounded-full bg-teal-soft font-mono text-mono-sm text-teal font-semibold">{{SCORE_DISPLAY}}</span>
+                </div>
+                <p id="inspector-note" class="font-body text-body-sm text-ink-muted text-pretty">Select a question to inspect its available reference criteria and captured timing.</p>
+              </div>
+
+              <div class="flex flex-col gap-2 font-body text-body-sm" id="quick-data-table">{{METRIC_TABLE}}</div>
+</div></div></section>
+<section aria-labelledby="score-plan-heading" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4"><div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-border-hairline"><div><h2 id="score-plan-heading" class="font-heading text-h3 text-ink">Question-by-question feedback</h2><p class="font-body text-body-sm text-ink-muted">Every planned question is shown, even if no answer was recorded. Only submitted evidence receives a score.</p></div><span class="ic-plan-status">{{TOTAL}} planned questions</span></div><div class="ic-score-plan-grid">{{QUESTION_PLAN_CARDS}}</div></section>
+        <!-- Middle 3-Column Row: Key Strengths | Areas for Improvement | Useful Next Steps -->
+        <div class="grid grid-cols-12 gap-6 items-stretch">
+
+          <!-- Key Strengths (4 cols) -->
+          <section aria-labelledby="strengths-heading" class="col-span-4 rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border-hairline">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">thumb_up</span>
+                </span>
+                <h2 id="strengths-heading" class="font-heading text-label-md text-ink">Key Strengths</h2>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-teal-soft font-mono text-mono-sm text-teal">{{KEEP_COUNT}} noted</span>
+            </div>
+
+            <ul class="flex flex-col gap-3 flex-1">{{KEEP_CARDS}}</ul>
+          </section>
+
+          <!-- Areas for Improvement (4 cols) -->
+          <section aria-labelledby="improve-heading" class="col-span-4 rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border-hairline">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">track_changes</span>
+                </span>
+                <h2 id="improve-heading" class="font-heading text-label-md text-ink">Areas for Improvement</h2>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-cobalt-soft font-mono text-mono-sm text-cobalt">{{FIX_COUNT}} focus</span>
+            </div>
+
+            <ul class="flex flex-col gap-3 flex-1">{{FIX_CARDS}}</ul>
+          </section>
+
+          <!-- Useful Next Steps (4 cols) -->
+          <section aria-labelledby="next-steps-heading" class="col-span-4 rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-border-hairline">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-surface-alt text-ink flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-lg text-cobalt" aria-hidden="true">conversion_path</span>
+                </span>
+                <h2 id="next-steps-heading" class="font-heading text-label-md text-ink">Useful Next Steps</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-ink-subtle">Actionable</span>
+            </div>
+
+            <div class="flex flex-col gap-3 flex-1 justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-cobalt text-surface-white font-mono text-mono-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-heading text-label-sm text-ink">Repeat this interview</span>
+                    <p class="font-body text-body-sm text-ink-muted text-pretty">Use the same role and focus to practise and compare available reference coverage.</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-teal text-surface-white font-mono text-mono-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-heading text-label-sm text-ink">{{HIGHLIGHT_TITLE}}</span>
+                    <p class="font-body text-body-sm text-ink-muted text-pretty">{{REWRITE_TEXT}}</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-ink text-surface-white font-mono text-mono-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-heading text-label-sm text-ink">Save this baseline score</span>
+                    <p class="font-body text-body-sm text-ink-muted text-pretty">Open the full report to keep the submitted answers, question-level evidence and feedback.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="{{SETUP_LINK}}" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-teal text-surface-white font-body text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">replay</span>
+                <span>Start Another Practice Session</span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Guest Unlock Gate: Full Detailed Report, History & Progress Tracking -->
+        <section aria-labelledby="unlock-heading" class="rounded-xl bg-ink text-surface-white border border-dark-border p-6 grid grid-cols-12 gap-6 items-center">
+          <div class="col-span-7 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal text-surface-white font-body text-label-sm">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">lock_open</span>
+                <span>{{GATE_BADGE}}</span>
+              </span>
+            </div>
+            <h2 id="unlock-heading" class="font-heading text-h2 text-surface-white tracking-tight">
+              {{GATE_TITLE}}
+            </h2>
+            <p class="font-body text-body-md text-dark-text-muted text-pretty max-w-2xl">
+              {{GATE_COPY}}
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1 font-body text-body-sm text-teal-soft">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span>Question-by-question breakdown</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span>Saved voice transcript</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                <span>Saved interview history</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="col-span-5 rounded-xl bg-dark-panel border border-dark-border p-5 flex flex-col gap-3.5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-dark-border">
+              <span class="font-heading text-label-md text-surface-white">Full Report Access</span>
+              <span class="font-mono text-mono-sm text-teal-soft">Free account</span>
+            </div>
+            {{REPORT_ACTION}}<p id="guest-message" role="status" class="font-body text-body-sm text-dark-text-muted"></p>
+          </div>
+        </section>
+
+      </section>
+    </div></main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-white border-t border-border-hairline">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-ink-subtle">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-teal">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">verified_user</span>
+            <span>Reference-based rubric evaluation</span>
+          </span>
+          <span class="w-px h-3.5 bg-border-hairline" aria-hidden="true"></span>
+          <span>{{FOOTER_ACCOUNT}}</span>
+        </div>
+        <a href="{{SETUP_LINK}}" class="font-heading text-label-sm text-cobalt hover:underline">
+          Configure another interview →
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Guest Account / Sign In Modal -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="w-full max-w-md rounded-2xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-5 shadow-xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">lock_open</span>
+          </span>
+          <div>
+            <h2 id="auth-modal-title" class="font-heading text-h3 text-ink">Save &amp; Unlock Full Report</h2>
+            <p class="font-body text-body-sm text-ink-muted">Keep your actual interview and track future progress.</p>
+          </div>
+        </div>
+        <button type="button" id="close-auth-modal" class="p-1.5 rounded-full text-ink-subtle hover:bg-canvas" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3"><p class="font-body text-body-sm text-ink-muted">Create a free account or sign in. Your saved interview will open in the full report after verification.</p></div>
+<div class="flex flex-col gap-2.5 pt-1"><a href="{{REGISTER_URL}}" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-cobalt text-surface-white font-body text-label-md">Create free account <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a><a href="{{LOGIN_URL}}" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-canvas border border-border-hairline font-body text-label-md text-ink">Sign in to existing account</a>
+<button type="button" id="cancel-auth-modal" class="w-full px-5 py-2 rounded-full bg-canvas border border-border-hairline font-body text-label-sm text-ink-muted hover:text-ink">
+          Stay as Guest
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<script defer src="/v2-static/feedback-dom.js"></script><script defer src="/v2-static/stitch-score.js?v=archive-1"></script><script defer src="/v2-static/guest.js?v=20261228-custom-role"></script></body></html>

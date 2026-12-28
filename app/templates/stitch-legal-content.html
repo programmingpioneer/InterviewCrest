@@ -1,0 +1,289 @@
+<div id="legal-center" data-legal-route="{{LEGAL_ROUTE}}">
+    <!-- 1. Centered Legal & Policies Topic Header -->
+    <section id="legal-top" class="bg-surface-white border-b border-border-hairline">
+      <div class="max-w-7xl mx-auto px-8 py-12">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm">
+            <svg class="legal-icon text-base" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#file-text"/></svg>
+            <span>Legal &amp; Policies &middot; Preview draft</span>
+          </span>
+
+          <h1 class="font-heading text-display text-ink text-balance">
+            Legal Policies, Privacy <span class="text-cobalt">&amp; Support</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
+            Learn how InterviewCrest handles your interview data, account privacy, cookies and support requests.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <a href="#privacy" class="px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors">Privacy Policy</a>
+            <a href="#terms" class="px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Terms of Service</a>
+            <a href="#cookies" class="px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Cookie Policy</a>
+            <a href="#contact" class="px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink hover:bg-surface-alt font-body text-label-sm transition-colors">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Main 2-Column Layout: Left Topic & Sub-topic Sidebar + Right Legal Content & Contact -->
+    <div class="legal-layout flex-1 max-w-7xl mx-auto w-full px-8 py-10 grid grid-cols-12 gap-8 items-start">
+
+      <!-- Left Sticky Sidebar: Each Topic with its Nested Sub-topics (4 cols) -->
+      <aside aria-label="Legal topics and sub-topics" class="legal-sidebar col-span-4 sticky top-24 flex flex-col gap-5">
+        <button type="button" id="legal-topic-toggle" class="legal-topic-toggle" aria-expanded="false" aria-controls="legal-topics" hidden>Topics &amp; Sub-topics</button>
+        <div class="legal-topics rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-4" id="legal-topics">
+          <div class="flex items-center justify-between pb-3 border-b border-border-hairline">
+            <span class="font-heading text-label-md text-ink">Topics &amp; Sub-topics</span>
+            <span class="font-mono text-mono-sm text-cobalt">4 topics</span>
+          </div>
+
+          <!-- Topic 1: Privacy Policy -->
+          <div class="flex flex-col gap-1.5">
+            <a href="#privacy" class="px-3 py-2 rounded-lg bg-cobalt-soft text-cobalt font-heading text-label-sm flex items-center justify-between">
+              <span class="inline-flex items-center gap-2">
+                <svg class="legal-icon text-base" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                <span>1. Privacy Policy</span>
+              </span>
+              <span class="font-mono text-mono-sm">3</span>
+            </a>
+            <nav aria-label="Privacy Policy sub-topics" class="pl-3 flex flex-col gap-1 border-l-2 border-cobalt/20 ml-3.5">
+              <a href="#privacy-camera" class="legal-sub-link px-3 py-1.5 rounded-md bg-canvas text-cobalt font-body text-label-sm font-semibold">1.1 Live Camera &amp; Voice</a>
+              <a href="#privacy-collect" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">1.2 What We Collect</a>
+              <a href="#privacy-retention" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">1.3 Retention &amp; Deletion</a>
+            </nav>
+          </div>
+
+          <!-- Topic 2: Terms of Service -->
+          <div class="pt-3 border-t border-border-hairline flex flex-col gap-1.5">
+            <a href="#terms" class="px-3 py-2 rounded-lg bg-canvas text-ink hover:text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="legal-icon text-base text-cobalt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#file-text"/></svg>
+                <span>2. Terms of Service</span>
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted">3</span>
+            </a>
+            <nav aria-label="Terms of Service sub-topics" class="pl-3 flex flex-col gap-1 border-l border-border-hairline ml-3.5">
+              <a href="#terms-ownership" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">2.1 Content Ownership</a>
+              <a href="#terms-coaching" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">2.2 Coaching &amp; Rubrics</a>
+              <a href="#terms-public" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">2.3 Public Profile Controls</a>
+            </nav>
+          </div>
+
+          <!-- Topic 3: Cookie Policy -->
+          <div class="pt-3 border-t border-border-hairline flex flex-col gap-1.5">
+            <a href="#cookies" class="px-3 py-2 rounded-lg bg-canvas text-ink hover:text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="legal-icon text-base text-teal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#cookie"/></svg>
+                <span>3. Cookie Policy</span>
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted">3</span>
+            </a>
+            <nav aria-label="Cookie Policy sub-topics" class="pl-3 flex flex-col gap-1 border-l border-border-hairline ml-3.5">
+              <a href="#cookies-essential" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">3.1 Session Auth Cookies</a>
+              <a href="#cookies-av" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">3.2 AV Device Preferences</a>
+              <a href="#cookies-ads" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">3.3 Zero Ad Trackers</a>
+            </nav>
+          </div>
+
+          <!-- Topic 4: Contact Support -->
+          <div class="pt-3 border-t border-border-hairline flex flex-col gap-1.5">
+            <a href="#contact" class="px-3 py-2 rounded-lg bg-canvas text-ink hover:text-cobalt font-heading text-label-sm flex items-center justify-between transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <svg class="legal-icon text-base text-cobalt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#headset"/></svg>
+                <span>4. Contact Support</span>
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted">2</span>
+            </a>
+            <nav aria-label="Contact Support sub-topics" class="pl-3 flex flex-col gap-1 border-l border-border-hairline ml-3.5">
+              <a href="#contact-channels" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">4.1 Support Channels</a>
+              <a href="#contact-form" class="legal-sub-link px-3 py-1.5 rounded-md text-ink-muted hover:text-ink hover:bg-canvas font-body text-label-sm transition-colors">4.2 Submit a Support Request</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Data Rights Quick Card -->
+        <div class="legal-data-card rounded-xl bg-ink text-surface-white border border-dark-border p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2 text-teal-soft">
+            <svg class="legal-icon text-lg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+            <span class="font-mono text-mono-sm">YOUR DATA CONTROLS</span>
+          </div>
+          <ul class="flex flex-col gap-2.5 font-body text-body-sm text-dark-text-muted">
+            <li class="flex items-center gap-2">
+              <svg class="legal-icon text-base text-teal-soft shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+              <span>Private practice runs stay off public search</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="legal-icon text-base text-teal-soft shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+              <span>Camera stays in your browser; hosted speech requires consent</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="legal-icon text-base text-teal-soft shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+              <span>Control public profile sharing in Settings</span>
+            </li>
+          </ul>
+          <a href="/settings" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-white text-ink font-body text-label-sm hover:bg-canvas transition-colors">
+            <span>Manage Account &amp; Data</span>
+            <svg class="legal-icon text-base" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Column: Legal Policies + Contact Support Form (8 cols) -->
+      <div class="legal-content col-span-8 flex flex-col gap-8">
+
+        <!-- Policy Document Surface -->
+        <div class="legal-doc rounded-xl bg-surface-white border border-border-hairline p-10 flex flex-col gap-10">
+
+          <!-- 1. Privacy Policy -->
+          <section id="privacy" class="scroll-mt-28 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="font-heading text-h2 text-ink">1. Privacy Policy</h2>
+              <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">Live Camera &amp; Voice</span>
+            </div>
+
+            <div id="privacy-camera" class="scroll-mt-28 flex flex-col gap-2">
+              <h3 class="font-heading text-h3 text-ink">1.1 Live Camera &amp; Voice Processing</h3>
+              <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
+                Before entering a voice interview, test your microphone, speaker and camera. Supported browsers handle local speech recognition. Camera frames stay in your browser for preview, framing and lighting checks. By default, audio and video are not uploaded or recorded by this workspace. Optional hosted voice, when enabled and accepted, sends your recorded answer audio to Groq for transcription and question text for speech synthesis. InterviewCrest does not persist raw audio; the resulting answer transcript is saved with your interview. Camera processing stays local. Withdraw hosted voice permission by choosing browser voice in the interview or ending the interview. Cloud text feedback, if separately accepted, sends the selected interview context and answer text to the configured provider. Hosted voice is a limited beta, subject to capacity and provider retention controls.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div id="privacy-collect" class="scroll-mt-28 p-5 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2">
+                <span class="font-heading text-label-md text-ink">1.2 What We Collect</span>
+                <p class="font-body text-body-sm text-ink-muted text-pretty">
+                  Account name and email, selected role and interview settings, submitted answer text, reference scores, and saved reports. Only name, username and selected interview activity summaries are shared if you publish them. Other profile details remain private. Support requests contain the details you choose to submit.
+                </p>
+              </div>
+              <div id="privacy-retention" class="scroll-mt-28 p-5 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2">
+                <span class="font-heading text-label-md text-ink">1.3 Retention &amp; Deletion</span>
+                <p class="font-body text-body-sm text-ink-muted text-pretty">
+                  Unclaimed guest sessions expire after 24 hours. Signed-in reports remain in Interview History. You can revoke public sharing in Settings. Permanent data erasure is not self-service in this preview. A signed-in candidate can <a href="/account/delete" class="text-cobalt underline">request account deletion</a> using email verification when available. Requests require review. No account data is erased when a request is submitted.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Terms of Service -->
+          <section id="terms" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-5">
+            <h2 class="font-heading text-h2 text-ink">2. Terms of Service</h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
+              Use InterviewCrest for lawful personal or team interview preparation. Do not submit sensitive information, impersonate others, abuse the service, bypass access controls or access private records belonging to other people.
+            </p>
+            <ul class="rounded-xl bg-canvas border border-border-hairline p-6 flex flex-col gap-3.5">
+              <li id="terms-ownership" class="scroll-mt-28 flex items-start gap-3">
+                <svg class="legal-icon text-lg text-cobalt shrink-0 mt-0.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.1 Content Ownership:</strong> Use content that you own or are permitted to share. Your submitted answers are saved for feedback and review; this preview does not require a resume upload.</span>
+              </li>
+              <li id="terms-coaching" class="scroll-mt-28 flex items-start gap-3">
+                <svg class="legal-icon text-lg text-cobalt shrink-0 mt-0.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.2 Coaching &amp; Rubrics:</strong> Reference scores, synthetic interviewer voices and AI feedback are practice aids, not hiring decisions or employment guarantees. Hosted voices have limited beta capacity and are not unlimited calling. Delivery observations rely on captured evidence; emotion, stress and facial-expression scores are not inferred from video.</span>
+              </li>
+              <li id="terms-public" class="scroll-mt-28 flex items-start gap-3">
+                <svg class="legal-icon text-lg text-cobalt shrink-0 mt-0.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.3 Public Profile Controls:</strong> Profiles are private by default. If you publish your profile, only your name, username and selected interview activity summaries appear publicly. Private transcripts and account email are not shared. Revoke sharing in Settings.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 3. Cookie Policy -->
+          <section id="cookies" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-5">
+            <h2 class="font-heading text-h2 text-ink">3. Cookie Policy</h2>
+            <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
+              InterviewCrest uses first-party cookies for sign-in, guest interview access and security. The browser stores limited interface and session preferences. This preview does not include advertising pixels or cross-site tracking. Optional persistent voice and interface preferences are used only if you allow them.
+            </p>
+            <div class="grid grid-cols-3 gap-4">
+              <div id="cookies-essential" class="scroll-mt-28 p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-cobalt">3.1 ESSENTIAL</span>
+                <span class="font-heading text-label-md text-ink">Session Auth</span>
+                <span class="font-body text-body-sm text-ink-muted">The authenticated session expires after 12 hours; guest access expires after 24 hours. Signing out ends the authenticated session.</span>
+              </div>
+              <div id="cookies-av" class="scroll-mt-28 p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-teal">3.2 PREFERENCE</span>
+                <span class="font-heading text-label-md text-ink">AV Defaults</span>
+                <span class="font-body text-body-sm text-ink-muted">Device permissions are controlled by your browser. Temporary interface and session choices use browser storage.</span>
+              </div>
+              <div id="cookies-ads" class="scroll-mt-28 p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-ink-muted">3.3 AD TRACKING</span>
+                <span class="font-heading text-label-md text-ink">None Used</span>
+                <span class="font-body text-body-sm text-ink-muted">No third-party advertising trackers are configured in this preview.</span>
+              </div>
+            </div>
+            <div><button type="button" data-ic-cookie-settings class="px-5 py-3 rounded-full bg-cobalt text-surface-white font-body text-label-md">Cookie settings</button></div>
+          </section>
+
+        </div>
+
+        <!-- 4. Contact Support Card -->
+        <section id="contact" class="scroll-mt-28 rounded-xl bg-surface-white border border-border-hairline p-10 flex flex-col gap-6">
+          <div class="flex items-start justify-between gap-4 pb-5 border-b border-border-hairline">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-cobalt">DIRECT SUPPORT</span>
+              <h2 class="font-heading text-h2 text-ink">4. Contact InterviewCrest</h2>
+              <p class="font-body text-body-md text-ink-muted">Questions about your account, privacy, devices or feedback? Submit a support request with the minimum information needed.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap shrink-0">Support requests</span>
+          </div>
+
+          <div class="grid grid-cols-12 gap-8 items-start">
+            <div id="contact-channels" class="scroll-mt-28 col-span-5 flex flex-col gap-4">
+              <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1">
+                <span class="font-body text-label-sm text-ink-muted">4.1 General &amp; Technical Support</span>
+                {{CONTACT_CHANNEL}}
+              </div>
+              <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1">
+                <span class="font-body text-label-sm text-ink-muted">Privacy &amp; Data Requests</span>
+                <span class="font-body text-body-sm text-ink">Choose Privacy &amp; Data Request in the form.</span>
+              </div>
+              <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1">
+                <span class="font-body text-label-sm text-ink-muted">Immediate self-help</span>
+                <a href="/help">Help Center</a><a href="/interview/devices">Device setup</a>
+              </div>
+            </div>
+
+            <form id="contact-support-form" method="post" action="/api/v1/support/tickets" class="scroll-mt-28 col-span-7 flex flex-col gap-4">
+              <div id="contact-form" class="scroll-mt-28 grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-name" class="font-body text-label-sm text-ink">Full Name</label>
+                  <input id="contact-name" name="name" type="text" maxlength="120" autocomplete="name" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus:border-cobalt">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-email" class="font-body text-label-sm text-ink">Email Address</label>
+                  <input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus:border-cobalt">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-topic" class="font-body text-label-sm text-ink">Topic</label>
+                <select id="contact-topic" name="topic" required class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus:border-cobalt">
+                  <option value="account">Account &amp; Profile Settings</option>
+                  <option value="privacy">Privacy &amp; Data Request</option>
+                  <option value="device">Live Camera or Microphone Issue</option>
+                  <option value="scoring">Rubric Scoring Question</option><option value="other">Other Question</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-message" class="font-body text-label-sm text-ink">Message</label>
+                <textarea id="contact-message" name="message" rows="4" minlength="10" maxlength="2000" required placeholder="Tell us how we can help..." class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus:border-cobalt"></textarea>
+              </div>
+
+              <p class="font-body text-body-sm text-ink-muted" id="contact-form-note">Requests are saved to this preview workspace. Email follow-up is currently unavailable. Do not include passwords, access codes or sensitive interview answers.</p><p id="contact-error" role="alert" hidden class="legal-form-error"></p><div id="contact-success-banner" role="status" hidden class="p-3.5 rounded-lg bg-teal-soft border border-teal/20 flex items-center gap-2.5 font-body text-body-sm text-teal">
+                <svg class="legal-icon text-base shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                <span id="contact-success-text"></span>
+              </div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" id="contact-send" disabled class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors">
+                  <span>Submit Request</span>
+                  <svg class="legal-icon text-base" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mail"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </div>
+</div>

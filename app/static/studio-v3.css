@@ -14,7 +14,7 @@
 .studio-v3 .studio-panel-heading h2{font-size:clamp(22px,2.3vw,28px);margin:4px 0 0}
 .studio-v3 .studio-panel-heading .eyebrow{margin:0}
 .studio-v3 .studio-jump{font-size:13px;min-height:44px;display:none;align-items:center;color:#2148a8;text-decoration:underline;text-underline-offset:3px}
-.studio-v3 .question{padding:18px;background:#f1f5ff;border:1px solid #ccdafa;border-inline-start:4px solid #2456d8;border-radius:12px;margin:16px 0 20px;min-width:0}
+.studio-v3 .question{padding:18px;background:#f1f5ff;border:1px solid #ccdafa;border-inline-start:4px solid #1e40af;border-radius:12px;margin:16px 0 20px;min-width:0}
 .studio-v3 #question-count{font-weight:700;color:#2148a8;letter-spacing:.08em}
 .studio-v3 #question-text{font-size:clamp(20px,2.3vw,26px);line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}
 .studio-v3 .studio-answer-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -36,6 +36,10 @@
 .studio-v3 .call-session-controls #call-end:not(:disabled){background:#71333b;border-color:#e0a5ae}
 .studio-v3 .call-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr))}
 .studio-v3 .call-controls button{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+.studio-v3 .call-stage button{transition:transform var(--press-duration) var(--ease-out)}
+.studio-v3 .call-stage button:active:not(:disabled){transform:scale(.97)}
+}
 .studio-v3 .call-session-controls button{cursor:pointer}
 .studio-v3 .call-session-controls button:disabled{cursor:not-allowed}
 .studio-v3 .studio-device-settings{border:1px solid #536987;border-radius:12px;text-align:left;padding:0 12px 12px;min-width:0}
@@ -55,3 +59,11 @@
 @media(max-width:950px){.studio-v3 .studio-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"practice" "devices" "transcript"}.studio-v3 .studio-jump{display:inline-flex}.studio-v3 .studio-participants{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
 @media(max-width:430px){.studio-v3 #main{width:calc(100% - 24px);padding-block:20px 32px}.studio-v3 .studio-header{gap:12px}.studio-v3 .studio-session-meta{width:100%;padding:10px 12px}.studio-v3 .studio-layout{gap:12px}.studio-v3 .question{padding:14px}.studio-v3 .studio-participants{grid-template-columns:1fr}.studio-v3 .studio-back{font-size:13px}.studio-v3 .call-controls button{font-size:13px}.studio-v3 .studio-leave .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.studio-v3 .call-orb{animation:none!important}.studio-v3{scroll-behavior:auto}}
+
+.studio-v3 #main{max-width:1140px;padding-top:16px}
+.studio-v3 .practice-panel .question{text-align:center;padding:22px 14px}
+.studio-v3 #question-text{font-size:clamp(20px,2vw,28px);line-height:1.35;overflow-wrap:anywhere}
+.studio-v3 #answer{min-height:108px}
+.studio-v3 .call-stage .call-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio-v3 .studio-device-settings{margin-top:12px}
+@media(max-width:960px){.studio-v3 #main .studio-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"practice" "devices" "transcript"}}

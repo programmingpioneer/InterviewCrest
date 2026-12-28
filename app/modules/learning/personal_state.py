@@ -74,9 +74,28 @@ def saved_page(db,owner,after,limit):
 def topic_progress(db,owner,category,topic):
     tid=resolve_topic(db,category,topic)
     if tid is None:return {"status":"unmapped","published":0,"studied":0}
-    counts=db.execute(select(func.count(Question.id),func.count(Studied.question_id))
+    counts=db.execute(progress_query(owner).where(Question.topic_id==tid)).one()
+    return {"status":"available","published":counts[0],"studied":counts[1]}
+
+def progress_query(owner):
+    return (select(func.count(Question.id),func.count(Studied.question_id))
       .select_from(Question).join(Publication,Publication.question_id==Question.id)
       .join(Revision,and_(Revision.question_id==Publication.question_id,Revision.version==Publication.version,Revision.state=="published"))
       .outerjoin(Studied,and_(Studied.user_id==owner,Studied.question_id==Question.id,Studied.version==Publication.version))
-      .where(Question.topic_id==tid)).one()
-    return {"status":"available","published":counts[0],"studied":counts[1]}
+    )
+
+def progress_overview(db, owner):
+    from app.modules.learning.catalog import BY_SLUG
+    from app.modules.learning.planned_topics import find_topic
+    query = (progress_query(owner).add_columns(Topic.id, Category.slug, Topic.slug)
+             .join(Topic, Topic.id == Question.topic_id)
+             .join(Category, Category.id == Topic.category_id)
+             .group_by(Topic.id, Category.slug, Topic.slug)
+             .order_by(Category.slug, Topic.slug))
+    items = []
+    for published, studied, tid, category, topic in db.execute(query).all():
+        path = find_topic(category, topic)
+        if path and resolve_topic(db, category, topic) == tid:
+            items.append(dict(category=category, topic=topic, category_name=BY_SLUG[category].name,
+                              title=path[-1].title, published=published, studied=studied))
+    return {"items": items}

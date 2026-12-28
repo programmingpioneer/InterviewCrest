@@ -1,0 +1,126 @@
+<div id="role-tracks-page">
+
+
+      <!-- 1. Hero + Interactive Filter Bar -->
+      <section class="max-w-7xl mx-auto px-8 pt-14 pb-10">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-soft text-teal font-body text-label-sm">
+            <svg class="role-track-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#briefcase-business"/></svg>
+            <span>Role Tracks &amp; Rubrics</span>
+          </span>
+
+          <h1 class="font-heading text-display text-ink text-balance">
+            Practise for the skills <span class="text-cobalt">your target role needs.</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
+            Pick a supported role, explore its reference prompts and choose the experience level for your next interview.
+          </p>
+        </div>
+
+        <!-- Filter & Seniority Toolbar -->
+        <div class="mt-10 p-4 rounded-xl bg-surface-white border border-border-hairline flex items-center justify-between gap-4">
+          <div class="flex items-center gap-1.5" role="group" aria-label="Filter role tracks by domain">
+            <button type="button" data-filter="all" aria-pressed="true" class="role-filter-btn px-4 py-2 rounded-full bg-cobalt text-surface-white font-body text-label-sm transition-colors whitespace-nowrap">
+              All Tracks ({{TOTAL}})
+            </button>
+            <button type="button" data-filter="eng-data" aria-pressed="false" class="role-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap">
+              Engineering &amp; Data
+            </button>
+            <button type="button" data-filter="product-finance" aria-pressed="false" class="role-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap">
+              Product, Sales &amp; Finance
+            </button>
+            <button type="button" data-filter="support-health" aria-pressed="false" class="role-filter-btn px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-ink font-body text-label-sm transition-colors whitespace-nowrap">
+              Support, Health &amp; General
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="font-body text-label-sm text-ink-muted">Target Level:</span>
+            <div class="flex items-center gap-1 bg-canvas border border-border-hairline rounded-full p-1" role="group" aria-label="Target seniority level">
+              <button type="button" data-level="entry" aria-pressed="false" class="level-btn px-3 py-1 rounded-full text-ink-muted hover:text-ink font-body text-label-sm transition-colors">Entry</button>
+              <button type="button" data-level="mid" aria-pressed="true" class="level-btn px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm transition-colors">Mid-Level</button>
+              <button type="button" data-level="senior" aria-pressed="false" class="level-btn px-3 py-1 rounded-full text-ink-muted hover:text-ink font-body text-label-sm transition-colors">Senior</button>
+            </div>
+          </div>
+        </div>
+      <div class="role-search-row"><label for="role-track-search">Search role tracks</label><input type="search" id="role-track-search" placeholder="Search by job title or skill…" autocomplete="off"><span id="role-track-status" role="status" aria-live="polite">{{TOTAL}} role tracks</span></div>
+</section>
+
+      <!-- 2. Role Tracks Directory (2-Column Rich Cards) -->
+      <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div id="roles-grid" class="grid grid-cols-2 gap-6 items-stretch">{{ROLE_CARDS}}</div>
+<div id="role-track-empty" hidden class="rounded-xl bg-surface-white border border-border-hairline p-6 text-center"><h2 class="font-heading text-h3 text-ink">No matching role tracks</h2><p class="font-body text-body-md text-ink-muted">Try a different job title or clear the domain filter.</p><button type="button" id="role-filter-reset" class="role-reset">Clear filters</button></div>
+</section>
+
+<!-- 3. Custom Role & Seniority Experience level Block (Dark Studio Card) -->
+      <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div class="rounded-xl bg-ink text-surface-white border border-dark-border p-10 grid grid-cols-12 gap-10 items-center">
+          <div class="col-span-6 flex flex-col gap-4">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-panel border border-dark-border font-body text-label-sm text-teal-soft">
+              <svg class="role-track-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#settings"/></svg>
+              <span>Find a matching role</span>
+            </span>
+            <h2 class="font-heading text-h2 text-surface-white text-balance">
+              Don&#39;t see your exact title? Choose a related track.
+            </h2>
+            <p class="font-body text-body-md text-dark-text-muted text-pretty">
+              Select a supported role or General Interview, then choose your experience level and focus area in Configure. Arbitrary custom role generation is not available yet.
+            </p>
+          </div>
+
+          <form action="/guest/setup" method="get" class="col-span-6 rounded-lg bg-dark-panel border border-dark-border p-6 flex flex-col gap-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="custom-role-input" class="font-body text-label-sm text-dark-text-muted">Supported job title</label>
+                <select id="custom-role-input" name="role" required class="role-custom-select px-3.5 py-2.5 rounded-md bg-ink border border-dark-border text-surface-white font-body text-body-md">{{ROLE_OPTIONS}}</select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="custom-level-select" class="font-body text-label-sm text-dark-text-muted">Seniority Bar</label>
+                <select id="custom-level-select" name="level" class="role-custom-select px-3.5 py-2.5 rounded-md bg-ink border border-dark-border text-surface-white font-body text-body-md">{{LEVEL_OPTIONS}}</select>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <span class="font-mono text-mono-sm text-teal-soft">Voice practice · local camera check</span>
+              <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+                <span>Open Configure</span>
+                <svg class="role-track-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. How Rubrics Scale by Seniority -->
+      <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div class="max-w-2xl mb-8">
+          <span class="font-body text-label-sm text-cobalt">Experience level</span>
+          <h2 class="font-heading text-h2 text-ink mt-2 text-balance">Practise with an appropriate experience level</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 items-stretch">
+          <div class="p-6 rounded-xl bg-surface-white border border-border-hairline flex flex-col gap-3 h-full">
+            <span class="px-3 py-1 rounded-full bg-surface-alt text-ink font-mono text-mono-sm self-start">Entry / Junior</span>
+            <h3 class="font-heading text-h3 text-ink">Foundations &amp; Clarity</h3>
+            <p class="font-body text-body-md text-ink-muted text-pretty">
+              Practise fundamentals, explain your action clearly and use specific examples.
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-white border border-border-hairline flex flex-col gap-3 h-full">
+            <span class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-mono text-mono-sm self-start">Mid-Level</span>
+            <h3 class="font-heading text-h3 text-ink">Ownership &amp; Trade-offs</h3>
+            <p class="font-body text-body-md text-ink-muted text-pretty">
+              Focus on ownership, practical choices and explaining trade-offs in follow-ups.
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-white border border-border-hairline flex flex-col gap-3 h-full">
+            <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-mono text-mono-sm self-start">Senior / Lead</span>
+            <h3 class="font-heading text-h3 text-ink">Scope &amp; Executive Framing</h3>
+            <p class="font-body text-body-md text-ink-muted text-pretty">
+              Practise broader decisions, risk and cross-team communication. Selected level provides interview context; reference coverage stays evidence-based.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>

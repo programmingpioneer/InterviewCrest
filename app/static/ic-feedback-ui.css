@@ -1,0 +1,51 @@
+/* Consistent, non-blocking action feedback. Never replace inline form errors. */
+.ic-toast-region{position:fixed;z-index:4000;top:var(--ic-toast-top,76px);right:max(16px,env(safe-area-inset-right));width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;pointer-events:none;box-sizing:border-box}
+.ic-toast{pointer-events:auto;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:start;gap:10px;padding:12px;border:1px solid #d8dfec;border-left:4px solid #1e40af;border-radius:14px;background:#fff;color:#181c1f;box-shadow:0 12px 28px #0f172a20;font:400 13px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.ic-toast-success{border-left-color:#006a61}.ic-toast-error{border-left-color:#ba1a1a}
+.ic-toast-icon{width:36px;height:36px;padding:8px;box-sizing:border-box;color:#1e40af;background:#e8eeff;border-radius:10px}
+.ic-toast-success .ic-toast-icon{color:#006a61;background:#e3f4f1}.ic-toast-error .ic-toast-icon{color:#ba1a1a;background:#fdecec}
+.ic-toast-copy{min-width:0;display:grid;gap:3px}.ic-toast-copy strong{font:700 14px/1.4 Inter,system-ui,sans-serif;color:#181c1f}.ic-toast-copy p{margin:0;color:#475569;line-height:1.5}
+.ic-toast-dismiss{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:#f7f9fd;color:#475569;font:400 23px/1 Inter,sans-serif;cursor:pointer}
+.ic-toast-dismiss:focus-visible{outline:2px solid #1e40af;outline-offset:2px}
+@media(max-width:550px){.ic-toast-region{left:12px;right:12px;width:auto;top:var(--ic-toast-top,74px)}.ic-toast{padding:10px;grid-template-columns:32px minmax(0,1fr) 36px;gap:8px}.ic-toast-icon{width:32px;height:32px;padding:7px}}
+@media(prefers-reduced-motion:no-preference){.ic-toast{animation:ic-toast-in .28s ease-out both}@keyframes ic-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}}
+
+.ic-global-progress{position:fixed;z-index:4100;top:0;left:0;right:0;height:3px;background:#e8eeff;overflow:hidden;pointer-events:none}
+.ic-global-progress[hidden]{display:none!important}.ic-global-progress span{display:block;height:100%;width:38%;background:#2563eb;border-radius:0 999px 999px 0;animation:ic-global-progress-slide 1.15s ease-in-out infinite}
+@keyframes ic-global-progress-slide{0%{transform:translateX(-100%)}100%{transform:translateX(365%)}}
+@media(prefers-reduced-motion:reduce){.ic-global-progress span{animation:none;width:100%}}
+
+/* Feedback never blocks task controls underneath; dismiss remains interactive. */
+.ic-toast{pointer-events:none}.ic-toast-dismiss{pointer-events:auto}
+
+.ic-toast-dismiss svg{width:18px;height:18px;display:block}
+
+
+/* Below-navbar connectivity banner; bottom non-modal cookie choices. */
+.ic-network-banner[hidden],.ic-cookie-banner[hidden],.ic-network-banner [hidden]{display:none!important}
+.ic-network-banner{position:sticky;top:var(--ic-network-top,0px);z-index:140;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,calc((100% - 1184px)/2));background:#fff7ed;color:#92400e;border-bottom:1px solid #fed7aa;box-sizing:border-box;font:400 13px/1.45 Inter,system-ui,sans-serif}
+.ic-network-banner[data-state="offline"]{background:#fef2f2;color:#991b1b;border-color:#fecaca}.ic-network-banner[data-state="online"]{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.ic-network-copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}.ic-network-copy strong{font-size:14px;font-weight:700}.ic-network-controls{display:flex;align-items:center;gap:10px;flex:none}
+.ic-network-retry{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:7px 10px;min-height:36px;font:600 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer}.ic-network-retry:disabled{cursor:wait;opacity:.7}.ic-network-help{color:inherit;text-decoration:underline;font-size:12px}
+.ic-cookie-banner{position:fixed;z-index:125;left:50%;transform:translateX(-50%);bottom:calc(var(--ic-cookie-floor,0px) + 12px + env(safe-area-inset-bottom,0px));width:min(960px,calc(100vw - 24px));max-height:min(45dvh,360px);overflow:auto;overscroll-behavior:contain;padding:18px 20px;box-sizing:border-box;border:1px solid #d6ddea;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 14px 40px #0f172a24;display:flex;align-items:center;justify-content:space-between;gap:20px;font:400 13px/1.5 Inter,system-ui,sans-serif}
+.ic-cookie-intro{min-width:0}.ic-cookie-intro h2{font:700 16px/1.35 Inter,system-ui,sans-serif;color:#0f172a;margin:0 0 5px}.ic-cookie-intro p{margin:0 0 5px;color:#475569}.ic-cookie-policy{color:#1e40af;text-decoration:underline;text-underline-offset:2px;font-size:12px}
+.ic-cookie-actions{display:flex;gap:8px;flex:none;align-items:center}.ic-cookie-button{border:1px solid #cbd5e1;background:#fff;color:#1e40af;padding:11px 14px;border-radius:10px;min-height:44px;font:650 13px/1.4 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .22s,color .22s,border-color .22s}
+.ic-cookie-button.primary{background:#2563eb;border-color:#2563eb;color:#fff}.ic-cookie-button.primary:hover{background:#1d4ed8}.ic-cookie-button.secondary:hover{background:#eff6ff;border-color:#93c5fd}
+.ic-network-retry:focus-visible,.ic-network-help:focus-visible,.ic-cookie-button:focus-visible,.ic-cookie-policy:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+body[data-ic-cookie-open=true]{padding-bottom:var(--ic-cookie-reserve,0px)!important}
+body[data-ic-bottom-nav=true][data-ic-cookie-open=true]{padding-bottom:calc(78px + var(--ic-cookie-reserve,0px) + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:680px){.ic-cookie-banner{align-items:stretch;flex-direction:column;gap:10px;padding:13px 14px}.ic-cookie-actions{width:100%}.ic-cookie-button{flex:1;padding:10px 8px;white-space:normal}.ic-network-banner{padding:8px 12px;gap:8px;align-items:center}.ic-network-copy{display:grid;gap:2px}.ic-network-copy strong{font-size:13px}.ic-network-copy span{font-size:12px}.ic-network-controls{flex-direction:column;gap:4px;align-items:flex-end}.ic-network-retry{padding:6px 8px}}
+@media(prefers-reduced-motion:no-preference){.ic-cookie-banner:not([hidden]){animation:ic-cookie-appear .45s cubic-bezier(.2,.7,.3,1) both}.ic-network-banner:not([hidden]){animation:ic-network-appear .3s ease-out both}@keyframes ic-cookie-appear{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}@keyframes ic-network-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}}
+
+/* Phone notifications stay small, do not cover action controls and retain a
+   real dismiss target. Long error messages may wrap; nothing is clipped. */
+@media(max-width:550px){
+ .ic-toast-region{left:auto;right:max(10px,env(safe-area-inset-right));width:min(304px,calc(100vw - 20px));gap:4px;top:var(--ic-toast-top,68px)}
+ .ic-toast{padding:6px 6px 6px 8px;grid-template-columns:24px minmax(0,1fr) 40px;align-items:center;gap:6px;border-left-width:3px;border-radius:10px;box-shadow:0 6px 16px #0f172a1a;font-size:12px;line-height:1.35}
+ .ic-toast-icon{width:24px;height:24px;padding:4px;border-radius:7px}
+ .ic-toast-copy{gap:2px}
+ .ic-toast-copy strong{font-size:13px;line-height:1.25}
+ .ic-toast-copy p{font-size:12px;line-height:1.35}
+ .ic-toast-dismiss{width:40px;height:40px;background:transparent;border-radius:8px}
+ .ic-toast-dismiss svg{width:15px;height:15px}
+}

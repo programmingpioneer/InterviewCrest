@@ -11,8 +11,8 @@ def build_engine(settings: Settings, ca_file: str = ""):
         raise ValueError("Database URL is required")
     url = make_url(settings.database_url)
     if url.drivername == "sqlite":
-        if settings.environment == "production":
-            raise ValueError("SQLite is not allowed in production")
+        if settings.environment not in {"development", "test"}:
+            raise ValueError("SQLite is only allowed in local development or test")
         engine = create_engine(url)
         @event.listens_for(engine, "connect")
         def enable_foreign_keys(connection, _):
@@ -28,6 +28,7 @@ def build_engine(settings: Settings, ca_file: str = ""):
         raise ValueError("Database CA file not found")
     tls = ssl.create_default_context(cafile=ca_file or None)
     return create_engine(url, pool_pre_ping=True, pool_recycle=300,
+                         hide_parameters=True, pool_size=5, max_overflow=0, pool_timeout=10,
                          connect_args={"ssl": tls, "connect_timeout": 10,
                                        "read_timeout": 15, "write_timeout": 15})
 

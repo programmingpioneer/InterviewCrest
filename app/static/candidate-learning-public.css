@@ -1,0 +1,9 @@
+body.candidate-v2 .ic-page:has(.candidate-public-hub)>.ic-bar{display:none}
+body.candidate-v2 .ic-page #main:has(.candidate-public-hub){width:100%;max-width:none;padding:0 0 30px}
+.candidate-public-hub{container-type:inline-size}
+.candidate-public-hub #public-learning-title{font-size:clamp(28px,4.4cqw,54px);line-height:1.06;margin:0;letter-spacing:-.035em}
+.candidate-public-hub .public-track-links a,.candidate-public-hub .public-flow-text-link{min-height:44px}
+.candidate-public-hub .public-track-links[hidden]{display:none}
+.candidate-public-hub .public-flow-wrap{width:min(1120px,calc(100% - 32px))}
+@container(max-width:870px){.candidate-public-hub .public-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:530px){.candidate-public-hub .public-track-grid{grid-template-columns:minmax(0,1fr)}}

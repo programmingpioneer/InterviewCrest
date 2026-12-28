@@ -1,0 +1,63 @@
+.candidate-page{width:100%;min-width:0;margin-inline:auto;color:#181c1f}
+.candidate-page :is(section,aside,article,div,form){min-width:0}
+.candidate-page :is(h1,h2,h3,p,a,label){overflow-wrap:anywhere}
+.candidate-page h1{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.18}
+.candidate-page h2{font-size:clamp(1.15rem,2vw,1.5rem)}
+.candidate-page h3{font-size:1.1rem;font-weight:600}
+.candidate-page :is(a,button,summary,select,input:not([type=checkbox])){min-height:44px}
+.candidate-page a:not([class]),.candidate-page .legal-tab{display:inline-flex;align-items:center;color:#1749aa;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.candidate-page :focus-visible,.profile-page :focus-visible{outline:3px solid #1e40af;outline-offset:3px}
+.candidate-page .bg-premium-navy :focus-visible{outline-color:#b8c4ff}
+.candidate-page .legal-tab{padding:8px 16px;border:1px solid #c4c5d5;border-radius:8px;text-decoration:none;background:white}
+.candidate-page .legal-tab[aria-current]{background:#1e40af;color:white}
+.candidate-page [hidden]{display:none!important}
+.candidate-page svg{flex:none;stroke-linecap:round;stroke-linejoin:round}
+.candidate-page details summary{cursor:pointer}
+.candidate-page :is(.bg-premium-navy,.bg-navy-surface){color:#f7f9fd}
+.candidate-page.ic-23,.candidate-page.ic-24,.candidate-page.ic-30,.candidate-page.ic-31{max-width:1120px;padding:clamp(16px,3vw,40px)}
+.candidate-page:is(.ic-25,.ic-26,.ic-32,.ic-33){min-height:min(70svh,720px);padding:clamp(16px,4vw,48px)}
+.ic-30 aside article{align-items:flex-start;flex-direction:column}
+.ic-21 select{width:100%;background:white;border:1px solid #c4c5d5;padding:8px;border-radius:8px}
+.ic-21 label{display:grid;gap:4px;font-size:14px}
+#contact-compose{display:grid;gap:12px}
+#contact-compose label{display:grid;gap:6px}
+#contact-compose :is(select,textarea){border:1px solid #94a3b8;border-radius:8px;padding:10px;background:white}
+#contact-compose button,.ic-21 button{min-height:44px;border-radius:8px;padding:8px 16px;background:#1e40af;color:white;font-weight:600}
+@media(max-width:700px){
+ .candidate-page{padding-inline:16px}
+ .candidate-page :is(.grid,[class*="grid-cols-"]){grid-template-columns:minmax(0,1fr)}
+ .candidate-page :is(.p-gutter-xl,.p-gutter-lg){padding:16px}
+ .candidate-page .shrink-0:not(svg){flex-shrink:1}
+ .candidate-page [class*="gap-gutter"]{row-gap:12px}
+ .candidate-page [role="tablist"],.ic-21 section>div{flex-wrap:wrap}
+ .candidate-page .aspect-video{height:auto;min-height:180px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .candidate-page :is(a,button,summary){transition:background-color .14s,color .14s,border-color .14s}
+ .candidate-page details[open]>p,#history-nav:not([hidden]){animation:none;}
+
+}
+@media(prefers-reduced-motion:reduce){.candidate-page *,#history-nav{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* IC source-only polish */
+.candidate-page .ic-icon-heading{display:flex;align-items:center;gap:10px}
+.candidate-page .ic-heading-icon{width:20px;height:20px;flex:none;color:#1e40af}
+.ic-21 section[aria-label="Candidate profile summary"]>div:last-child{flex-wrap:wrap}
+.ic-21 :is(select,button){scroll-margin-block:72px}
+.ic-21 .bg-premium-navy a:not([class]){color:#c4c5d5}
+.ic-23 #faq-search{min-width:0;font-size:16px}
+.ic-23 #faq-list summary{min-height:44px;gap:10px}
+.ic-23 #faq-list summary svg{width:20px;height:20px;flex:none}
+.ic-24 #legal-tabs{flex-wrap:wrap}
+.ic-24 .legal-tab{justify-content:center;min-width:92px;text-align:center}
+.ic-30 #contact-compose textarea{min-height:120px;width:100%;resize:vertical}
+.ic-31 [role="status"]{overflow-wrap:anywhere}
+.ic-31 section :is(h2,p,span){overflow-wrap:anywhere}
+.candidate-page:is(.ic-25,.ic-26,.ic-32,.ic-33) :is(h1,h2){text-wrap:balance}
+.candidate-page:is(.ic-25,.ic-26,.ic-33) .ic-state-actions a{min-height:44px;height:auto;padding-block:8px;text-align:center;justify-content:center}
+.ic-32 section a{height:auto;min-height:44px;text-align:center;padding-block:8px}
+@media(max-width:430px){
+  .ic-24 #legal-tabs .legal-tab{flex:1 1 96px}
+  .candidate-page:is(.ic-25,.ic-26,.ic-33) .ic-state-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+  .ic-32 section>div:has(a[href="/dashboard"]){width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+}

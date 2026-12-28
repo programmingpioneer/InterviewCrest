@@ -7,7 +7,7 @@ from alembic.config import Config
 from alembic import command
 from app.core.config import Settings
 from app.db.session import build_engine
-from app.db.models import User,SavedLearningQuestion,StudiedLearningQuestion,utcnow
+from app.db.models import User,SavedGuide,SavedLearningQuestion,StudiedLearningQuestion,utcnow
 from app.modules.auth.service import issue_session
 from app.modules.learning.question_bank import create_revision,submit_review,review_revision,publish_revision,withdraw_question
 import test_published_learning as retrieval_fixture
@@ -37,6 +37,51 @@ class PersonalLearningTests(unittest.TestCase):
         return self.client.get(BASE+"/questions",params={"ids":self.q}).json()["items"][0]
     def progress(self):
         return self.client.get(BASE+"/progress/software-engineering/encapsulation").json()
+    def test_saved_guides_are_private(self):
+        path = BASE + "/guides/data-science-ai/joins"
+        def save(enabled):
+            return self.client.put(path, headers=ORIGIN, json={"enabled":enabled})
+        self.assertEqual(save(True).status_code,401)
+        self.login(3)
+        self.assertEqual(save(True).status_code,200)
+        self.assertEqual(save(True).status_code,200)
+        self.assertEqual(self.client.get("/saved-topics",follow_redirects=False).headers["location"],"/articles")
+        self.client.cookies.clear()
+        self.login(4)
+        with self.factory() as db:
+            self.assertIsNone(db.get(SavedGuide,(4,"data-science-ai/joins")))
+        self.client.cookies.clear()
+        self.login(3)
+        self.assertEqual(save(False).status_code,200)
+        with self.factory() as db:
+            self.assertIsNone(db.get(SavedGuide,(4,"data-science-ai/joins")))
+        self.assertEqual(self.client.put(BASE+"/guides/data-science-ai/statistics",
+            headers=ORIGIN,json={"enabled":True}).status_code,404)
+
+    def test_workspace_pages_and_progress(self):
+        paths = (("/role-interview/progress","/login?view=progress&kind=role"),("/saved-questions","/login"))
+        for path,destination in paths:
+            self.assertEqual(self.client.get(path,follow_redirects=False).headers["location"],destination)
+        self.assertEqual(self.client.get("/my-progress",follow_redirects=False).headers["location"],"/login?view=progress")
+        self.assertEqual(self.client.get(BASE+"/progress").status_code,401)
+        self.login(3)
+        for path,_ in paths:
+            response = self.client.get(path)
+            self.assertIn("personal.js", response.text)
+            self.assertEqual(response.headers["cache-control"], "no-store")
+        canonical=self.client.get("/my-progress")
+        self.assertIn("My progress",canonical.text)
+        self.assertIn("Saved sessions",canonical.text)
+        self.assertEqual(canonical.headers["cache-control"],"no-store")
+        self.assertEqual(self.put(self.q,"studied").status_code,200)
+        def counts():
+            rows = self.client.get(BASE+"/progress").json()["items"]
+            return [(row["title"],row["studied"],row["published"]) for row in rows]
+        self.assertEqual(counts(),[("Encapsulation",1,1)])
+        self.client.cookies.clear()
+        self.login(4)
+        self.assertEqual(counts(),[("Encapsulation",0,1)])
+
     def test_auth_and_origin_and_validation(self):
         self.assertEqual(self.client.get(BASE+"/saved").status_code,401)
         self.assertEqual(self.put(self.q,"saved").status_code,401)
@@ -129,5 +174,27 @@ class PersonalMigrationTests(unittest.TestCase):
                     command.downgrade(cfg,"0007")
                     self.assertNotIn("saved_learning_questions",inspect(engine).get_table_names())
                     command.upgrade(cfg,"0008")
+                    before = set(inspect(engine).get_table_names())
+                    command.upgrade(cfg, "0009")
+                    self.assertIn("practice_plan", {col["name"] for col in inspect(engine).get_columns("interview_sessions")})
+                    self.assertEqual(set(inspect(engine).get_table_names()), before)
+                    command.upgrade(cfg, "0010")
+                    self.assertEqual(set(inspect(engine).get_table_names()) - before, {"saved_guides"})
+                    self.assertEqual(inspect(engine).get_pk_constraint("saved_guides")["constrained_columns"], ["user_id", "topic"])
+                    with engine.begin() as c:
+                        c.execute(text("INSERT INTO saved_guides VALUES (1, 'data-science-ai/joins', CURRENT_TIMESTAMP)"))
+                    with self.assertRaisesRegex(RuntimeError, "Preserve"):
+                        command.downgrade(cfg, "0009")
+                    command.upgrade(cfg, "0011")
+                    self.assertIn("guest_interviews", inspect(engine).get_table_names())
+                    command.downgrade(cfg, "0010")
+                    self.assertNotIn("guest_interviews", inspect(engine).get_table_names())
+                    command.upgrade(cfg, "0011")
+                    with engine.begin() as c:
+                        c.execute(text("INSERT INTO guest_interviews "
+                                       "(id,owner_digest,category_id,created_at,expires_at,revision,state) "
+                                       "VALUES ('fixture','fixture',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,0,'{}')"))
+                    with self.assertRaisesRegex(RuntimeError, "Preserve"):
+                        command.downgrade(cfg, "0010")
                     with engine.connect() as c:self.assertEqual(c.execute(text("SELECT slug FROM learning_questions WHERE id=1")).scalar_one(),"fixture")
                 finally:engine.dispose()

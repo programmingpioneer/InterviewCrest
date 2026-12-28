@@ -28,6 +28,11 @@ class AuthTests(unittest.TestCase):
                 self.assertNotEqual(token,token_digest(token))
                 self.assertEqual(resolve_session(db,token).id,user.id)
                 self.assertIsNone(resolve_session(db,"invalid"))
+                stale_hash=user.password_hash
+                user.password_hash="changed digest"
+                db.flush()
+                with self.assertRaises(ValueError):
+                    issue_session(db,user,expected_password_hash=stale_hash)
                 revoke_session(db,token)
                 self.assertIsNone(resolve_session(db,token))
         finally:

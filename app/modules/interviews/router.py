@@ -1,4 +1,7 @@
 """Local interview session API; no external provider calls."""
+import json
+from app.modules.learning.lessons import LESSONS
+from app.modules.learning.practice import PRACTICE
 from typing import Literal
 from uuid import UUID
 from hashlib import sha256
@@ -12,25 +15,44 @@ from app.modules.auth.authorization import current_user
 from app.modules.auth.router import db_session
 
 router = APIRouter(prefix="/interviews")
+ROLE_LESSONS = {
+    "software-engineering": ("software-engineering/encapsulation", "software-engineering/testing", "software-engineering/version-control"),
+    "backend": ("web-development/http-and-apis", "software-engineering/transactions", "software-engineering/relational-databases"),
+    "frontend": ("web-development/html-and-css", "web-development/javascript", "web-development/accessibility"),
+    "data-analyst": ("data-science-ai/queries", "data-science-ai/joins", "data-science-ai/data-manipulation"),
+}
+GENERAL_LESSONS = ("behavioral/collaboration", "behavioral/ownership", "behavioral/conflict-resolution")
 
 class CreateInterview(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    generate: bool = Field(default=False, strict=True)
+    practice: Literal["role"] | None = None
+    topic: str | None = Field(default=None,max_length=180)
     category_id: int = Field(gt=0)
     level: Literal["student", "entry", "mid", "senior"]
     language: Literal["en", "ur"]
 
+def scenario(item):
+    return item["example"]+" "+item["prompt"]
+
+def plan(session):
+    return json.loads(session.practice_plan or "{}")
+
 def serialize(session):
-    return {"id": session.id, "category_id": session.category_id,
+    return {"sources": plan(session).get("sources",[]), "id": session.id, "category_id": session.category_id,
             "status": session.status, "level": session.level, "language": session.language}
 
 @router.get("/categories")
 def categories(user: User = Depends(current_user), db=Depends(db_session)):
-    return [{"id": c.id, "slug": c.slug, "name": c.name}
+    return [{"id": c.id, "slug": c.slug, "name": c.name,
+             "skills": [LESSONS[key]["title"] for key in ROLE_LESSONS.get(c.slug, GENERAL_LESSONS)]}
             for c in db.scalars(select(Category).order_by(Category.name).limit(200))]
 
 @router.post("", status_code=201)
 def create(data: CreateInterview, request: Request, user: User = Depends(current_user), db=Depends(db_session),
            idempotency_key: UUID = Header(...)):
+    if data.generate:
+        raise HTTPException(503, "Live AI is unavailable in the local demo")
     key = "ic:create:" + sha256(f"{user.id}:{idempotency_key}".encode()).hexdigest()
     def replay():
         entry = db.scalar(select(InterviewRequest).where(InterviewRequest.operation_key == key, InterviewRequest.user_id == user.id))
@@ -41,16 +63,34 @@ def create(data: CreateInterview, request: Request, user: User = Depends(current
             raise HTTPException(409, "Request no longer available")
         if (existing.category_id, existing.level, existing.language) != (data.category_id, data.level, data.language):
             raise HTTPException(409, "Idempotency key already used with different input")
+        if (plan(existing).get("topic"),plan(existing).get("practice")) != (data.topic,data.practice):
+            raise HTTPException(409,"Interview topic changed")
         return serialize(existing)
     prior = replay()
     if prior is not None:
         return prior
-    if db.get(Category, data.category_id) is None:
+    category=db.get(Category,data.category_id)
+    if category is None:
         raise HTTPException(404, "Category not found")
     if not request.app.state.interview_create_limiter.allow(user.id, 10, 3600):
         raise HTTPException(429, "Interview creation rate limit reached", headers={"Retry-After":"3600"})
     session = InterviewSession(user_id=user.id, category_id=data.category_id,
                                level=data.level, language=data.language, status="created")
+    if data.topic is not None:
+        item=LESSONS.get(data.topic)
+        if not item:
+            raise HTTPException(422,"Unknown lesson")
+        questions, outlines = zip(*PRACTICE[data.topic])
+        session.practice_plan = json.dumps(dict(
+            topic=data.topic, sources=[data.topic], questions=questions, outlines=outlines,
+        ))
+    if data.practice:
+        if data.topic:
+            raise HTTPException(422,"Choose one interview path")
+        keys=ROLE_LESSONS.get(category.slug, GENERAL_LESSONS)
+        questions=[scenario(LESSONS[k]) for k in keys]
+        questions[0]=f"For a {category.name} position, consider {LESSONS[keys[0]]['title']}. "+questions[0]
+        session.practice_plan=json.dumps(dict(practice="role",role=category.name,sources=keys,questions=questions))
     db.add(session)
     try:
         db.flush()
@@ -126,7 +166,7 @@ def start(session_id: int, user: User = Depends(current_user), db=Depends(db_ses
     if changed.rowcount != 1:
         db.rollback()
         raise HTTPException(409, "Interview already started or unavailable")
-    db.add(InterviewTurn(session_id=session_id, sequence=0, speaker="ai", content=QUESTIONS[0]))
+    db.add(InterviewTurn(session_id=session_id, sequence=0, speaker="ai", content=plan(session).get("questions",QUESTIONS)[0]))
     db.commit()
     return {"status": "in_progress", "turns": transcript(db, session_id)}
 
@@ -149,10 +189,13 @@ def answer(session_id: int, data: AnswerInput, user: User = Depends(current_user
     next_index = data.sequence//2+1
     status = "in_progress"
     if next_index < len(QUESTIONS):
-        db.add(InterviewTurn(session_id=session_id, sequence=data.sequence+2, speaker="ai", content=QUESTIONS[next_index]))
+        db.add(InterviewTurn(session_id=session_id, sequence=data.sequence+2, speaker="ai", content=plan(session).get("questions",QUESTIONS)[next_index]))
     else:
         session.status = status = "submitted"
     try:
+        if status == "submitted" and session.practice_plan:
+            from app.modules.evaluation.reference import persist_report
+            persist_report(db, session)
         db.commit()
     except IntegrityError:
         db.rollback()

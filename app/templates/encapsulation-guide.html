@@ -1,0 +1,56 @@
+<article class="study-lesson access-guide ic15-lesson">
+  <section id="core-concept" class="auth-card topic-content">
+    <div class="lesson-heading"><span class="lesson-section-icon"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#hash"/></svg></span><h2>What is Encapsulation?</h2></div>
+    <p>Keep internal state <code>private</code> and expose only operations that enforce the object's rules. For example, callers can make a deposit without being able to set an account balance directly.</p>
+    <ul class="ic15-concept-grid">
+      <li><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#lock"/></svg><div><strong>Private State</strong><p>Keep fields out of reach of external callers.</p></div></li>
+      <li><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#shield-check"/></svg><div><strong>Invariants</strong><p>Validate each change to keep state valid.</p></div></li>
+      <li><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#git-branch"/></svg><div><strong>Controlled API</strong><p>Expose a small set of safe public methods.</p></div></li>
+      <li><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#refresh-cw"/></svg><div><strong>Safer Refactoring</strong><p>Change internal details without breaking callers.</p></div></li>
+    </ul>
+  </section>
+  <section id="worked-example" class="auth-card topic-content">
+    <div class="lesson-heading"><span class="lesson-section-icon"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#play"/></svg></span><h2>Enforcing Invariants in Practice</h2></div>
+    <p>The balance starts at 100. <code>deposit()</code> checks the amount before changing it.</p>
+    <div class="lesson-code-shell">
+      <div class="lesson-code-bar"><span><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#file-code-2"/></svg> BankAccount.ts</span><button type="button" class="lesson-copy" data-copy-example hidden><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#copy"/></svg><span>Copy code</span></button></div>
+      <pre tabindex="0" aria-label="TypeScript BankAccount example"><code id="encapsulation-code">class BankAccount {
+  #balance = 100;
+
+  deposit(amount: number): void {
+    if (!Number.isFinite(amount) || amount &lt;= 0) {
+      throw new Error(&quot;Enter a positive amount.&quot;);
+    }
+    this.#balance += amount;
+  }
+
+  getBalance(): number {
+    return this.#balance;
+  }
+}
+
+const account = new BankAccount();
+account.deposit(150);
+console.log(`Balance: ${account.getBalance()}`);</code></pre>
+    </div>
+    <p class="lesson-inline-status" data-copy-status role="status" hidden></p>
+    <div class="lesson-output"><div><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#terminal"/></svg><strong>Example output</strong><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#circle-check"/></svg></div><code>Balance: 250</code><small>Starting balance 100, plus a deposit of 150.</small></div>
+    <p class="lesson-tip"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#lightbulb"/></svg><span>Keep the public API small. Add a method only when callers need a new operation.</span></p>
+  </section>
+  <section id="sample-questions" class="auth-card topic-content">
+    <div class="lesson-heading"><span class="lesson-section-icon"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#book-open"/></svg></span><h2>Sample Strong Interview Answer</h2></div>
+    <blockquote class="sample-response">“Encapsulation protects an object's internal state. In this example, callers can deposit money or read the balance, but they can't change the balance directly. Validating every deposit keeps the balance consistent even if the implementation changes later.”</blockquote>
+    <details class="prompt-list"><summary>Practice questions and answer outlines</summary>
+      <p>{{SCENARIO}}</p><ol class="guide-prompts">{{QUESTIONS}}</ol>
+    </details>
+  </section>
+  <section id="common-mistake" class="auth-card topic-content">
+    <div class="lesson-heading"><span class="lesson-section-icon"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/study-icons.svg#lightbulb"/></svg></span><h2>Common Mistakes to Avoid</h2></div>
+    <ul class="lesson-mistakes">
+      <li><strong>Adding a setter for every field:</strong> callers can bypass rules unless the setter validates the change.</li>
+      <li><strong>Returning a mutable list:</strong> return a read-only view or a defensive copy instead.</li>
+      <li><strong>Confusing encapsulation with abstraction:</strong> encapsulation protects state; abstraction hides unnecessary implementation details.</li>
+    </ul>
+  </section>
+  <a class="study-link" href="{{SOURCE}}" target="_blank" rel="noopener noreferrer">Further reading on Python classes</a>
+</article>

@@ -1,0 +1,528 @@
+<div id="profile-workspace"><section class="profile-shell max-w-7xl mx-auto px-8 py-8 flex flex-col gap-6"><div class="profile-hero rounded-xl bg-surface-white border border-border-hairline p-7 grid grid-cols-12 gap-8 items-center">
+          <div class="col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">
+                <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                <span>Verified Email Account</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm">
+                <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#briefcase-business"/></svg>
+                <span id="profile-role-display">{{ROLE_LEVEL}}</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-alt text-ink-muted font-mono text-mono-sm">
+                <svg class="profile-icon text-sm text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#clock"/></svg>
+                <span>{{MEMBER_SINCE}}</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="relative w-16 h-16 shrink-0">
+                  {{HERO_AVATAR}}
+                  <a href="#media-upload" aria-label="Change profile photo" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-cobalt text-surface-white border-2 border-surface-white flex items-center justify-center hover:bg-cobalt-dark transition-colors">
+                    <svg class="profile-icon text-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 id="hero-display-name" class="font-heading text-h2 text-ink">{{NAME}}</h1>
+                    <span id="hero-username-badge" class="px-2.5 py-0.5 rounded-full bg-surface-alt font-mono text-mono-sm text-ink-muted">{{HANDLE_BADGE}}</span>
+                  </div>
+                  <p class="mt-1 font-body text-body-md text-ink-muted">
+                    Manage your private profile, career goals, interview preferences and account security.
+                  </p>
+                </div>
+              </div>
+              <span class="profile-private-badge px-4 py-2 rounded-full bg-cobalt-soft text-cobalt text-label-sm" data-sharing-label>{{VISIBILITY_LABEL}}</span>
+            </div>
+
+            <!-- Telemetry Strip -->
+            <div class="profile-telemetry grid grid-cols-4 divide-x divide-border-hairline rounded-xl bg-canvas border border-border-hairline py-3">
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#history"/></svg>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Completed</span>
+                  <span class="font-mono text-mono-sm font-semibold text-ink whitespace-nowrap">{{RUNS}}</span>
+                </div>
+              </div>
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Latest Score</span>
+                  <span class="font-mono text-mono-sm font-semibold text-teal whitespace-nowrap">{{LATEST_SCORE}}</span>
+                </div>
+              </div>
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#trending-up"/></svg>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Growth</span>
+                  <span class="font-mono text-mono-sm font-semibold text-teal whitespace-nowrap">{{GROWTH}}</span>
+                </div>
+              </div>
+              <div class="px-3.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+                </span>
+                <div>
+                  <span class="font-body text-label-sm text-ink-muted block">Camera data</span>
+                  <span class="font-mono text-mono-sm font-semibold text-cobalt whitespace-nowrap">{{CAMERA_DATA}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Account Status Panel -->
+          <div class="col-span-4 rounded-xl bg-ink text-surface-white p-6 flex flex-col gap-4 border border-dark-border">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dark-panel border border-dark-border text-teal-soft font-body text-label-sm">
+                <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                <span>Account Active</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-text-muted" data-sharing-label>{{VISIBILITY_LABEL}}</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2 font-body text-body-sm">
+                <span class="text-dark-text-muted">Email</span>
+                <span class="font-mono text-mono-sm text-surface-white">{{EMAIL}}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 font-body text-body-sm">
+                <span class="text-dark-text-muted">Target Goal</span>
+                <span class="font-mono text-mono-sm text-teal-soft" id="profile-goal-display">{{GOAL}}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 font-body text-body-sm">
+                <span class="text-dark-text-muted">Public URL</span>
+                <span class="font-mono text-mono-sm text-teal-soft" data-sharing-url>{{PUBLIC_URL_LABEL}}</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-dark-border flex items-center gap-2">
+              <span class="profile-private-badge px-4 py-2 rounded-full bg-cobalt-soft text-cobalt text-label-sm" data-sharing-label>{{VISIBILITY_LABEL}}</span>
+              <a href="/guest/history" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-dark-panel border border-dark-border text-surface-white font-body text-label-sm hover:border-teal-soft transition-colors whitespace-nowrap">
+                <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#history"/></svg>
+                <span>{{HISTORY_LABEL}}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <nav class="profile-quick-nav" aria-label="Profile sections"><a href="#profile-editor">Profile</a><a href="#default-calibration">Preferences</a><a href="#security">Security</a><a href="#profile-session-section">Sessions</a></nav><!-- Main 2-Column Profile & Settings Grid -->
+        <div class="profile-columns grid grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Identity + Interview Calibration -->
+          <div class="col-span-7 flex flex-col gap-6">
+
+            <!-- Personal Identity, Bio, Socials & Target Role Form -->
+            <section id="profile-editor" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                    <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#user-round"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">Edit Profile, Bio &amp; Socials</h2>
+                    <p class="font-body text-body-sm text-ink-muted">Save your professional details privately. You control what is shared.</p>
+                  </div>
+                </div>
+                <span id="profile-saved-badge" hidden class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">
+                  <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                  <span>Saved</span>
+                </span>
+              </div>
+
+              <!-- Cover Banner & Circular Avatar Upload Preview -->
+              <div id="media-upload" class="rounded-xl border border-border-hairline overflow-hidden bg-canvas">
+                <div class="relative h-24 w-full bg-ink overflow-hidden">
+                  <img id="profile-cover-preview" src="{{COVER_URL}}" alt="Profile cover" class="w-full h-full object-cover">
+                  <button type="button" data-upload-kind="cover" class="upload-feedback-btn absolute top-2.5 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-white/95 text-ink font-body text-label-sm hover:text-cobalt shadow-sm transition-colors whitespace-nowrap">
+                    <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#eye"/></svg>
+                    <span>Change Cover</span>
+                  </button>
+                </div>
+                <div class="px-4 py-3 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    {{SMALL_AVATAR}}
+                    <div>
+                      <span class="font-body text-label-sm text-ink block">Profile Photo &amp; Cover Banner</span>
+                      <span class="font-body text-body-sm text-ink-muted">JPG, PNG or WebP, up to 4 MB. Private until you share.</span>
+                    </div>
+                  </div>
+                  <button type="button" data-upload-kind="avatar" class="upload-feedback-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-white border border-border-hairline text-ink font-body text-label-sm hover:border-cobalt hover:text-cobalt transition-colors whitespace-nowrap">
+                    <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
+                    <span>Upload Photo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="profile-media-controls"><input id="profile-image-avatar" type="file" accept="image/jpeg,image/png,image/webp" hidden><input id="profile-image-cover" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="remove-avatar" data-remove-kind="avatar" type="button" {{REMOVE_AVATAR_HIDDEN}}>Remove photo</button><button id="remove-cover" data-remove-kind="cover" type="button" {{REMOVE_COVER_HIDDEN}}>Remove cover</button><p id="profile-media-status" role="status"></p></div><form id="account-profile-form" class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-name" class="font-body text-label-sm text-ink">Full Name</label>
+                  <input id="pf-name" type="text" value="{{NAME}}" maxlength="120" required autocomplete="name" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-username" class="font-body text-label-sm text-ink">Username (Public Handle)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-mono-sm text-ink-muted">@</span>
+                    <input id="pf-username" type="text" value="{{HANDLE}}" maxlength="32" autocomplete="username" placeholder="your.handle" class="w-full pl-8 pr-20 py-2.5 rounded-lg bg-canvas border border-border-hairline font-mono text-mono-sm text-ink focus:border-cobalt focus:ring-0">
+                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm" data-sharing-label>{{VISIBILITY_LABEL}}</span>
+                  </div>
+                </div>
+
+                <div class="col-span-2 flex flex-col gap-1.5">
+                  <label for="pf-email" class="font-body text-label-sm text-ink">Email Address</label>
+                  <div class="profile-email-row flex items-center gap-2">
+                    <div class="relative flex-1">
+                      <input id="pf-email" type="email" value="{{EMAIL}}" maxlength="254" readonly aria-readonly="true" class="w-full pl-3.5 pr-20 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                      <span class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-teal-soft text-teal font-body text-label-sm">Verified</span>
+                    </div>
+                    <button type="button" id="change-email-btn" disabled aria-describedby="email-change-note" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline text-ink font-body text-label-sm hover:border-cobalt hover:text-cobalt transition-colors whitespace-nowrap">
+                      Change Email (Unavailable)
+                    </button>
+                  </div><p id="email-change-note" class="text-body-sm text-ink-muted">Changing email requires verified email delivery.</p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-headline" class="font-body text-label-sm text-ink">Professional Headline</label>
+                  <input id="pf-headline" type="text" value="{{HEADLINE}}" maxlength="160" placeholder="e.g. Software Engineer" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-location" class="font-body text-label-sm text-ink">Location &amp; Availability</label>
+                  <input id="pf-location" type="text" value="{{LOCATION}}" maxlength="120" placeholder="Location or remote availability" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <div class="col-span-2 flex flex-col gap-1.5">
+                  <label for="pf-bio" class="font-body text-label-sm text-ink">Public Bio &amp; Background</label>
+                  <textarea id="pf-bio" rows="3" maxlength="1500" placeholder="Describe your background" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">{{BIO}}</textarea>
+                </div>
+
+                <!-- Editable Social Links -->
+                <div class="col-span-2 grid grid-cols-2 gap-3 p-4 rounded-xl bg-canvas border border-border-hairline">
+                  <span class="col-span-2 font-body text-label-sm text-ink">Social &amp; Portfolio Links</span>
+                  <div class="flex flex-col gap-1">
+                    <label for="pf-linkedin" class="font-body text-label-sm text-ink-muted">LinkedIn URL</label>
+                    <input id="pf-linkedin" type="url" value="{{LINKEDIN}}" maxlength="500" placeholder="https://linkedin.com/in/..." class="px-3 py-2 rounded-lg bg-surface-white border border-border-hairline font-mono text-mono-sm text-ink focus:border-cobalt focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="pf-github" class="font-body text-label-sm text-ink-muted">GitHub URL</label>
+                    <input id="pf-github" type="url" value="{{GITHUB}}" maxlength="500" placeholder="https://github.com/..." class="px-3 py-2 rounded-lg bg-surface-white border border-border-hairline font-mono text-mono-sm text-ink focus:border-cobalt focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="pf-portfolio" class="font-body text-label-sm text-ink-muted">Portfolio Website</label>
+                    <input id="pf-portfolio" type="url" value="{{PORTFOLIO}}" maxlength="500" placeholder="https://..." class="px-3 py-2 rounded-lg bg-surface-white border border-border-hairline font-mono text-mono-sm text-ink focus:border-cobalt focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="pf-x" class="font-body text-label-sm text-ink-muted">X / Twitter Handle</label>
+                    <input id="pf-x" type="text" value="{{TWITTER}}" maxlength="32" placeholder="@username" class="px-3 py-2 rounded-lg bg-surface-white border border-border-hairline font-mono text-mono-sm text-ink focus:border-cobalt focus:ring-0">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-role" class="font-body text-label-sm text-ink">Target Role Track</label>
+                  <select id="pf-role" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">{{ROLE_OPTIONS}}</select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-level" class="font-body text-label-sm text-ink">Target Seniority</label>
+                  <select id="pf-level" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">{{LEVEL_OPTIONS}}</select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-domains" class="font-body text-label-sm text-ink">Target Domains</label>
+                  <input id="pf-domains" type="text" value="{{DOMAINS}}" maxlength="200" placeholder="e.g. Python, web development" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="pf-cadence" class="font-body text-label-sm text-ink">Weekly Practice Goal</label>
+                  <select id="pf-cadence" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">{{GOAL_OPTIONS}}</select>
+                </div>
+
+                <div class="col-span-2 flex flex-col gap-1.5">
+                  <label for="pf-focus" class="font-body text-label-sm text-ink">Current Prep Focus Areas</label>
+                  <input id="pf-focus" type="text" value="{{PREP_FOCUS}}" maxlength="300" placeholder="e.g. SQL and system design" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <!-- Public Profile Sharing Strip -->
+                  <section id="public-sharing-panel" class="col-span-2 p-4 rounded-xl bg-canvas border border-border-hairline">
+                    <div class="profile-sharing-top"><div class="flex items-start gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0"><svg class="profile-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#globe"/></svg></span>
+                      <div><strong class="font-heading text-label-md text-ink block">Profile visibility</strong><span id="sharing-state" class="font-body text-body-sm text-ink-muted">Checking...</span></div>
+                    </div><div class="profile-visibility-switch" role="group" aria-label="Profile visibility"><button type="button" id="visibility-private" aria-pressed="false" disabled>Private</button><button type="button" id="visibility-public" aria-pressed="false" disabled>Public</button></div></div>
+                    <p class="font-body text-body-sm text-ink-muted">Public shares your name, username and optional selected interview activities. Everything else stays private. A username is created if needed.</p>
+                    <div class="profile-sharing-actions"><a class="profile-secondary" id="private-preview-link" href="/profile/public-preview">Preview</a><a class="profile-secondary" id="view-public-profile" hidden>View profile</a><button type="button" id="copy-public-url" class="profile-secondary" hidden>Copy link</button><button type="button" class="profile-secondary" id="manage-sharing" aria-expanded="false" aria-controls="sharing-options">Choose activities</button></div>
+                    <div id="sharing-options" hidden><fieldset><legend>Interview activities (optional)</legend><div id="sharing-session-list" aria-live="polite"></div></fieldset><div class="profile-sharing-actions"><button type="button" id="publish-profile" class="profile-sharing-primary">Done</button></div></div>
+                    <p id="sharing-status" role="status" aria-live="polite" class="font-body text-body-sm"></p>
+                  </section>
+<div class="col-span-2 pt-2 flex items-center justify-between gap-4 border-t border-border-hairline">
+                  <span class="font-body text-body-sm text-ink-muted">Save changes to your profile. </span>
+                  <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+                    <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#clipboard-check"/></svg>
+                    <span>Save Profile Changes</span>
+                  </button>
+                </div>
+              <p id="profile-save-status" role="status" class="col-span-2 text-body-sm text-ink-muted"></p></form>
+            </section>
+
+            <!-- Default Interview & AI Calibration -->
+            <section id="default-calibration" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-5">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#settings"/></svg>
+                </span>
+                <div>
+                  <h2 class="font-heading text-h3 text-ink">Default Interview &amp; Calibration</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Choose your preferred duration and local voice. Device permissions stay under your control.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2">
+                  <span class="font-body text-label-sm text-ink-muted">Default Session Format</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-mode-duration="900" aria-pressed="{{MODE_FULL}}" class="mode-pill px-3 py-1.5 rounded-full font-body text-label-sm">Full (15m)</button>
+                    <button type="button" data-mode-duration="300" aria-pressed="{{MODE_QUICK}}" class="mode-pill px-3 py-1.5 rounded-full font-body text-label-sm">Quick (5m)</button>
+                    <button type="button" data-mode-duration="60" aria-pressed="{{MODE_DRILL}}" class="mode-pill px-3 py-1.5 rounded-full font-body text-label-sm">Drill (1m)</button>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1.5">
+                  <span class="font-body text-label-sm text-ink-muted">Recorded Speaking Pace</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-lg font-bold text-teal tabular-nums">{{PACE}}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-teal-soft text-teal font-body text-label-sm">{{PACE_BADGE}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <p id="duration-save-status" role="status" class="text-body-sm text-ink-muted">Your default format is saved to your account.</p><!-- Interactive Preference Toggles -->
+              <div class="flex flex-col divide-y divide-border-hairline border border-border-hairline rounded-xl bg-canvas">
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <svg class="profile-icon text-lg text-teal mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+                    <div>
+                      <span class="font-heading text-label-md text-ink block">Camera Check</span>
+                      <span class="font-body text-body-sm text-ink-muted">Choose camera access during setup. No face tracking or gaze score.</span>
+                    </div>
+                  </div>
+                  <span class="profile-state">Optional</span>
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <svg class="profile-icon text-lg text-cobalt mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#activity"/></svg>
+                    <div>
+                      <span class="font-heading text-label-md text-ink block">Pace &amp; Filler Observations</span>
+                      <span class="font-body text-body-sm text-ink-muted">Reports show the captured transcript pace and filler tokens when available.</span>
+                    </div>
+                  </div>
+                  <span class="profile-state">When available</span>
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <svg class="profile-icon text-lg text-cobalt mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                    <div>
+                      <span class="font-heading text-label-md text-ink block">Strict Evidence Grounding</span>
+                      <span class="font-body text-body-sm text-ink-muted">Reference scoring uses saved evidence. Unmeasured results are not invented.</span>
+                    </div>
+                  </div>
+                  <span class="profile-state teal">Always on</span>
+                </div>
+              </div>
+            </section>
+
+            <form id="account-audio-form" class="profile-voice-form grid grid-cols-2 gap-3 p-4 rounded-xl bg-canvas border border-border-hairline"><h3 class="col-span-2 font-heading text-label-md">Interviewer voice (this browser)</h3><label class="flex flex-col gap-1 text-label-sm">English voice<select id="account-voice"><option value="">Browser default</option></select></label><label class="flex flex-col gap-1 text-label-sm">Playback speed<select id="account-rate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label><button class="profile-secondary col-span-2" type="submit">Save voice preference</button><p id="audio-save-status" role="status" class="col-span-2 text-body-sm text-ink-muted"></p></form><!-- Password & Security -->
+            <section id="security" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                    <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#key-round"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">Password &amp; Security</h2>
+                    <p class="font-body text-body-sm text-ink-muted">Update your password or open the password recovery flow.</p>
+                  </div>
+                </div>
+                <span id="pw-saved-badge" hidden class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm">
+                  <svg class="profile-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                  <span>Updated</span>
+                </span>
+              </div>
+
+              <form id="account-password-form" class="grid grid-cols-2 gap-4">
+                <div class="col-span-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="current-password" class="font-body text-label-sm text-ink">Current Password</label>
+                    <a href="/forgot-password" class="font-body text-label-sm text-cobalt hover:underline">Forgot password?</a>
+                  </div>
+                  <input id="current-password" type="password" required autocomplete="current-password" maxlength="72" placeholder="Enter current password" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="new-password" class="font-body text-label-sm text-ink">New Password</label>
+                  <input id="new-password" type="password" required autocomplete="new-password" minlength="12" maxlength="72" placeholder="At least 12 characters" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="confirm-password" class="font-body text-label-sm text-ink">Confirm New Password</label>
+                  <input id="confirm-password" type="password" required autocomplete="new-password" minlength="12" maxlength="72" placeholder="Re-enter new password" class="px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink focus:border-cobalt focus:ring-0">
+                </div>
+
+                <div class="col-span-2 p-4 rounded-xl bg-canvas border border-border-hairline flex items-center justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <svg class="profile-icon text-lg text-teal mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                    <div>
+                      <span class="font-heading text-label-md text-ink block">Two-Factor Authentication (2FA)</span>
+                      <span class="font-body text-body-sm text-ink-muted">Authenticator setup is not available yet.</span>
+                    </div>
+                  </div>
+                  <span class="profile-state">Not available</span>
+                </div>
+
+                <button type="button" id="profile-password-visibility" aria-pressed="false" class="profile-secondary col-span-2">Show passwords</button><div class="col-span-2 pt-2 flex items-center justify-between gap-4 border-t border-border-hairline">
+                  <span class="font-body text-body-sm text-ink-muted">Changing your password signs out all active sessions.</span>
+                  <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-cobalt text-surface-white font-body text-label-sm hover:bg-cobalt-dark transition-colors whitespace-nowrap">
+                    <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#key-round"/></svg>
+                    <span>Update Password</span>
+                  </button>
+                </div><p id="password-save-status" role="status" class="col-span-2 text-body-sm text-ink-muted"></p>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right Column: Hardware Check, Notifications, Privacy & Account -->
+          <div class="col-span-5 flex flex-col gap-6">
+
+            <!-- Hardware & Live Room Readiness -->
+            <section class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                    <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#settings"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">Device &amp; Audio Readiness</h2>
+                    <p class="font-body text-body-sm text-ink-muted">Check actual browser permissions before every interview.</p>
+                  </div>
+                </div>
+                <span id="device-check-status" class="profile-state">Not verified on this page</span>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <div class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <svg class="profile-icon text-lg text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+                    <div>
+                      <span class="font-body text-label-sm text-ink block">Camera</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">Optional · Check in setup</span>
+                    </div>
+                  </div>
+                  <svg class="profile-icon text-lg text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#life-buoy"/></svg>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <svg class="profile-icon text-lg text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mic"/></svg>
+                    <div>
+                      <span class="font-body text-label-sm text-ink block">Microphone</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">Check your microphone and speaker in setup</span>
+                    </div>
+                  </div>
+                  <svg class="profile-icon text-lg text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#life-buoy"/></svg>
+                </div>
+              </div>
+
+              <a id="run-device-check" href="/guest/setup#device-heading" class="profile-secondary w-full">Open device checks</a>
+            </section>
+
+            <!-- Notifications -->
+            <section class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mail"/></svg>
+                </span>
+                <div>
+                  <h2 class="font-heading text-h3 text-ink">Report Alerts &amp; Digest</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Email delivery is not connected in this preview.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col divide-y divide-border-hairline border border-border-hairline rounded-xl bg-canvas">
+                <div class="p-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="font-body text-label-sm text-ink block">Weekly Score Trajectory</span>
+                    <span class="font-body text-body-sm text-ink-muted">View real results in Interview History.</span>
+                  </div>
+                  <span class="profile-state">Unavailable</span>
+                </div>
+
+                <div class="p-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="font-body text-label-sm text-ink block">Pending Drill Completion</span>
+                    <span class="font-body text-body-sm text-ink-muted">Background review status is shown in your report.</span>
+                  </div>
+                  <span class="profile-state">Unavailable</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Active Sessions & Devices -->
+            <section id="profile-session-section" class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                    <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#layout-dashboard"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">Active Sessions</h2>
+                    <p class="font-body text-body-sm text-ink-muted">Actual unexpired account sessions. Device names are not stored.</p>
+                  </div>
+                </div>
+                <span id="active-sessions-count" class="px-2.5 py-1 rounded-full bg-cobalt-soft text-cobalt font-mono text-mono-sm whitespace-nowrap">{{SESSION_COUNT}} Active</span>
+              </div>
+
+              <div id="workspace-sessions" class="flex flex-col gap-2.5">{{SESSION_ROWS}}</div><button id="signout-all-btn" {{SIGNOUT_OTHERS_DISABLED}} type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-canvas border border-border-hairline text-ink-muted hover:text-danger hover:border-danger font-body text-label-sm transition-colors">
+                <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#users"/></svg>
+                <span>Sign Out All Other Devices</span>
+              </button><p id="session-status" role="status" class="text-body-sm text-ink-muted"></p>
+            </section>
+
+            <!-- Privacy & Account Actions (Destructive isolated at bottom) -->
+            <section class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-surface-alt text-ink flex items-center justify-center shrink-0">
+                  <svg class="profile-icon text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#lock"/></svg>
+                </span>
+                <div>
+                  <h2 class="font-heading text-h3 text-ink">Privacy &amp; Account</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Only explicitly shared profile fields and selected summaries are visible. Your account and interview evidence remain private.</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-canvas border border-border-hairline flex items-start gap-2.5">
+                <svg class="profile-icon text-base text-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                <p class="font-body text-body-sm text-ink-muted">
+                  Audio and video remain in the browser. Saved answer text and optional lighting observations are private. You can submit a verified account deletion request when email verification is available. Requests need review before data is removed.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2 border-t border-border-hairline">
+                <button type="button" id="profile-signout" class="profile-secondary">Sign Out</button>
+                <a id="open-delete-modal" href="/account/delete" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-danger-soft border border-danger/20 text-danger font-body text-label-sm hover:bg-danger hover:text-surface-white transition-colors whitespace-nowrap">
+                  <svg class="profile-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#x"/></svg>
+                  <span>Request account deletion</span>
+                </a>
+              </div>
+            </section>
+
+          </div>
+        </div></section></div>

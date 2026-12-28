@@ -1,0 +1,298 @@
+<div id="owner-profile" class="source-candidate-profile"><div class="profile-main">
+      <section class="max-w-7xl mx-auto px-8 py-8 flex flex-col gap-6">
+
+        <!-- Public Candidate Hero (LinkedIn-style Banner + Circular Avatar + Socials + Bio + Dark Composite Score) -->
+        <div class="rounded-xl bg-surface-white border border-border-hairline overflow-hidden">
+          <!-- Cover Banner -->
+          <div class="relative h-44 w-full bg-ink overflow-hidden">
+            <img src="{{COVER}}" alt="" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
+            <div class="absolute top-4 right-5 flex items-center gap-2">
+
+            </div>
+          </div>
+
+          <!-- Profile Body -->
+          <div class="px-7 pb-7">
+            <!-- Overlapping Circular Profile Picture + Top Badges Row -->
+            <div class="flex items-end justify-between gap-4 -mt-14 mb-5 relative z-10">
+              <div class="w-28 h-28 rounded-full border-4 border-surface-white bg-cobalt shadow-md overflow-hidden shrink-0">
+                {{AVATAR}}
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2 pb-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">
+                  <svg class="profile-source-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+                  <span>{{VISIBILITY}}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm whitespace-nowrap">
+                  <svg class="profile-source-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#briefcase-business"/></svg>
+                  <span>{{ROLE}} &middot; {{LEVEL}}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-alt text-ink-muted font-body text-label-sm whitespace-nowrap">
+                  <svg class="profile-source-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#globe"/></svg>
+                  <span>{{LOCATION}}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Main Hero 12-Col Grid: Identity/Socials/Bio/Telemetry + Dark Score Card -->
+            <div class="grid grid-cols-12 gap-8 items-start">
+              <div class="col-span-8 flex flex-col gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 class="font-heading text-h2 text-ink">{{NAME}}</h1>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-alt font-mono text-mono-sm text-ink-muted">{{HANDLE}}</span>
+                  </div>
+                  <p class="mt-1 font-body text-label-md text-cobalt">{{HEADLINE}}</p>
+                </div>
+
+                <!-- Social Links -->
+{{SOCIALS}}
+<!-- Bio -->
+                <p class="font-body text-body-md text-ink-muted text-balance">{{BIO}}</p>
+
+                {{PRIVATE_EMAIL}}
+{{OWNER_ACTIONS}}
+<!-- Public Telemetry Strip -->
+                <div class="grid grid-cols-4 divide-x divide-border-hairline rounded-xl bg-canvas border border-border-hairline py-3">
+                  <div class="px-3.5 flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                      <svg class="profile-source-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#history"/></svg>
+                    </span>
+                    <div>
+                      <span class="font-body text-label-sm text-ink-muted block">Completed Runs</span>
+                      <span class="font-mono text-mono-sm font-semibold text-ink whitespace-nowrap">{{RUNS}}</span>
+                    </div>
+                  </div>
+                  <div class="px-3.5 flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                      <svg class="profile-source-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#target"/></svg>
+                    </span>
+                    <div>
+                      <span class="font-body text-label-sm text-ink-muted block">Comparable Peak</span>
+                      <span class="font-mono text-mono-sm font-semibold text-teal whitespace-nowrap">{{PEAK}}</span>
+                    </div>
+                  </div>
+                  <div class="px-3.5 flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                      <svg class="profile-source-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#trending-up"/></svg>
+                    </span>
+                    <div>
+                      <span class="font-body text-label-sm text-ink-muted block">Growth</span>
+                      <span class="font-mono text-mono-sm font-semibold text-teal whitespace-nowrap">{{GROWTH}}</span>
+                    </div>
+                  </div>
+                  <div class="px-3.5 flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                      <svg class="profile-source-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#clipboard-check"/></svg>
+                    </span>
+                    <div>
+                      <span class="font-body text-label-sm text-ink-muted block">Captured Answers</span>
+                      <span class="font-mono text-mono-sm font-semibold text-cobalt whitespace-nowrap">{{CAPTURED}}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dark Composite Score Card -->
+              <div class="col-span-4 rounded-xl bg-ink text-surface-white p-6 flex flex-col gap-4 border border-dark-border">
+                <div class="flex items-center gap-5">
+                  <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                    <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle cx="50" cy="50" r="42" stroke="#2D3339" stroke-width="8" fill="none"></circle>
+                      <circle cx="50" cy="50" r="42" stroke="#2DD4BF" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="{{RING_OFFSET}}" stroke-opacity="{{RING_OPACITY}}"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span class="font-mono text-2xl font-bold text-surface-white tabular-nums">{{LATEST}}</span>
+                      <span class="font-mono text-mono-sm text-dark-text-muted">/ 100</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-dark-panel border border-dark-border text-teal-soft font-body text-label-sm whitespace-nowrap">
+                      <svg class="profile-source-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                      <span>Latest Reference Coverage</span>
+                    </span>
+                    <p class="font-body text-body-sm text-dark-text-muted text-balance">{{SCORE_NOTE}}</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-3 border-t border-dark-border font-mono text-mono-sm tabular-nums">
+                  <div class="px-2.5 py-1.5 rounded-lg bg-dark-panel border border-dark-border flex items-center justify-between">
+                    <span class="text-dark-text-muted">Base</span>
+                    <span class="font-semibold text-surface-white">{{BASE_NUM}}</span>
+                  </div>
+                  <div class="px-2.5 py-1.5 rounded-lg bg-dark-panel border border-dark-border flex items-center justify-between">
+                    <span class="text-dark-text-muted">Peak</span>
+                    <span class="font-semibold text-teal-soft">{{PEAK_NUM}}</span>
+                  </div>
+                  <div class="px-2.5 py-1.5 rounded-lg bg-dark-panel border border-dark-border flex items-center justify-between">
+                    <span class="text-dark-text-muted">Now</span>
+                    <span class="font-semibold text-teal-soft">{{LATEST}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Currently Preparing For & Completed Preparation -->
+        <div class="grid grid-cols-12 gap-6 items-stretch">
+          <!-- Currently Preparing For -->
+          <div class="col-span-6 rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                    <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#target"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">{{PREP_TITLE}}</h2>
+                    <p class="font-body text-body-sm text-ink-muted">{{PREP_SUBTITLE}}</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm whitespace-nowrap">{{PREP_BADGE}}</span>
+              </div>
+
+              <!-- Target Summary Pills -->
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-canvas border border-border-hairline font-body text-label-sm text-ink whitespace-nowrap">
+                  <svg class="profile-source-icon text-sm text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#briefcase-business"/></svg>
+                  <span>{{ROLE}}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-canvas border border-border-hairline font-body text-label-sm text-ink whitespace-nowrap">
+                  <svg class="profile-source-icon text-sm text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#layers"/></svg>
+                  <span>{{DOMAINS}}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-canvas border border-border-hairline font-mono text-mono-sm text-cobalt whitespace-nowrap">
+                  <svg class="profile-source-icon text-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+                  <span>{{CADENCE}}</span>
+                </span>
+              </div>
+
+              <!-- Active Focus Areas -->
+              <div class="divide-y divide-border-hairline rounded-xl bg-canvas border border-border-hairline">{{PREP_ROWS}}</div></div></div>
+          <!-- Completed Preparation -->
+          <div class="col-span-6 rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                    <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-heading text-h3 text-ink">Completed Preparation</h2>
+                    <p class="font-body text-body-sm text-ink-muted">{{COMPLETED_SUBTITLE}}</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-mono text-mono-sm whitespace-nowrap">{{RUNS}}</span>
+              </div>
+
+              <div class="divide-y divide-border-hairline rounded-xl bg-canvas border border-border-hairline">{{TRACKS}}</div></div></div></div>
+<!-- 4-Agent Public Scorecard -->
+        <div class="grid grid-cols-4 gap-4">
+          <div class="rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-9 h-9 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center">
+                <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#clipboard-check"/></svg>
+              </span>
+              <span class="font-mono text-h3 font-bold text-cobalt tabular-nums">{{METRIC_ONE}}</span>
+            </div>
+            <h2 class="font-heading text-label-md text-ink">{{METRIC_ONE_TITLE}}</h2>
+            <p class="font-body text-body-sm text-ink-muted">{{METRIC_ONE_NOTE}}</p>
+          </div>
+
+          <div class="rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center">
+                <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#mic"/></svg>
+              </span>
+              <span class="font-mono text-h3 font-bold text-teal tabular-nums">{{METRIC_TWO}}</span>
+            </div>
+            <h2 class="font-heading text-label-md text-ink">{{METRIC_TWO_TITLE}}</h2>
+            <p class="font-body text-body-sm text-ink-muted">{{METRIC_TWO_NOTE}}</p>
+          </div>
+
+          <div class="rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center">
+                <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
+              </span>
+              <span class="font-mono text-h3 font-bold text-teal tabular-nums">{{METRIC_THREE}}</span>
+            </div>
+            <h2 class="font-heading text-label-md text-ink">{{METRIC_THREE_TITLE}}</h2>
+            <p class="font-body text-body-sm text-ink-muted">{{METRIC_THREE_NOTE}}</p>
+          </div>
+
+          <div class="rounded-xl bg-surface-white border border-border-hairline p-5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-9 h-9 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center">
+                <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+              </span>
+              <span class="font-mono text-h3 font-bold text-cobalt tabular-nums">{{METRIC_FOUR}}</span>
+            </div>
+            <h2 class="font-heading text-label-md text-ink">{{METRIC_FOUR_TITLE}}</h2>
+            <p class="font-body text-body-sm text-ink-muted">{{METRIC_FOUR_NOTE}}</p>
+          </div>
+        </div>
+
+        <!-- Score Progression + Delivery Benchmarks -->
+        <div class="rounded-xl bg-surface-white border border-border-hairline p-6 grid grid-cols-12 gap-6 items-center">
+          <div class="col-span-8 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                  <svg class="profile-source-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chart-line"/></svg>
+                </span>
+                <div>
+                  <h2 class="font-heading text-h3 text-ink">Reference Score Progression</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Only comparable completed interviews with the same reference plan.</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-mono text-mono-sm whitespace-nowrap">{{GROWTH}}</span>
+            </div>
+
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4">
+              {{TRAJECTORY}}
+            </div>
+          </div>
+
+          <div class="col-span-4 flex flex-col gap-3">
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-body text-label-sm text-ink-muted block">{{BENCH_ONE_LABEL}}</span>
+                <span class="font-mono text-mono-md font-bold text-ink">{{BENCH_ONE}}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">{{BENCH_ONE_BADGE}}</span>
+            </div>
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-body text-label-sm text-ink-muted block">{{BENCH_TWO_LABEL}}</span>
+                <span class="font-mono text-mono-md font-bold text-ink">{{BENCH_TWO}}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm whitespace-nowrap">{{BENCH_TWO_BADGE}}</span>
+            </div>
+            <div class="rounded-xl bg-canvas border border-border-hairline p-4 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-body text-label-sm text-ink-muted block">{{BENCH_THREE_LABEL}}</span>
+                <span class="font-mono text-mono-md font-bold text-ink">{{BENCH_THREE}}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap">{{BENCH_THREE_BADGE}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Public Verified Session Highlights -->
+        <div class="rounded-xl bg-surface-white border border-border-hairline p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-lg bg-teal-soft text-teal flex items-center justify-center shrink-0">
+                <svg class="profile-source-icon text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
+              </span>
+              <div>
+                <h2 class="font-heading text-h3 text-ink">{{ACTIVITY_TITLE}}</h2>
+                <p class="font-body text-body-sm text-ink-muted">{{ACTIVITY_SUBTITLE}}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1 rounded-full bg-surface-alt text-ink-muted font-mono text-mono-sm whitespace-nowrap">{{RUNS}}</span><a class="source-action" href="/guest/history">View all history &rarr;</a></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">{{HIGHLIGHTS}}</div></div></section></div></div>

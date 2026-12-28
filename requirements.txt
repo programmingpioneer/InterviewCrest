@@ -7,13 +7,18 @@ sqlalchemy
 psycopg2-binary
 psycopg[binary]
 bcrypt
-PyJWT
+PyJWT[crypto]==2.15.1
+cryptography==51.0.1
 httpx
 email-validator
 edge-tts
 gTTS
 python-multipart
+Pillow==13.0.0
 
 # V2 database tooling
 alembic==1.20.1
 PyMySQL==1.2.4
+
+# Staging private R2 object storage (S3-compatible)
+boto3==1.45.8

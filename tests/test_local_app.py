@@ -24,3 +24,20 @@ class LocalAppTests(unittest.TestCase):
                     self.assertEqual(c.get("/api/v1/admin/access").status_code,401)
             finally:
                 app.state.engine.dispose()
+
+
+    def test_local_factory_rejects_production_and_foreign_hosts(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d,"local.db")
+            engine=create_engine("sqlite:///"+path.as_posix())
+            Base.metadata.create_all(engine);engine.dispose()
+            with patch.dict("os.environ",{"IC_ENV":"production"}):
+                with self.assertRaises((RuntimeError,ValueError)):create_local_app(path,"https://testserver")
+            with self.assertRaises(ValueError):create_local_app(path,"https://untrusted.example")
+            app=create_local_app(path,"https://testserver")
+            try:
+                with TestClient(app,base_url="https://testserver") as c:
+                    self.assertEqual(c.get("/api/v1/health").status_code,200)
+                    self.assertEqual(c.get("/api/v1/health",headers={"Host":"evil.example"}).status_code,400)
+            finally:app.state.engine.dispose()
