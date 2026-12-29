@@ -1,5 +1,7 @@
 """Isolated destination skeleton, mobile readability, spacing and touch QA."""
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 from tempfile import TemporaryDirectory,gettempdir
 from time import sleep
 from urllib.parse import urlsplit
@@ -15,7 +17,9 @@ SIZES=[(320,568),(360,740),(390,844),(398,650),(430,932),(768,1024),(1024,768),(
 OUT=Path(gettempdir())/"ic-final-responsive-qa";OUT.mkdir(exist_ok=True)
 with TemporaryDirectory() as tmp:
  db=Path(tmp)/"qa.sqlite";e=create_engine("sqlite:///"+db.as_posix());Base.metadata.create_all(e);e.dispose()
- app=create_connected_app(db,BASE);app.state.guest_agents=None
+ with patch.dict("os.environ",{"IC_CLOUD_ACCESS_MODE":"login","IC_GUEST_TRIAL_LIMIT":"1","IC_BETA_ACCESS_CODE":""}):
+  app=create_connected_app(db,BASE)
+ app.state.guest_agents=None
  with app.state.session_factory.begin() as s:s.add_all(Category(slug=k,name=v) for k,v in GUEST_ROLE_NAMES.items())
  client=TestClient(app,base_url=BASE);static={};slow=[False];trial=[False]
  def route(r):
@@ -56,9 +60,26 @@ with TemporaryDirectory() as tmp:
     p.set_viewport_size({"width":w,"height":h});p.evaluate("scrollTo({top:0,behavior:'instant'})")
     m=p.evaluate("""()=>{const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect(),kids=[...q('#ic-config-summary').children],last=kids.at(-1).getBoundingClientRect(),first=kids[0].getBoundingClientRect(),col=r('#summary-panel'),form=r('#guest-setup'),foot=r('#footer'),msg=r('#guest-message');return {width:document.documentElement.scrollWidth,gap:Math.round(last.top-first.bottom),bottom:Math.round(foot.top-Math.max(col.bottom,form.bottom)),emptyStatus:Math.round(msg.height)}}""")
     print("Setup",w,h,m,flush=True)
+    layout=p.evaluate("""()=>{const mode=document.querySelector('section[aria-labelledby=mode-heading]'),voice=document.querySelector('.ic-voice-settings'),notice=document.querySelector('#guest-setup>div.font-body.text-body-sm'),kids=[...mode.children],r=e=>e.getBoundingClientRect(),css=getComputedStyle(notice);return {modeGap:Math.round(r(kids[1]).top-r(kids[0]).bottom),voiceGap:Math.round(r(voice).top-(mode.contains(voice)?r(kids[1]).bottom:r(mode).bottom)),noticePadding:parseFloat(css.paddingTop),noticeBorder:parseFloat(css.borderTopWidth)}}""")
+    print("Configure card spacing",w,h,layout,flush=True)
+    if layout["modeGap"]>28 or layout["voiceGap"]>32 or layout["noticePadding"]<10 or layout["noticeBorder"]<1:findings.append(("Configure card spacing",w,h,layout))
+    if (w,h) in [(1366,768),(1440,900),(1920,1080)]:p.screenshot(path=str(OUT/f"configure-{w}.png"),full_page=True)
     if m["width"]>w+1 or m["gap"]>32 or m["bottom"]>48 or m["emptyStatus"]>1:findings.append(("setup",w,h,m))
     if (w,h)==(398,650):p.screenshot(path=str(OUT/"configure-398.png"),full_page=True)
-   p.set_viewport_size({"width":390,"height":844})
+   # Render the actual hosted consent/access copy using a display-only fake.
+   app.state.guest_agents=SimpleNamespace(cloud_plan_enabled=True)
+   try:
+    for w,h in [(1366,768),(390,844)]:
+     p.set_viewport_size({"width":w,"height":h});p.goto(BASE+"/guest/setup");ready()
+     panel=p.locator(".ic-config-consent")
+     expect(panel.get_by_role("checkbox",name="Use cloud AI feedback")).to_be_visible()
+     expect(panel.locator("#beta-access-hint a")).to_have_attribute("href","/login")
+     expect(panel.locator("#guest-trial-hint")).to_be_visible()
+     assert p.evaluate("document.documentElement.scrollWidth")<=w+1
+     p.screenshot(path=str(OUT/f"configure-hosted-{w}.png"),full_page=True)
+     print("Hosted consent rendered",w,h,flush=True)
+   finally:app.state.guest_agents=None
+   p.set_viewport_size({"width":390,"height":844});p.goto(BASE+"/guest/setup");ready()
    p.locator("#mode-full-card").tap();expect(p.locator("#mode-full-card")).to_have_attribute("aria-pressed","true")
    p.wait_for_timeout(80)
    if p.evaluate("probe.pulse")!=1:findings.append(("touch pulse",p.evaluate("probe.pulse")))

@@ -5,7 +5,7 @@
         <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-4">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm">
             <svg class="legal-icon text-base" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#file-text"/></svg>
-            <span>Legal &amp; Policies &middot; Preview draft</span>
+            <span>Legal &amp; Policies &middot; Account and data</span>
           </span>
 
           <h1 class="font-heading text-display text-ink text-balance">
@@ -13,7 +13,7 @@
           </h1>
 
           <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
-            Learn how InterviewCrest handles your interview data, account privacy, cookies and support requests.
+            Understand the information we use to provide interview practice, your choices about cloud processing, the rules for using the service, and how to ask for support.
           </p>
 
           <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
@@ -145,7 +145,16 @@
             <div id="privacy-camera" class="scroll-mt-28 flex flex-col gap-2">
               <h3 class="font-heading text-h3 text-ink">1.1 Live Camera &amp; Voice Processing</h3>
               <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
-                Camera frames stay in your browser for preview, framing and lighting; no video is uploaded. Supported browser speech is processed locally. Optional cloud text review, after separate consent, sends selected interview title, context, questions and answers to Groq, our hosted AI subprocessor. Optional hosted voice, after its own versioned consent, sends recorded answer audio for transcription and interviewer text for synthesis to Groq. InterviewCrest does not store raw audio in its database, media storage, logs or disk; the transcript is saved with the interview and report. Groq Inference Zero Data Retention (ZDR) is enabled at organization level; usage metadata is still retained. Provider policy permits limited reliability or abuse handling and legal exceptions; this is not a guarantee of absolute zero retention. Withdraw hosted voice consent in the room to stop future hosted voice calls, preserve saved answers and continue with supported browser voice. Decline cloud text review at setup to keep answers in reference practice.
+                Camera frames stay in your browser for preview, framing and lighting; no video is uploaded to InterviewCrest. The camera is required for this live practice experience, but its preview and appearance filters do not determine your score. We do not infer emotion, confidence, personality or hiring suitability from a person's face. Supported local browser speech recognition processes speech on your device.
+              </p>
+              <p class="font-body text-body-md text-ink-muted">
+                Optional cloud text review requires separate consent. When it is enabled and authorized, InterviewCrest sends selected interview title, context, questions and answers to Groq, our hosted AI subprocessor, to generate relevant questions and practice feedback. You can decline this option in Configure and use reference practice instead.
+              </p>
+              <p class="font-body text-body-md text-ink-muted">
+                Separately authorized hosted voice uses versioned consent. Recorded answer audio is sent to Groq for transcription and interviewer text for synthesis. A hosted voice preview sends a fixed sample phrase, rather than a recording of your own voice. InterviewCrest does not store raw audio in its database, media storage, logs or disk; the resulting transcript is saved with the interview and report. Withdraw hosted voice consent in the room to stop future hosted voice calls. Already saved answers remain and supported local voice can be used where available.
+              </p>
+              <p class="font-body text-body-md text-ink-muted">
+                Groq Inference Zero Data Retention (ZDR) is enabled for the approved organization configuration; usage metadata is still retained. ZDR is not a promise that no data is ever processed or retained under every legal or operational circumstance. See <a class="text-cobalt underline" href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener noreferrer">Groq's data-handling documentation</a>. Do not disclose confidential client details, passwords, medical records, or other sensitive information during practice.
               </p>
             </div>
 
@@ -153,15 +162,25 @@
               <div id="privacy-collect" class="scroll-mt-28 p-5 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2">
                 <span class="font-heading text-label-md text-ink">1.2 What We Collect</span>
                 <p class="font-body text-body-sm text-ink-muted text-pretty">
-                  Account name and email, selected role and interview settings, submitted answer text, reference scores, and saved reports. Only name, username and selected interview activity summaries are shared if you publish them. Other profile details remain private. Support requests contain the details you choose to submit.
+                  We use account name, verified email, username, authentication data and optional profile information to register or sign in, manage your account and secure sessions. Interview records include selected role, context, focus, level, duration, submitted answer text, reference feedback and saved reports. Optional profile photos and cover images are private media. A support request includes the name, email, topic and message you choose to provide. Security and usage counters help protect the service and apply quotas.
                 </p>
               </div>
               <div id="privacy-retention" class="scroll-mt-28 p-5 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-2">
                 <span class="font-heading text-label-md text-ink">1.3 Retention &amp; Deletion</span>
                 <p class="font-body text-body-sm text-ink-muted text-pretty">
-                  Unclaimed guest sessions expire after 24 hours; signed-in reports remain in Interview History. Revoke public sharing in Settings. A signed-in candidate can <a href="/account/delete" class="text-cobalt underline">request account deletion</a> using email verification. This is a verified request reviewed by support, not instant deletion. No account data is erased on submission. Use <a href="/contact" class="text-cobalt underline">Contact Support</a> for deletion or privacy questions.
+                  Unclaimed guest sessions expire after 24 hours and are eligible for cleanup; claimed reports remain in Interview History. A signed-in candidate can <a href="/account/delete" class="text-cobalt underline">request account deletion</a> using email verification. The verified request is queued for review, not immediate deletion. Account information is not erased merely by submitting a request. Deletion of relevant support and security records may require review of operational and legal obligations. Use <a href="/contact" class="text-cobalt underline">Contact Support</a> for correction, access or deletion questions.
                 </p>
               </div>
+            </div>
+            <div class="rounded-xl bg-canvas border border-border-hairline p-5 flex flex-col gap-3">
+              <h3 class="font-heading text-h3 text-ink">Service providers and access</h3>
+              <p>We use service providers to operate the application. In the current hosted configuration, Render runs the web service, TiDB stores application records, Cloudflare R2 provides private profile-media storage, Brevo delivers configured account emails, and Google sign-in is used when you choose it. Groq processes optional authorized AI and voice requests as described above. These services receive information needed for their respective functions; processing locations and provider terms may differ from your own location.</p>
+              <p>When you use Google sign-in, InterviewCrest receives verified identity information such as email, name and available profile image according to the authorized OAuth scopes. Your choice to sign in through Google does not itself grant hosted AI or voice consent. We use verified session credentials and restricted access to protect private records, but no internet service can promise absolute security.</p>
+            </div>
+            <div class="rounded-xl bg-canvas border border-border-hairline p-5 flex flex-col gap-3">
+              <h3 class="font-heading text-h3 text-ink">Sharing and your choices</h3>
+              <p>When you explicitly publish your profile, only your name, username and selected completed interview activity summaries become public. Account email, private transcript, profile photo, cover, private details and audio/video observations remain outside public sharing. Use Settings to revoke publication; copies independently retained by someone else are outside our direct control.</p>
+              <p>Use the account and profile settings to review or correct details, sign out, manage active sessions and update sharing. Browser permissions can be revoked from browser settings. If you believe someone accessed your account or if you need assistance understanding this policy, use Contact Support without supplying authentication codes or passwords.</p>
             </div>
           </section>
 
@@ -169,46 +188,57 @@
           <section id="terms" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-5">
             <h2 class="font-heading text-h2 text-ink">2. Terms of Service</h2>
             <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
-              Use InterviewCrest for lawful personal or team interview preparation. Do not submit sensitive information, impersonate others, abuse the service, bypass access controls or access private records belonging to other people.
+              InterviewCrest is a practice and feedback platform for students, graduates and professionals. Use it for lawful preparation and provide truthful account information. Protect your login details and verification codes, use only your own account, and do not attempt to access someone else's private interviews. Do not submit sensitive or confidential information, impersonate others, abuse the service, automate quota bypass, interfere with availability, or circumvent access or security controls.
             </p>
             <ul class="rounded-xl bg-canvas border border-border-hairline p-6 flex flex-col gap-3.5">
               <li id="terms-ownership" class="scroll-mt-28 flex items-start gap-3">
                 <svg class="legal-icon text-lg text-cobalt shrink-0 mt-0.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
-                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.1 Content Ownership:</strong> Use content that you own or are permitted to share. Your submitted answers are saved for feedback and review; this preview does not require a resume upload.</span>
+                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.1 Content Ownership:</strong> Use content that you own or are permitted to share. You remain responsible for the accuracy and legality of your own answers. Submitted material is processed to deliver the requested practice and feedback; the current service does not require or offer resume upload as part of Configure. Avoid reproducing confidential employer questions or third-party records without permission.</span>
               </li>
               <li id="terms-coaching" class="scroll-mt-28 flex items-start gap-3">
                 <svg class="legal-icon text-lg text-cobalt shrink-0 mt-0.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
-                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.2 Coaching &amp; Rubrics:</strong> Reference scores, synthetic voices and AI feedback are practice coaching, not hiring decisions, eligibility assessments or employment guarantees. Custom-role reports use reference feedback with AI-generated criteria when available, not a calibrated competency score. Camera images are not used to infer emotion, personality, confidence or hiring suitability. Free-tier hosted staging is a limited beta: quotas apply, Render can cold-start after inactivity (around 50 seconds or more), and errors or latency may occur. Calling is not unlimited.</span>
+                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.2 Coaching &amp; Rubrics:</strong> Reference scores, synthetic voices and AI feedback are practice coaching, not hiring decisions, eligibility assessments or employment guarantees. Custom-role reports provide reference feedback with validated AI-generated criteria when available, not a calibrated competency score. Camera images are not used to infer emotion, personality, confidence or hiring suitability. AI and transcription can be inaccurate: check the saved answer text and evaluate feedback against your own knowledge, trusted materials and human guidance.</span>
               </li>
               <li id="terms-public" class="scroll-mt-28 flex items-start gap-3">
                 <svg class="legal-icon text-lg text-cobalt shrink-0 mt-0.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
-                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.3 Public Profile Controls:</strong> Profiles are private by default. If you publish your profile, only your name, username and selected interview activity summaries appear publicly. Private transcripts and account email are not shared. Revoke sharing in Settings.</span>
+                <span class="font-body text-body-md text-ink"><strong class="font-semibold">2.3 Public Profile Controls:</strong> Profiles are private by default. If you publish your profile, only your name, username and selected interview activity summaries appear publicly. Private transcripts and account email are not shared. Revoke sharing in Settings. Do not publish or reuse another person's information without permission.</span>
               </li>
             </ul>
+            <div class="rounded-xl bg-canvas border border-border-hairline p-5 flex flex-col gap-3">
+              <h3 class="font-heading text-h3 text-ink">Access, availability and safe use</h3>
+              <p>With the guest-trial limit enabled, a browser can try one free interview before signing in. In login-based cloud access, optional hosted text review and voice also require a verified account and their respective consents. This is not a promise of unlimited usage. Limits apply to protect service availability and prevent misuse; the current hosted configuration is a limited beta. Render may cold-start after inactivity (around 50 seconds or more), and provider delays, maintenance or temporary unavailability can occur.</p>
+              <p>Use a supported browser and stable connection, complete the actual device checks and save important information independently. If the service indicates an answer is still being processed, wait or use the provided retry control rather than repeatedly submitting. We may change features and limits as the service improves; access may be restricted to prevent abuse or security threats.</p>
+              <p>Feedback is educational, not professional employment, legal, medical or financial advice. InterviewCrest does not apply for jobs, make hiring decisions or guarantee an interview outcome. If a particular feature is unavailable, do not rely on it for a time-critical application. Use the support and privacy pages for questions about the service or your data; applicable rights under law are not limited by these statements.</p>
+            </div>
           </section>
 
           <!-- 3. Cookie Policy -->
           <section id="cookies" class="scroll-mt-28 pt-8 border-t border-border-hairline flex flex-col gap-5">
             <h2 class="font-heading text-h2 text-ink">3. Cookie Policy</h2>
             <p class="font-body text-body-lg text-ink-muted text-pretty leading-relaxed">
-              InterviewCrest uses first-party cookies for sign-in, guest interview access and security. When private beta access is configured, the beta access cookie is signed, opaque, Secure, HttpOnly, SameSite=Strict and host-only; it expires by default after 14 days. The raw access code is never stored in that cookie or placed in URLs. When the free interview limit is enabled, a signed essential first-party cookie and a server-side hashed trial marker remember that a browser has used its trial for up to 365 days. They do not contain account credentials and are not used for cross-site tracking. Browser preferences are optional; no advertising pixels or cross-site tracking are configured.
+              InterviewCrest uses first-party cookies for sign-in, guest interview access and security. When private beta access is configured, the beta access cookie is signed, opaque, Secure, HttpOnly, SameSite=Strict and host-only; it expires by default after 14 days. The raw access code is never stored in that cookie or placed in URLs. When the free interview limit is enabled, the signed essential first-party ic_guest_trial cookie and a server-side hashed trial marker remember that a browser has used its trial for up to 365 days. They do not contain account credentials and are not used for cross-site tracking. Browser preferences are optional; no advertising pixels or cross-site tracking are configured.
             </p>
             <div class="grid grid-cols-3 gap-4">
               <div id="cookies-essential" class="scroll-mt-28 p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
                 <span class="font-mono text-mono-sm text-cobalt">3.1 ESSENTIAL</span>
                 <span class="font-heading text-label-md text-ink">Session Auth</span>
-                <span class="font-body text-body-sm text-ink-muted">The authenticated session expires after 12 hours; guest access expires after 24 hours. Signing out ends the authenticated session.</span>
+                <span class="font-body text-body-sm text-ink-muted">ic_session identifies your signed-in session securely. The authenticated session expires after 12 hours; without Remember me, the browser cookie can expire sooner. ic_guest enables access to an unclaimed guest interview for 24 hours. Signing out ends your authenticated session and removes its cookie. When you choose Google sign-in, the short-lived ic_google_state and ic_google_return cookies protect the authentication flow and safe return destination; they expire after 10 minutes.</span>
               </div>
               <div id="cookies-av" class="scroll-mt-28 p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
                 <span class="font-mono text-mono-sm text-teal">3.2 PREFERENCE</span>
                 <span class="font-heading text-label-md text-ink">AV Defaults</span>
-                <span class="font-body text-body-sm text-ink-muted">Device permissions are controlled by your browser. Temporary interface and session choices use browser storage.</span>
+                <span class="font-body text-body-sm text-ink-muted">Device permissions are controlled by your browser. Session storage remembers voice choices, local camera preferences and navigation needed for your current practice. Optional preference storage can remember choices such as interviewer voice and guided-tour settings across visits when you enable preferences.</span>
               </div>
               <div id="cookies-ads" class="scroll-mt-28 p-4 rounded-lg bg-canvas border border-border-hairline flex flex-col gap-1.5">
                 <span class="font-mono text-mono-sm text-ink-muted">3.3 AD TRACKING</span>
                 <span class="font-heading text-label-md text-ink">None Used</span>
-                <span class="font-body text-body-sm text-ink-muted">No third-party advertising trackers are configured in this preview.</span>
+                <span class="font-body text-body-sm text-ink-muted">No advertising pixels or cross-site advertising trackers are configured on the current site. Essential security and usage information is not used as a cross-site advertising identifier.</span>
               </div>
+            </div>
+            <div class="rounded-xl bg-canvas border border-border-hairline p-5 flex flex-col gap-3">
+              <h3 class="font-heading text-h3 text-ink">Manage your choices</h3>
+              <p>Choose Essential only or Allow preferences using Cookie settings. Essential cookies maintain sign-in, security, guest session ownership and the anonymous trial limit; optional storage is not needed for basic site access. Your preference decision is saved in browser storage for up to 180 days so the banner can respect it. You can reopen settings later and change your decision.</p>
+              <p>You can also clear cookies and site storage or block them in your browser. Clearing them may sign you out, forget settings or remove access to an unclaimed interview. It does not erase information already saved to your account or necessarily clear server-side abuse-prevention counters. Browser device permissions are separate from cookie settings.</p>
             </div>
             <div><button type="button" data-ic-cookie-settings class="px-5 py-3 rounded-full bg-cobalt text-surface-white font-body text-label-md">Cookie settings</button></div>
           </section>
@@ -221,7 +251,7 @@
             <div class="flex flex-col gap-1.5">
               <span class="font-mono text-mono-sm text-cobalt">DIRECT SUPPORT</span>
               <h2 class="font-heading text-h2 text-ink">4. Contact InterviewCrest</h2>
-              <p class="font-body text-body-md text-ink-muted">Questions about your account, privacy, devices or feedback? Submit a support request with the minimum information needed.</p>
+              <p class="font-body text-body-md text-ink-muted">Need help with your account, device checks, privacy or interview feedback? First review our help and troubleshooting guides. If the issue continues, send a request with the minimum details required to investigate.</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-teal-soft text-teal font-body text-label-sm whitespace-nowrap shrink-0">Support requests</span>
           </div>
@@ -231,10 +261,11 @@
               <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1">
                 <span class="font-body text-label-sm text-ink-muted">4.1 General &amp; Technical Support</span>
                 {{CONTACT_CHANNEL}}
+                <p class="font-body text-body-sm text-ink-muted">For email, describe the issue and include the ticket reference if you already submitted the form. The form below is an independent way to save a support request.</p>
               </div>
               <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1">
                 <span class="font-body text-label-sm text-ink-muted">Privacy &amp; Data Requests</span>
-                <span class="font-body text-body-sm text-ink">Choose Privacy &amp; Data Request in the form.</span>
+                <span class="font-body text-body-sm text-ink">Choose Privacy &amp; Data Request in the form, or use the displayed email address. For closing your account, use the verified deletion request in Settings.</span>
               </div>
               <div class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-1">
                 <span class="font-body text-label-sm text-ink-muted">Immediate self-help</span>
@@ -269,7 +300,7 @@
                 <textarea id="contact-message" name="message" rows="4" minlength="10" maxlength="2000" required placeholder="Tell us how we can help..." class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-border-hairline font-body text-body-sm text-ink placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus:border-cobalt"></textarea>
               </div>
 
-              <p class="font-body text-body-sm text-ink-muted" id="contact-form-note">Requests are saved to this preview workspace. Email follow-up is currently unavailable. Do not include passwords, access codes or sensitive interview answers.</p><p id="contact-error" role="alert" hidden class="legal-form-error"></p><div id="contact-success-banner" role="status" hidden class="p-3.5 rounded-lg bg-teal-soft border border-teal/20 flex items-center gap-2.5 font-body text-body-sm text-teal">
+              <p class="font-body text-body-sm text-ink-muted" id="contact-form-note">Submitting the form saves a support request and returns a ticket reference. No automatic email confirmation is sent by this form. Keep the reference number. For device problems, include your browser, operating system, failed check, and steps to reproduce. For scoring problems, describe the report section and what seems incorrect. Do not include passwords, access codes, private transcripts or sensitive interview answers.</p><p id="contact-error" role="alert" hidden class="legal-form-error"></p><div id="contact-success-banner" role="status" hidden class="p-3.5 rounded-lg bg-teal-soft border border-teal/20 flex items-center gap-2.5 font-body text-body-sm text-teal">
                 <svg class="legal-icon text-base shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#circle-check"/></svg>
                 <span id="contact-success-text"></span>
               </div>

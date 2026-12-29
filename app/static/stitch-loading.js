@@ -95,7 +95,7 @@
   clearTimeout(hardTimer);
   // A perceptible but bounded skeleton on every page entrance, even on a fast
   // local server. Font readiness may reveal sooner only after the entrance beat.
-  const minimum=reduce.matches?100:240,maximum=700;
+  const minimum=reduce.matches?80:150,maximum=500;
   hardTimer=setTimeout(finishStage,maximum);
   Promise.resolve(document.fonts?.ready).catch(()=>{}).then(()=>{
    if(stage?.overlay!==overlay)return;

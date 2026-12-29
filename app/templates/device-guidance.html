@@ -1,45 +1,89 @@
-<div class="flex-1 max-w-[1040px] w-full mx-auto px-8 py-8 flex items-center justify-center candidate-page ic-26">
-<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-<section class="lg:col-span-7 bg-dark-panel rounded-xl border border-dark-border overflow-hidden flex flex-col">
-<div class="relative aspect-video bg-ink flex flex-col items-center justify-center p-8 text-center">
-
-<div class="flex flex-col items-center gap-4 max-w-sm" id="cam-blocked-view">
-<div class="w-16 h-16 rounded-full bg-dark-panel border border-dark-border flex items-center justify-center text-teal-soft">
-<svg aria-hidden="true" class="w-8 h-8" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-ic-icon="video"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#video"/></svg>
-</div>
-<div class="flex flex-col gap-1">
-<h2 class="font-heading text-h3 text-surface-white">Local camera preview</h2>
-<p class="font-body text-body-sm text-dark-text-muted">You can check framing in setup before starting a session.</p>
-</div>
-<a class="h-11 px-6 rounded bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors inline-flex items-center gap-3" href="/guest/setup" id="grant-cam-btn">Open device checks</a>
-</div>
-
-
-</div>
-<div class="px-6 py-4 border-t border-dark-border flex items-center justify-between gap-4">
-<div class="flex items-center gap-3">
-<svg aria-hidden="true" class="w-4 h-4 text-teal-soft shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-ic-icon="shield-check"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#shield-check"/></svg>
-<span class="font-body text-body-sm text-dark-text-muted">On-device camera preview — video is never shared publicly.</span>
-</div>
-<span class="font-mono text-mono-sm text-teal-soft" id="cam-status-pill">DEVICE CHECK</span>
-</div>
-</section>
-
-<section class="lg:col-span-5 bg-dark-panel rounded-xl border border-dark-border p-6 flex flex-col gap-4">
-<span class="font-mono text-mono-sm text-teal-soft uppercase">PRE-INTERVIEW CHECK</span>
-<h1 class="font-heading text-h2 text-surface-white">Camera and microphone setup</h1>
-<p class="font-body text-body-sm text-dark-text-muted">Choose the devices you want to use before your interview.</p>
-<ol class="list-decimal list-inside font-body text-body-sm text-dark-text-muted flex flex-col gap-2 bg-ink rounded border border-dark-border p-4">
-<li>Open interview setup and choose your target role.</li>
-<li>Select Test microphone or Test camera and respond to the browser prompt.</li>
-<li>Use Test speaker to check question playback.</li>
-</ol>
-
-<div class="flex flex-col gap-3 pt-2 ic-state-actions">
-<a class="h-11 px-6 rounded bg-cobalt text-surface-white font-body text-label-md hover:bg-cobalt-dark transition-colors inline-flex items-center justify-center gap-3" href="/guest/setup">Open interview setup</a>
-<a class="h-10 px-4 rounded bg-ink border border-dark-border text-surface-white font-body text-label-md hover:border-teal-soft transition-colors inline-flex items-center justify-center" href="/articles">Read interview articles</a>
-</div>
-</section>
-</div>
+<div id="device-guide" class="ic-device-guide">
+  <header class="device-guide-hero">
+    <span class="device-guide-eyebrow">DEVICE SETUP &amp; TROUBLESHOOTING</span>
+    <h1>Get interview-ready, <span>one check at a time.</span></h1>
+    <p>Use this guide to resolve microphone, camera, speaker and voice captions issues before or during a practice interview. The guide itself never requests camera or microphone access.</p>
+    <div class="device-guide-actions">
+      <a class="ic-public-primary" href="/guest/setup">Open interview setup</a>
+      <a class="ic-public-secondary" href="#browser-permissions">Fix browser permissions</a>
+    </div>
+  </header>
+  <div class="device-guide-inner">
+    <section class="device-guide-quick" aria-labelledby="quick-check-title">
+      <h2 id="quick-check-title">The four checks before you start</h2>
+      <p>Open Configure, select your role and voice, and complete each device check. A successful microphone test does not mean captions are available: check them separately.</p>
+      <nav aria-label="Troubleshoot a device check" class="device-guide-grid">
+        <a href="#microphone-help"><span class="device-guide-step">01</span><strong>Microphone</strong><span>No input, muted or wrong device</span></a>
+        <a href="#camera-help"><span class="device-guide-step">02</span><strong>Camera</strong><span>Permission denied, blank preview or unavailable</span></a>
+        <a href="#speaker-help"><span class="device-guide-step">03</span><strong>Speaker</strong><span>No sound, echo or Bluetooth output</span></a>
+        <a href="#voice-captions-help"><span class="device-guide-step">04</span><strong>Voice captions</strong><span>English recognition or hosted voice</span></a>
+      </nav>
+    </section>
+    <div class="device-guide-layout">
+      <aside class="device-guide-aside" aria-label="Troubleshooting topics">
+        <h2>On this page</h2>
+        <nav>
+          <a href="#microphone-help">Microphone not working</a>
+          <a href="#camera-help">Camera unavailable</a>
+          <a href="#speaker-help">Speaker and Bluetooth</a>
+          <a href="#browser-permissions">Browser permissions</a>
+          <a href="#voice-captions-help">Voice captions and cloud voice</a>
+          <a href="#connection-help">Connection and secure access</a>
+          <a href="#device-privacy">Privacy and device access</a>
+          <a href="#device-still-stuck">Still stuck?</a>
+        </nav>
+        <a class="ic-public-primary" href="/guest/setup">Test devices again</a>
+      </aside>
+      <div class="device-guide-content">
+        <section id="microphone-help" class="device-guide-card">
+          <span class="device-guide-kicker">01 / INPUT</span><h2>Microphone not working</h2>
+          <p><strong>Symptoms:</strong> the level meter does not move, your mic is muted or Configure says permission is blocked.</p>
+          <ol><li>Check the physical mute switch and the system microphone input. Speak at a normal volume and confirm the input level changes in your operating system.</li><li>Close meeting, recording and voice applications or browser tabs holding the microphone. Reconnect a USB or Bluetooth headset if needed.</li><li>Grant microphone permission for this site's HTTPS address. Follow the browser-specific steps below, then return to Configure and select the intended mic.</li><li>Choose Test Mic and speak for a few seconds. If the meter still stays idle, try the built-in microphone or another supported browser/device.</li></ol>
+          <p class="device-guide-note">Microphone access and speech-to-text are different checks. A working input meter cannot enable a missing caption engine.</p>
+        </section>
+        <section id="camera-help" class="device-guide-card">
+          <span class="device-guide-kicker">02 / VIDEO</span><h2>Camera access or preview problems</h2>
+          <p>Live practice uses the camera for a local preview and framing guidance. The Configure camera test must pass before entry.</p>
+          <ol><li>Open the physical privacy shutter, verify camera access in your operating system and close other apps that could use the camera.</li><li>Grant site-specific camera permission, select the intended camera in Configure and click Test Camera.</li><li>If the preview is black, reconnect the device, improve the lighting and try the built-in camera. A work or school administrator may restrict camera access.</li><li>If the camera disconnects in the Live Room, use the room's retry or reconnect control. Do not restart the whole interview while an answer is still being saved.</li></ol>
+          <p class="device-guide-note">Filters affect only the local preview. Camera images are not used to infer emotion, personality, confidence or hiring suitability.</p>
+        </section>
+        <section id="speaker-help" class="device-guide-card">
+          <span class="device-guide-kicker">03 / PLAYBACK</span><h2>Speaker, earphones and Bluetooth</h2>
+          <p>A successful speaker test means you heard the test sound. The sound itself is not a microphone recording and does not prove that captions work.</p>
+          <ol><li>Unmute the browser tab, media volume and system output. Pair Bluetooth earphones before opening Configure; confirm the selected audio output in the operating system.</li><li>Click Test Speaker. Some devices permit only the system default output, so set it in your system settings if the browser cannot offer a separate selection.</li><li>Preview your desired interviewer voice. Device voices vary by operating system, and hosted voice options depend on sign-in and availability.</li><li>If sound is clipped, echoing or distorted, switch to wired headphones or the built-in speaker and mic, lower volume, close competing calls and test again.</li></ol>
+          <p class="device-guide-note">Mobile browsers can block automatic playback until you tap a control. Keep the tab visible, unlock the screen and retry playback if audio stops.</p>
+        </section>
+        <section id="browser-permissions" class="device-guide-card">
+          <span class="device-guide-kicker">04 / PERMISSIONS</span><h2>Allow access in your browser</h2>
+          <p>Choose permissions for InterviewCrest specifically, rather than enabling camera or microphone for every website. Menu labels may vary with operating system and browser version.</p>
+          <div class="device-guide-browser">
+            <details open><summary>Chrome on Windows, macOS or Android</summary><p>Open the site controls beside the website address and check Camera and Microphone. If access was denied, change the site permission or reset it so Chrome can ask again. On Android, also allow the Chrome app to use both devices in the phone's app settings.</p><a href="https://support.google.com/chrome/answer/2693767" target="_blank" rel="noopener noreferrer">Official Chrome camera and microphone help</a></details>
+            <details><summary>Microsoft Edge on Windows or macOS</summary><p>In Edge, open Settings and find Site permissions. Open permissions for the current website and allow or reset Camera and Microphone. On Windows, check system Privacy &amp; security settings for both devices, including desktop app access.</p><a href="https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy" target="_blank" rel="noopener noreferrer">Official Microsoft privacy and device help</a></details>
+            <details><summary>Safari on iPhone or iPad</summary><p>Open InterviewCrest in Safari itself rather than an embedded app browser. Use the Page Menu and Website Settings to check site-specific Camera and Microphone permissions. If necessary, check Safari settings under the device's Settings app. Choose Ask or Allow for this trusted site and return to Configure.</p><a href="https://support.apple.com/guide/iphone/iphb01fc3c85/ios" target="_blank" rel="noopener noreferrer">Official Safari website permissions help</a></details>
+            <details><summary>Safari on Mac or managed devices</summary><p>Check Safari Settings and the Websites tab for per-site Camera and Microphone access; check macOS Privacy &amp; Security settings if the device is blocked. On managed devices, a school or employer policy may prevent changes. Use an approved device rather than bypassing its security policy.</p><a href="https://support.apple.com/guide/safari/customize-settings-per-website-ibrw7f78f7fe/mac" target="_blank" rel="noopener noreferrer">Official Safari per-site settings help</a></details>
+          </div>
+        </section>
+        <section id="voice-captions-help" class="device-guide-card" tabindex="-1">
+          <span class="device-guide-kicker">05 / SPEECH RECOGNITION</span><h2>Voice captions unavailable?</h2>
+          <p>Voice captions turn your spoken answer into text. Approved hosted voice and supported browser-based local English recognition are separate options.</p>
+          <ul><li>If Configure offers Enable voice captions, follow the prompt for the on-device English language pack, then use Check again. Browser capabilities and language-pack support vary. If the check remains unavailable, repeated permission prompts will not install missing support.</li><li>When hosted voice is enabled for your signed-in account, follow the setup and consent instructions. Choose a hosted interviewer from the available voice list. Start from a fresh Configure page after sign-in if it was already open.</li><li>Hosted transcription receives the completed recorded answer, not every spoken word as a live stream. Wait for processing after the recording stops; a delayed caption is not necessarily an input failure.</li><li>Hosted voice depends on network, provider availability and usage limits. If a hosted route is unavailable, use a browser/device with supported local recognition, or retry when the service is available.</li></ul>
+          <p class="device-guide-note">An anonymous guest can try one free interview before signing in when guest trials are enabled. Hosted cloud AI and voice require verified sign-in and separate consent in the current login-based configuration. Voice availability is not guaranteed on every device.</p>
+        </section>
+        <section id="connection-help" class="device-guide-card">
+          <span class="device-guide-kicker">06 / CONNECTION</span><h2>Network, HTTPS and interruptions</h2>
+          <p>Microphone and camera use require a trusted secure browser context. Open the genuine HTTPS website; do not bypass certificate warnings or use insecure copies of the page.</p>
+          <ol><li>Verify your connection and the website address. Switch to a stable Wi-Fi or mobile connection if required. A hosted free-tier service can take around 50 seconds or more to wake after inactivity.</li><li>Keep the interview tab open and your screen awake. If the browser is backgrounded, locked or a call interrupts it, return and check the current turn and device status.</li><li>Use Retry connection or the applicable device retry control after service recovers. Do not press submit repeatedly while an answer is processing. Saved answers and current session status are authoritative.</li><li>If the session has expired or the page is unavailable, return through Interview History or Configure as appropriate. For more browser errors, see the <a href="/help#network-help">connection guide</a>.</li></ol>
+        </section>
+        <section id="device-privacy" class="device-guide-card">
+          <span class="device-guide-kicker">07 / PRIVACY</span><h2>What your device shares</h2>
+          <p>Camera frames stay in your browser for preview and lighting guidance. Supported local speech recognition stays on-device. With separate hosted voice consent, recorded answer audio and interviewer text are processed by Groq for transcription and synthesis; InterviewCrest stores the transcript and report, not raw audio. Optional cloud text review requires its own consent.</p>
+          <p>Withdraw hosted voice consent in the Live Room to prevent future hosted calls; saved answers remain. You can revoke camera or microphone access in browser permissions. Read our <a href="/privacy">Privacy Policy</a> before sharing information.</p>
+        </section>
+        <section id="device-still-stuck" class="device-guide-card device-guide-final">
+          <h2>Still stuck?</h2><p>Send a support request with your browser and operating system, the failed check, and the exact safe error message. Include steps to reproduce, but never share account passwords, verification codes or interview recordings.</p>
+          <div class="device-guide-actions"><a class="ic-public-primary" href="/guest/setup">Return to Configure</a><a class="ic-public-secondary" href="/contact">Contact Support</a></div>
+        </section>
+      </div>
+    </div>
+  </div>
 </div>

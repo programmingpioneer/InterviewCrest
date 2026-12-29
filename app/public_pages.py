@@ -18,7 +18,7 @@ PAGES={
 "/terms":("Practice terms","stitch-legal-content.html"),
 "/contact":("Contact options","stitch-legal-content.html"),
 "/cookies":("Cookie policy","stitch-legal-content.html"),
-"/interview/permissions":("Microphone access","permission-help.html"),
+"/interview/permissions":("Microphone and camera access","device-guidance.html"),
 "/interview/devices":("Camera and microphone setup","device-guidance.html"),
 "/about":("About InterviewCrest","public-about.html"),
 }
@@ -29,9 +29,12 @@ def public_page(path, request=None):
         return landing_page()
     if path == "/help":
         from app.public_exact import render_exact_public
-        content=(ROOT/"stitch-help-content.html").read_text(encoding="utf-8")
+        from app.public_legal import support_email_link
+        content=(ROOT/"stitch-help-content.html").read_text(encoding="utf-8").replace(
+            "{{SUPPORT_EMAIL_LINK}}",
+            support_email_link("Email support","inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-white text-ink font-body text-label-sm hover:bg-surface-alt transition-colors"))
         return render_exact_public(path,"Help Center & FAQ","help-center",content,
-            '<link rel="stylesheet" href="/v2-static/stitch-help-tailwind.css?v=1"><link rel="stylesheet" href="/v2-static/stitch-help.css?v=1">',
+            '<link rel="stylesheet" href="/v2-static/stitch-help-tailwind.css?v=1"><link rel="stylesheet" href="/v2-static/stitch-help.css?v=20261229-content">',
             '<script src="/v2-static/help-search.js?v=20261227-stitch2" defer></script>')
     if path == "/feedback":
         from app.public_feedback import feedback_page
@@ -50,8 +53,13 @@ def public_page(path, request=None):
 
 def render_public(path,title,filename,status=200):
     content=(ROOT/filename).read_text(encoding="utf-8")
+    if path == "/about":
+        from app.public_legal import support_email_link
+        content=content.replace("{{SUPPORT_EMAIL_LINK}}",support_email_link("Email support","text-cobalt underline"))
     from app.public_exact import render_exact_public
-    styles='<link rel="stylesheet" href="/v2-static/stitch-public-info-tailwind.css?v=1"><link rel="stylesheet" href="/v2-static/stitch-public-info.css?v=1">'
+    styles='<link rel="stylesheet" href="/v2-static/stitch-public-info-tailwind.css?v=1"><link rel="stylesheet" href="/v2-static/stitch-public-info.css?v=20261229-workflow">'
+    if path in {"/interview/permissions","/interview/devices"}:
+        styles+='<link rel="stylesheet" href="/v2-static/ic-device-guide.css?v=20261229-1">'
     scripts='<script src="/v2-static/help-search.js?v=smooth-20261225-2" defer></script>' if path=="/help" else ""
     return render_exact_public(path,title,"public-info",'<div id="public-info">'+content+'</div>',styles,scripts,status=status,allowed=path in DESCRIPTIONS)
 

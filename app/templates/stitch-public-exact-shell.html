@@ -13,14 +13,14 @@
 <link rel="icon" type="image/svg+xml" href="/v2-static/favicon.svg">
 <link rel="stylesheet" href="/v2-static/stitch-home-exact-fonts.css?v=dedup-20261227">
 <link rel="stylesheet" href="/v2-static/stitch-home-exact-tailwind.css?v=1">
-<link rel="stylesheet" href="/v2-static/stitch-home-exact-responsive.css?v=20261228-home-headings">
-<link rel="stylesheet" href="/v2-static/stitch-owner-logo.css?v=2">
+<link rel="stylesheet" href="/v2-static/stitch-home-exact-responsive.css?v=20261229-feedback">
+<link rel="stylesheet" href="/v2-static/stitch-owner-logo.css?v=20261229-footer">
 <link rel="stylesheet" href="/v2-static/stitch-density.css?v=4">
-<link rel="stylesheet" href="/v2-static/mobile-nav.css?v=20261227-4"><link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=20261229-responsive-1"><script src="/v2-static/stitch-loading.js?v=20261229-responsive-1"></script><link rel="stylesheet" href="/v2-static/stitch-navbar-popover.css?v=20261228-menu-tour-3">{{PAGE_STYLES}}<link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261229-responsive-1"><script src="/v2-static/ic-motion-polish.js?v=20261229-responsive-1" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=20261229-responsive-1"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head>
-<body class="guest bg-canvas text-ink font-body antialiased" data-stitch-exact="home" data-public-page="{{PUBLIC_PAGE}}"><a class="ic-exact-skip" href="#main">Skip to content</a><div id="top" class="min-h-screen flex flex-col"><header class="sticky top-0 z-30 bg-surface-white border-b border-border-hairline ic-exact-header" data-shared-navbar data-account-state="pending">
+<link rel="stylesheet" href="/v2-static/mobile-nav.css?v=20261227-4"><link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=20261229-responsive-1"><script src="/v2-static/stitch-loading.js?v=20261229-quick"></script><link rel="stylesheet" href="/v2-static/stitch-navbar-popover.css?v=20261228-menu-tour-3">{{PAGE_STYLES}}<link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261229-responsive-1"><script src="/v2-static/ic-motion-polish.js?v=20261229-responsive-1" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=20261229-logo"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head>
+<body class="guest bg-canvas text-ink font-body antialiased" data-stitch-exact="home" data-public-page="{{PUBLIC_PAGE}}"><a class="ic-exact-skip" href="#main">Skip to content</a><div id="top" class="min-h-screen flex flex-col"><header class="sticky top-0 z-30 bg-surface-white border-b border-border-hairline ic-exact-header" data-shared-navbar data-mobile-menu-ready="true" data-account-state="pending">
       <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6 ic-exact-nav-inner">
         <a href="/" class="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt rounded-sm">
-          <img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest" width="237" height="69" class="ic-owner-logo">
+          <img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest" width="237" height="69" class="ic-owner-logo" fetchpriority="high">
         </a>
 
         <nav aria-label="Primary navigation" class="flex items-center gap-1 bg-canvas border border-border-hairline rounded-full p-1">
@@ -40,25 +40,19 @@
             <span>Start Free Session</span>
             <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
           </a>
+          <button type="button" id="ic-shared-toggle" class="ic-mobile-hamburger" aria-label="Open menu" aria-controls="ic-shared-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         </div>
       </div>
+      <nav id="ic-shared-menu" class="ic-mobile-menu" hidden aria-label="Website menu">
+        <a href="/">Home</a><a href="/guest/setup">Studio</a><a href="/features">Capabilities</a><a href="/role-tracks">Roles</a><a href="/feedback">Feedback</a><a href="/articles">Articles</a><a href="/how-it-works">How it works</a><a href="/login" data-ic-session-link hidden>Sign In</a>
+      </nav>
     </header><main id="main" class="flex-1">{{CONTENT}}</main><footer id="footer" class="bg-ink text-surface-white border-t border-dark-border">
       <div class="max-w-7xl mx-auto px-8 py-16 flex flex-col gap-12">
         <div class="grid grid-cols-12 gap-8">
           <!-- Brand Summary (4 cols) -->
           <div class="col-span-4 flex flex-col gap-4 pr-4">
             <a href="/" class="inline-flex items-center gap-3 self-start">
-              <svg width="30" height="32" viewBox="0 0 36 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M18 1.5L32.5 9.2V22.8C32.5 29.6 25.9 34.9 18 36.8C10.1 34.9 3.5 29.6 3.5 22.8V9.2L18 1.5Z" fill="#0F2D6B"></path>
-                <path d="M18 1.5L32.5 9.2V22.8C32.5 29.6 25.9 34.9 18 36.8V1.5Z" fill="#1E40AF"></path>
-                <path d="M18 4.2L29.8 10.5V22.3C29.8 27.9 24.4 32.3 18 34C11.6 32.3 6.2 27.9 6.2 22.3V10.5L18 4.2Z" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"></path>
-                <rect x="10.2" y="16.5" width="2.4" height="6.5" rx="1.2" fill="#FFFFFF"></rect>
-                <rect x="14.1" y="12.5" width="2.4" height="14.5" rx="1.2" fill="#FFFFFF"></rect>
-                <rect x="18" y="9.5" width="2.4" height="20.5" rx="1.2" fill="#FFFFFF"></rect>
-                <rect x="21.9" y="13.5" width="2.4" height="12.5" rx="1.2" fill="#FFFFFF"></rect>
-                <rect x="25.8" y="17" width="2.4" height="5.5" rx="1.2" fill="#FFFFFF"></rect>
-              </svg>
-              <span class="font-heading text-h3 text-surface-white">InterviewCrest</span>
+              <img src="/v2-static/interviewcrest-owner-logo-hd.svg?v=1" alt="InterviewCrest" width="237" height="69" class="ic-owner-logo ic-footer-owner-logo" loading="lazy">
             </a>
             <p class="font-body text-body-sm text-dark-text-muted text-pretty max-w-xs">
               Voice-first AI interview practice across technical, business, healthcare, and support roles — with transparent rubric feedback.

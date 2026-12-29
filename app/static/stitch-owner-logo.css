@@ -10,3 +10,5 @@
  body[data-stitch-exact] header.ic-exact-header>div>nav{order:3;flex:1 1 100%;justify-content:center;max-width:100%;flex-wrap:wrap}
  body[data-stitch-exact] header.ic-exact-header>div>.ic-shared-desktop{margin-left:auto}
 }
+
+#footer .ic-footer-owner-logo{width:clamp(178px,20vw,207px);height:auto;max-width:100%;filter:brightness(0) invert(1)}

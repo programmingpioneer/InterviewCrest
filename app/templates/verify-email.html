@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>InterviewCrest | Verify Email</title><link rel="icon" href="/v2-static/favicon.svg"><link rel="stylesheet" href="/v2-static/stitch-home-exact-fonts.css?v=dedup-20261227"><link rel="stylesheet" href="/v2-static/stitch-verify-tailwind.css"><link rel="stylesheet" href="/v2-static/stitch-auth-layout.css?v=20261228-guidance-1"><link rel="stylesheet" href="/v2-static/stitch-owner-logo.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-verify.css?v=stitch-20261227"><link rel="stylesheet" href="/v2-static/stitch-density.css?v=4">
-<link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=20261229-responsive-1"><script src="/v2-static/stitch-loading.js?v=20261229-responsive-1"></script><link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261229-responsive-1"><script src="/v2-static/ic-motion-polish.js?v=20261229-responsive-1" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=20261229-responsive-1"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script></head><body class="bg-canvas text-ink font-body antialiased" data-stitch-exact="verify"><a href="#main" class="ic-signup-skip">Skip to content</a>
+<link rel="stylesheet" href="/v2-static/stitch-type-scale.css?v=2"><link rel="stylesheet" href="/v2-static/stitch-loading.css?v=20261229-responsive-1"><script src="/v2-static/stitch-loading.js?v=20261229-responsive-1"></script><link rel="stylesheet" href="/v2-static/ic-feedback-ui.css?v=compact-toast-20261227"><link rel="stylesheet" href="/v2-static/ic-reading-polish.css?v=20261228-chooser-theme-1"><script src="/v2-static/ic-feedback-ui.js?v=20261228-device-outcomes-2" defer></script><link rel="stylesheet" href="/v2-static/ic-motion-polish.css?v=20261229-responsive-1"><script src="/v2-static/ic-motion-polish.js?v=20261229-responsive-1" defer></script><link rel="stylesheet" href="/v2-static/ic-mobile-layout.css?v=20261229-responsive-1"><link rel="stylesheet" href="/v2-static/ic-guided-tour.css?v=tour-touch-20261228-1"><script src="/v2-static/ic-guided-tour.js?v=tour-touch-20261228-1" defer></script><link rel="stylesheet" href="/v2-static/ic-auth-compact.css?v=20261229-1"></head><body class="bg-canvas text-ink font-body antialiased" data-stitch-exact="verify"><a href="#main" class="ic-signup-skip">Skip to content</a>
   <div class="min-h-[1024px] flex flex-col ic-signup-shell" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Clean Auth Header -->
@@ -104,10 +104,6 @@
     <p class="font-body text-body-md text-ink-muted">Enter your 6-digit verification code to complete registration.</p>
   </div>
   <div id="otp-no-challenge" class="flex flex-col gap-4">
-    <div id="otp-expired-banner" hidden role="alert" class="ic-otp-alert">
-      <span class="material-symbols-outlined" aria-hidden="true">timer_off</span>
-      <div><strong>Verification code expired</strong><p>This code has expired for your security. Request a fresh code to continue.</p><a href="/register" id="otp-expired-resend">Request new code</a></div>
-    </div>
     <p id="otp-gate-message" class="font-body text-body-md text-ink-muted">Start signup to request a verification code.</p>
     <a href="/register" id="otp-gate-signup" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-cobalt text-surface-white font-body text-label-md">Return to Sign Up <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
     <a href="/login" class="text-cobalt font-body text-label-md">Already verified? Sign in</a>
@@ -128,6 +124,10 @@
                   <span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>
                   <span>Change email</span>
                 </a>
+              </div>
+<div id="otp-expired-banner" hidden role="alert" class="ic-otp-alert">
+                <span class="material-symbols-outlined" aria-hidden="true">timer_off</span>
+                <div><strong>Verification code expired</strong><p>Select Resend code below to receive a fresh code without leaving this page.</p></div>
               </div>
 <div id="otp-invalid-banner" hidden role="alert" class="ic-otp-alert">
                 <span class="material-symbols-outlined" aria-hidden="true">error</span>
@@ -168,7 +168,7 @@
                 </button>
               </form>
 <div class="pt-4 border-t border-border-hairline flex flex-wrap items-center justify-between gap-3 font-body text-body-sm">
-  <span class="text-ink-muted">Didn&#39;t receive the email?</span><a href="/register" class="text-cobalt font-heading text-label-sm hover:underline">Request a new code</a>
+  <span class="text-ink-muted">Didn&#39;t receive the email?</span><button id="otp-resend" type="button" class="text-cobalt font-heading text-label-sm hover:underline disabled:opacity-75 disabled:cursor-wait">Resend code</button>
 </div>
 <p id="otp-delivery-note" class="font-body text-body-sm text-ink-muted" hidden>Test verification: no email was sent.</p>
 </div></div></section></div></section></main>

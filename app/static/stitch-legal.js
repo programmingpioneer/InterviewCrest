@@ -50,7 +50,7 @@
    const r=await fetch("/api/v1/support/tickets",{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,request_key:key})});
    if(!r.ok){if(r.status===409)key=null;throw Error(r.status===429?"Too many requests. Wait and try again.":r.status===422?"Check your name, email, topic and message.":"Could not save the request. Please try again.");}
    const result=await r.json();if(result.status!=="saved"||!/^IC-[0-9A-F]{32}$/.test(result.ticket_id))throw Error("Could not confirm the saved request. Try again.");
-   copy.textContent="Request saved ("+result.ticket_id+"). Email delivery is not configured in this preview.";
+   copy.textContent="Request saved ("+result.ticket_id+"). Keep this ticket reference. No automatic email confirmation was sent.";
    success.hidden=false;form.reset();key=null;
   }catch(e){err.textContent=e.message||"Request could not be saved. Try again.";err.hidden=false;}
   finally{fields.forEach(el=>el.disabled=false);busy=false;send.disabled=false;send.removeAttribute("aria-busy");label.textContent="Submit Request";}

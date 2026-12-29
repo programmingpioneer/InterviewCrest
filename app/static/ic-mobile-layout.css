@@ -3,7 +3,7 @@
 @media(max-width:1023px){
  body[data-stitch-exact=home] header[data-mobile-menu-ready=true][data-account-state=guest] .ic-exact-account-actions>[data-ic-session-link]:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;font-size:13px;white-space:nowrap;flex:none}
  body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a{flex:0 1 auto;max-width:calc(100% - 116px);min-width:0}
- body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(142px,43vw,184px);height:auto;max-width:100%}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(158px,47vw,195px);height:auto;max-width:100%}
  body [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){left:auto;right:10px;width:min(292px,calc(100vw - 20px));max-height:calc(100dvh - 82px);padding:8px;gap:2px;border-radius:14px}
  body[data-ic-bottom-nav=true] [data-shared-navbar] #ic-shared-menu.ic-mobile-menu:not([hidden]){max-height:calc(100dvh - 148px)}
  body [data-shared-navbar] .ic-mobile-menu-title{font:600 11px/15px Inter,sans-serif;padding:5px 10px 3px;letter-spacing:.04em}
@@ -19,7 +19,7 @@
 @media(max-width:550px){
  body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner{min-height:60px;padding:5px 10px;gap:6px}
  body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-account-actions{gap:6px}
- body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(138px,43vw,170px)}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:clamp(154px,48vw,190px)}
  body[data-stitch-exact=home] #studio{padding:24px 16px 34px}
  body[data-stitch-exact=home] #studio>.text-center{gap:16px}
  body[data-stitch-exact=home] #studio h1{font-size:clamp(27px,7.6vw,33px);line-height:1.19}
@@ -52,7 +52,7 @@
 @media(max-width:359px){
  body[data-stitch-exact=home] #studio>.text-center>div:has(>a[href="/guest/setup"]){grid-template-columns:1fr}
  body[data-stitch-exact=home] #studio>.text-center>div:has(>a[href="/guest/setup"])>a{min-height:44px}
- body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:135px}
+ body[data-stitch-exact=home] header[data-mobile-menu-ready=true] .ic-exact-nav-inner>a>.ic-owner-logo{width:154px}
 }
 
 /* Keep a single brand/action row even at 320px; workflow sits below. */

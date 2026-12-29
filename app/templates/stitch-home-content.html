@@ -276,16 +276,16 @@
             <div class="ic-home-heading-copy">
               <span class="font-body text-label-sm text-cobalt">Try before you sign up</span>
               <h2 class="font-heading text-h2 text-ink text-balance">
-                Practice freely as a guest. Keep what matters.
+                Try one interview. Build on your progress.
               </h2>
               <p class="font-body text-body-md text-ink-muted text-pretty">
-                Run your first voice interview with zero friction, then create an account only when you want to save full reports and track improvement over time.
+                Start with one free reference interview. Sign in to continue practising, save full reports and unlock available hosted AI and voice features.
               </p>
             </div>
         </div>
         <div class="grid grid-cols-12 gap-12 items-center">
           <!-- Left Column: Guest vs Account Value (6 cols) -->
-          <div class="col-span-6 flex flex-col gap-6">
+          <div class="col-span-6 flex flex-col gap-6 ic-guest-benefits">
 
 
             <div class="flex flex-col gap-4">
@@ -294,9 +294,9 @@
                   <span class="material-symbols-outlined text-xl" aria-hidden="true">bolt</span>
                 </span>
                 <div>
-                  <h3 class="font-heading text-label-md text-ink">Instant Guest Run · No account needed</h3>
+                  <h3 class="font-heading text-label-md text-ink">One free reference interview</h3>
                   <p class="font-body text-body-sm text-ink-muted mt-1">
-                    Get an immediate Quick Score, strengths, and top rubric improvements right after you finish speaking.
+                    See available reference feedback and practical improvements without creating an account.
                   </p>
                 </div>
               </div>
@@ -306,9 +306,9 @@
                   <span class="material-symbols-outlined text-xl" aria-hidden="true">bookmark_added</span>
                 </span>
                 <div>
-                  <h3 class="font-heading text-label-md text-ink">Free Account · Full history &amp; reports</h3>
+                  <h3 class="font-heading text-label-md text-ink">Free account: Continue practising</h3>
                   <p class="font-body text-body-sm text-ink-muted mt-1">
-                    Unlock question-by-question breakdowns, saved transcripts, and score trends across every practice session.
+                    Access saved reports, session history and comparable score trends. Hosted AI and voice require sign-in and consent.
                   </p>
                 </div>
               </div>
@@ -326,9 +326,9 @@
           </div>
 
           <!-- Right Column: Interactive Role Feedback Preview (6 cols) -->
-          <div class="col-span-6 rounded-xl border border-border-hairline bg-surface-white p-7 flex flex-col gap-6">
+          <div id="ic-feedback-preview" class="col-span-6 rounded-xl border border-border-hairline bg-surface-white p-7 flex flex-col gap-6">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-border-hairline">
-              <span class="font-heading text-label-md text-ink">Sample Rubric Preview</span>
+              <span class="font-heading text-label-md text-ink">Sample Rubric Preview</span><button type="button" id="ic-preview-toggle" class="ic-preview-toggle" aria-pressed="false">Pause preview</button>
               <div class="flex items-center gap-1 bg-canvas border border-border-hairline rounded-full p-1" role="tablist" aria-label="Sample feedback by role">
                 <button type="button" data-fb-role="analyst" class="fb-tab px-3 py-1 rounded-full bg-cobalt text-surface-white font-body text-label-sm transition-colors">Data Analyst</button>
                 <button type="button" data-fb-role="swe" class="fb-tab px-3 py-1 rounded-full text-ink-muted hover:text-ink font-body text-label-sm transition-colors">Software Eng</button>

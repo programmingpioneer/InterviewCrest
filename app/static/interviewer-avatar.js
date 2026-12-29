@@ -6,34 +6,50 @@
  if(!host)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
  const voices={
-  alex:{name:"Alex",skin:"#bb876a",light:"#e7bb97",shadow:"#895d4b",hair:"#24252d",jacket:"#263d59",shirt:"#b9c8d9"},
-  maya:{name:"Maya",skin:"#ac7559",light:"#e1aa83",shadow:"#784b3e",hair:"#2d2328",jacket:"#39566c",shirt:"#e7d9c4"}
+  alex:{name:"Alex",skin:"#bb8871",light:"#ecc2a6",shadow:"#8d5a49",hair:"#28252b",hairLight:"#4a4446",jacket:"#263c53",jacketLight:"#3e5670",shirt:"#ebeff2",iris:"#44392f",lip:"#a86c60"},
+  maya:{name:"Maya",skin:"#b98668",light:"#efbf98",shadow:"#8d5947",hair:"#382b2b",hairLight:"#655048",jacket:"#334759",jacketLight:"#4e6173",shirt:"#efe1d2",iris:"#57443b",lip:"#ad6867"}
  };
  let identity="alex",audio=null,raf=0,shape=[16,0.8],target=[16,0.8],resetTimer=0,blinkTimer=0,lastCue=-1, lastFrame=0;
  const ids={mouth:null,lips:null,teeth:null,eyes:[]};
  function portrait(key){
+  // Original vector artwork: fictional adult professional interviewers.
+  // Fixed mouth coordinates and eye hooks stay aligned to the existing speech rig.
   const v=voices[key],female=key==="maya";
-  const hairBack=female?'<path d="M70 75Q63 36 93 21Q112 10 137 19Q170 19 178 57L183 114Q178 139 191 169L148 153 88 153 51 165Q66 139 64 111Z" fill="'+v.hair+'"/><path d="M78 46Q63 95 75 141M164 44Q178 91 167 145" fill="none" stroke="#49343a" stroke-width="5" stroke-linecap="round"/>':'';
-  const frontHair=female?'<path d="M74 73Q61 37 91 22Q117 9 143 24Q169 27 173 70Q158 64 149 42Q124 64 84 66L82 89Q71 82 74 73Z" fill="'+v.hair+'"/><path d="M82 55Q114 48 142 28M88 32Q110 17 134 26" stroke="#584047" fill="none" stroke-width="3" stroke-linecap="round"/>':'<path d="M72 76Q65 52 80 29Q97 12 131 15Q161 17 171 40Q179 57 169 79L162 59Q150 45 140 38Q117 60 86 56L79 78Z" fill="'+v.hair+'"/><path d="M83 36Q107 17 141 30M90 45Q120 23 151 37" stroke="#444752" fill="none" stroke-width="3" stroke-linecap="round"/>';
-  const attire=female?'<path d="M97 155L120 177 143 155 157 160 153 214H87L83 160Z" fill="'+v.shirt+'"/><path d="M97 152L80 165 105 180 92 184 111 214H33Q34 184 66 166Z M143 152L160 165 137 180 148 184 129 214H207Q206 184 174 166Z" fill="'+v.jacket+'"/>':'<path d="M98 153L120 169 142 153 155 161 149 214H91L85 161Z" fill="'+v.shirt+'"/><path d="M98 157L115 174 103 184 88 165M142 157L125 174 137 184 152 165" fill="#edf2f6"/><path d="M98 152L78 165 104 181 91 187 111 214H32Q33 184 66 166Z M142 152L162 165 136 181 149 187 129 214H208Q207 184 174 166Z" fill="'+v.jacket+'"/>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 214" class="ic-interviewer-portrait" aria-hidden="true">'+
-   '<defs><linearGradient id="ic-skin" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="'+v.light+'"/><stop offset=".52" stop-color="'+v.skin+'"/><stop offset="1" stop-color="'+v.shadow+'"/></linearGradient><linearGradient id="ic-neck" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+v.shadow+'"/><stop offset="1" stop-color="'+v.skin+'"/></linearGradient><radialGradient id="ic-bg"><stop stop-color="#314f64"/><stop offset="1" stop-color="#172635"/></radialGradient></defs>'+
-   '<rect x="0" y="0" width="240" height="214" rx="12" fill="url(#ic-bg)"/>'+hairBack+
-   '<path d="M101 131L101 154Q120 171 139 154L139 131" fill="url(#ic-neck)"/>'+
-   '<path d="M101 151Q83 155 65 163Q32 176 27 214H213Q208 176 175 163L139 151Z" fill="'+v.jacket+'"/>'+attire+
-   '<ellipse cx="76" cy="92" rx="9" ry="16" fill="'+v.skin+'"/><ellipse cx="164" cy="92" rx="9" ry="16" fill="'+v.skin+'"/>'+
-   '<path d="M80 68Q79 47 98 35Q120 24 143 35Q161 44 161 70L160 103Q157 124 143 138L133 145Q120 150 107 145L97 138Q83 124 80 103Z" fill="url(#ic-skin)"/>'+
-   '<path d="M84 93Q87 113 98 130L106 137Q116 145 131 141" fill="none" stroke="'+v.shadow+'" stroke-opacity=".23" stroke-width="2"/>'+
+  const hairBack=female?
+   "<path d='M72 78Q61 58 73 36Q85 13 121 16Q158 14 174 42Q185 61 176 97Q176 131 191 168Q159 159 144 147L95 150Q74 167 48 169Q64 149 64 119Z' fill='url(#ic-hair)'/><path d='M76 52C69 77 72 112 62 145M167 49C176 74 163 121 180 151' stroke='#917263' stroke-opacity='.27' stroke-width='2' fill='none' stroke-linecap='round'/>":"";
+  const frontHair=female?
+   "<path d='M76 80Q65 60 78 38Q91 15 125 20Q158 20 170 46Q176 60 168 82L162 68Q155 55 145 42Q125 62 86 68L82 86Z' fill='url(#ic-hair)'/><path d='M78 57Q91 28 122 27Q147 23 165 46M84 58Q116 48 142 34M87 42Q108 23 133 29' stroke='#a38170' stroke-opacity='.27' stroke-width='1.6' stroke-linecap='round' fill='none'/>":
+   "<path d='M75 82Q67 64 74 45Q82 21 111 18Q138 13 156 25Q181 36 172 65L167 80L160 61Q150 50 139 40Q118 59 88 60L81 82Z' fill='url(#ic-hair)'/><path d='M80 43Q99 22 133 25Q151 26 163 41M84 50Q110 33 138 32M98 25Q128 17 148 31' stroke='#999398' stroke-opacity='.29' stroke-width='1.7' stroke-linecap='round' fill='none'/>"
+  const attire=female?
+   "<path d='M100 150Q120 170 140 150L151 161L149 214H91L89 161Z' fill='"+v.shirt+"'/><path d='M81 158L100 151 120 176 108 182 118 214H32Q36 181 67 167Z M159 158L140 151 120 176 132 182 122 214H208Q204 181 173 167Z' fill='url(#ic-suit)'/><path d='M96 156L79 167 108 182M144 156L161 167 132 182' stroke='#a8b9c9' stroke-opacity='.36' stroke-width='1.3' fill='none'/>":
+   "<path d='M100 151L120 169 140 151 155 161 150 214H90L85 161Z' fill='"+v.shirt+"'/><path d='M120 168L114 176 118 184 116 214H124L122 184 126 176Z' fill='#536b83'/><path d='M100 155L116 170 105 181 91 163M140 155L124 170 135 181 149 163' fill='#f8fafc' stroke='#b5c3cd' stroke-width='.8'/><path d='M81 158L100 151 108 176 95 186 111 214H32Q36 181 67 166Z M159 158L140 151 132 176 145 186 129 214H208Q204 181 173 166Z' fill='url(#ic-suit)'/><path d='M99 153L83 166 108 176 95 186 111 214M141 153L157 166 132 176 145 186 129 214' fill='none' stroke='#a8b9c9' stroke-opacity='.35' stroke-width='1.3'/>";
+  const eye=(x)=>"<g data-eye transform='translate("+x+" 88)'><path d='M-10.2 .5Q-.6 -5.1 10.2 .3Q.3 4.8 -10.2 .5Z' fill='#faeee7'/><circle cx='.4' cy='.1' r='3.7' fill='"+v.iris+"'/><circle cx='.4' cy='.1' r='2.1' fill='#241f20'/><circle cx='-.8' cy='-1.1' r='.9' fill='#fff'/><path d='M-10.2 .5Q-.6 -5.1 10.2 .3' stroke='#4d3934' stroke-width='1.1' fill='none' stroke-linecap='round'/><path d='M-7.5 3Q0 6 7.8 2.9' fill='none' stroke='"+v.shadow+"' stroke-opacity='.38' stroke-width='.8'/></g>";
+  return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 214' class='ic-interviewer-portrait' aria-hidden='true'>"+
+   "<defs>"+
+   "<radialGradient id='ic-bg' cx='.46' cy='.35' r='.76'><stop stop-color='#415f70'/><stop offset='.60' stop-color='#243849'/><stop offset='1' stop-color='#182733'/></radialGradient>"+
+   "<linearGradient id='ic-skin' x1='0' y1='0' x2='1' y2='.8'><stop stop-color='"+v.light+"'/><stop offset='.50' stop-color='"+v.skin+"'/><stop offset='1' stop-color='"+v.shadow+"'/></linearGradient>"+
+   "<linearGradient id='ic-neck' x1='0' y1='0' x2='.3' y2='1'><stop stop-color='"+v.shadow+"'/><stop offset='1' stop-color='"+v.skin+"'/></linearGradient>"+
+   "<linearGradient id='ic-hair' x1='.25' y1='0' x2='.9' y2='1'><stop stop-color='"+v.hairLight+"'/><stop offset='.72' stop-color='"+v.hair+"'/><stop offset='1' stop-color='#211f24'/></linearGradient>"+
+   "<linearGradient id='ic-suit' x1='0' y1='0' x2='.9' y2='1'><stop stop-color='"+v.jacketLight+"'/><stop offset='.55' stop-color='"+v.jacket+"'/><stop offset='1' stop-color='#1a2b3b'/></linearGradient>"+
+   "<radialGradient id='ic-cheek'><stop stop-color='#f3c6b1' stop-opacity='.36'/><stop offset='1' stop-color='#f3c6b1' stop-opacity='0'/></radialGradient>"+
+   "</defs><rect width='240' height='214' fill='url(#ic-bg)'/><ellipse cx='120' cy='114' rx='87' ry='90' fill='#8aabbc' opacity='.075'/>"+
+   hairBack+
+   "<path d='M100 131L100 155Q120 169 140 155L140 131Z' fill='url(#ic-neck)'/>"+
+   "<path d='M99 151Q81 155 65 163Q33 178 26 214H214Q207 178 175 163L141 151Z' fill='url(#ic-suit)'/>"+
+   attire+
+   "<path d='M49 188Q73 180 87 193M191 188Q167 180 153 193' stroke='#dbe9f7' stroke-width='1.1' stroke-opacity='.14' fill='none'/>"+
+   "<ellipse cx='75.5' cy='94' rx='8.9' ry='15.2' fill='"+v.skin+"'/><ellipse cx='164.5' cy='94' rx='8.9' ry='15.2' fill='"+v.shadow+"'/><path d='M74 86Q68 93 75 101M164 85Q171 91 164 102' fill='none' stroke='"+v.shadow+"' stroke-opacity='.70' stroke-width='1.4' stroke-linecap='round'/>"+
+   "<path d='M77 69Q77 43 95 34Q118 23 143 33Q163 43 163 69L162 99Q161 119 148 135Q136 149 120 150Q104 149 92 135Q79 119 78 100Z' fill='url(#ic-skin)' stroke='"+v.shadow+"' stroke-opacity='.30' stroke-width='.8'/>"+
+   "<path d='M82 96Q84 119 100 138Q113 149 131 144' fill='none' stroke='"+v.shadow+"' stroke-opacity='.29' stroke-width='1.5' stroke-linecap='round'/><ellipse cx='92' cy='104' rx='14' ry='10' fill='url(#ic-cheek)'/><ellipse cx='143' cy='103' rx='12' ry='10' fill='url(#ic-cheek)' opacity='.65'/>"+
    frontHair+
-   '<path d="M88 78Q100 73 111 78M129 78Q140 73 152 78" stroke="'+v.hair+'" stroke-width="'+(female?2.3:3)+'" fill="none" stroke-linecap="round"/>'+
-   '<g data-eye transform="translate(100 88)"><path d="M-10 0Q0 -6 10 0Q0 5 -10 0Z" fill="#f4eee5"/><circle cx="0" cy="0" r="4" fill="#3b302b"/><circle cx="-1" cy="-1.3" r="1" fill="#fff"/><path d="M-10 0Q0 -6 10 0" stroke="#59433b" stroke-width="1.2" fill="none"/></g>'+
-   '<g data-eye transform="translate(140 88)"><path d="M-10 0Q0 -6 10 0Q0 5 -10 0Z" fill="#f4eee5"/><circle cx="0" cy="0" r="4" fill="#3b302b"/><circle cx="-1" cy="-1.3" r="1" fill="#fff"/><path d="M-10 0Q0 -6 10 0" stroke="#59433b" stroke-width="1.2" fill="none"/></g>'+
-   '<path d="M118 87Q116 97 113 105Q120 109 127 105" fill="none" stroke="'+v.shadow+'" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>'+
-   '<path d="M116 108Q120 110 124 108" stroke="'+v.shadow+'" stroke-width="1" fill="none"/>'+
-   '<path data-mouth-lips d="M104 119Q120 116 136 119Q120 122 104 119Z" fill="'+(female?"#95524d":"#995f50")+'"/><path data-mouth d="M104 119Q120 119 136 119Q120 120 104 119Z" fill="#4b2727"/><path data-teeth d="" fill="#f8ebde" opacity="0"/>'+
-   '<path d="M110 132Q120 134 130 132" stroke="'+v.shadow+'" stroke-opacity=".45" fill="none" stroke-width="1.2"/>'+
-   (female?'<circle cx="77" cy="107" r="2.4" fill="#d5b685"/><circle cx="163" cy="107" r="2.4" fill="#d5b685"/>':'')+
-   '</svg>';
+   "<path d='M88.5 78.7Q99.5 74 111 78.2M129 78.2Q140.7 73.8 152.2 78.6' stroke='"+v.hair+"' stroke-width='"+(female?2.4:2.9)+"' fill='none' stroke-linecap='round'/>"+
+   eye(100)+eye(140)+
+   "<path d='M119 88Q118 96 113.7 104Q113.3 106 116.5 107.2M127 104Q125.6 107.5 122.2 107.8' fill='none' stroke='"+v.shadow+"' stroke-opacity='.60' stroke-width='1.45' stroke-linecap='round'/><path d='M118 92Q117.4 98 116 102' fill='none' stroke='#f5d3b6' stroke-opacity='.38' stroke-width='1.4' stroke-linecap='round'/>"+
+   "<path d='M116 108.7Q120 110 124 108.7' stroke='"+v.shadow+"' stroke-opacity='.55' stroke-width='1.1' fill='none'/>"+
+   "<path data-mouth-lips d='M104 119Q120 116 136 119Q120 122 104 119Z' fill='"+v.lip+"'/><path data-mouth d='M104 119Q120 119 136 119Q120 120 104 119Z' fill='#4b2727'/><path data-teeth d='' fill='#f8ebde' opacity='0'/>"+
+   "<path d='M110 132Q120 135 130 132' stroke='"+v.shadow+"' stroke-opacity='.34' fill='none' stroke-width='1.2' stroke-linecap='round'/>"+
+   (female?"<circle cx='76.6' cy='107.5' r='2' fill='#d5b685'/><circle cx='163.4' cy='107.5' r='2' fill='#d5b685'/>":"")+
+   "</svg>";
  }
  // Standard Windows viseme IDs (0-21) use an intentionally small, readable
  // family of mouth poses; this is a 2D rig, not a photorealistic video.

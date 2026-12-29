@@ -50,3 +50,8 @@
 @media(prefers-reduced-motion:reduce){#legal-center *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 #legal-center .legal-data-card{background:#181c1f!important;color:#fff!important;border-color:#2d3339!important}#legal-center .legal-data-card .text-teal-soft,#legal-center .legal-data-card .legal-icon{color:#bde9e2!important}#legal-center .legal-data-card ul{color:#d3d9e2!important}#legal-center .legal-data-card a{background:#fff!important;color:#181c1f!important;min-height:44px}
+/* Expanded policy copy uses readable line lengths and natural content flow. */
+#legal-center .legal-doc p,#legal-center #contact p{font-size:15px;line-height:1.72;max-width:78ch;color:#475569}
+#legal-center .legal-doc p a{text-decoration:underline;text-underline-offset:3px;color:#1e40af}
+#legal-center .legal-doc .grid-cols-2 p,#legal-center .legal-doc .grid-cols-3>div{line-height:1.65}
+#legal-center #contact-form-note{background:#f4f7fc;border:1px solid #d8dfec;border-radius:10px;padding:12px}

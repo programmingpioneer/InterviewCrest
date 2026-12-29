@@ -70,9 +70,10 @@ def main():
                     c.close()
                     c=context(dict(challenge,expiresAt=0));page=c.new_page()
                     page.goto(ORIGIN+"/verify-email")
-                    expect(page.locator("#otp-expired-banner")).to_be_visible()
+                    expect(page.locator("#otp-no-challenge")).to_be_visible()
+                    expect(page.locator("#otp-gate-message")).to_contain_text("no longer active")
                     expect(page.locator("#panel-otp")).to_be_hidden()
-                    assert page.locator("#otp-expired-resend").get_attribute("href")=="/register"
+                    assert page.locator("#otp-gate-signup").get_attribute("href")=="/register"
                     c.close()
                     c=context();page=c.new_page();page.goto(ORIGIN+"/verify-email")
                     expect(page.locator("#otp-no-challenge")).to_be_visible()

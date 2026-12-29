@@ -60,3 +60,11 @@
 .ic-help-links h2{font-size:18px;margin:0 0 8px}
 .ic-help-links a{display:flex;align-items:center;min-height:44px;color:var(--ic-primary-hover);font-weight:600;line-height:1.5;font-size:14px}
 .ic-phase-public :focus-visible{outline:3px solid #1e40af;outline-offset:3px}
+#ic-how-workflow .ic-how-eyebrow{color:#1e40af;font-weight:650;font-size:13px}
+#ic-how-workflow .ic-public-step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#ic-how-workflow .ic-public-step{display:flex;align-items:flex-start;gap:14px;padding:20px;min-width:0}
+#ic-how-workflow .ic-how-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e8efff;color:#1e40af;font-size:24px;flex:none}
+#ic-how-workflow .ic-public-step-index{display:block;background:none;border:0;width:auto;height:auto;padding:0;color:#1e40af;font-size:12px;font-weight:700;margin-bottom:6px;text-align:left}
+#ic-how-workflow .ic-public-step>div{min-width:0}
+#ic-how-workflow .ic-public-step:last-child{grid-column:1/-1}
+@media(max-width:768px){#ic-how-workflow .ic-public-step-list{grid-template-columns:minmax(0,1fr)}#ic-how-workflow .ic-public-step{padding:16px}}

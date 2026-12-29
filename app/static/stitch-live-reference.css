@@ -208,3 +208,16 @@ body[data-stitch-exact=live] .ic-call-dock .ic-live-utility{justify-content:cent
 .ic-cloud-consent::backdrop{background:#0f172a88}
 .ic-cloud-consent h2{font-size:1.2rem;font-weight:700;margin-bottom:12px}.ic-cloud-consent p{font-size:.9rem;line-height:1.6}
 .ic-cloud-consent #cloud-consent-accept{background:#2563eb;color:white;border-color:#2563eb}
+
+/* Keep the interviewer framed like a participant, with identity below the portrait.
+   Compact sizes preserve the candidate tile and call dock at short viewports. */
+body[data-stitch-exact=live] #ai-call-tile .ic-ai-center{display:flex;flex-direction:column!important;justify-content:center;align-items:center;text-align:center!important;gap:7px;min-width:0}
+body[data-stitch-exact=live] #ai-call-tile .ic-ai-center>.ic-avatar-frame{width:clamp(112px,11vw,156px);max-width:100%;border-radius:12px;border:1px solid #536d80;flex:none}
+body[data-stitch-exact=live] #ai-call-tile .ic-avatar-frame[data-speaking=true]{border-color:#75c7b6;box-shadow:0 0 0 2px #75c7b633}
+body[data-stitch-exact=live] #ai-call-tile .ic-ai-center>div:last-child{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 7px;width:100%;min-width:0;max-width:none;flex:0 0 auto;text-align:center}
+body[data-stitch-exact=live] #ai-call-tile [data-interviewer-name]{max-width:100%;overflow-wrap:anywhere}
+body[data-stitch-exact=live] #ai-call-tile #ai-stage-status-text{flex-basis:100%;max-width:none;text-align:center;overflow-wrap:anywhere}
+@media(max-width:600px) and (min-height:700px){body[data-stitch-exact=live] #ai-call-tile .ic-ai-center>.ic-avatar-frame{width:clamp(118px,34vw,144px)}}
+@media(max-width:600px) and (max-height:699px){body[data-stitch-exact=live] #ai-call-tile .ic-ai-center{gap:4px}body[data-stitch-exact=live] #ai-call-tile .ic-ai-center>.ic-avatar-frame{width:clamp(74px,21vw,98px)}}
+@media(min-width:601px) and (max-height:480px){body[data-stitch-exact=live] #ai-call-tile .ic-ai-center{gap:4px}body[data-stitch-exact=live] #ai-call-tile .ic-ai-center>.ic-avatar-frame{width:86px}}
+@media(min-width:1024px) and (min-height:481px) and (max-height:760px){body[data-stitch-exact=live] #ai-call-tile .ic-ai-center>.ic-avatar-frame{width:110px}}

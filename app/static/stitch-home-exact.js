@@ -148,3 +148,44 @@
     tab.addEventListener('click',()=>tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab))));
   }
 })();
+
+// Illustrative role rotation is independent of real interview state.
+(() => {
+  const preview=document.getElementById("ic-feedback-preview"), toggle=document.getElementById("ic-preview-toggle");
+  if(!preview || !toggle || preview.dataset.rotationReady)return;
+  preview.dataset.rotationReady="true";
+  const tabs=[...preview.querySelectorAll(".fb-tab")], reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let timer=0, visible=false, manual=false, rotating=false, hovered=false;
+  const pause=()=>{clearTimeout(timer);timer=0;};
+  function schedule(){
+    pause();
+    if(manual||reduce.matches||document.hidden||!visible||hovered||preview.contains(document.activeElement))return;
+    timer=setTimeout(()=>{
+      const index=tabs.findIndex(t=>t.getAttribute("aria-selected")==="true");
+      rotating=true;tabs[(index+1)%tabs.length].click();rotating=false;
+      schedule();
+    },6500);
+  }
+  function update(){
+    toggle.textContent=manual?"Play preview":"Pause preview";
+    toggle.setAttribute("aria-pressed",String(manual));
+    toggle.hidden=reduce.matches;
+    schedule();
+  }
+  tabs.forEach(t=>t.addEventListener("click",()=>{
+    if(!rotating){manual=true;update();}
+    if(!reduce.matches)for(const el of preview.querySelectorAll("#fb-prompt,#fb-strength,#fb-improve"))el.animate([{opacity:.65},{opacity:1}],{duration:220});
+  }));
+  toggle.addEventListener("click",()=>{manual=!manual;update();});
+  preview.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovered=true;pause();}});
+  preview.addEventListener("pointerleave",()=>{hovered=false;schedule();});
+  preview.addEventListener("focusin",pause);
+  preview.addEventListener("focusout",()=>setTimeout(schedule,0));
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.2});
+  observer.observe(preview);
+  document.addEventListener("visibilitychange",schedule);
+  reduce.addEventListener("change",update);
+  window.addEventListener("pagehide",pause);
+  window.addEventListener("pageshow",schedule);
+  update();
+})();

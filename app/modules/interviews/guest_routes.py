@@ -153,7 +153,7 @@ def landing_page(job_roles=None):
         "META":metadata("/", "Free interview practice", allowed=True),
     })
     from app.public_exact import render_exact_public
-    return render_exact_public("/", "AI Voice Interview Practice", "home", content, "", '<script src="/v2-static/stitch-home-exact.js?v=2" defer></script>')
+    return render_exact_public("/", "AI Voice Interview Practice", "home", content, "", '<script src="/v2-static/stitch-home-exact.js?v=20261229-role-preview" defer></script>')
 
 
 def options(pairs, selected):

@@ -13,7 +13,7 @@
           </h1>
 
           <p class="font-body text-body-lg text-ink-muted text-pretty max-w-2xl">
-            Clear answers on camera and microphone setup, 1/5/15-minute answer allowances, reference scoring, and session privacy.
+            Practical, step-by-step answers about starting an interview, fixing your devices, reading feedback, saving reports and controlling your account data.
           </p>
 
           <!-- Search Input -->
@@ -189,6 +189,7 @@
               <span>Contact Support</span>
               <svg class="faq-icon text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#arrow-right"/></svg>
             </a>
+            {{SUPPORT_EMAIL_LINK}}
             <a href="/guest/setup" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-dark-panel border border-dark-border text-surface-white font-body text-label-sm hover:border-cobalt transition-colors">
               <span>Start Free Session</span>
             </a>
@@ -241,7 +242,7 @@
                 <span>Can I practice an interview before creating an account?</span>
                 <svg class="faq-icon text-xl text-cobalt shrink-0 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-guest-vs-account" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty">Yes. Choose a role or an article-based practice and start without an account. Your Quick Score is available after the interview. Create an account or sign in to open the same full report and keep it in your interview history.</div>
+              <div id="answer-guest-vs-account" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty"><p>Yes. With the current guest trial limit enabled, you can try one free interview in your browser before signing in. Select a curated role, a custom job title, or an article-based practice. The reference question plan works without optional cloud AI where your device supports local English speech recognition.</p><p>After you finish, open Quick Score. Create an eligible account or sign in to claim the same unexpired report and preserve it in Interview History. Unclaimed guest interviews expire after 24 hours. An empty cancelled attempt doesn't create a report; the anonymous trial remains used. Cloud AI and hosted voice are available only with verified sign-in and separate consent in login-based access mode.</p><p><a class="text-cobalt underline" href="/guest/setup">Configure your interview</a> ? <a class="text-cobalt underline" href="/login">Sign in</a></p></div>
             </div>
 
             <div id="faq-speaking-budget" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="getting-started">
@@ -249,7 +250,7 @@
                 <span>How do 1, 5, and 15 minute speaking budgets work?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-speaking-budget" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Choose 1 minute for 3 questions, 5 minutes for 6 adaptive questions, or 15 minutes for a 14-question mock interview. The answer allowance begins when your speech is detected; AI playback and thinking before you speak do not consume it. A short silence submits the answer. Each turn has a bounded waiting period.</div>
+              <div id="answer-speaking-budget" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>Choose a 1-minute Quick Practice (3 questions), 5-minute adaptive Quick Practice (6 questions), or a 15-minute full session (up to 14 questions). These are speaking allowances, not a guaranteed total call length: interviewer playback, thinking time and processing can extend the wall-clock duration.</p><p>The speaking timer starts when your answer begins. Use Submit to finish the current answer when available, and follow any prompt if silence, a time limit or device disconnection interrupts the turn. Make each answer focused: give your short point first, explain the reason, and include one practical example.</p></div>
             </div>
 
             <div id="faq-roles-levels" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="getting-started">
@@ -257,7 +258,7 @@
                 <span>Which job roles and difficulty levels are supported?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-roles-levels" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Browse the 12 supported role tracks and select the available experience level and interview focus in Configure. Questions come from the selected track and validated follow-ups. <a class="text-cobalt underline" href="/role-tracks">Explore roles</a>. Resume-based tailoring and arbitrary job descriptions are not available yet.</div>
+              <div id="answer-roles-levels" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>Start with a curated <a class="text-cobalt underline" href="/role-tracks">role track</a> or search for your own custom job title in Configure. Select Student/Graduate, Mid-Level or Senior/Lead, then select one role-relevant focus. Optional interview context helps tailor custom-role questions. Use generic context rather than names, client details or confidential projects.</p><p>Curated roles use reference criteria; custom roles can receive validated tailored feedback when the AI plan is available, but do not receive a calibrated competency score. If an AI plan cannot be generated, reference practice remains available. Resume upload is not part of the current Configure flow.</p></div>
             </div>
           </div>
         </section>
@@ -278,7 +279,7 @@
                 <span>Why is the live camera required during an interview?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-camera-required" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>The current live interview uses a camera check before entry and keeps the camera active during the call. Your browser shows local framing and lighting guidance. We do not infer emotion, eye contact, personality or hiring suitability from camera images.</div>
+              <div id="answer-camera-required" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>The current live interview uses a camera check before entry and keeps a local camera preview in the call, so you can practise framing and look at the interviewer. Camera frames remain in the browser; filters affect only your preview. The camera is not a personality test and does not estimate fear, emotions, confidence, honesty or hiring suitability from your appearance.</p><p>If you don't have a working camera or can't grant access, the live room may remain unavailable. You can still explore interview articles and preparation guides. See <a class="text-cobalt underline" href="/interview/devices#camera-help">camera troubleshooting</a> to check lighting, device selection and permissions.</p></div>
             </div>
 
             <div id="faq-camera-permissions" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="camera-audio">
@@ -286,7 +287,7 @@
                 <span>My browser blocked camera or microphone access — how do I fix it?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-camera-permissions" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Open your browser Settings, then Site settings, Camera and Microphone. Allow access for this website and return to Configure to test your devices. Close other apps using your camera or microphone. <a class="text-cobalt underline" href="/interview/permissions">Permission help</a> and <a class="text-cobalt underline" href="/interview/devices">device setup</a> provide step-by-step guidance.</div>
+              <div id="answer-camera-permissions" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>Microphone, camera, speaker and voice captions are separate checks. First verify microphone and camera access in your browser's site permissions and system privacy settings. Close other call or camera apps. Test the input meter, check the preview, then play the speaker test and confirm the sound. Bluetooth or USB devices can change the default input/output, so choose and test the intended device again.</p><p>If voice captions remain unavailable, use Check again after enabling supported local English speech recognition. Sign in if you want hosted voice where it is available; this needs separate consent. Do not keep allowing microphone access to solve missing speech recognition support. Follow our <a class="text-cobalt underline" href="/interview/permissions">complete device and permissions guide</a> for Android Chrome, Edge, iOS Safari, Bluetooth and HTTPS issues.</p></div>
             </div>
 
             <div id="faq-pauses-turns" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="camera-audio">
@@ -294,7 +295,7 @@
                 <span>What if I get cut off or want to pause between questions?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-pauses-turns" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Take a moment to think before answering. The timer begins when speech is detected and a short silence can submit your answer automatically. You can also use Submit. Completed answers are saved as you go; if a device disconnects, follow the reconnect instructions.</div>
+              <div id="answer-pauses-turns" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>Take a moment to think before answering. The timer begins when speech is detected; a short silence can submit your answer automatically in supported browser speech mode. You can also use Submit. With hosted voice, the transcript is processed after the recording stops, so do not expect each word to appear as you speak.</p><p>Wait while a submitted answer is saving or a next question is preparing. Saved answers persist independently of optional review. If the microphone or camera stops, remain in the Live Room and use its retry control. Before refreshing, check the current turn status; avoid creating a second attempt or resubmitting a saved answer.</p></div>
             </div>
           </div>
         </section>
@@ -315,7 +316,7 @@
                 <span>What do the four specialized review agents measure?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-four-agents" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>The report organizes feedback into Fear &amp; Stress, Expression &amp; Camera, Confidence &amp; Delivery, and Accuracy &amp; Verification perspectives. Actual reference criteria, saved answers and measured voice/camera observations are shown when available. Fear, stress, facial expressions and confidence cannot be determined reliably from these measurements; unmeasured indicators remain unavailable.</div>
+              <div id="answer-four-agents" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>The report organizes feedback into Fear &amp; Stress, Expression &amp; Camera, Confidence &amp; Delivery, and Accuracy &amp; Verification perspectives. These headings are coaching categories, not a psychological assessment. Actual reference checks, evidence in saved answers and available local speech/camera observations are shown when supported.</p><p>Do not interpret the report as measuring your mental state, personality, expressions or hiring suitability. Timing and local preview measurements cannot establish emotions or confidence. Where a measurement or review is unavailable the report labels it accordingly rather than inventing a result.</p></div>
             </div>
 
             <div id="faq-score-calc" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="scoring">
@@ -323,7 +324,7 @@
                 <span>How is my reference coverage score (out of 100) calculated?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-score-calc" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Your reference coverage score reflects the question-specific rubric checks that can be verified from saved answers. Unassessed answers and unavailable measurements are labelled rather than guessed. The full report includes evidence, strengths and improvement suggestions. This is practice feedback, not a hiring-readiness judgment. <a class="text-cobalt underline" href="/feedback">See scoring details</a>.</div>
+              <div id="answer-score-calc" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>For a curated role or article practice, the reference coverage score reflects which question-specific rubric checks can be supported by saved answer text. It is not a standardized hiring or competency test. Unassessed answers and unavailable observations are labelled rather than guessed. For a custom role, relevant criteria and coaching may be available instead of a score out of 100.</p><p>Quick Score gives a short overview. The full report provides detailed questions, saved answers, evidence, reference rubric information and improvement suggestions as available. Review your transcript first?speech recognition can mishear terms?and use the report to choose one focused improvement for your next practice. <a class="text-cobalt underline" href="/feedback">Learn more about feedback</a>.</p></div>
             </div>
 
             <div id="faq-adaptive-followups" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="scoring">
@@ -331,7 +332,7 @@
                 <span>Why does the AI ask adaptive follow-up questions?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-adaptive-followups" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>A follow-up can ask for an example, an explanation or a missing detail from your previous answer. When local AI is available, validated follow-ups may use your answer text; otherwise the interviewer uses the reference question plan. Your answer is saved without waiting for optional background feedback.</div>
+              <div id="answer-adaptive-followups" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>A follow-up can ask you to clarify a concept, support a decision with an example, explain a trade-off, or add a missing detail. The session starts from an established plan; when authorized AI review is available, relevant validated follow-up slots can adapt to the saved answer. Core and closing questions remain part of the plan.</p><p>InterviewCrest stores the submitted answer before optional review. The system waits only for a bounded follow-up opportunity; a late, invalid or unavailable AI result leaves the planned question intact. If cloud AI is not enabled or consent is declined, the reference plan can still guide your practice. Cloud calls have limited quotas and should never be treated as unlimited.</p></div>
             </div>
           </div>
         </section>
@@ -352,7 +353,7 @@
                 <span>Are my practice videos or voice recordings shared publicly?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-privacy-sharing" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>No. Camera frames stay local, and browser speech does not upload microphone audio to InterviewCrest. Optional hosted voice sends selected audio to Groq only after separate consent; we do not store raw audio. Reports are private by default. If you publish your profile, only your name, username and selected activity summaries are public; no transcript or recording is shared.</div>
+              <div id="answer-privacy-sharing" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>No. Camera frames stay in the local browser preview. Supported local speech recognition does not upload microphone audio to InterviewCrest. Optional hosted voice sends recorded answer audio for transcription and interviewer text for synthesis to Groq only after separate consent; we do not store raw audio. Reports and transcripts are private by default.</p><p>If you expressly publish your profile, only your name, username and selected completed activity summaries become public. Account email, private profile media, raw transcript, audio and camera observations remain private. You can make the profile private again in Settings. See the <a class="text-cobalt underline" href="/privacy">Privacy Policy</a> for details.</p></div>
             </div>
 
             <div id="faq-delete-account" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="privacy">
@@ -360,7 +361,7 @@
                 <span>How do I delete an interview run or close my account?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-delete-account" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>You can make your public profile private immediately from Settings. Use <a class="text-cobalt underline" href="/account/delete">Request account deletion</a> when signed in. Email verification is required and the request remains pending review; it does not immediately erase your account. Use the support form if you need help.</div>
+              <div id="answer-delete-account" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>Sign in and open Settings to update your profile, revoke sharing or manage active sessions. If you need your account reviewed for deletion, choose <a class="text-cobalt underline" href="/account/delete">Request account deletion</a>. Email verification is required; the verified request is queued for review. Submission does not instantly erase your account.</p><p>You can cancel a live interview before saving an answer; the empty attempt does not generate a report. Unclaimed guest sessions expire after 24 hours. For help with an existing saved interview, account correction or other data request, use <a class="text-cobalt underline" href="/contact">Contact Support</a> with the relevant topic. Do not send passwords, verification codes or confidential answers.</p></div>
             </div>
 
             <div id="faq-data-policy" class="faq-item py-4 first:pt-1 last:pb-1 scroll-mt-24" data-cat="privacy">
@@ -368,7 +369,7 @@
                 <span>How does InterviewCrest handle my interview data?</span>
                 <svg class="faq-icon text-xl text-ink-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/v2-static/ic-lucide-icons.svg?v=20261225-1#chevron-down"/></svg>
               </button>
-              <div id="answer-data-policy" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden>Supported browser speech and camera preview stay on your device. Optional cloud review sends selected interview text to Groq; separately consented hosted voice sends audio for transcription and interviewer text for synthesis. Groq Inference ZDR is enabled, but usage metadata is retained and provider policy may permit legal exceptions. InterviewCrest stores transcripts, not raw audio. Versioned hosted voice consent can be withdrawn; saved answers remain and supported browser voice is available. Custom-role feedback is not a calibrated competency score. This limited beta has quotas and a free Render wake delay around 50 seconds or more after inactivity. No unlimited calling, resume upload or hiring assessment. Review the <a class="text-cobalt underline" href="/privacy">Privacy Policy</a> for the current data handling details.</div>
+              <div id="answer-data-policy" class="faq-answer pt-3 font-body text-body-md text-ink-muted text-pretty" hidden><p>Camera preview and supported local speech stay on your device. Optional cloud text review uses selected interview text, and hosted voice uses recorded answer audio and interviewer text. Both require their own consent and authorization. Groq Inference Zero Data Retention is enabled in the approved organization configuration; usage metadata is still retained. We store transcripts, not raw audio, and cannot promise absolute zero retention across all circumstances.</p><p>Withdraw hosted voice consent in the room to stop future calls; saved answers remain. Decline cloud text consent in Configure to use reference practice instead. The hosted configuration is a limited beta, with quotas and potential wake-up delays after inactivity. No unlimited calling or hiring assessment is offered. Review <a class="text-cobalt underline" href="/privacy">Privacy Policy</a>, <a class="text-cobalt underline" href="/terms">Terms of Service</a>, and <a class="text-cobalt underline" href="/cookies">Cookie Policy</a>.</p></div>
             </div>
           </div>
         </section>

@@ -133,7 +133,7 @@ def build_staging_auth(factory,secret,base_url,mailer,allowed_recipients,*,start
             if denied is not None:return denied
         if request.method=="POST" and request.url.path.startswith("/api/v1/auth/"):
             operation=request.url.path.removeprefix("/api/v1/auth/")
-            policies={"register":(5,900),"verify":(20,600),"login":(5,300),
+            policies={"register":(5,900),"resend-verification":(5,900),"verification-delivery":(20,300),"verify":(20,600),"login":(5,300),
                 "forgot":(3,900),"reset":(5,900),"deletion/request-code":(3,600),
                 "deletion/confirm":(10,600),"logout":(20,300)}
             limit,window=policies.get(operation,(5,300))

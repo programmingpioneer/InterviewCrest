@@ -158,7 +158,7 @@ def register_auth_pages(app):
         source = source.replace("<form><fieldset disabled>", '<form id="connected-verify" method="post"><fieldset>')
         source = source.replace('type="button">Resend code', 'type="button" disabled>Resend code')
         source = source.replace("</form>", '</form><p id="verify-status" role="status" aria-live="polite"></p>')
-        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-verify.js?v=staging-ui-20261227" defer></script></body>'), headers={"Cache-Control":"no-store"})
+        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-verify.js?v=20261229-resend-1" defer></script></body>'), headers={"Cache-Control":"no-store"})
 
     def recovery_page(mode):
         source = (ROOT/"templates"/("reset-password.html" if mode == "reset" else "forgot-password.html")).read_text(encoding="utf-8")

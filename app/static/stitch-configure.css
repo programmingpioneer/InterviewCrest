@@ -48,7 +48,7 @@ header .ic-account-disclosure{position:relative}header .ic-account-avatar{width:
 }
 @media(max-width:360px){#summary-panel section .grid.grid-cols-2{grid-template-columns:1fr}}
 
-#guest-setup>div.font-body.text-body-sm{font-size:12px;line-height:18px;margin-top:-12px}
+#guest-setup>div.font-body.text-body-sm{font-size:13px;line-height:1.55}
 #guest-setup .ic-exact-voice{margin-top:-6px}
 #guest-setup .level-card{padding:14px;gap:10px}
 @media(max-width:550px){#guest-setup .level-card{padding:9px;gap:7px}}
@@ -231,3 +231,15 @@ body[data-stitch-exact=configure] #guest-setup,body[data-stitch-exact=configure]
  #ic-config-summary dl>div:last-child>dt{flex:auto}
  #ic-speech-card{padding:12px}
 }
+
+/* Size Configure cards by their own content, never by the other column. */
+body[data-stitch-exact=configure] .ic-config-columns{align-items:start}
+body[data-stitch-exact=configure] #guest-setup>section[aria-labelledby=mode-heading]{flex:none;justify-content:flex-start}
+body[data-stitch-exact=configure] #guest-setup>.ic-voice-settings{border:1px solid #d8dfec;min-width:0}
+body[data-stitch-exact=configure] #guest-setup>.ic-config-consent{display:grid;gap:10px;margin:0;padding:clamp(14px,1.6vw,22px);border:1px solid #d8dfec;border-radius:18px;background:#fff;color:#475569;overflow-wrap:anywhere}
+.ic-config-consent p{margin:0}
+.ic-config-consent label{display:flex;align-items:center;gap:10px;min-height:32px;font-weight:600;color:#17283c;cursor:pointer}
+.ic-config-consent input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#1e40af}
+.ic-config-consent a{color:#1e40af;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.ic-config-consent :is(#beta-access-hint,#guest-trial-hint){padding:10px 12px;background:#f4f7fc;border:1px solid #dbe4f2;border-radius:10px}
+@media(max-width:600px){.ic-config-consent label{min-height:44px}}

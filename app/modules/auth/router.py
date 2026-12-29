@@ -1,9 +1,11 @@
 """Test-only HTTP integration; production activation requires security review."""
 import secrets
+import hmac
+from datetime import timedelta
 from fastapi import APIRouter, Depends, Request, Response, HTTPException
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from sqlalchemy import select, update
-from app.db.models import User, utcnow
+from app.db.models import User, OTPChallenge, MailOutboxJob, utcnow
 from app.modules.auth.registration import RegistrationInput, register_candidate
 from app.modules.auth.otp import issue_code, verify_handle, challenge_handle
 from app.modules.auth.security import verify_password, hash_password, token_digest
@@ -48,10 +50,13 @@ def db_session(request: Request):
     with request.app.state.session_factory() as db:
         yield db
 
-class VerifyInput(BaseModel):
+class VerificationChallengeInput(BaseModel):
     model_config=ConfigDict(extra="forbid")
     email: EmailStr
     challenge_id: str = Field(pattern=r"^[0-9a-f]{64}$",min_length=64,max_length=64,strict=True)
+
+
+class VerifyInput(VerificationChallengeInput):
     code: str = Field(pattern=r"^[0-9]{6}$")
 
 class LoginInput(BaseModel):
@@ -89,6 +94,80 @@ def register(data: RegistrationInput, request: Request, db=Depends(db_session)):
         if getattr(request.app.state,"disposable_guest_preview",False) and user.email.endswith("@example.com"):
             result["preview_code"]=code
     return result
+
+
+
+def pending_verification(db, email, handle, secret, *, lock=False):
+    """Resolve only the latest unconsumed, recent challenge for this mailbox."""
+    email = str(email).casefold()
+    eligible = (User.email == email, User.verified_at.is_(None), User.role == "candidate")
+    if lock:
+        guarded = db.execute(update(User).where(*eligible).values(password_hash=User.password_hash))
+        if guarded.rowcount != 1:
+            return None, None
+    user = db.scalar(select(User).where(*eligible))
+    if user is None:
+        return None, None
+    challenge = db.scalar(select(OTPChallenge).where(OTPChallenge.user_id == user.id,
+        OTPChallenge.purpose == "verify").order_by(OTPChallenge.id.desc()).limit(1))
+    if (challenge is None or challenge.consumed_at is not None
+        or challenge.expires_at < utcnow() - timedelta(days=1)
+        or not hmac.compare_digest(challenge_handle(secret, user.id, challenge.id), handle)):
+        return None, None
+    return user, challenge
+
+
+@router.post("/resend-verification", status_code=202)
+def resend_verification(data: VerificationChallengeInput, request: Request, response: Response,
+                        db=Depends(db_session)):
+    # Share the registration budget so switching endpoints cannot evade it.
+    identity_guard(request, "register", data.email, 4, 900)
+    secret = request.app.state.otp_secret
+    if not staging_recipient_allowed(request, data.email):
+        raise HTTPException(400, "Invalid verification request")
+    user, prior = pending_verification(db, data.email, data.challenge_id, secret, lock=True)
+    if user is None:
+        db.rollback()
+        raise HTTPException(400, "Invalid verification request")
+    durable = getattr(request.app.state, "durable_auth_mail", False)
+    result = {"expires_in": 600, "delivery": "queued"}
+    if durable:
+        from app.modules.auth.mail_outbox import issue_mail_challenge
+        cid = issue_mail_challenge(db, user.id, "verify", secret)
+    else:
+        from app.integrations.mail import TestMailer
+        cid, code = issue_code(db, user.id, secret)
+        try:
+            request.app.state.mailer.send_verification(user.email, code)
+        except Exception:
+            db.rollback()
+            raise HTTPException(503, "Verification delivery unavailable")
+        simulated = isinstance(request.app.state.mailer, TestMailer)
+        result["delivery"] = "simulated" if simulated else "sent"
+        if simulated and getattr(request.app.state, "disposable_guest_preview", False) and user.email.endswith("@example.com"):
+            result["preview_code"] = code
+    result["challenge_id"] = challenge_handle(secret, user.id, cid)
+    db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@router.post("/verification-delivery")
+def verification_delivery(data: VerificationChallengeInput, request: Request, response: Response,
+                          db=Depends(db_session)):
+    # The opaque handle is the capability for observing this one mail job.
+    identity_guard(request, "verification-delivery", data.email, 20, 300)
+    if not getattr(request.app.state, "durable_auth_mail", False) or not staging_recipient_allowed(request, data.email):
+        raise HTTPException(400, "Invalid verification request")
+    _, challenge = pending_verification(db, data.email, data.challenge_id, request.app.state.otp_secret)
+    if challenge is None:
+        raise HTTPException(400, "Invalid verification request")
+    status = db.scalar(select(MailOutboxJob.status).where(MailOutboxJob.challenge_id == challenge.id))
+    if status is None:
+        raise HTTPException(400, "Invalid verification request")
+    response.headers["Cache-Control"] = "no-store"
+    return {"delivery": "sent" if status == "sent" else
+            "queued" if status in {"pending", "leased"} else "failed"}
 
 
 @router.post("/verify")

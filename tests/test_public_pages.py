@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -19,7 +20,31 @@ class Links(HTMLParser):
         if tag=="h1":self.headings+=1
         if "id" in dict(attrs):self.ids.add(dict(attrs)["id"])
 
+# Only the verified public support alias and sourced help/legal references
+# are approved to leave InterviewCrest. This is exact URL + route allowlisting,
+# not a blanket exception for mailto, HTTPS, or trusted hostnames.
+SUPPORT_MAILTO="mailto:interviewcrest-support@programmingpioneer.com"
+DEVICE_REFERENCES={
+    "https://support.google.com/chrome/answer/2693767",
+    "https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy",
+    "https://support.apple.com/guide/iphone/iphb01fc3c85/ios",
+    "https://support.apple.com/guide/safari/customize-settings-per-website-ibrw7f78f7fe/mac",
+}
+LEGAL_REFERENCES={"https://console.groq.com/docs/your-data",SUPPORT_MAILTO}
+APPROVED_OUTBOUND={
+    "/interview/permissions":DEVICE_REFERENCES,
+    "/interview/devices":DEVICE_REFERENCES,
+    "/privacy":LEGAL_REFERENCES,
+    "/terms":LEGAL_REFERENCES,
+    "/cookies":LEGAL_REFERENCES,
+    "/contact":LEGAL_REFERENCES,
+    "/help":{SUPPORT_MAILTO},
+    "/about":{SUPPORT_MAILTO},
+}
+
+
 class PublicPagesTests(unittest.TestCase):
+    @patch.dict("os.environ",{"IC_SUPPORT_EMAIL":"interviewcrest-support@programmingpioneer.com"})
     def check_pages(self,client,connected=False):
         targets=set()
         for path in PAGES:
@@ -34,11 +59,15 @@ class PublicPagesTests(unittest.TestCase):
             self.assertIn("/v2-static/stitch-home-exact-tailwind.css",r.text,path)
             links=Links();links.feed(r.text)
             self.assertEqual(links.headings,1,path)
+            approved=APPROVED_OUTBOUND.get(path,set())
+            self.assertEqual({href for href in links.hrefs if urlsplit(href).scheme or urlsplit(href).netloc},approved,path)
             for href in links.hrefs:
                 target=urlsplit(href)
-                # Only the owner-approved official device permissions guide is external.
-                if path == "/interview/permissions" and href == "https://support.google.com/chrome/answer/2693767?co=GENIE.Platform%3DAndroid":
-                    self.assertIn(f'href="{href}" target="_blank" rel="noopener noreferrer"', r.text)
+                if href in approved:
+                    if target.scheme=="https":
+                        self.assertIn(f'href="{href}" target="_blank" rel="noopener noreferrer"', r.text)
+                    else:
+                        self.assertEqual(href,SUPPORT_MAILTO,path)
                     continue
                 self.assertFalse(target.scheme or target.netloc,href)
                 self.assertTrue(href.startswith(("/", "#")) and not href.startswith("//"),href)
