@@ -1,5 +1,8 @@
 """Uncalibrated role-specific practice plans; never claim a domain competency score."""
+import logging
 import re
+
+_LOG=logging.getLogger(__name__)
 
 SENSITIVE=re.compile(r"\b(?:passwords?|passcodes?|api[- ]?keys?|access[- ]?tokens?|secret[- ]?keys?|private[- ]?keys?|otp|verification codes?|credit card numbers?|bank account numbers?)\b",re.I)
 DIRECTIVES=re.compile(r"\b(?:ignore|override|disregard|bypass|jailbreak|system prompt|developer message|reveal|exfiltrate)\b",re.I)
@@ -141,7 +144,8 @@ def _tokens(text):
     return {stem(w) for w in _normalize(text).split() if len(w)>=3 and w not in _GENERIC_TERMS}
 
 
-def _custom_plan_is_safe(plan,role,context):
+def _custom_plan_rejection(plan,role,context):
+    """Return a fixed safe reason code, or None for an acceptable plan."""
     from app.modules.evaluation.full_coaching import UNSAFE
     import math
     def safe(value,maximum):
@@ -150,48 +154,69 @@ def _custom_plan_is_safe(plan,role,context):
             pattern.search(value) for pattern in (SENSITIVE,DIRECTIVES,UNSAFE))
     terms=plan.role_terms
     if not 3<=len(terms)<=8 or any(not safe(t,40) or len(t.strip())<3 or not _tokens(t) for t in terms):
-        return False
-    if len({_normalize(t) for t in terms})!=len(terms):return False
-    if not safe(plan.focus_label,60):return False
+        return "role_terms"
+    if len({_normalize(t) for t in terms})!=len(terms):return "duplicate_role_terms"
+    if not safe(plan.focus_label,60):return "focus_label"
     target=_tokens(role+" "+context)
     domain=set().union(*(_tokens(t) for t in terms))
     from .guest_focus_tracks import custom_domain
     expected_domain=custom_domain(role)
     suggested_domain=custom_domain(" ".join(terms))
     if expected_domain!="general-hr" and suggested_domain not in (expected_domain,"general-hr"):
-        return False
+        return "domain_mismatch"
     seen=set();matched=0;domain_matched=False
     limit=140 if len(plan.questions)>=7 else 160
     for q in plan.questions:
         texts=[q.text,q.probe_partial,q.probe_strong]
-        if not safe(q.text,limit) or any(not safe(t,200) or not t.endswith("?") for t in texts):
-            return False
+        for value,maximum in zip(texts,(limit,200,200)):
+            if not safe(value,maximum):
+                if not isinstance(value,str) or not 1<=len(value.strip())<=maximum:
+                    return "question_length"
+                if any(ord(ch)<32 or ord(ch)==127 for ch in value):
+                    return "question_control_character"
+                return "unsafe_question"
+            if not value.endswith("?"):
+                return "question_punctuation"
         if _GENERIC_QUESTIONS.search(q.text) or not 2<=len(q.criteria)<=3 or any(not safe(t,60) for t in q.criteria):
-            return False
+            return "generic_question_or_criteria"
         normalized={_normalize(t) for t in texts}
-        if len(normalized)!=3 or seen & normalized:return False
+        if len(normalized)!=3 or seen & normalized:return "duplicate_question"
         seen.update(normalized)
-        if len({_normalize(t) for t in q.criteria})!=len(q.criteria):return False
+        if len({_normalize(t) for t in q.criteria})!=len(q.criteria):return "duplicate_criteria"
         words=_tokens(q.text+" "+" ".join(q.criteria))
         matched+=bool(words & (target|domain))
         domain_matched=domain_matched or bool(words & domain)
     # Lexical consistency is a heuristic, not independent domain calibration.
-    return bool(role.strip() and domain and domain_matched and matched>=math.ceil(len(plan.questions)*0.5))
+    if not (role.strip() and domain and domain_matched and matched>=math.ceil(len(plan.questions)*0.5)):
+        return "domain_grounding"
+    return None
+
+
+def _custom_plan_is_safe(plan,role,context):
+    return _custom_plan_rejection(plan,role,context) is None
 
 
 async def custom_questions_llm(agents,role,level,focus,duration,context,track=""):
     from app.integrations.guest_agents import CustomPlan
     from app.integrations.ai_provider import InvalidProviderOutput
     from .guest_focus_tracks import FOCUS_TRACKS
-    fallback=lambda:custom_questions(role,level,focus,duration,track)
+    def fallback(reason=None):
+        if reason:
+            _LOG.warning("Custom plan rejected code=%s",reason)
+        return custom_questions(role,level,focus,duration,track)
     n={60:2,300:3,900:7}[duration]
     probes={60:1,300:3,900:5}[duration]
     try:
         result=await agents.run("generate_custom",{"role":role,"level":level,
             "focus":FOCUS_TRACKS.get(track,(focus,))[0],"duration_seconds":duration,
             "num_questions":n,"candidate_context":context[:400]},CustomPlan)
-        if not isinstance(result,CustomPlan) or len(result.questions)!=n or not _custom_plan_is_safe(result,role,context):
-            return fallback()
+        if not isinstance(result,CustomPlan):
+            return fallback("provider_unavailable_or_invalid_type")
+        if len(result.questions)!=n:
+            return fallback("question_count")
+        rejection=_custom_plan_rejection(result,role,context)
+        if rejection:
+            return fallback(rejection)
         questions=[]
         for i,q in enumerate(result.questions):
             questions.append({"text":q.text,"source":"adaptive","kind":"core",
@@ -202,7 +227,9 @@ async def custom_questions_llm(agents,role,level,focus,duration,context,track=""
                     "checks":[],"parent_index":len(questions)-1,"probe_partial":q.probe_partial,
                     "probe_strong":q.probe_strong,"guidance":"Explain your decision or how you verified the outcome."})
         if duration==900:questions.extend(fallback()[-2:])
-        if len(questions)!={60:3,300:6,900:14}[duration]:return fallback()
+        if len(questions)!={60:3,300:6,900:14}[duration]:return fallback("assembled_count")
         return questions
-    except (InvalidProviderOutput,ValueError,TypeError,TimeoutError):
-        return fallback()
+    except InvalidProviderOutput:
+        return fallback("invalid_structured_output")
+    except (ValueError,TypeError,TimeoutError):
+        return fallback("plan_processing_error")

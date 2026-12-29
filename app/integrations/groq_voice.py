@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import io
 import json
+import logging
 import math
 import os
 import time
@@ -13,6 +14,8 @@ import wave
 import httpx
 from app.core.shared_rate_limit import SharedRateLimiter
 from app.db.models import RateLimitBucket
+
+_LOG=logging.getLogger(__name__)
 
 ORIGIN = "https://api.groq.com/openai/v1/audio"
 MAX_BYTES = 4 * 1024 * 1024
@@ -216,29 +219,49 @@ class GroqVoice:
             self._cache_bytes-=len(self._cache.pop(key)[1])
         policies=[("daily",self.tts_daily,86400,1),("rpm",self.tts_rpm,60,1),
                   ("session:"+session_id,self.tts_session,86400,1)]
+        def reject_audio(code):
+            # Fixed categories only: no audio, user text or response snippets.
+            _LOG.warning("Hosted TTS rejected code=%s", code)
+            return VoiceUnavailable("voice_audio_invalid")
+        fmt=None
+        parts=[]
+        frame_bytes=0
+        for chunk in self._chunks(text):
+            # Do not open a writer before the first verified response: its close()
+            # raises on missing parameters and masks quota/circuit/transport errors.
+            body=await self._request("tts",policies,"/speech",30,MAX_BYTES,
+                 json={"model":self.tts_model,"input":chunk,"voice":voice_id,"response_format":"wav"})
+            try:
+                with wave.open(io.BytesIO(body),"rb") as reader:
+                    current=(reader.getnchannels(),reader.getsampwidth(),reader.getframerate(),reader.getcomptype())
+                    if current[0] not in (1,2) or current[1] != 2 or not 8000<=current[2]<=48000 or current[3]!="NONE":
+                        raise reject_audio("unsupported_wav_format")
+                    if fmt is None:
+                        fmt=current
+                    if current!=fmt:
+                        raise reject_audio("wav_format_changed")
+                    frames=reader.readframes(reader.getnframes())
+                    if not frames:
+                        raise reject_audio("empty_wav_frames")
+                    if len(frames) % (current[0]*current[1]):
+                        raise reject_audio("unaligned_wav_frames")
+                    if frame_bytes+len(frames)+44>MAX_BYTES:
+                        raise reject_audio("wav_output_too_large")
+                    frame_bytes+=len(frames)
+                    parts.append(frames)
+            except (ValueError,wave.Error,EOFError):
+                raise reject_audio("wav_header_or_read") from None
+        if fmt is None:
+            raise reject_audio("empty_wav_frames")
         out=io.BytesIO()
-        params=None
         try:
             with wave.open(out,"wb") as writer:
-                for chunk in self._chunks(text):
-                    body=await self._request("tts",policies,"/speech",30,MAX_BYTES,
-                         json={"model":self.tts_model,"input":chunk,"voice":voice_id,"response_format":"wav"})
-                    with wave.open(io.BytesIO(body),"rb") as reader:
-                        fmt=(reader.getnchannels(),reader.getsampwidth(),reader.getframerate(),reader.getcomptype())
-                        if fmt[0] not in (1,2) or fmt[1] != 2 or not 8000<=fmt[2]<=48000 or fmt[3]!="NONE":
-                            raise ValueError
-                        if params is None:
-                            params=fmt
-                            writer.setparams(reader.getparams())
-                        if fmt!=params:
-                            raise ValueError
-                        frames=reader.readframes(reader.getnframes())
-                        if not frames or out.tell()+len(frames)>MAX_BYTES:
-                            raise ValueError
-                        writer.writeframes(frames)
+                writer.setparams((fmt[0],fmt[1],fmt[2],0,"NONE","not compressed"))
+                for frames in parts:
+                    writer.writeframesraw(frames)
             wav=out.getvalue()
         except (ValueError,wave.Error,EOFError):
-            raise VoiceUnavailable("voice_audio_invalid") from None
+            raise reject_audio("wav_output_write") from None
         old=self._cache.pop(key,None)
         if old is not None:
             self._cache_bytes-=len(old[1])

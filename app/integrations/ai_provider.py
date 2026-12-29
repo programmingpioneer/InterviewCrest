@@ -12,8 +12,16 @@ class ProviderUnavailable(RuntimeError):
 class ProviderNotSent(RuntimeError):
     """Adapter guarantees no request was dispatched; safe to retry once."""
 
+DECODE_FAILURE_CODES = frozenset({"response_size", "malformed_json", "schema_count",
+                                  "schema_length", "schema_missing", "schema_extra",
+                                  "schema_type", "schema_other"})
+
+
 class InvalidProviderOutput(ValueError):
-    """Provider output failed the contract."""
+    """Provider output failed the contract; optional fixed, non-content category."""
+    def __init__(self, message, validation_code=None):
+        super().__init__(message)
+        self.validation_code = validation_code if validation_code in DECODE_FAILURE_CODES else None
 
 class Turn(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
@@ -58,13 +66,38 @@ def _reject_constant(_value):
     raise ValueError("Non-finite JSON number")
 
 def _decode(raw, model):
+    def invalid(code):
+        return InvalidProviderOutput("Invalid structured AI response", validation_code=code)
     try:
         if not isinstance(raw, str) or len(raw) > 32768 or len(raw.encode("utf-8")) > 32768:
-            raise ValueError("Invalid response size")
+            raise invalid("response_size")
         parsed = json.loads(raw, object_pairs_hook=_unique_pairs, parse_constant=_reject_constant)
+    except InvalidProviderOutput:
+        raise
+    except (ValueError, TypeError, RecursionError):
+        raise invalid("malformed_json") from None
+    try:
         return model.model_validate(parsed)
-    except (ValueError, TypeError, RecursionError, ValidationError):
-        raise InvalidProviderOutput("Invalid structured AI response") from None
+    except ValidationError as exc:
+        # Pydantic messages/locations/inputs may contain provider text. Only
+        # compare known library error types; never log the error structure.
+        types = {row.get("type") for row in exc.errors(
+            include_input=False, include_context=False, include_url=False)}
+        if types & {"too_short", "too_long"}:
+            code = "schema_count"
+        elif types & {"string_too_short", "string_too_long"}:
+            code = "schema_length"
+        elif "missing" in types:
+            code = "schema_missing"
+        elif "extra_forbidden" in types:
+            code = "schema_extra"
+        elif types & {"string_type", "list_type", "dict_type", "model_type", "bool_type", "int_type", "float_type"}:
+            code = "schema_type"
+        else:
+            code = "schema_other"
+        raise invalid(code) from None
+    except (ValueError, TypeError, RecursionError):
+        raise invalid("schema_other") from None
 
 class AIGateway:
     """One application-loop instance; no database, secrets, billing or network here."""

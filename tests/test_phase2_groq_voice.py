@@ -141,3 +141,28 @@ class GroqVoiceTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(adapter.capabilities()["stt_ready"])
             with self.assertRaises(VoiceUnavailable):
                 await adapter.transcribe(sample_wav(),"audio/wav","owner",1,5,reserved_seconds=1)
+
+    async def test_first_tts_provider_error_is_not_masked_by_empty_wav_writer(self):
+        adapter = self.adapter(lambda _:httpx.Response(429, json={"error":"private fixture content"}))
+        with self.assertRaises(VoiceUnavailable) as err:
+            await adapter.speak("Hello there", "daniel", "session")
+        self.assertEqual(err.exception.reason, "voice_provider_cooldown")
+        self.assertEqual(err.exception.status, 429)
+
+    async def test_tts_rejection_logs_fixed_audio_categories_only(self):
+        fixtures = {"wav_header_or_read": b"private fixture audio content",
+                    "unsupported_wav_format": None, "empty_wav_frames": sample_wav(0)}
+        out = io.BytesIO()
+        with wave.open(out, "wb") as w:
+            w.setparams((1, 4, 24000, 0, "NONE", "not compressed"))
+            w.writeframes(b"\0" * 400)
+        fixtures["unsupported_wav_format"] = out.getvalue()
+        for code, audio in fixtures.items():
+            with self.subTest(code=code):
+                adapter = self.adapter(lambda _:httpx.Response(200, content=audio))
+                with self.assertLogs("app.integrations.groq_voice", level="WARNING") as captured:
+                    with self.assertRaises(VoiceUnavailable) as err:
+                        await adapter.speak("Hello there", "daniel", "session")
+                self.assertEqual(err.exception.reason, "voice_audio_invalid")
+                self.assertIn("Hosted TTS rejected code=" + code, " ".join(captured.output))
+                self.assertNotIn("private fixture audio content", " ".join(captured.output))
