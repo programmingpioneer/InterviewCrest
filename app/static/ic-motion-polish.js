@@ -58,7 +58,7 @@
     if(el.contains(document.activeElement)||reduce.matches||document.hidden)continue;
     const r=el.getBoundingClientRect(),index=sections.indexOf(el),side=innerWidth>=900&&r.left>16&&r.right<innerWidth-16?(index%2===0?-10:10):0;
     // Never hide the content, lock scroll, or translate a full width section sideways.
-    animate(el,[{opacity:.88,transform:"translate("+side+"px,10px)"},{opacity:1,transform:"translate(0,0)"}],{duration:520,easing:"cubic-bezier(.2,.72,.26,1)"});
+    animate(el,[{opacity:.88,transform:"translate("+side+"px,10px)"},{opacity:1,transform:"translate(0,0)"}],{duration:innerWidth<=800?340:520,easing:"cubic-bezier(.2,.72,.26,1)"});
    }
   },{threshold:0,rootMargin:"0px 0px -7% 0px"});
   for(const el of sections)if(el.dataset.icMotionRevealed!=="true")revealObserver.observe(el);
@@ -88,15 +88,10 @@
    if(glow.dataset.visible!=="true")glow.dataset.visible="true";
   });
  }
- let pulse=null,pulseTimer=0;
+ let pulse=null,pulseTimer=0,tap=null;
  function clearPulse(){clearTimeout(pulseTimer);pulse?.remove();pulse=null;}
- function pulsePointer(e){
-  if(reduce.matches||document.hidden||e.button!==0||(e.type==="pointerdown"&&e.isPrimary===false)||excluded(e.target))return;
-  const touch=e.pointerType==="touch"||e.sourceCapabilities?.firesTouchEvents===true;
-  if(touch&&e.type!=="click")return;
-  if(!touch&&(e.type!=="pointerdown"||!finePointer.matches))return;
-  if(touch&&!e.target.closest?.("a[href],button,[role=button],[role=option],summary,label"))return;
-  if(e.target.closest?.("[disabled],[aria-disabled=true]"))return;
+ function showPulse(e,touch){
+  if(reduce.matches||document.hidden||excluded(e.target)||e.target.closest?.("[disabled],[aria-disabled=true]"))return;
   clearPulse();
   const el=document.createElement("span");el.className="ic-pointer-pulse";el.setAttribute("aria-hidden","true");
   el.dataset.touch=String(touch);
@@ -105,14 +100,31 @@
   el.addEventListener("animationend",()=>{if(pulse===el)clearPulse()},{once:true});
   pulseTimer=setTimeout(clearPulse,700);
  }
- document.addEventListener("pointerdown",pulsePointer,{passive:true});
- document.addEventListener("click",pulsePointer,{passive:true});
+ // Pointer-up on a genuine short touch (not a scroll/drag) also works on
+ // browsers that synthesize a MouseEvent without touch sourceCapabilities.
+ function startPulse(e){
+  if(e.button!==0||e.isPrimary===false||reduce.matches)return;
+  if(e.pointerType==="touch"){
+   if(!excluded(e.target))tap={id:e.pointerId,x:e.clientX,y:e.clientY,when:performance.now()};
+   return;
+  }
+  if(finePointer.matches)showPulse(e,false);
+ }
+ function moveTap(e){if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>10)tap=null;}
+ function finishTap(e){if(tap?.id!==e.pointerId)return;
+  const valid=Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=10&&performance.now()-tap.when<500;tap=null;
+  if(valid)showPulse(e,true);
+ }
+ document.addEventListener("pointerdown",startPulse,{passive:true});
+ document.addEventListener("pointermove",moveTap,{passive:true});
+ document.addEventListener("pointerup",finishTap,{passive:true});
+ document.addEventListener("pointercancel",()=>{tap=null},{passive:true});
  window.addEventListener("pagehide",clearPulse);
  reduce.addEventListener?.("change",clearPulse);
  document.addEventListener("pointermove",movePointer,{passive:true});
  document.addEventListener("pointerleave",clearPointer,{passive:true});
- document.addEventListener("scroll",clearPointer,{passive:true,capture:true});
- document.addEventListener("visibilitychange",()=>{if(document.hidden){clearPointer();clearPulse();}});
+ document.addEventListener("scroll",()=>{clearPointer();tap=null},{passive:true,capture:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){tap=null;clearPointer();clearPulse();}});
  finePointer.addEventListener?.("change",clearPointer);
  function boot(){setupAmbient();observeReveals();schedule()}
  if(typeof ResizeObserver!=="undefined")resizeObserver=new ResizeObserver(schedule);

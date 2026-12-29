@@ -2,18 +2,17 @@
  "use strict";
  if(window.ICStitchLoading)return;window.ICStitchLoading=true;
  const html=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)");
- let pendingTimer,expiryTimer,stage=null,hardTimer;
+ let stage=null,hardTimer;
  const main=()=>document.getElementById("main")||document.querySelector("main");
  const tags="h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,span,strong,small,a,button,input,select,textarea,img,svg,video,canvas,progress";
- function clearRoute(){clearTimeout(pendingTimer);clearTimeout(expiryTimer);document.querySelector(".ic-route-skeleton")?.remove();delete html.dataset.icRoutePending;}
  function finishStage(){
   clearTimeout(hardTimer);
   if(stage){clearTimeout(stage.timer);stage.overlay.remove();stage.root.removeAttribute("data-ic-content-skeleton");
    if(stage.oldBusy===null&&stage.root.getAttribute("aria-busy")==="true")stage.root.removeAttribute("aria-busy");stage=null;}
   html.removeAttribute("data-ic-page-boot");
  }
- // Start before the body is parsed so a direct URL/reload does not flash real content.
- // This is a short presentation transition, not an artificial network request.
+ // Hide unlaid-out content briefly; only the destination's real geometry is drawn.
+ // Keep the current page visible while a navigation request is pending.
  html.setAttribute("data-ic-page-boot","");
  hardTimer=setTimeout(finishStage,1600);
  const make=(tag,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;return el;};
@@ -103,34 +102,11 @@
    stage.timer=setTimeout(finishStage,Math.max(0,minimum-(performance.now()-now)));
   });
  }
- // Real pending route transitions: prior content is replaced visually, while the
- // destination's own geometry-driven skeleton mounts once its document is ready.
- function kind(path){if(/^\/(login|register|verify-email|forgot-password|reset-password)/.test(path))return "auth";if(/^\/guest\/(room|studio)/.test(path))return "live";if(/^\/guest\/(report|score|history)/.test(path)||path==="/my-progress")return "report";if(path.startsWith("/guest/setup"))return "setup";if(path.startsWith("/articles/"))return "article";return "content";}
- function showRoute(path){
-  if(document.querySelector(".ic-route-skeleton"))return;
-  const wrap=make("div","ic-route-skeleton");wrap.dataset.kind=kind(path);
-  wrap.style.setProperty("--ic-skeleton-top",(document.querySelector("header")?.getBoundingClientRect().height||72)+"px");
-  const inner=make("div","ic-route-skeleton-inner"),status=make("p","ic-loading-sr");status.setAttribute("role","status");status.textContent="Loading page.";inner.append(status);
-  const title=make("div","ic-skeleton-title");for(let i=0;i<3;i++)title.append(make("span","ic-skeleton-block"));inner.append(title);
-  const row=make("div","ic-skeleton-row");row.setAttribute("aria-hidden","true");
-  for(let k=0;k<2;k++){const card=make("div","ic-skeleton-card");for(let i=0;i<6;i++)card.append(make("span","ic-skeleton-block"));row.append(card)}inner.append(row);
-  const extra=make("div","ic-skeleton-extra");for(let i=0;i<3;i++){const card=make("div","ic-skeleton-card");for(let j=0;j<3;j++)card.append(make("span","ic-skeleton-block"));extra.append(card)}inner.append(extra);
-  wrap.append(inner);document.body.append(wrap);html.dataset.icRoutePending="true";expiryTimer=setTimeout(clearRoute,10000);
- }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>mountContent(main(),{initial:true}),{once:true});
  else requestAnimationFrame(()=>mountContent(main(),{initial:true}));
- document.addEventListener("click",event=>{
-  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  const a=event.target.closest("a[href]");if(!a||a.target||a.download)return;
-  const url=new URL(a.href,location.href);
-  if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
-  if(document.querySelector(".call-stage[data-call-state=active]"))return;
-  clearRoute();pendingTimer=setTimeout(()=>{if(event.defaultPrevented&&!html.hasAttribute("data-ic-loading"))return;showRoute(url.pathname)},120);
- });
- window.addEventListener("ic:public-mounted",()=>{clearRoute();mountContent(main())});
+ window.addEventListener("ic:public-mounted",()=>mountContent(main()));
  // Report categories are already rendered; show the selected content immediately, without a fake loading delay.
- addEventListener("pageshow",event=>{clearRoute();if(event.persisted)mountContent(main())});addEventListener("pagehide",()=>{clearRoute();finishStage()});
+ addEventListener("pageshow",event=>{if(event.persisted)mountContent(main())});addEventListener("pagehide",()=>{finishStage()});
  addEventListener("resize",()=>{if(stage)finishStage()});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"){clearRoute();finishStage()}});
- new MutationObserver(()=>{if(!html.hasAttribute("data-ic-loading"))clearRoute()}).observe(html,{attributes:true,attributeFilter:["data-ic-loading"]});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"){finishStage()}});
 })();

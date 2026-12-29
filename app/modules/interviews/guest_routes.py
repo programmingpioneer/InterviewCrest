@@ -20,6 +20,7 @@ from app.db.models import Category, GuestInterview, InterviewSession, utcnow
 from app.integrations.guest_agents import configured_agents, owner_scope
 from app.seo import metadata
 from app.core.beta_access import register_beta, gate_for, agent_allowed, session_allowed, BetaAccessRequired
+from app.core.guest_trial import configure_guest_trial
 from . import guest, adaptive_turn
 from .custom_role import retry_fields
 from .guest_content import ARTICLES, ARTICLE_FOCUSES, FOCUSES, GUEST_ROLE_NAMES, LEVELS, fallback_questions, article_meta, resolve_curated_slug
@@ -169,6 +170,7 @@ def register_guest(app,*,guest_agents=_DEFAULT_AGENTS,guest_start_limiter=None):
     app.state.guest_agents = configured_agents() if guest_agents is _DEFAULT_AGENTS else guest_agents
     app.state.guest_start_limiter = guest_start_limiter if guest_start_limiter is not None else LocalRateLimiter()
     app.state.guest_focus_limiter = LocalRateLimiter()
+    app.state.guest_trial=configure_guest_trial(app.state.otp_secret)
     app.include_router(router)
     from .studio_voice_router import router as voice_router
     app.include_router(voice_router)
@@ -198,12 +200,18 @@ def register_guest(app,*,guest_agents=_DEFAULT_AGENTS,guest_start_limiter=None):
 
 @router.get("/guest/setup", include_in_schema=False)
 def setup(request: Request, role: str = "", article: str = "", level: str = "", duration: str = "", focus: str = "balanced", tracks: str = ""):
+    trial=request.app.state.guest_trial
+    trial_used=False
     with request.app.state.session_factory() as db:
         job_roles = roles(db)
         # Stable public slug links resolve only to supported catalogue rows.
         role = next((str(r.id) for r in job_roles if r.slug==role),role)
         # Explicit role/article/repeat links win over the saved profile defaults.
         user=guest.user_for(db,request)
+        if trial and not user:
+            existing_token=guest.guest_token(request)
+            trial_used=(trial.used(db,trial.bucket_id(request))
+                        or trial.has_practice(db,guest.digest(existing_token) if existing_token else None))
         if user:
             from app.db.models import CandidatePreference, CandidateWorkspaceProfile
             pref=db.get(CandidatePreference,user.id)
@@ -231,6 +239,16 @@ def setup(request: Request, role: str = "", article: str = "", level: str = "", 
     selected_tracks = list(dict.fromkeys(t for t in tracks.split(",") if t in FOCUS_TRACKS))[:1]
     if not selected_tracks:
         selected_tracks=[next((key for key,family in allowed.items() if family==focus),catalog["default_id"])]
+    gate=gate_for(request)
+    access_notice=""
+    if gate and not gate.allowed(request):
+        if gate.error=="sign_in_required":
+            access_notice='<p id="beta-access-hint" role="status"><a href="/login" class="text-cobalt underline">Sign in</a> to use cloud AI and hosted voice, or continue with reference practice. Separate consent is required.</p>'
+        else:
+            access_notice='<p id="beta-access-hint" role="status">Optional cloud AI requires an approved beta code. <a href="/beta-access" class="text-cobalt underline">Unlock beta access</a> or continue with reference practice. Unlocking access does not grant AI consent.</p>'
+    if trial and not user:
+        access_notice += ('<p id="guest-trial-hint" role="status">Your free interview is used. <a href="/login" class="text-cobalt underline">Sign in</a> to start another interview.</p>'
+                          if trial_used else '<p id="guest-trial-hint">Try one free interview before signing in.</p>')
     content = fill(template("guest-setup.html"), {
         "SELECTED_TRACKS": escape(",".join(selected_tracks),quote=True),
         "ROLES": "".join(f'<option data-role-slug="{escape(r.slug,quote=True)}" value="{r.id}"{" selected" if str(r.id)==role else ""} data-question="{escape(fallback_questions(r.slug,"balanced","")[0]["text"],quote=True)}">{escape(r.name)}</option>' for r in job_roles),
@@ -248,7 +266,7 @@ def setup(request: Request, role: str = "", article: str = "", level: str = "", 
         "CHECK_FULL": "checked" if selected_duration=="900" else "",
         "FOCUS_NOTE": f'<section id="article-practice-context" data-question="{escape(article_prompt,quote=True)}" class="rounded-xl bg-surface-white border border-border-hairline p-4 flex flex-col gap-1.5"><span class="font-body text-label-sm text-cobalt">Article practice:</span><h2 class="font-heading text-h3 text-ink">{escape(title)}</h2><p class="font-body text-body-sm text-ink-muted">Questions and scoring follow this guide. Your selected role and experience provide practice context.</p></section>' if article else "",
         "ARTICLE": article,
-        "BETA_NOTICE": ('<p id="beta-access-hint" role="status">Optional cloud AI requires an approved beta code. <a href="/beta-access" class="text-cobalt underline">Unlock beta access</a> or continue with reference practice. Unlocking access does not grant AI consent.</p>' if gate_for(request) and not gate_for(request).allowed(request) else ""),
+        "BETA_NOTICE": access_notice,
         "AGENT_NOTICE": ('<input type="hidden" name="live" value="yes">'
                          '<label><input type="checkbox" name="cloud_consent" value="yes"> Use cloud AI feedback</label>'
                          '<p>If accepted, the hosted text review sends selected interview title, context, questions and answer text to Groq for questions and feedback. Inference ZDR is enabled; usage metadata is retained. No raw audio or video is sent by this text review. Hosted voice requires separate consent. Limited beta; practise without cloud AI or review the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>')
@@ -259,6 +277,7 @@ def setup(request: Request, role: str = "", article: str = "", level: str = "", 
     })
     response = HTMLResponse(content, headers={"Cache-Control": "no-store"})
     guest.ensure_cookie(request, response)
+    if trial and not user:trial.ensure_cookie(request,response)
     return response
 
 
@@ -334,7 +353,18 @@ def start(request: Request, data: StartInput):
             bool(saved.get("live")), saved.get("live_requested", data.live)
         ):
             raise HTTPException(409, "Setup changed. Start a fresh practice session.")
+    def existing_result(existing):
+        require_same_setup(existing)
+        saved=guest.state_of(existing)
+        result={"url":f"/guest/studio/{identifier}","preparation":preparation_receipt(saved)}
+        if saved.get("plan_job"):
+            result.update(plan_status=saved.get("plan_status","ready"),studio_url=result["url"],identifier=identifier)
+            if saved.get("plan_status")=="ready":return JSONResponse(result,status_code=200)
+        return result
+    trial=request.app.state.guest_trial
+    trial_key=None
     with request.app.state.session_factory() as db:
+        user=guest.user_for(db,request)
         category = db.get(Category, data.role)
         if category is None or category.slug not in ROLE_SLUGS or (data.article and data.article not in ARTICLES):
             raise HTTPException(422, "Choose a supported role and interview focus.")
@@ -347,18 +377,19 @@ def start(request: Request, data: StartInput):
                 data=data.model_copy(update={"role":category.id,"custom_role":""})
                 custom=""
         if db.get(GuestInterview, identifier):
-            existing = guest.owned(db, request, identifier)
-            require_same_setup(existing)
-            saved=guest.state_of(existing)
-            result={"url":f"/guest/studio/{identifier}","preparation":preparation_receipt(saved)}
-            if saved.get("plan_job"):
-                result.update(plan_status=saved.get("plan_status","ready"),studio_url=result["url"],identifier=identifier)
-                if saved.get("plan_status")=="ready":return JSONResponse(result,status_code=200)
-            return result
+            return existing_result(guest.owned(db,request,identifier))
         catalog=focus_catalog(category.slug,custom,data.article)
         allowed={o["id"]:o["family"] for o in catalog["options"]}
         if tracks and (tracks[0] not in allowed or allowed[tracks[0]]!=data.focus):
             raise HTTPException(422,"Choose an interview focus relevant to the selected role or article.")
+        if trial and not user:
+            trial_key=trial.bucket_id(request)
+            if not trial_key:
+                raise HTTPException(409,"Open Configure again to initialize your free interview.")
+            if trial.used(db,trial_key) or trial.has_practice(db,guest.digest(token)):
+                if db.get(GuestInterview,identifier):
+                    return existing_result(guest.owned(db,request,identifier))
+                return JSONResponse({"error":"guest_trial_used"},status_code=401,headers={"Cache-Control":"no-store"})
         if not request.app.state.guest_start_limiter.allow(peer, 12, 3600):
             raise HTTPException(429, "Practice limit reached. Try again later.")
         track=tracks[0] if tracks else ""
@@ -410,7 +441,6 @@ def start(request: Request, data: StartInput):
         state["interview_blueprint"]=prepared_blueprint(state,preparation_source)
         if cloud_mode:
             state["cloud_text_consent"]=bool(data.cloud_consent and effective_live)
-            user=guest.user_for(db,request)
             state["ai_owner"]="user:"+str(user.id) if user else "guest:"+owner_digest
         gate=gate_for(request)
         if gate and effective_live and gate.requires_agent(request.app.state.guest_agents):
@@ -418,6 +448,7 @@ def start(request: Request, data: StartInput):
         if cloud_pending:
             from .plan_worker import new_job
             new_job(state)
+        if trial_key:trial.reserve(db,trial_key)
         db.add(GuestInterview(id=identifier, owner_digest=guest.digest(token), category_id=category.id,
                               expires_at=now+timedelta(hours=guest.GUEST_HOURS), state=guest.encoded(state)))
         from sqlalchemy.exc import IntegrityError
@@ -425,6 +456,10 @@ def start(request: Request, data: StartInput):
             db.commit()
         except IntegrityError:
             db.rollback()
+            if trial_key and not db.get(GuestInterview,identifier):
+                if trial.used(db,trial_key):
+                    return JSONResponse({"error":"guest_trial_used"},status_code=401,headers={"Cache-Control":"no-store"})
+                raise
             existing=guest.owned(db,request,identifier)
             require_same_setup(existing)
             state=guest.state_of(existing)

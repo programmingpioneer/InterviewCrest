@@ -66,7 +66,7 @@ def capabilities(request:Request):
         "tts_provider":"browser","voices":[],"consent_required":True,"consent_version":version(),
         "limits":{"max_bytes":MAX_AUDIO,"max_turn_seconds_coarse":90},"fallback_reason":"disabled","beta_note":True}
     gate=gate_for(request)
-    if gate and not gate.allowed(request):return {**disabled,"fallback_reason":"beta_access_required"}
+    if gate and not gate.allowed(request):return {**disabled,"fallback_reason":gate.error}
     if obj is None:return disabled
     try:
         result=obj.capabilities()

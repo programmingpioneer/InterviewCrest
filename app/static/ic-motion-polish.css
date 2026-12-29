@@ -86,7 +86,7 @@ body:is([data-public-page=articles-directory],[data-public-page=guide-reader]){-
 .ic-pointer-glow{--ic-glow-size:260px;--ic-glow-color:rgba(37,99,235,.10);position:fixed;inset:0 auto auto 0;width:var(--ic-glow-size);height:var(--ic-glow-size);border-radius:50%;background:radial-gradient(circle,var(--ic-glow-color),transparent 68%);opacity:0;pointer-events:none;z-index:1;transform:translate3d(-400px,-400px,0);transition:opacity .16s ease-out}
 .ic-pointer-glow[data-visible=true]{opacity:1;will-change:transform,opacity}
 body[data-stitch-exact=live] .ic-pointer-glow{--ic-glow-color:rgba(37,99,235,.055);--ic-glow-size:220px}
-.ic-pointer-pulse[data-touch=true]{width:19px;height:19px;border-width:1.5px;animation-duration:.42s}
+.ic-pointer-pulse[data-touch=true]{width:22px;height:22px;border-width:2px;animation-duration:.42s}
 @media(hover:none),(pointer:coarse){.ic-pointer-glow{display:none!important}.ic-pointer-pulse:not([data-touch=true]){display:none!important}}
 /* Cards with a real action, not arbitrary decorative containers: no reflow,
    no scale jumps, no pointer cursor on a non-interactive surface. */
@@ -108,3 +108,6 @@ body[data-stitch-exact=live] .ic-pointer-glow{--ic-glow-color:rgba(37,99,235,.05
  .ic-ambient-surface :is(article.article-card,article.role-card,article[data-history-row],article[class*="rounded-xl"]):has(a[href],button:not([disabled])):hover{outline:1px solid #93b8f5;outline-offset:-1px}
 }
 @media(prefers-reduced-motion:reduce){.ic-ambient-surface article{transition:none!important}}
+
+/* Avoid continuously compositing a masked decorative grid on touch devices. Genuine taps and section reveals remain animated. */
+@media(hover:none),(pointer:coarse){.ic-motion-grid::before{animation:none!important}}

@@ -7,16 +7,18 @@ const endpoint=room?"/api/v1/guest-interviews/"+room.dataset.guest:"";
 const Audio=window.AudioContext||window.webkitAudioContext;
 let caps=null,capsPromise=null,context=null,consented=false,hosted=false,pending=null,session=null,draft=null,issueKind="";
 const active=()=>room?.dataset.callState==="active"&&!document.hidden;
-function betaRequired(){
+const accessError=reason=>["beta_access_required","sign_in_required"].includes(reason);
+const accessMessage=reason=>reason==="sign_in_required"?"Sign in to use hosted voice, or use supported browser voice.":"Beta access required. Unlock access with the approved private code or use supported browser voice.";
+function betaRequired(reason="beta_access_required"){
  const target=$("guest-message")||$("cloud-voice-message")||$("ic-speech-readiness");
  if(!target||$("beta-access-hint"))return;
  const note=document.createElement("p");note.id="beta-access-hint";note.setAttribute("role","status");
- note.textContent="Optional cloud AI requires a private beta code. Reference practice and supported browser voice stay available. ";
- const link=document.createElement("a");link.href="/beta-access";link.textContent="Unlock beta access";link.className="text-cobalt underline";if(room){link.target="_blank";link.rel="noopener";}
+ note.textContent=reason==="sign_in_required"?"Sign in to use cloud AI and hosted voice. Reference practice and supported browser voice stay available. ":"Optional cloud AI requires a private beta code. Reference practice and supported browser voice stay available. ";
+ const link=document.createElement("a");link.href=reason==="sign_in_required"?"/login":"/beta-access";link.textContent=reason==="sign_in_required"?"Sign in":"Unlock beta access";link.className="text-cobalt underline";if(room){link.target="_blank";link.rel="noopener";}
  note.append(link);target.insertAdjacentElement("afterend",note);
 }
 function capability(refresh=false){
- if(!capsPromise||refresh)capsPromise=fetch("/api/v1/voice/capabilities",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{caps=x||{enabled:false,stt_ready:false,tts_ready:false,voices:[]};if(caps.fallback_reason==="beta_access_required")betaRequired();return caps;});
+ if(!capsPromise||refresh)capsPromise=fetch("/api/v1/voice/capabilities",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{caps=x||{enabled:false,stt_ready:false,tts_ready:false,voices:[]};if(accessError(caps.fallback_reason))betaRequired(caps.fallback_reason);return caps;});
  return capsPromise;
 }
 function supported(){return !!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&Audio);}
@@ -27,7 +29,7 @@ function unlock(){try{context=context&&context.state!=="closed"?context:new Audi
 async function json(path,data){
  const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),cache:"no-store"});
  const out=await r.json().catch(()=>null);
- if(out?.error==="beta_access_required"){betaRequired();throw Error("Beta access required. Unlock access with the approved private code or use supported browser voice.");}
+ if(accessError(out?.error)){betaRequired(out.error);throw Error(accessMessage(out.error));}
  if(!r.ok)throw Error(typeof out?.detail==="string"?out.detail:"Voice action unavailable. Retry.");
  return out;
 }
@@ -76,7 +78,7 @@ function playWav(path,payload,callbacks={},rate=1){
   try{
    if(!ctx)throw Error("Audio unavailable.");
    const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal,cache:"no-store"});
-   if(response.status===401){betaRequired();throw Error("Beta access required.");}
+   if(response.status===401){const out=await response.json().catch(()=>null);const reason=out?.error||caps?.fallback_reason;if(accessError(reason)){betaRequired(reason);throw Error(accessMessage(reason));}throw Error("Sign in to continue.");}
    if(!response.ok)throw Error("Hosted voice unavailable. Retry or choose browser voice.");
    const bytes=await response.arrayBuffer();if(stopped)return;
    const buffer=await ctx.decodeAudioData(bytes);if(stopped)return;
@@ -129,7 +131,7 @@ async function upload(){
   if(!hosted||draft!==d)return;
   const form=new FormData();form.append("file",d.blob,"answer");form.append("index",String(d.index));form.append("duration_ms",String(d.duration));form.append("idempotency_key",d.key);
   const result=await fetch(endpoint+"/voice/transcribe",{method:"POST",body:form,cache:"no-store"}),value=await result.json().catch(()=>null);
-  if(value?.error==="beta_access_required"){betaRequired();throw Error("Beta access required. Unlock access with the approved private code or use supported browser voice.");}
+  if(accessError(value?.error)){betaRequired(value.error);throw Error(accessMessage(value.error));}
   if(!result.ok)throw Error(typeof value?.detail==="string"?value.detail:"Transcription unavailable. Retry the microphone.");
   if(draft!==d||!hosted)return;
   if(!value?.text?.trim()||!value.pending_transcript_id)throw Error("No complete speech captured. Retry the microphone.");

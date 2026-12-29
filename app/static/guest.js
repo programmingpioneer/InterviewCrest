@@ -16,7 +16,16 @@
     try { response=await fetch(path,options); }
     catch { throw Error(window.ICErrors?.network(scope)||"Connection unavailable. Check your connection and retry."); }
     const result=await response.json().catch(()=>null);
-    if(result?.error==="beta_access_required"){window.ICCloudVoice?.betaRequired();throw Error("Beta access required for cloud AI. Unlock access or turn off cloud AI feedback.");}
+    if(["beta_access_required","sign_in_required"].includes(result?.error)){window.ICCloudVoice?.betaRequired(result.error);throw Error(result.error==="sign_in_required"?"Sign in to use cloud AI, or turn off cloud AI feedback.":"Beta access required for cloud AI. Unlock access or turn off cloud AI feedback.");}
+    if(result?.error==="guest_trial_used"){
+      if(message&&!get("guest-trial-signin")){
+        const link=document.createElement("a");
+        link.id="guest-trial-signin";link.href="/login";link.textContent="Sign in";
+        link.className="text-cobalt underline font-body text-body-sm";
+        message.after(link);
+      }
+      throw Error("Your free interview is used. Sign in to start another interview.");
+    }
     if(!response.ok)throw Error(window.ICErrors?.http(response.status,result?.detail,scope)||"Unable to complete the interview action. Refresh the current page before retrying.");
     if(!result)throw Error("The service returned an incomplete response. Refresh to check whether your interview changed before retrying.");
     return result;

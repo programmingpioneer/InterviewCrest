@@ -219,3 +219,18 @@
  body[data-stitch-exact] main :is(input,textarea,select){transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
  body[data-stitch-exact] main :is(button,a)[aria-pressed],body[data-stitch-exact] main :is(button,a)[aria-selected]{transition:background-color .22s ease,border-color .22s ease,color .22s ease}
 }
+
+/* Keep Configure compact at tablet widths too, not just small phones.
+   Natural column heights avoid stretching the summary into unused space. */
+body[data-stitch-exact=configure] main>section{padding-bottom:clamp(24px,3vw,40px)}
+body[data-stitch-exact=configure] #ic-config-summary{justify-content:flex-start}
+body[data-stitch-exact=configure] #guest-message:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:800px){
+ body[data-public-page=home] main :is(p,article li).text-body-sm,
+ body[data-public-page=home] main .ic-home-studio-demo p,
+ body[data-public-page=home] main .ic-home-steps article p,
+ body[data-public-page=home] main .ic-home-modes article p{font-size:15px;line-height:1.6}
+ body[data-public-page=home] #studio>.text-center>p{font-size:16px;line-height:1.65}
+ body[data-public-page=home] #studio>.text-center>div:has(>a[href="/guest/setup"])>a{font-size:14px;line-height:1.35;white-space:normal}
+ body[data-public-page=home] .ic-home-final-panel a{font-size:14px;line-height:1.4}
+}

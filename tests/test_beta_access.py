@@ -34,6 +34,85 @@ class BetaAccessTests(unittest.TestCase):
     def custom(self,**updates):
         data=self.fixture.payload();data.update(role=2,custom_role="Museum Curator",live=True,cloud_consent=True,**updates)
         return self.client.post(fx.API,json=data,headers=fx.WRITE)
+    def test_login_mode_guest_can_browse_but_cannot_spend_cloud_quota(self):
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":""})
+        self.assertEqual(self.client.get("/beta-access").status_code,404)
+        setup=self.client.get("/guest/setup")
+        self.assertIn('href="/login"',setup.text)
+        self.assertNotIn("Unlock beta access",setup.text)
+        self.assertEqual(self.custom().json(),{"error":"sign_in_required"})
+        caps=self.client.get("/api/v1/voice/capabilities").json()
+        self.assertFalse(caps["enabled"])
+        self.assertEqual(caps["fallback_reason"],"sign_in_required")
+        denied=self.client.post("/api/v1/voice/preview",json={"voice_id":"austin"},headers=fx.WRITE)
+        self.assertEqual(denied.status_code,401)
+        self.assertEqual(denied.json(),{"error":"sign_in_required"})
+        self.assertEqual(self.provider.stt_calls+self.provider.tts_calls+self.cloud.calls,0)
+        self.assertEqual(self.client.post(fx.API,json=self.fixture.payload(),headers=fx.WRITE).status_code,201)
+
+    def test_login_mode_verified_session_unlocks_without_beta_code(self):
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":CODE})
+        self.fixture.account(self.client,"login-mode")
+        self.assertTrue(self.client.get("/api/v1/voice/capabilities").json()["enabled"])
+        self.assertNotIn("Unlock beta access",self.client.get("/guest/setup").text)
+        self.assertEqual(self.client.get("/beta-access").status_code,404)
+        self.assertEqual(self.custom().status_code,201)
+        self.assertEqual(self.client.post("/api/v1/voice/preview",json={"voice_id":"austin"},headers=fx.WRITE).status_code,200)
+        self.client.cookies.delete("ic_session")
+        self.client.cookies.set("ic_beta_access","invalid")
+        self.assertEqual(self.custom().status_code,401)
+        self.assertEqual(self.provider.tts_calls,1)
+
+    def test_login_mode_background_grant_is_bound_and_revocable(self):
+        from app.modules.auth.service import revoke_session
+        from app.core.beta_access import session_allowed
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":""})
+        token=self.fixture.account(self.client,"grant-owner")
+        r=self.custom();self.assertEqual(r.status_code,201)
+        sid=r.json()["url"].rsplit("/",1)[-1]
+        with self.factory() as db:
+            state=guest.state_of(db.get(GuestInterview,sid))
+        gate=self.fixture.app.state.beta_gate
+        self.assertTrue(state["beta_cloud_grant"])
+        self.assertNotIn(token,state["beta_cloud_grant"])
+        self.assertTrue(session_allowed(gate,self.cloud,state,sid))
+        self.assertFalse(session_allowed(gate,self.cloud,state,"other"))
+        self.assertFalse(session_allowed(gate,self.cloud,{**state,"ai_owner":"user:999999"},sid))
+        with self.factory.begin() as db:revoke_session(db,token)
+        self.assertFalse(session_allowed(gate,self.cloud,state,sid))
+        self.assertFalse(self.client.get("/api/v1/voice/capabilities").json()["enabled"])
+        self.assertEqual(self.custom().status_code,401)
+
+    def test_login_mode_old_beta_cookie_is_not_login(self):
+        from app.core.beta_access import BetaGate
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":CODE})
+        old=BetaGate(self.fixture.app.state.otp_secret,CODE,14,"test",False)
+        self.client.cookies.set("ic_beta_access",old.issue())
+        self.assertEqual(self.custom().status_code,401)
+        self.assertFalse(self.client.get("/api/v1/voice/capabilities").json()["enabled"])
+
+    def test_login_mode_login_does_not_replace_cloud_consent(self):
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":""})
+        self.fixture.account(self.client,"consent-check")
+        data=self.fixture.payload()
+        data.update(role=2,custom_role="Museum Curator",live=True,cloud_consent=False)
+        r=self.client.post(fx.API,json=data,headers=fx.WRITE)
+        self.assertEqual(r.status_code,201)
+        sid=r.json()["url"].rsplit("/",1)[-1]
+        with self.factory() as db:
+            state=guest.state_of(db.get(GuestInterview,sid))
+        self.assertFalse(state["cloud_text_consent"])
+        self.assertFalse(state["live"])
+        self.assertFalse(state.get("beta_cloud_grant"))
+        self.assertEqual(self.cloud.calls,0)
+
+    def test_invalid_cloud_access_mode_fails_closed(self):
+        from app.core.beta_access import register_beta
+        from types import SimpleNamespace
+        with patch.dict(os.environ,{"IC_CLOUD_ACCESS_MODE":"invalid","IC_BETA_ACCESS_CODE":""}):
+            with self.assertRaisesRegex(ValueError,"Invalid cloud access mode"):
+                register_beta(SimpleNamespace(state=SimpleNamespace()))
+
     def test_disabled_blank_preserves_cloud_flow(self):
         self.make({"IC_BETA_ACCESS_CODE":""})
         self.assertTrue(self.client.get("/api/v1/voice/capabilities").json()["enabled"])
