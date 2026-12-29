@@ -1,13 +1,13 @@
 ﻿(() => {
  "use strict";
  if(window.ICStitchLoading)return;window.ICStitchLoading=true;
- const html=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ const html=document.documentElement;
  let stage=null,hardTimer;
  const main=()=>document.getElementById("main")||document.querySelector("main");
  const tags="h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,span,strong,small,a,button,input,select,textarea,img,svg,video,canvas,progress";
  function finishStage(){
   clearTimeout(hardTimer);
-  if(stage){clearTimeout(stage.timer);stage.overlay.remove();stage.root.removeAttribute("data-ic-content-skeleton");
+  if(stage){stage.overlay.remove();stage.root.removeAttribute("data-ic-content-skeleton");
    if(stage.oldBusy===null&&stage.root.getAttribute("aria-busy")==="true")stage.root.removeAttribute("aria-busy");stage=null;}
   html.removeAttribute("data-ic-page-boot");
  }
@@ -90,16 +90,14 @@
   if(!bars.length){finishStage();return;}
   shapes.append(...cards,...bars);overlay.append(shapes);document.body.append(overlay);
   root.setAttribute("data-ic-content-skeleton","");if(oldBusy===null)root.setAttribute("aria-busy","true");
-  const now=performance.now();stage={overlay,root,oldBusy,timer:null};
+  stage={overlay,root,oldBusy};
   html.removeAttribute("data-ic-page-boot");
   clearTimeout(hardTimer);
-  // A perceptible but bounded skeleton on every page entrance, even on a fast
-  // local server. Font readiness may reveal sooner only after the entrance beat.
-  const minimum=reduce.matches?80:150,maximum=500;
-  hardTimer=setTimeout(finishStage,maximum);
+  // Reveal as soon as the destination's fonts are ready. Never impose a
+  // decorative minimum delay; the hard limit prevents a stranded skeleton.
+  hardTimer=setTimeout(finishStage,500);
   Promise.resolve(document.fonts?.ready).catch(()=>{}).then(()=>{
-   if(stage?.overlay!==overlay)return;
-   stage.timer=setTimeout(finishStage,Math.max(0,minimum-(performance.now()-now)));
+   if(stage?.overlay===overlay)finishStage();
   });
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>mountContent(main(),{initial:true}),{once:true});

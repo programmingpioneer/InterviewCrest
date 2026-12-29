@@ -161,13 +161,18 @@
  try{const pending=JSON.parse(sessionStorage.getItem(key)||"null");sessionStorage.removeItem(key);if(pending&&pending.until>Date.now())requestAnimationFrame(()=>show(pending.kind,pending.title,pending.message));}catch{}
  // One indeterminate progress strip for actual pending route/form/answer work.
  const progress=make("div","ic-global-progress");progress.hidden=true;progress.setAttribute("role","progressbar");progress.setAttribute("aria-label","Working");progress.append(make("span",""));document.body.append(progress);
- let progressTimer;
+ let progressTimer,progressFrame;
+ const isBusy=()=>document.documentElement.dataset.icRoutePending==="true"||!!document.querySelector('form[aria-busy="true"]:not([data-ic-content-skeleton]),#contact-send[aria-busy="true"],.call-stage[data-saving="true"],#public-sharing-panel[aria-busy="true"],#workspace-sessions[aria-busy="true"],.ic-deletion-page[aria-busy="true"]');
  function updateProgress(){
-  const busy=document.documentElement.dataset.icRoutePending==="true"||!!document.querySelector('form[aria-busy="true"]:not([data-ic-content-skeleton]),#contact-send[aria-busy="true"],.call-stage[data-saving="true"],#public-sharing-panel[aria-busy="true"],#workspace-sessions[aria-busy="true"],.ic-deletion-page[aria-busy="true"]');
-  if(!busy){clearTimeout(progressTimer);progressTimer=null;progress.hidden=true;return;}
-  if(progress.hidden&&!progressTimer)progressTimer=setTimeout(()=>{progressTimer=null;progress.hidden=false;},140);
+  progressFrame=null;
+  if(!isBusy()){clearTimeout(progressTimer);progressTimer=null;progress.hidden=true;return;}
+  if(progress.hidden&&!progressTimer)progressTimer=setTimeout(()=>{progressTimer=null;progress.hidden=!isBusy();},140);
  }
- new MutationObserver(updateProgress).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["aria-busy","data-ic-route-pending","data-saving"]});
+ // Partial navigation can replace a busy component without touching its
+ // attributes. Reconcile both lifecycle events, coalesced to one frame.
+ function queueProgress(){if(progressFrame===null||progressFrame===undefined)progressFrame=requestAnimationFrame(updateProgress);}
+ new MutationObserver(queueProgress).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-busy","data-ic-route-pending","data-saving"]});
+ updateProgress();
  updateProgress();
  addEventListener("pagehide",()=>{clearTimeout(progressTimer);progressTimer=null;progress.hidden=true});
  addEventListener("pageshow",e=>{if(e.persisted){host?.remove();host=null;localStatus().forEach(el=>seen.set(el,snapshot(el)));updateProgress();}});

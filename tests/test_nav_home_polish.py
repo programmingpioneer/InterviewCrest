@@ -30,5 +30,7 @@ class NavHomePolishTests(unittest.TestCase):
 
     def test_shorter_destination_skeleton_retains_font_readiness(self):
         js = self.read("app/static/stitch-loading.js")
-        self.assertIn('minimum=reduce.matches?80:150,maximum=500', js)
+        self.assertNotIn('minimum=', js)
         self.assertIn('document.fonts?.ready', js)
+        self.assertIn('hardTimer=setTimeout(finishStage,500)', js)
+        self.assertIn('if(stage?.overlay===overlay)finishStage()', js)
