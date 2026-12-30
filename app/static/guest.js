@@ -96,7 +96,7 @@
           ...(values.get("custom_role")?{custom_role:values.get("custom_role"),interview_context:values.get("interview_context")||""}:{}),
         });
         if(!["ready","pending"].includes(result.preparation?.status)||!/^\/guest\/studio\/[a-f0-9]{32}$/.test(result.url||""))throw Error("The interview plan is not ready. Retry to confirm your saved session.");
-        if(window.ICCamera?.ready()){const id=result.url.split("/").pop();try{sessionStorage.setItem("ic:camera-session",id)}catch{}window.ICCameraLook?.persistForSession(id); }
+        if(window.ICCamera?.ready()){const id=result.url.split("/").pop();try{sessionStorage.setItem("ic:camera-session",id)}catch{}window.ICCameraLook?.persistForSession(id);window.ICCamera?.persistForSession?.(id); }
         if(voicePreference){try{sessionStorage.setItem("ic:guest-audio:"+result.url.split("/").pop(),JSON.stringify(voicePreference));}catch{}}
         location.assign(result.url);
       } catch (error) {

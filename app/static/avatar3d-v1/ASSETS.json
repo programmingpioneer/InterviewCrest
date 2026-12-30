@@ -1,0 +1,90 @@
+{
+  "female.glb": {
+    "bytes": 3724516,
+    "sha256": "9d787b6ebb93d4dde0440cc9f8c098f1dc2b5524b3c46c82dcf5f9abd66316bc"
+  },
+  "female.glb.gz": {
+    "bytes": 480529,
+    "sha256": "ff683463806e5f96840f5a119c0320bf6741ec640204dd57f0d7d76ef2a011ec"
+  },
+  "HEADAUDIO-LICENSE": {
+    "bytes": 1070,
+    "sha256": "d45d4192f4e7502846c6b01d743eddbff20b3752e4c350a88418f59e4587a60f"
+  },
+  "headaudio.min.mjs": {
+    "bytes": 6511,
+    "sha256": "eeb10865328cafb3b4ccd3481ca6800ebc86993e41114bbdbc33c327d60c021c"
+  },
+  "headworklet.min.mjs": {
+    "bytes": 13015,
+    "sha256": "2c31bb9b85d56f16ced68b64b02827237573beb7a5f6435ca8374469770a400d"
+  },
+  "male.glb": {
+    "bytes": 3587932,
+    "sha256": "35bca2e8c2a41ac071efa61c55a786cb32b35a1d084d3eec3013011ac43e6cc7"
+  },
+  "male.glb.gz": {
+    "bytes": 631551,
+    "sha256": "2274749236c9003bfc2ce071d6a7b9716ba3e7ef836107c9c6468d436aa9d3d1"
+  },
+  "model-en-mixed.bin": {
+    "bytes": 14352,
+    "sha256": "0358f68989b5861f9b7d18871b010fa6cbf88a53bda4954a954d8c548bbcf251"
+  },
+  "PROVENANCE.txt": {
+    "bytes": 1512,
+    "sha256": "6b3c649a2e3e3d036f934980eeecb82ee4739015fb2d31f974022f8e25fd24cf"
+  },
+  "ROCKETBOX-LICENSE": {
+    "bytes": 1434,
+    "sha256": "7f51cd51cba862f2db5815a254c2b617d7a5955d48404c3588f98d364a3177d8"
+  },
+  "THREE-LICENSE": {
+    "bytes": 1081,
+    "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+  },
+  "three/three.core.min.js": {
+    "bytes": 381124,
+    "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de"
+  },
+  "three/three.module.min.js": {
+    "bytes": 338908,
+    "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+  },
+  "three/addons/loaders/GLTFLoader.js": {
+    "bytes": 114759,
+    "sha256": "010a8c951743eb55c1e26e1c71e43162c5d49c571909fe8ea02ac7cb88c7a077"
+  },
+  "three/addons/utils/BufferGeometryUtils.js": {
+    "bytes": 35559,
+    "sha256": "a3c7f0ca98f311efc1909cb44268394ddc91ed7e026a2bf57e1e47b7f0c75e4a"
+  },
+  "interviewer.mjs": {
+    "bytes": 16705,
+    "sha256": "484b888fa8dd58006dc1f41352f430c70793623a900cab57e29fee113931f906"
+  },
+  "speech-motion.mjs": {
+    "bytes": 9202,
+    "sha256": "340c68a59da853b53577134a1a5e4a308483313cfaade065783b5c1302f80843"
+  },
+  "female-hijab.mjs": {
+    "bytes": 1881,
+    "sha256": "92392cca5fd96cc8f7c0781d41668760dc2ef2a85c0e7750f403cd3dbcb6e9e0"
+  },
+  "ensemble-scarf.glb": {
+    "bytes": 246188,
+    "sha256": "0ee6336a101a149f3120f0e85eed6d9db23cdd52160ed11f5abe0e038d91393a"
+  },
+  "ensemble-scarf.glb.gz": {
+    "bytes": 186688,
+    "sha256": "e3e62f2138a2df7816fa27d4d66d1b70ccf6a879c78ba9b586098d9da2bfabe5"
+  },
+  "ENSEMBLE-LICENSE.txt": {
+    "bytes": 724,
+    "sha256": "f2f551001f3bdb492cdf97c5f3ce6811c6294713eab4678e18ad8f97fc3ea0c5"
+  },
+  "studio-skin.mjs": {
+    "bytes": 2648,
+    "sha256": "9bfc42cd79f3afe9db6cc98f70320bc3eb22266cbcd391a5185ec215fb2b92b0"
+  }
+}

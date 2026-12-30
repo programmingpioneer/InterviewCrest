@@ -1,0 +1,17 @@
+Professional male/female models: Microsoft Rocketbox, Business male 01 / Business female 04 (MIT).
+https://github.com/microsoft/Microsoft-Rocketbox
+Converted GLB source: MIT-licensed @interviewflowai/talking-avatar 0.3.2 (dist/avatars/LICENSE).
+https://github.com/interviewflowai/talking-avatar
+Meshopt buffer views decoded offline without altering meshes, morph targets, bones or textures. No WebAssembly decoder is needed on the interview page.
+Three.js 0.180.0 (MIT); GLTFLoader and BufferGeometryUtils only changed bare imports to local paths.
+https://github.com/mrdoob/three.js
+HeadAudio 1.1.0 (MIT), original distribution files and English mixed viseme model.
+https://github.com/met4citizen/HeadAudio
+All packages verified against SHA-512 registry integrity. Model identity is fictional; avatars are not live human interviewers.
+No third-party CDN or additional voice service is used; no candidate microphone is routed to HeadAudio.
+GLB.gz files are deterministic gzip representations of the matching GLB identity.
+
+Female scarf: derived from Full Clothes Hijab Ensemble by SN E KY (@aroscki), CC BY 4.0.
+https://sketchfab.com/3d-models/full-clothes-hijab-ensemble-9e56933178d4442fa6767bad1db89f1c
+https://creativecommons.org/licenses/by/4.0/
+Modifications: isolated scarf mesh (9,664 triangles), optimized and embedded its texture, converted coordinates and fitted to the original female head, neck, chest and clavicles. Original face, body rig, male model and voices unchanged. See ENSEMBLE-LICENSE.txt.

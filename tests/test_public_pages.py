@@ -38,7 +38,11 @@ APPROVED_OUTBOUND={
     "/terms":LEGAL_REFERENCES,
     "/cookies":LEGAL_REFERENCES,
     "/contact":LEGAL_REFERENCES,
-    "/help":{SUPPORT_MAILTO},
+    "/help":{SUPPORT_MAILTO,
+        "https://sketchfab.com/3d-models/full-clothes-hijab-ensemble-9e56933178d4442fa6767bad1db89f1c",
+        "https://sketchfab.com/aroscki",
+        "https://creativecommons.org/licenses/by/4.0/",
+    },
     "/about":{SUPPORT_MAILTO},
 }
 

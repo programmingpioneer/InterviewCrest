@@ -1,0 +1,14 @@
+MediaPipe Tasks Vision SDK 0.10.32 (Apache-2.0)
+Source: https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.32
+Original archive verified against registry SHA-512 integrity.
+Models: https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/1/selfie_segmenter.tflite
+Model documentation: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker
+https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+ASSETS.json records byte counts and SHA-256 for the unmodified vendored files.
+Local geometry and preview processing only. No raw frames or face landmarks are sent to the server.
+
+Pose Lite: https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
+
+The .wasm.gz variants are lossless deterministic gzip representations of the pinned WASM bytes for efficient first load. Identity and range requests continue to use the original files.

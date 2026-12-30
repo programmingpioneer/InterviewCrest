@@ -71,8 +71,9 @@ async function beginChoice(){
  return "browser";
 }
 function playWav(path,payload,callbacks={},rate=1){
- const controller=new AbortController(),ctx=unlock();let source=null,analyser=null,frame=0,stopped=false,ended=false;
- function cleanup(){if(frame)cancelAnimationFrame(frame);frame=0;window.ICAvatar?.stop();try{source?.disconnect();analyser?.disconnect();}catch{}}
+ const controller=new AbortController(),ctx=unlock();let source=null,analyser=null,delayNode=null,tailTimer=0,frame=0,stopped=false,ended=false;
+ window.ICAvatar?.prepareCloudAudio?.(ctx);
+ function cleanup(){clearTimeout(tailTimer);if(frame)cancelAnimationFrame(frame);frame=0;window.ICAvatar?.stop();try{source?.disconnect();analyser?.disconnect();delayNode?.disconnect();}catch{}}
  function stop(){if(stopped)return;stopped=true;controller.abort();try{source?.stop();}catch{}cleanup();}
  async function begin(){
   try{
@@ -85,10 +86,14 @@ function playWav(path,payload,callbacks={},rate=1){
    if(ctx.state==="suspended")await ctx.resume();
    if(stopped)return;
    source=ctx.createBufferSource();source.buffer=buffer;source.playbackRate.value=Number(rate)||1;
-   analyser=ctx.createAnalyser();analyser.fftSize=256;source.connect(analyser);analyser.connect(ctx.destination);
+   analyser=ctx.createAnalyser();analyser.fftSize=256;source.connect(analyser);
+   // HeadAudio needs a short analysis lead; never delay voice availability for slow assets.
+   const synced=await Promise.race([Promise.resolve(window.ICAvatar?.attachCloudAudio?.(ctx,source)).catch(()=>false),new Promise(resolve=>setTimeout(()=>resolve(false),220))]);
+   if(stopped)return;
+   if(synced&&typeof ctx.createDelay==="function"){delayNode=ctx.createDelay(.2);delayNode.delayTime.value=.08;analyser.connect(delayNode);delayNode.connect(ctx.destination)}else analyser.connect(ctx.destination);
    const samples=new Float32Array(analyser.fftSize);
    const meter=()=>{if(stopped||ended)return;analyser.getFloatTimeDomainData(samples);let total=0;for(const x of samples)total+=x*x;window.ICAvatar?.cloudAmplitude(Math.sqrt(total/samples.length));frame=requestAnimationFrame(meter);};
-   source.onended=()=>{if(stopped||ended)return;ended=true;cleanup();callbacks.end?.();};
+   source.onended=()=>{if(stopped||ended)return;ended=true;const finish=()=>{if(stopped)return;cleanup();callbacks.end?.()};if(delayNode)tailTimer=setTimeout(finish,90);else finish();};
    source.start();callbacks.start?.();meter();
   }catch(e){if(!stopped){cleanup();callbacks.error?.(e);}}
  }

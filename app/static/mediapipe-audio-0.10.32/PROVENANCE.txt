@@ -1,0 +1,7 @@
+MediaPipe Tasks Audio 0.10.32 (Apache-2.0), npm tarball verified against registry SHA-512 integrity.
+https://www.npmjs.com/package/@mediapipe/tasks-audio/v/0.10.32
+YAMNet classification binary: Apache-2.0, SHA-256 verified against official LiteRT model card.
+https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet
+https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier
+Local optional microphone environment check only. No audio stored or uploaded; no speaker identity, emotion or interview scoring.
+WASM gzip variants are deterministic lossless representations.

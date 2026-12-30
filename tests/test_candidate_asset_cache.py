@@ -104,3 +104,120 @@ class CandidateAssetCacheTest(unittest.TestCase):
                 self.assertEqual(after.status_code,200)
                 self.assertNotEqual(after.headers["etag"],before.headers["etag"])
                 self.assertEqual(after.content,asset.read_bytes())
+
+    def test_pinned_camera_assets_are_cacheable_without_expanding_private_cache(self):
+        for name in ("vision_bundle.mjs","wasm/vision_wasm_internal.wasm","wasm/vision_wasm_nosimd_internal.wasm","face_landmarker.task","selfie_segmenter.tflite","pose_landmarker_lite.task"):
+            with self.subTest(asset=name):
+                r=self.client.head("/v2-static/mediapipe-0.10.32/"+name)
+                self.assertEqual(r.status_code,200)
+                self.assertEqual(r.headers["cache-control"],"public, max-age=86400, must-revalidate")
+                self.assertEqual(r.content,b"")
+                if name.endswith(".wasm"):self.assertEqual(r.headers["content-type"],"application/wasm")
+                if name.endswith(".mjs"):self.assertIn("javascript",r.headers["content-type"])
+        for asset in ("ASSETS.json","PROVENANCE.txt"):
+            r=self.client.get("/v2-static/mediapipe-0.10.32/"+asset)
+            self.assertEqual(r.headers["cache-control"],"no-store")
+        missing=self.client.get('/v2-static/mediapipe-0.10.32/missing.task')
+        self.assertEqual(missing.status_code,404)
+        self.assertFalse(missing.headers.get('cache-control','').startswith('public'))
+
+    def test_camera_worker_csp_only_allows_local_models(self):
+        worker=self.client.get("/v2-static/face-detector/worker.js?v=mp1")
+        self.assertEqual(worker.status_code,200)
+        self.assertIn("connect-src 'self'",worker.headers["content-security-policy"])
+        self.assertIn("'wasm-unsafe-eval'",worker.headers["content-security-policy"])
+        self.assertNotIn("'unsafe-eval'",worker.headers["content-security-policy"])
+        home=self.client.get("/")
+        self.assertNotIn("wasm-unsafe-eval",home.headers["content-security-policy"])
+
+    def test_camera_wasm_uses_bounded_precompressed_representation(self):
+        for name in ("vision_wasm_internal.wasm","vision_wasm_nosimd_internal.wasm"):
+            path="/v2-static/mediapipe-0.10.32/wasm/"+name
+            raw=self.client.get(path,headers={"Accept-Encoding":"identity"})
+            compressed=self.client.get(path,headers={"Accept-Encoding":"gzip"})
+            self.assertEqual(raw.content,compressed.content)
+            self.assertEqual(compressed.headers.get("content-encoding"),"gzip")
+            self.assertLess(int(compressed.headers["content-length"]),int(raw.headers["content-length"])*.35)
+            self.assertNotEqual(compressed.headers["etag"],raw.headers["etag"])
+            self.assertIn("accept-encoding",raw.headers["vary"].lower())
+            self.assertIn("accept-encoding",compressed.headers["vary"].lower())
+            self.assertEqual(self.client.head(path,headers={"Accept-Encoding":"gzip"}).headers["etag"],compressed.headers["etag"])
+            self.assertEqual(self.client.get(path,headers={"Accept-Encoding":"gzip","If-None-Match":compressed.headers["etag"]}).status_code,304)
+            self.assertEqual(self.client.get(path,headers={"Accept-Encoding":"identity","If-None-Match":compressed.headers["etag"]}).status_code,200)
+            ranged=self.client.get(path,headers={"Accept-Encoding":"gzip","Range":"bytes=0-31"})
+            self.assertEqual(ranged.status_code,206)
+            self.assertEqual(ranged.content,raw.content[:32])
+            self.assertNotIn("content-encoding",ranged.headers)
+
+    def test_avatar_assets_local_without_page_wasm_or_duplicate_audio(self):
+        import json,struct
+        for name in ("male","female"):
+            path="/v2-static/avatar3d-v1/"+name+".glb"
+            r=self.client.get(path,headers={"Accept-Encoding":"gzip"})
+            self.assertEqual(r.status_code,200)
+            self.assertEqual(r.headers.get("content-type"),"model/gltf-binary")
+            self.assertEqual(r.headers.get("content-encoding"),"gzip")
+            self.assertEqual(r.content[:4],b"glTF")
+            g=json.loads(r.content[20:20+struct.unpack_from("<I",r.content,12)[0]])
+            self.assertNotIn("EXT_meshopt_compression",g.get("extensionsRequired",[]))
+            targets={n for mesh in g["meshes"] for n in mesh.get("extras",{}).get("targetNames",[])}
+            self.assertIn("viseme_aa",targets)
+            self.assertIn("eyeBlinkLeft",targets)
+        for path in ("/guest/setup","/"):
+            r=self.client.get(path)
+            self.assertNotIn("wasm-unsafe-eval",r.headers["content-security-policy"])
+
+    def test_female_hijab_is_a_local_versioned_avatar_asset(self):
+        response=self.client.get("/v2-static/avatar3d-v1/female-hijab.mjs?v=ensemble-1")
+        self.assertEqual(response.status_code,200)
+        self.assertIn("javascript",response.headers["content-type"])
+        self.assertEqual(response.headers["cache-control"],"public, max-age=86400, must-revalidate")
+        self.assertNotIn("wasm-unsafe-eval",response.headers.get("content-security-policy",""))
+
+    def test_selected_ensemble_is_bounded_local_and_credited(self):
+        import json,struct
+        path="/v2-static/avatar3d-v1/ensemble-scarf.glb"
+        r=self.client.get(path,headers={"Accept-Encoding":"gzip"})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.headers["content-type"],"model/gltf-binary")
+        self.assertEqual(r.headers["content-encoding"],"gzip")
+        self.assertLess(len(r.content),512*1024)
+        g=json.loads(r.content[20:20+struct.unpack_from("<I",r.content,12)[0]])
+        self.assertEqual(g["asset"]["extras"]["title"],"Full Clothes Hijab Ensemble")
+        self.assertIn("CC-BY-4.0",g["asset"]["extras"]["license"])
+        self.assertTrue(all("uri" not in x for x in g["images"]+g["buffers"]))
+        help=self.client.get("/help").text
+        self.assertIn("Full Clothes Hijab Ensemble",help)
+        self.assertIn("creativecommons.org/licenses/by/4.0",help)
+
+    def test_local_skin_detail_module_is_versioned_and_bounded(self):
+        response=self.client.get("/v2-static/avatar3d-v1/studio-skin.mjs?v=1")
+        self.assertEqual(response.status_code,200)
+        self.assertIn("javascript",response.headers["content-type"])
+        self.assertLess(len(response.content),12*1024)
+        self.assertEqual(response.headers["cache-control"],"public, max-age=86400, must-revalidate")
+    def test_optional_audio_classification_assets_are_local_and_worker_csp_is_narrow(self):
+        r=self.client.get("/v2-static/ambient-audio/worker.js")
+        self.assertEqual(r.status_code,200)
+        self.assertIn("wasm-unsafe-eval",r.headers["content-security-policy"])
+        self.assertIn("connect-src 'self'",r.headers["content-security-policy"])
+        model=self.client.get("/v2-static/mediapipe-audio-0.10.32/yamnet.tflite")
+        self.assertEqual(model.status_code,200)
+        self.assertEqual(len(model.content),4126810)
+        self.assertEqual(model.headers["cache-control"],"public, max-age=86400, must-revalidate")
+        setup=self.client.get("/guest/setup")
+        self.assertNotIn("wasm-unsafe-eval",setup.headers["content-security-policy"])
+        self.assertIn("noise-check",setup.text)
+
+    def test_pinned_avatar_and_vision_asset_integrity(self):
+        import hashlib, json
+        from pathlib import Path
+        static = Path(__file__).resolve().parents[1] / "app" / "static"
+        for directory in ("avatar3d-v1", "mediapipe-0.10.32", "mediapipe-audio-0.10.32"):
+            base = static / directory
+            manifest = json.loads((base / "ASSETS.json").read_text(encoding="utf-8"))
+            for name, descriptor in manifest.items():
+                with self.subTest(directory=directory, asset=name):
+                    content = (base / name).read_bytes()
+                    self.assertEqual(len(content), descriptor["bytes"])
+                    self.assertEqual(hashlib.sha256(content).hexdigest(), descriptor["sha256"])

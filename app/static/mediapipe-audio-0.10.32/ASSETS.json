@@ -1,0 +1,42 @@
+{
+  "audio_bundle.mjs": {
+    "bytes": 50451,
+    "sha256": "387d4abf58f77e5b485270d8952fac353a2b91904cce11ee459a4518a3919a6e"
+  },
+  "LICENSE": {
+    "bytes": 12331,
+    "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+  },
+  "PROVENANCE.txt": {
+    "bytes": 603,
+    "sha256": "322ae67ea6365228979e985ace1ef9bbc54ce749cd065f2431c005d077963b46"
+  },
+  "wasm/audio_wasm_internal.js": {
+    "bytes": 154740,
+    "sha256": "e21cb10596601d68e4405e6483232b00cc500f352b1756c8267746aba9f6b445"
+  },
+  "wasm/audio_wasm_internal.wasm": {
+    "bytes": 6322610,
+    "sha256": "a793a80363c2098eecf42b210b3f1721751bf80e95353023247c1f7932e77b17"
+  },
+  "wasm/audio_wasm_internal.wasm.gz": {
+    "bytes": 2021830,
+    "sha256": "d4e9862fffb3100e49c12208b1bf745452dec7e6494e46285e6dd95fd1ba2e06"
+  },
+  "wasm/audio_wasm_nosimd_internal.js": {
+    "bytes": 154593,
+    "sha256": "c258b51570e9feda9beb14ac1bf49d5c83d4c5a74d22018230f1e7a35eff0530"
+  },
+  "wasm/audio_wasm_nosimd_internal.wasm": {
+    "bytes": 6165480,
+    "sha256": "3a63688dcdf64a16d79680a9dab1a74853b5bea95ef9182c4ba35ff2ae37f687"
+  },
+  "wasm/audio_wasm_nosimd_internal.wasm.gz": {
+    "bytes": 1999631,
+    "sha256": "3017192fb1cb4d6d0aaff1645cd59456ce92352813a9207427fb40d7ccdabdf7"
+  },
+  "yamnet.tflite": {
+    "bytes": 4126810,
+    "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+  }
+}

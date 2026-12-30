@@ -1,8 +1,8 @@
 /* Cosmetic self-view only: media stream and raw measurements remain unchanged. */
-#camera-preview[data-camera-filter="natural"]{filter:brightness(1.045) contrast(1.015) saturate(1.01)}
-#camera-preview[data-camera-filter="soft"]{filter:brightness(1.035) contrast(.985) saturate(1)}
-#camera-preview[data-camera-filter="warm"]{filter:brightness(1.12) contrast(.98) saturate(1.015)}
-#camera-preview{transition:filter .32s ease}
+#camera-preview[data-camera-filter="natural"],#camera-preview[data-camera-filter="soft"],.ic-soft-face-overlay[data-camera-filter="soft"]{filter:brightness(var(--ic-light-gain,1)) contrast(1.002)}
+#camera-preview[data-camera-filter="warm"]{filter:brightness(var(--ic-studio-gain,1)) contrast(1.01)}
+#camera-preview[data-camera-filter="original"],#camera-preview[data-camera-filter="blur"]{filter:none}
+#camera-preview,.ic-soft-face-overlay{transition:filter .32s ease}
 .ic-camera-looks{display:grid;gap:8px;min-width:0}
 .ic-camera-looks-label{font-size:12px;font-weight:700;color:#24344a}
 .ic-camera-look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -20,11 +20,29 @@
 #camera-preview-box:has(video:not([hidden])) #camera-preview-caption{position:relative;max-width:100%;background:#101827dd;color:white;padding:5px 8px;border-radius:8px;font-size:11px;line-height:15px}
 #room-cam-frame:has(video:not([hidden])) #cam-preview-label{border-radius:8px;line-height:15px}
 @media(min-width:1200px){.ic-camera-look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){#camera-preview,.ic-camera-look-grid button{transition:none}}
+@media(prefers-reduced-motion:reduce){#camera-preview,.ic-soft-face-overlay,.ic-camera-look-grid button{transition:none}}
 
-.ic-soft-face-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);pointer-events:none;z-index:6;filter:brightness(1.035) contrast(.985) saturate(1)}
+.ic-soft-face-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);pointer-events:none;z-index:6}
 .ic-soft-face-overlay[hidden],#ic-camera-tip[hidden],#cam-preview-label[hidden]{display:none!important}
 #camera-preview-box>.pointer-events-none,#room-cam-frame .pointer-events-none{display:none}
 #ic-camera-tip:not([hidden]),#cam-preview-label:not([hidden]){font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-#camera-preview-box #ic-camera-tip:not([hidden]){position:absolute;left:8px;right:8px;bottom:8px;z-index:18;color:#fff;background:#152738eb;border:1px solid #41647a;padding:7px 9px;border-radius:8px;text-align:center}
-@media(prefers-reduced-motion:no-preference){#camera-preview-box #ic-camera-tip:not([hidden]),#cam-preview-label:not([hidden]){animation:ic-camera-tip-in .3s ease-out both}@keyframes ic-camera-tip-in{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}}
+body[data-stitch-exact="configure"] #ic-camera-tip:not([hidden]){margin:0;color:#374c61;background:#edf3f8;border:1px solid #d5e1ec;padding:7px 9px;border-radius:8px;text-align:left}
+#camera-preview-box:has(video:not([hidden])) .ic-camera-status-bar,#camera-preview-box:has(video:not([hidden])) #camera-preview-caption{visibility:hidden}
+.ic-camera-filter-status{font-size:11px;line-height:1.4;color:#41566e;margin:0;min-height:1.4em}
+@media(prefers-reduced-motion:no-preference){body[data-stitch-exact="configure"] #ic-camera-tip:not([hidden]),#cam-preview-label:not([hidden]){animation:ic-camera-tip-in .3s ease-out both}@keyframes ic-camera-tip-in{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}}
+
+[data-camera-look="blur"]{grid-column:1/-1}
+[data-camera-look="blur"] .ic-camera-swatch{background:linear-gradient(135deg,#a4b5c9,#e6e9ef,#687c96)}
+.ic-soft-face-overlay[data-camera-filter="blur"]{filter:none}
+
+/* Native controls scale to touch; rear-camera previews and their overlays are not mirrored. */
+.ic-camera-intensity{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;font-size:11px;color:#41566e}
+.ic-camera-intensity[hidden],#camera-default-retry[hidden]{display:none!important}
+.ic-camera-intensity input{grid-column:1/-1;width:100%;accent-color:#1e40af;min-height:28px;margin:0}
+#camera-preview[data-camera-facing="rear"],#camera-preview[data-camera-facing="rear"]+.ic-soft-face-overlay{transform:none!important}
+@media(pointer:coarse){.ic-camera-intensity input{min-height:44px}#camera-select{min-height:44px}}
+
+.ic-noise-button{min-height:36px;padding:6px 9px;font-size:11px;border:1px solid #b8cbe1;background:#fff;color:#244c76;border-radius:8px;text-align:left;overflow-wrap:anywhere}
+.ic-noise-button:disabled{opacity:.56;cursor:not-allowed}
+.ic-noise-button:focus-visible{outline:2px solid #245fa0;outline-offset:2px}
+@media(pointer:coarse){.ic-noise-button{min-height:44px}}

@@ -5,6 +5,17 @@
  const host=document.querySelector("[data-interviewer-avatar]");
  if(!host)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ // Keep the original 2D companion on limited devices, data-saving connections,
+ // reduced-motion preferences, unknown voices, or failed 3D initialization.
+ const suitable=key=>["alex","maya"].includes(key)&&!document.hidden&&!reduced.matches&&
+  (!navigator.deviceMemory||navigator.deviceMemory>=4)&&(!navigator.hardwareConcurrency||navigator.hardwareConcurrency>=4)&&
+  !navigator.connection?.saveData&&!["slow-2g","2g"].includes(navigator.connection?.effectiveType);
+ const visual=window.ICAvatar3DControl?.createAvatarController(async(key,signal)=>{
+  const module=await import("/v2-static/avatar3d-v1/interviewer.mjs?v=fluid-1");
+  if(signal.aborted)return null;
+  return module.createInterviewer(host,key,signal);
+ },suitable,state=>{host.dataset.avatarMode=state==="ready"?"3d":state==="loading"?"loading":"fallback"});
+
  const voices={
   alex:{name:"Alex",skin:"#bb8871",light:"#ecc2a6",shadow:"#8d5a49",hair:"#28252b",hairLight:"#4a4446",jacket:"#263c53",jacketLight:"#3e5670",shirt:"#ebeff2",iris:"#44392f",lip:"#a86c60"},
   maya:{name:"Maya",skin:"#b98668",light:"#efbf98",shadow:"#8d5947",hair:"#382b2b",hairLight:"#655048",jacket:"#334759",jacketLight:"#4e6173",shirt:"#efe1d2",iris:"#57443b",lip:"#ad6867"}
@@ -15,10 +26,9 @@
   // Original vector artwork: fictional adult professional interviewers.
   // Fixed mouth coordinates and eye hooks stay aligned to the existing speech rig.
   const v=voices[key],female=key==="maya";
-  const hairBack=female?
-   "<path d='M72 78Q61 58 73 36Q85 13 121 16Q158 14 174 42Q185 61 176 97Q176 131 191 168Q159 159 144 147L95 150Q74 167 48 169Q64 149 64 119Z' fill='url(#ic-hair)'/><path d='M76 52C69 77 72 112 62 145M167 49C176 74 163 121 180 151' stroke='#917263' stroke-opacity='.27' stroke-width='2' fill='none' stroke-linecap='round'/>":"";
+  const hairBack="";
   const frontHair=female?
-   "<path d='M76 80Q65 60 78 38Q91 15 125 20Q158 20 170 46Q176 60 168 82L162 68Q155 55 145 42Q125 62 86 68L82 86Z' fill='url(#ic-hair)'/><path d='M78 57Q91 28 122 27Q147 23 165 46M84 58Q116 48 142 34M87 42Q108 23 133 29' stroke='#a38170' stroke-opacity='.27' stroke-width='1.6' stroke-linecap='round' fill='none'/>":
+   "<g data-female-hijab><path d='M120 14C86 13 65 39 62 74L55 123Q49 151 33 172Q30 193 48 208Q120 224 192 208Q211 193 207 172Q191 151 185 123L178 74C175 39 154 13 120 14Z M120 45C90 46 80 62 80 83L82 102Q84 122 99 137Q111 149 120 149Q129 149 141 137Q156 122 158 102L160 83C160 62 150 46 120 45Z' fill='url(#ic-scarf)' fill-rule='evenodd'/><path d='M69 73Q72 43 105 36Q132 29 156 47M65 111Q66 143 96 158Q143 182 183 148M52 163Q85 195 134 190Q171 187 195 170M50 186Q112 222 187 190' stroke='#d8c68c' stroke-opacity='.38' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M75 126Q90 171 147 167Q166 164 178 154M65 177Q107 206 154 198' stroke='#5b5547' stroke-opacity='.65' stroke-width='3' fill='none' stroke-linecap='round'/></g>":
    "<path d='M75 82Q67 64 74 45Q82 21 111 18Q138 13 156 25Q181 36 172 65L167 80L160 61Q150 50 139 40Q118 59 88 60L81 82Z' fill='url(#ic-hair)'/><path d='M80 43Q99 22 133 25Q151 26 163 41M84 50Q110 33 138 32M98 25Q128 17 148 31' stroke='#999398' stroke-opacity='.29' stroke-width='1.7' stroke-linecap='round' fill='none'/>"
   const attire=female?
    "<path d='M100 150Q120 170 140 150L151 161L149 214H91L89 161Z' fill='"+v.shirt+"'/><path d='M81 158L100 151 120 176 108 182 118 214H32Q36 181 67 167Z M159 158L140 151 120 176 132 182 122 214H208Q204 181 173 167Z' fill='url(#ic-suit)'/><path d='M96 156L79 167 108 182M144 156L161 167 132 182' stroke='#a8b9c9' stroke-opacity='.36' stroke-width='1.3' fill='none'/>":
@@ -31,6 +41,7 @@
    "<linearGradient id='ic-neck' x1='0' y1='0' x2='.3' y2='1'><stop stop-color='"+v.shadow+"'/><stop offset='1' stop-color='"+v.skin+"'/></linearGradient>"+
    "<linearGradient id='ic-hair' x1='.25' y1='0' x2='.9' y2='1'><stop stop-color='"+v.hairLight+"'/><stop offset='.72' stop-color='"+v.hair+"'/><stop offset='1' stop-color='#211f24'/></linearGradient>"+
    "<linearGradient id='ic-suit' x1='0' y1='0' x2='.9' y2='1'><stop stop-color='"+v.jacketLight+"'/><stop offset='.55' stop-color='"+v.jacket+"'/><stop offset='1' stop-color='#1a2b3b'/></linearGradient>"+
+   (female?"<linearGradient id='ic-scarf' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#454449'/><stop offset='.52' stop-color='#242428'/><stop offset='1' stop-color='#141418'/></linearGradient>":"")+
    "<radialGradient id='ic-cheek'><stop stop-color='#f3c6b1' stop-opacity='.36'/><stop offset='1' stop-color='#f3c6b1' stop-opacity='0'/></radialGradient>"+
    "</defs><rect width='240' height='214' fill='url(#ic-bg)'/><ellipse cx='120' cy='114' rx='87' ry='90' fill='#8aabbc' opacity='.075'/>"+
    hairBack+
@@ -48,7 +59,6 @@
    "<path d='M116 108.7Q120 110 124 108.7' stroke='"+v.shadow+"' stroke-opacity='.55' stroke-width='1.1' fill='none'/>"+
    "<path data-mouth-lips d='M104 119Q120 116 136 119Q120 122 104 119Z' fill='"+v.lip+"'/><path data-mouth d='M104 119Q120 119 136 119Q120 120 104 119Z' fill='#4b2727'/><path data-teeth d='' fill='#f8ebde' opacity='0'/>"+
    "<path d='M110 132Q120 135 130 132' stroke='"+v.shadow+"' stroke-opacity='.34' fill='none' stroke-width='1.2' stroke-linecap='round'/>"+
-   (female?"<circle cx='76.6' cy='107.5' r='2' fill='#d5b685'/><circle cx='163.4' cy='107.5' r='2' fill='#d5b685'/>":"")+
    "</svg>";
  }
  // Standard Windows viseme IDs (0-21) use an intentionally small, readable
@@ -63,7 +73,8 @@
   return ms>start+span+90&&ms<next?0:id;
  }
  function render(w,h){
-  if(!ids.mouth)return;
+  visual?.pose(w,h);
+  if(!ids.mouth||host.dataset.avatarMode==="3d")return;
   const x=120,y=119,left=x-w,right=x+w,open=Math.max(.6,h);
   ids.lips.setAttribute("d","M"+left+" "+y+"Q120 "+(y-open*.68-2)+" "+right+" "+y+"Q120 "+(y+open*.78+2)+" "+left+" "+y+"Z");
   ids.mouth.setAttribute("d","M"+(left+1.8)+" "+y+"Q120 "+(y-open*.52)+" "+(right-1.8)+" "+y+"Q120 "+(y+open*.7)+" "+(left+1.8)+" "+y+"Z");
@@ -73,19 +84,20 @@
  function blink(){
   clearTimeout(blinkTimer);
   if(document.hidden||reduced.matches)return;
-  for(const e of ids.eyes)e.classList.add("ic-eye-blink");
+  if(host.dataset.avatarMode!=="3d")for(const e of ids.eyes)e.classList.add("ic-eye-blink");
   setTimeout(()=>{for(const e of ids.eyes)e.classList.remove("ic-eye-blink")},140);
   blinkTimer=setTimeout(blink,4600);
  }
  function setIdentity(key,name){
   if(!voices[key])key="neutral";
   if(key!==identity||!host.firstElementChild){
-   identity=key;host.innerHTML=key==="neutral"?'<svg class="ic-interviewer-portrait" viewBox="0 0 120 108" aria-hidden="true"><rect width="120" height="108" rx="13" fill="#172635"/><path d="M38 58V47a22 22 0 0 1 44 0v11M38 58v12h10V51H38m44 7v12H72V51h10M72 75q-2 7-12 7h-7" fill="none" stroke="#bfd4e7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="83" r="3" fill="#75c7b6"/></svg>':portrait(key);
+   visual?.dispose();host.dataset.avatarMode="fallback";identity=key;host.innerHTML=key==="neutral"?'<svg class="ic-interviewer-portrait" viewBox="0 0 120 108" aria-hidden="true"><rect width="120" height="108" rx="13" fill="#172635"/><path d="M38 58V47a22 22 0 0 1 44 0v11M38 58v12h10V51H38m44 7v12H72V51h10M72 75q-2 7-12 7h-7" fill="none" stroke="#bfd4e7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="83" r="3" fill="#75c7b6"/></svg>':portrait(key);
    ids.mouth=host.querySelector("[data-mouth]");ids.lips=host.querySelector("[data-mouth-lips]");ids.teeth=host.querySelector("[data-teeth]");ids.eyes=[...host.querySelectorAll("[data-eye]")];shape=[16,.8];render(...shape);
    clearTimeout(blinkTimer);blinkTimer=setTimeout(blink,2700);
   }
   const label=document.querySelector("[data-interviewer-name]");if(label)label.textContent=name||voices[key]?.name||"Interviewer";
   host.dataset.identity=key;
+  visual?.select(key);
  }
  function tick(t){
   if(!audio||audio.paused||audio.ended||document.hidden){raf=0;return}
@@ -96,6 +108,7 @@
  }
  function stop(item){
   if(item&&audio&&item!==audio)return;
+  visual?.stopAudio();cloudLevel=0;cloudLast=0;
   if(raf)cancelAnimationFrame(raf);raf=0;audio=null;clearTimeout(resetTimer);shape=[16,.8];render(...shape);host.dataset.speaking="false";
  }
  function play(item,cues){
@@ -130,9 +143,10 @@
   if(voice==="studio:maya")return "Zira";
   return String(name||"").replace(/^(Microsoft|Google|Apple)\s+/i,"").replace(/\s*-\s*English(?:\s*\([^)]*\))?$/i,"").trim().slice(0,80)||"Interviewer";
  };
- window.ICAvatar={setIdentity,avatarFor,voiceName,play,stop,boundary,browserStart,visemeAt,cloudAmplitude};
+ window.ICAvatar={setIdentity,avatarFor,voiceName,play,stop,boundary,browserStart,visemeAt,cloudAmplitude,prepareCloudAudio:ctx=>visual?.prepareAudio(ctx),attachCloudAudio:(ctx,source)=>visual?.attachAudio(ctx,source)};
  let pref={};try{const stage=document.querySelector("[data-guest]");pref=JSON.parse((stage?.dataset.guest?sessionStorage.getItem("ic:guest-audio:"+stage.dataset.guest):sessionStorage.getItem("ic:guest-audio"))||"{}")}catch{}
  const known=avatarFor(pref.voice);setIdentity(known||"neutral",voiceName(pref.voice,pref.voiceName));
- document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();clearTimeout(blinkTimer)}else{blinkTimer=setTimeout(blink,2000)}});
- window.addEventListener("pagehide",()=>{stop();clearTimeout(blinkTimer)},{once:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();clearTimeout(blinkTimer)}else{blinkTimer=setTimeout(blink,2000);if(host.dataset.avatarMode!=="3d"){visual?.dispose();visual?.select(identity)}}});
+ reduced.addEventListener?.("change",()=>{visual?.dispose();host.dataset.avatarMode="fallback";visual?.select(identity)});
+ window.addEventListener("pagehide",()=>{stop();visual?.dispose();clearTimeout(blinkTimer)},{once:true});
 })();

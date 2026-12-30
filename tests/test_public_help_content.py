@@ -54,3 +54,10 @@ class PublicHelpContentTests(unittest.TestCase):
             for path in ("/contact","/help","/about"):
                 self.assertNotIn("mailto:interviewcrest-support@programmingpioneer.com",self.client.get(path).text)
             self.assertIn("Use the support form.",self.client.get("/contact").text)
+
+    def test_advanced_camera_is_live_local_guidance_not_saved_or_scored(self):
+        for path in ("/privacy","/help"):
+            page=self.client.get(path)
+            self.assertEqual(page.status_code,200)
+            for phrase in ("MediaPipe","face and shoulder landmarks","not stored","background blur","does not guarantee privacy","Check background noise","on your device","not uploaded or saved"):
+                self.assertIn(phrase.casefold(),page.text.casefold())

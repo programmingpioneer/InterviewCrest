@@ -72,7 +72,7 @@
   const camOn=main.dataset.cameraReady==="true"&&!video.hidden;put("camera-live-state",callPhase==="closing"?"Camera released":camOn?"Camera ready":main.dataset.callStarting==="true"?"Connecting":"Not connected");const cameraNote=callPhase==="closing"?"Camera released. Your interview is saved.":camOn?($("ic-camera-tip").hidden?"":$("ic-camera-tip").textContent):"Camera not connected. Retry camera to reconnect.";put("cam-preview-label",cameraNote);$("cam-preview-label").hidden=!cameraNote;
   put("transcript-count",count+" saved");put("answered-badge",(main.dataset.spokenCount??count)+" / "+total+" answered");
   const light=main.dataset.cameraLight;
-  put("ic-glance-light",camOn?({dim:"Dim",bright:"Bright",moderate:"Balanced"}[light]||"Checking"):"Not measured");
+  put("ic-glance-light",camOn?({dim:"Dim",bright:"Bright",backlit:"Backlit",moderate:"Balanced"}[light]||"Checking"):"Not measured");
   put("ic-glance-camera",callPhase==="closing"?"Released":camOn?"Ready":main.dataset.callStarting==="true"?"Connecting":"Not connected");
   put("ic-glance-pace",lastCaptured&&lastCaptured.elapsedMs>=1000?$("signal-pace").textContent:"Not measured");
   const completed=Number(main.dataset.spokenCount??count),progress=$("ic-transcript-progress");
