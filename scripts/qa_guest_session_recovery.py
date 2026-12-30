@@ -1,14 +1,26 @@
 """Disposable browser acceptance of reconnect and ambiguous answer acknowledgement."""
+import argparse
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 from tests.test_phase2_voice_routes import VoiceRouteTests
 from tests import test_guest_security_readiness as fx
 
+parser=argparse.ArgumentParser()
+parser.add_argument("--fast",action="store_true")
+args=parser.parse_args()
 fixture=VoiceRouteTests()
 fixture.setUp()
 try:
     data=fixture.fixture.payload()
     data["duration_seconds"]=300
+    agent=None
+    if args.fast:
+        from tests.test_fast_interview import SlowReview
+        agent=SlowReview()
+        fixture.fixture.app.state.guest_agents=agent
+        data.update(live=True,fast_interview=True)
     result=fixture.client.post(fx.API,json=data,headers=fx.WRITE)
     assert result.status_code==201,result.status_code
     sid=result.json()["url"].rsplit("/",1)[-1]
@@ -52,6 +64,7 @@ try:
         ctx.route("**/*",route)
         p=ctx.new_page();p.set_default_timeout(12000);errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
         p.goto(fx.ORIGIN+"/guest/studio/"+sid)
+        if args.fast:expect(p.locator("#main")).to_have_attribute("data-fast-interview","true")
         expect(p.locator("#ic-session-retry")).to_be_visible()
         expect(p.locator("#call-start")).to_be_disabled()
         p.locator("#ic-session-retry").click()
@@ -97,6 +110,18 @@ try:
         assert faults["posts"]==3 and len(fixture.data(sid)["answers"])==2
         assert not errors,errors
         print("Offline/online: media paused, authoritative status checked, no automatic answer writes")
+        if args.fast:
+            assert agent.calls==[]
+            finish=fixture.client.post(endpoint+"/finish",headers=fx.WRITE,json={})
+            assert finish.status_code==200
+            p.goto(fx.ORIGIN+"/guest/score/"+sid)
+            expect(p.locator("#guest-score")).to_have_attribute("data-pending","true")
+            from app.modules.interviews.guest_routes import recover_pending_reviews
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(lambda:asyncio.run(recover_pending_reviews(fixture.factory,agent,repair_orphans=False))).result()
+            assert agent.calls==[(0,True),(1,True)]
+            expect(p.locator("#guest-score")).to_have_attribute("data-pending","false",timeout=15000)
+            print("Fast mode: zero live AI review calls, score review starts only after finish")
         browser.close()
 finally:
     fixture.doCleanups()

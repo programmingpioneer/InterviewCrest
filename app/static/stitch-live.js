@@ -69,7 +69,7 @@
   put("signal-clarity",listening?"Input active":"Not scored");
   put("signal-pace",lastCaptured&&lastCaptured.elapsedMs>=1000?Math.round(lastCaptured.text.trim().split(/\s+/).length*60000/lastCaptured.elapsedMs)+" wpm est.":"Not measured");
   put("cam-mic-badge",muted?"Mic muted":candidateSpeaking?"Speaking":listening?"Mic ready":"Mic off");
-  const camOn=main.dataset.cameraReady==="true"&&!video.hidden;put("camera-live-state",callPhase==="closing"?"Camera released":camOn?"Camera ready":main.dataset.callStarting==="true"?"Connecting":"Not connected");const cameraNote=callPhase==="closing"?"Camera released. Your interview is saved.":camOn?($("ic-camera-tip").hidden?"":$("ic-camera-tip").textContent):"Camera not connected. Retry camera to reconnect.";put("cam-preview-label",cameraNote);$("cam-preview-label").hidden=!cameraNote;
+  const camOn=main.dataset.cameraReady==="true"&&!video.hidden;put("camera-live-state",callPhase==="closing"?"Camera released":camOn?"Camera ready":main.dataset.callStarting==="true"?"Connecting":"Not connected");const cameraNote=!camOn&&!$("camera-status").textContent.trim()?(callPhase==="closing"?"Camera released.":main.dataset.callStarting==="true"?"Connecting camera...":"Camera not connected. Retry camera to reconnect."):"";put("cam-preview-label",cameraNote);$("cam-preview-label").hidden=!cameraNote;
   put("transcript-count",count+" saved");put("answered-badge",(main.dataset.spokenCount??count)+" / "+total+" answered");
   const light=main.dataset.cameraLight;
   put("ic-glance-light",camOn?({dim:"Dim",bright:"Bright",backlit:"Backlit",moderate:"Balanced"}[light]||"Checking"):"Not measured");
@@ -78,7 +78,7 @@
   const completed=Number(main.dataset.spokenCount??count),progress=$("ic-transcript-progress");
   if(progress){progress.max=total;progress.value=Math.min(total,Math.max(0,completed));}
   if($("ic-transcript-empty"))$("ic-transcript-empty").hidden=count>0;
-  const messages=["guest-message","camera-status","dictation-status","playback-status","call-status"].map(id=>$(id).textContent.trim()).filter(Boolean);
+  const messages=["guest-message","dictation-status","playback-status","call-status"].map(id=>$(id).textContent.trim()).filter(Boolean);
   const closed=main.dataset.closing==="true"||main.dataset.sessionStatus==="submitted";
   const micProblem=!listening&&/microphone|speech recognition|voice input|no speech captured/i.test($("guest-message").textContent+" "+$("dictation-status").textContent)&&/retry|unavailable|denied|not ready|interrupted|no speech captured/i.test($("guest-message").textContent+" "+$("dictation-status").textContent);
   if($("retry-camera"))$("retry-camera").hidden=closed||camOn||main.dataset.recovering==="true"||main.dataset.callStarting==="true";

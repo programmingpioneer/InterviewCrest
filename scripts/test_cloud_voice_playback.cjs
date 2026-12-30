@@ -12,7 +12,7 @@ class AudioContext{
 const win={AudioContext,MediaRecorder:class{},ICAvatar:{stop(){}}};
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 const fetch=async url=>url.includes("capabilities")?{ok:true,json:async()=>({enabled:true})}:{ok:true,arrayBuffer:async()=>new ArrayBuffer(2)};
-vm.runInNewContext(code,{window:win,document:{getElementById:id=>id==="guest-setup"?{}:null,querySelector:()=>null},navigator:{mediaDevices:{}},fetch,AbortController,requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
+vm.runInNewContext(code,{window:win,document:{getElementById:id=>id==="guest-setup"?{}:null,querySelector:()=>null},navigator:{mediaDevices:{}},fetch,AbortController,setTimeout,clearTimeout,requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
 (async()=>{
   const player=win.ICCloudVoice.preview("cloud:austin",1,{start(){starts++;},error(){errors++;}});
   const running=player.begin();await flush();decoded({});await flush();

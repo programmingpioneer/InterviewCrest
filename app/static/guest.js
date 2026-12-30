@@ -54,9 +54,11 @@
   const setup = get("guest-setup");
   if (setup) {
     const submit = document.querySelector('button[type="submit"][form="guest-setup"]') || setup.querySelector('button[type="submit"]');
-    let attempt = crypto.randomUUID();
-    setup.addEventListener("change", () => { attempt = crypto.randomUUID(); });
-    window.addEventListener("pageshow",event=>{if(event.persisted){setup.inert=false;setup.removeAttribute("aria-busy");submit.disabled=false;const preparing=get("interview-preparation");if(preparing)preparing.hidden=true;}});
+    let attempt = crypto.randomUUID(), lastSetup = null, launchGeneration = 0;
+    const buttonLabel=submit.querySelector("span:nth-child(2)");
+    const label=text=>{if(buttonLabel)buttonLabel.textContent=text;};
+    window.addEventListener("pagehide",()=>{launchGeneration++;});
+    window.addEventListener("pageshow",event=>{if(event.persisted){setup.inert=false;setup.removeAttribute("aria-busy");submit.disabled=false;label("Enter Live Interview Room");const preparing=get("interview-preparation");if(preparing)preparing.hidden=true;}});
     setup.addEventListener("submit", async event => {
       event.preventDefault();
       if (submit.disabled) return;
@@ -74,6 +76,7 @@
       if(window.ICSetupDevices&&!window.ICSetupDevices.speakerReady()){
         message.textContent="Complete the speaker or voice preview before entering.";get("check-speaker")?.focus();get("check-speaker")?.scrollIntoView({block:"center"});return;
       }
+      const generation=++launchGeneration;
       submit.disabled = true;
       setup.setAttribute("aria-busy", "true");
       if(window.ICLocalSpeech&&!window.ICCloudVoice?.setupReady()){
@@ -90,17 +93,31 @@
       const preparing=get("interview-preparation");if(preparing)preparing.hidden=false;
       setup.inert=true;
       try {
-        const result = await api("/api/v1/guest-interviews", {
-          attempt, role: Number(values.get("role")), level: values.get("level"),
+        const payload = {
+          fast_interview: true, role: Number(values.get("role")), level: values.get("level"),
           focus: values.get("focus"), focus_tracks: (values.get("focus_tracks")||"").split(",").filter(Boolean), article: values.get("article"), live: values.get("live") === "yes", cloud_consent: values.get("cloud_consent") === "yes", duration_seconds:Number(values.get("duration_seconds")||60),
           ...(values.get("custom_role")?{custom_role:values.get("custom_role"),interview_context:values.get("interview_context")||""}:{}),
+        };
+        const signature=JSON.stringify(payload);
+        if(lastSetup!==null&&signature!==lastSetup)attempt=crypto.randomUUID();
+        lastSetup=signature;
+        label("Preparing interview...");
+        const initial=await api("/api/v1/guest-interviews",{attempt,...payload},15000);
+        const expectedCount=({60:3,300:6,900:14})[payload.duration_seconds];
+        const result=await window.ICPreparation.waitForReady(initial,expectedCount,path=>api(path,undefined,8000),{
+          onPending:()=>{if(generation===launchGeneration)message.textContent="Preparing your personalized question plan. Stay on this page.";},
         });
-        if(!["ready","pending"].includes(result.preparation?.status)||!/^\/guest\/studio\/[a-f0-9]{32}$/.test(result.url||""))throw Error("The interview plan is not ready. Retry to confirm your saved session.");
+        if(generation!==launchGeneration)return;
+        if(!window.ICSetupReadiness?.ready())throw Error("Your interview plan is ready. Complete the device checks again, then retry.");
+        label("Interview ready");
+        message.textContent=result.fallback?"Reference plan ready. Opening interview.":"Question plan ready. Opening interview.";
         if(window.ICCamera?.ready()){const id=result.url.split("/").pop();try{sessionStorage.setItem("ic:camera-session",id)}catch{}window.ICCameraLook?.persistForSession(id);window.ICCamera?.persistForSession?.(id); }
         if(voicePreference){try{sessionStorage.setItem("ic:guest-audio:"+result.url.split("/").pop(),JSON.stringify(voicePreference));}catch{}}
         location.assign(result.url);
       } catch (error) {
+        if(generation!==launchGeneration)return;
         message.textContent = error.message;
+        label("Retry preparation");
         if(preparing)preparing.hidden=true;
         setup.inert=false;
         window.ICNotify?.error("Interview preparation failed",error.message);
@@ -135,7 +152,6 @@
     }
     wireClaim();
     if (score.dataset.pending === "true") {
-      score.setAttribute("aria-busy","true");
       let failures=0,started=Date.now(),refreshing=false;
       const pauseReview=(message)=>{
         score.dataset.reviewSync="failed";score.removeAttribute("aria-busy");
@@ -148,15 +164,19 @@
         if(Date.now()-started>90000){pauseReview("Feedback is still syncing. Your saved score remains available. Retry when ready.");return;}
         refreshing=true;
         try {
-          const state = await api(endpoint);
-          if (state.waiting) {setTimeout(refresh,900);return;}
+          const state = await api(endpoint,undefined,8000);
+          if (state.waiting && Number(score.dataset.reviewPending) === state.reviewing) {
+            const status=get("score-review-status");
+            if(status?.dataset.reviewSummary)setText(status,status.dataset.reviewSummary);
+            failures=0;setTimeout(refresh,2500);return;
+          }
           // Update only the report content; preserve the shared navigation and page.
           const response = await fetch(location.href,{cache:"no-store"});
           if (!response.ok) throw Error("Could not load the final feedback.");
           if (response.redirected) {location.replace(response.url);return;}
           const doc = new DOMParser().parseFromString(await response.text(),"text/html");
           const next = doc.getElementById("guest-score");
-          if(!next || next.dataset.pending==="true") {setTimeout(refresh,900);return;}
+          if(!next) throw Error("Could not load saved feedback.");
           const originalSelected=get("tab-original")?.getAttribute("aria-pressed")==="true";
           const scroll=window.scrollY;
           next.querySelectorAll("script").forEach(el=>el.remove());
@@ -166,6 +186,8 @@
           if(originalSelected)get("tab-original")?.click();
           window.scrollTo(0,scroll);
           wireClaim();
+          failures=0;
+          if(score.dataset.pending==="true")setTimeout(refresh,2500);
         } catch (error) {
           const status=get("score-review-status")||get("guest-message");
           if(++failures>=5){pauseReview("Could not refresh optional feedback. Your saved score remains available. Retry when ready.");return;}
@@ -173,7 +195,7 @@
           setTimeout(refresh,3000);
         } finally{refreshing=false;}
       };
-      document.addEventListener("click",event=>{if(event.target.closest("#score-review-retry")){delete score.dataset.reviewSync;score.setAttribute("aria-busy","true");get("score-review-retry").hidden=true;get("score-review-status").textContent="Checking saved feedback...";failures=0;started=Date.now();refresh();}});
+      document.addEventListener("click",event=>{if(event.target.closest("#score-review-retry")){delete score.dataset.reviewSync;get("score-review-retry").hidden=true;get("score-review-status").textContent="Checking saved feedback...";failures=0;started=Date.now();refresh();}});
       setTimeout(refresh,900);
     }
     return;
@@ -325,6 +347,7 @@
     const planPreparing=status.plan_status==="pending", turnPreparing=status.question_preparing===true;
     const waiting=Boolean(status.waiting||planPreparing||turnPreparing);
     main.dataset.planPreparing=String(planPreparing);
+    main.dataset.voicePrefetchIndex=Number.isInteger(status.voice_prefetch_index)?String(status.voice_prefetch_index):"";
     answer.disabled = submit.disabled = start.disabled = waiting;
     main.dataset.spokenCount=String(status.spoken_count??status.answered);
     main.dataset.waiting = String(waiting);
@@ -442,7 +465,7 @@
     try {
       if(timed)await startAnswerClock();
       if(recovering)return;
-      preparationNotice=setTimeout(()=>{if(inFlight)message.textContent="Preparing your next question...";},150);
+      if(main.dataset.fastInterview!=="true")preparationNotice=setTimeout(()=>{if(inFlight)message.textContent="Preparing your next question...";},150);
       const duration = dictation?.text === text ? Math.round(dictation.elapsedMs) : timed&&voiceCapture?.text===text?Math.round(voiceCapture.elapsedMs):null;
       const state = await api(endpoint + "/answer", {
         index: question, text, duration_ms: duration >= 1000 && duration <= 120000 ? duration : null,

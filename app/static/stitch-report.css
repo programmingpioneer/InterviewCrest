@@ -68,7 +68,7 @@
 #guest-report>#report-summary-card{order:1}
 #guest-report>#report-desktop-categories{order:2}
 #guest-report>#report-tab-panels{order:3}
-#guest-report>:not(.ic-report-pending):not(#report-summary-card):not(#report-desktop-categories):not(#report-tab-panels){order:4}
+#guest-report>:not(.ic-review-summary):not(.ic-report-pending):not(#report-summary-card):not(#report-desktop-categories):not(#report-tab-panels){order:4}
 .ic-report-mobile-heading,.ic-report-sections-toggle{display:none}
 @media(max-width:720px){
  #guest-report>#report-desktop-categories{order:1;padding:10px!important;gap:8px}

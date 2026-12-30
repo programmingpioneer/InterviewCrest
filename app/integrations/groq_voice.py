@@ -95,6 +95,7 @@ class GroqVoice:
         self._circuit = {"stt":0.0,"tts":0.0}
         self._cache = OrderedDict()
         self._cache_bytes = 0
+        self._inflight = {}
 
     def _remaining(self, namespace, key, limit, seconds):
         # Identical stable bucket identity as SharedRateLimiter; read only.
@@ -220,6 +221,33 @@ class GroqVoice:
                 self._cache.move_to_end(key)
                 return cached[1],True
             self._cache_bytes-=len(self._cache.pop(key)[1])
+        # One in-flight generation per authorized session, voice and exact text.
+        # A warmup and live playback share the same durable quota reservation.
+        flight_key=(session_id,owner,key)
+        pending=self._inflight.get(flight_key)
+        if pending is not None:
+            wav,_=await asyncio.shield(pending)
+            return wav,True
+        if len(self._inflight)>=32:
+            raise VoiceUnavailable("voice_quota_unavailable",429)
+        pending=asyncio.get_running_loop().create_future()
+        self._inflight[flight_key]=pending
+        try:
+            result=await self._synthesize(text,voice_id,session_id,owner,key)
+            pending.set_result(result)
+            return result
+        except asyncio.CancelledError:
+            pending.set_exception(VoiceUnavailable("voice_request_timeout"))
+            pending.exception()
+            raise
+        except Exception as exc:
+            pending.set_exception(exc)
+            pending.exception()
+            raise
+        finally:
+            self._inflight.pop(flight_key,None)
+
+    async def _synthesize(self,text,voice_id,session_id,owner,key):
         policies=[("daily",self.tts_daily,86400,1),("rpm",self.tts_rpm,60,1),
                   ("session:"+session_id,self.tts_session,86400,1),
                   ("owner:"+owner,self.tts_owner_daily,86400,1)]

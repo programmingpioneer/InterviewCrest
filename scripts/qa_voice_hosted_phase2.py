@@ -13,6 +13,8 @@ def layouts(page,label):
         page.set_viewport_size({"width":w,"height":h})
         page.wait_for_timeout(80)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(label,w,h)
+        if "--room-polish" in sys.argv and label.startswith("Live room"):
+            assert page.evaluate("""()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),a=r('[data-interviewer-avatar]'),c=r('.ic-camera-viewport'),n=r('[data-interviewer-name]'),t=r('#camera-status');return Math.abs(a.top-c.top)<2&&Math.abs(a.width-c.width)<2&&Math.abs(a.height-c.height)<2&&n.bottom<=a.top+1&&t.top>=c.bottom-1}"""),(label,w,h,"aligned participant frames")
     page.set_viewport_size({"width":390,"height":844})
     print(label, len(SIZES), "layout widths passed")
 
@@ -20,11 +22,19 @@ fixture=VoiceRouteTests();fixture.setUp()
 try:
     provider=FakeVoice();fixture.fixture.app.state.cloud_voice_provider=provider
     original_speak=provider.speak
-    calls={"speak":0}
+    calls={"speak":0,"hits":0}
+    prefetch_mode="--prefetch" in sys.argv
+    cache={}
     async def fail_third(text,voice_id,session_id,*,owner=None):
         calls["speak"]+=1
-        if calls["speak"]==3:raise VoiceUnavailable("unavailable",503)
-        return await original_speak(text,voice_id,session_id,owner=owner)
+        if calls["speak"]==3 and not prefetch_mode:raise VoiceUnavailable("unavailable",503)
+        key=(text,voice_id,session_id,owner)
+        if prefetch_mode and key in cache:
+            calls["hits"]+=1
+            return cache[key],True
+        audio,hit=await original_speak(text,voice_id,session_id,owner=owner)
+        if prefetch_mode:cache[key]=audio
+        return audio,hit
     provider.speak=fail_third
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel="msedge",headless=True,args=[
@@ -59,8 +69,11 @@ try:
         expect(p.locator("#voice-select option[value='cloud:austin']")).to_have_count(1)
         layouts(p,"Configure")
         # Use the real Configure readiness and selected provider without browser STT.
-        p.locator("#guest-role-search").click();p.locator("#guest-role-search").fill("Data Analyst")
-        p.get_by_role("option",name="Data Analyst",exact=True).click()
+        title="Museum Curator" if prefetch_mode else "Data Analyst"
+        p.locator("#guest-role-search").click();p.locator("#guest-role-search").fill(title)
+        p.get_by_role("option",name=title,exact=True).click()
+        if prefetch_mode:
+            p.locator('[data-quick-min="5 min"]').click()
         p.locator("#voice-picker-trigger").click()
         p.locator("#voice-picker-list [data-voice-value='cloud:austin']").click()
         p.locator("#btn-preview-voice").click()
@@ -69,6 +82,14 @@ try:
         expect(p.locator("#mic-toggle")).to_have_attribute("data-tested","true",timeout=15000)
         p.locator("#camera-toggle").click()
         expect(p.locator("#camera-toggle")).to_have_attribute("aria-pressed","true",timeout=15000)
+        if "--room-polish" in sys.argv:
+            expect(p.locator("#camera-pill")).to_have_attribute("data-ready","true")
+            expect(p.locator("#camera-pill")).to_have_text("Ready")
+            p.locator('[data-camera-look="soft"]').click()
+            p.locator('#camera-intensity').fill('85')
+            assert p.evaluate("document.querySelector('#camera-status').getBoundingClientRect().top>=document.querySelector('#camera-preview-box').getBoundingClientRect().bottom")
+            from tempfile import gettempdir
+            p.locator('#ic-camera-check-card').screenshot(path=str(Path(gettempdir())/'ic-phase5-config-device-390.png'))
         expect(p.locator("#enter-room-btn")).to_have_attribute("aria-disabled","false",timeout=15000)
         p.locator("#enter-room-btn").click()
         p.wait_for_url("**/guest/studio/*")
@@ -76,6 +97,31 @@ try:
         expect(p.locator("#answer[data-role=transcript-buffer]")).to_be_hidden()
         assert p.locator("textarea:visible,input[type=text]:visible").count()==0
         assert p.locator("#answer").get_attribute("tabindex")=="-1"
+        if "--room-polish" in sys.argv:
+            expect(p.locator("#camera-preview")).to_have_attribute("data-camera-filter","soft")
+            expect(p.locator("#camera-preview")).to_have_attribute("data-camera-intensity","85")
+            expect(p.locator("#main")).to_have_attribute("data-camera-ready","true",timeout=16000)
+            p.evaluate("window.ICCameraLook.observe=()=>({light:'dim',motion:'steady'})")
+            expect(p.locator('#ic-camera-tip')).to_contain_text('Lighting is dim',timeout=12000)
+            expect(p.locator('#cam-preview-label')).to_be_hidden()
+            assert p.evaluate("document.querySelector('#ic-camera-tip').getBoundingClientRect().top>=document.querySelector('.ic-camera-viewport').getBoundingClientRect().bottom")
+            assert p.locator('#ic-camera-tip').evaluate("el=>getComputedStyle(el).animationName!=='none'")
+            p.emulate_media(reduced_motion='reduce')
+            assert p.locator('#ic-camera-tip').evaluate("el=>getComputedStyle(el).animationName==='none'")
+            p.emulate_media(reduced_motion='no-preference')
+            p.locator('.ic-participants').screenshot(path=str(Path(gettempdir())/'ic-phase5-room-390.png'))
+            p.evaluate("document.querySelector('#camera-preview').srcObject.getVideoTracks()[0].dispatchEvent(new Event('ended'))")
+            expect(p.locator('#retry-camera')).to_be_visible()
+            expect(p.locator('#ic-camera-tip')).to_be_hidden()
+            expect(p.locator('#camera-status')).to_contain_text('Camera disconnected')
+            p.locator('#retry-camera').click()
+            expect(p.locator('#main')).to_have_attribute('data-camera-ready','true',timeout=16000)
+            expect(p.locator('#retry-camera')).to_be_hidden()
+            expect(p.locator('#camera-preview')).to_have_attribute('data-camera-filter','soft')
+            p.set_viewport_size({'width':1440,'height':900})
+            p.locator('.ic-participants').screenshot(path=str(Path(gettempdir())/'ic-phase5-room-1440.png'))
+            p.set_viewport_size({'width':390,'height':844})
+            print('Camera guidance below frame, reduced motion, live track retry and persisted look verified.')
         layouts(p,"Live room before call")
         p.locator("#call-start").click()
         expect(p.locator("#cloud-voice-consent")).to_be_visible()
@@ -136,6 +182,20 @@ try:
         assert state["answers"][0]["speech_source"]=="hosted_stt"
         p.screenshot(path=str(Path.home()/"AppData/Local/Temp/ic-phase2-hosted-room-390.png"))
         print("Cloud STT readiness, hosted preview, consent, recording-stop, actual WebM, mocked STT/TTS and same-session saved answer passed")
+        if prefetch_mode:
+            expect(p.locator("#guest-progress")).to_have_js_property("value",2,timeout=30000)
+            # The stable core question was warmed during the preceding spoken turn.
+            p.wait_for_timeout(1500)
+            assert any(path.endswith("/voice/prefetch") for _,path in requests)
+            assert calls["hits"]>=1,calls
+            assert len(fixture.data(sid)["answers"])>=2
+            p.locator("#cloud-revoke-voice").click()
+            expect(p.locator("#cloud-voice-message")).to_contain_text("permission withdrawn",timeout=15000)
+            assert not fixture.data(sid)["voice"]["consent"]["granted"]
+            assert not errors,errors
+            print("Fast hosted voice: prepared next core warmed once; correct playback cache hit; consent revoked without losing answers")
+            browser.close()
+            sys.exit(0)
         expect(p.locator("#cloud-retry")).to_be_visible(timeout=20000)
         expect(p.locator("#cloud-voice-message")).to_contain_text("voice")
         p.locator("#cloud-retry").click()

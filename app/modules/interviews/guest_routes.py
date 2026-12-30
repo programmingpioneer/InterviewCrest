@@ -26,7 +26,7 @@ from .custom_role import retry_fields
 from .guest_content import ARTICLES, ARTICLE_FOCUSES, FOCUSES, GUEST_ROLE_NAMES, LEVELS, fallback_questions, article_meta, resolve_curated_slug
 from .history import fill
 from .guest_focus_tracks import FOCUS_TRACKS, families, focus_description, focus_catalog
-from .guest_blueprint import prepared_blueprint, preparation_receipt, reorder_plan, choose_prepared_opening
+from .guest_blueprint import COUNTS, prepared_blueprint, preparation_receipt, reorder_plan, choose_prepared_opening
 
 router = APIRouter()
 articles_router = APIRouter()
@@ -326,6 +326,7 @@ class StartInput(BaseModel):
     interview_context: str = Field(default="",max_length=400)
     live: bool = False
     cloud_consent: bool = False
+    fast_interview: bool = False
     duration_seconds: Literal[60,300,900] = 60
     focus_tracks: list[str] = Field(default_factory=list,max_length=1)
 
@@ -351,7 +352,7 @@ def start(request: Request, data: StartInput):
         raise HTTPException(422,"Invalid interview focus.")
     def require_same_setup(existing):
         saved = guest.state_of(existing)
-        if custom!=saved.get("custom_role","") or context!=saved.get("interview_context","") or tracks != saved.get("focus_tracks", []) or (data.role, data.level, data.focus, data.article, data.duration_seconds, effective_live, data.live) != (
+        if data.fast_interview != bool(saved.get("fast_interview")) or custom!=saved.get("custom_role","") or context!=saved.get("interview_context","") or tracks != saved.get("focus_tracks", []) or (data.role, data.level, data.focus, data.article, data.duration_seconds, effective_live, data.live) != (
             existing.category_id, saved["level"], saved["focus"], saved["article"], saved.get("duration_seconds"),
             bool(saved.get("live")), saved.get("live_requested", data.live)
         ):
@@ -441,6 +442,7 @@ def start(request: Request, data: StartInput):
         # but never use it to change that role's frozen reference assessment.
         if context and not custom:state["interview_context"]=context
         for question in questions:question.setdefault("kind","core")
+        if data.fast_interview:state["fast_interview"]=True
         state["interview_blueprint"]=prepared_blueprint(state,preparation_source)
         if cloud_mode:
             state["cloud_text_consent"]=bool(data.cloud_consent and effective_live)
@@ -481,6 +483,16 @@ class PublicPlanQuestion(BaseModel):
     kind: str
 
 
+class ReportReviewProgress(BaseModel):
+    total: int
+    pending: int
+    complete: int
+    fallback: int
+    reference_only: int
+    resolved: int
+    status: Literal["pending", "partial", "ready", "reference_only"]
+
+
 class GuestCurrentResponse(BaseModel):
     # Preserve the existing snapshot fields unchanged, including all timer fields.
     model_config = ConfigDict(extra="allow")
@@ -488,6 +500,8 @@ class GuestCurrentResponse(BaseModel):
     questions: list[PublicPlanQuestion] | None = None
     fallback: bool
     served_up_to: int
+    voice_prefetch_index: int | None = None
+    report_review: ReportReviewProgress | None = None
 
 
 def snapshot(item, state=None):
@@ -501,6 +515,8 @@ def snapshot(item, state=None):
     data.update(plan_status="ready" if ready else "pending",
                 fallback=bool(state.get("plan_fallback", False)),
                 served_up_to=int(state.get("served_up_to", -1)))
+    if state.get("fast_interview"):
+        data["voice_prefetch_index"]=count+1 if ready and not state["finished"] and guest.stable_voice_slot(state,count+1) else None
     preparing = adaptive_turn.preparing(state)
     if preparing:
         data["question_preparing"] = True
@@ -510,6 +526,7 @@ def snapshot(item, state=None):
         data["questions"] = [{"text": q["text"], "source": q["source"],
                               "kind": q.get("kind", "core")} for q in (state["questions"][:count] if preparing else state["questions"])]
     if state["finished"]:
+        data["report_review"] = guest.report_review_progress(state)
         data["url"] = f"/guest/score/{item.id}"
     elif ready and not waiting and not preparing:
         data["question"] = state["questions"][count]["text"]
@@ -575,6 +592,42 @@ def current(request: Request, identifier: UUID):
         return result
 
 
+@router.get("/api/v1/guest-interviews/{identifier}/preparation")
+def preparation_status(request: Request, identifier: UUID):
+    """Owner-only preparation receipt; no question is exposed or marked served."""
+    with request.app.state.session_factory() as db:
+        for _ in range(5):
+            item = guest.owned(db, request, identifier.hex)
+            state = guest.state_of(item)
+            if state.get("plan_status") == "pending":
+                job = state.get("plan_job") or {}
+                deadline = guest.parse_review_time(job.get("deadline"))
+                if deadline and utcnow() >= deadline:
+                    from .plan_worker import finalize
+                    finalize(state)
+                    if not guest.save_review_state(db, item, state):
+                        db.expire_all()
+                        continue
+                else:
+                    from .plan_worker import wake_plan_worker
+                    wake_plan_worker(request.app)
+            status = state.get("plan_status", "ready")
+            receipt = {**preparation_receipt(state), "status": status}
+            expected = COUNTS.get(state.get("duration_seconds"))
+            questions = state.get("questions", [])
+            if (status not in ("pending", "ready") or expected is None
+                    or receipt["question_count"] != expected
+                    or (status == "ready" and (len(questions) != expected
+                        or any(not isinstance(q.get("text"), str) or not q["text"].strip()
+                               or not isinstance(q.get("checks"), list) for q in questions)))):
+                raise HTTPException(409, "Your interview plan is incomplete. Retry setup.")
+            return JSONResponse({"url": f"/guest/studio/{identifier.hex}",
+                                 "preparation": receipt,
+                                 "fallback": status == "ready" and bool(state.get("plan_fallback", False))},
+                                headers={"Cache-Control": "no-store"})
+    raise HTTPException(409, "The interview preparation changed. Retry setup.")
+
+
 @router.get("/guest/studio/{identifier}", include_in_schema=False)
 def studio_page(request: Request, identifier: UUID):
     with request.app.state.session_factory() as db:
@@ -593,10 +646,11 @@ def studio_page(request: Request, identifier: UUID):
         "SETUP_LINK": escape("/guest/setup?" + urlencode({**retry_fields(state),"role":item.category_id,"level":state["level"],"focus":state["focus"],"tracks":",".join(state.get("focus_tracks",[])),"article":state["article"],"duration":duration}),quote=True),
         "ROLE": escape(state["role"]), "LEVEL": LEVELS[state["level"]], "ID": item.id,
         "FOCUS": escape((ARTICLES[state["article"]][0]+(" / "+focus_description(state,"") if state.get("focus_tracks") and state["focus_tracks"][0].startswith("article-") else "")) if state.get("article") in ARTICLES else focus_description(state,FOCUSES[state["focus"]])),
-        "MODE": ("Custom role coaching / AI follow-ups" if state["live"] else "Custom role coaching") if state.get("custom_role") else "Instant practice / AI review" if state["live"] else "Reference practice",
+        "MODE": ("Prepared practice / AI review after session" if state["live"] and state.get("fast_interview") else ("Custom role coaching / AI follow-ups" if state["live"] else "Custom role coaching") if state.get("custom_role") else "Instant practice / AI review" if state["live"] else "Reference practice"),
         "TIMED": "true" if guest.timed(state) else "false", "DURATION": state.get("duration_seconds") or 0,
         "TOTAL": guest.turn_count(state),
         "PLAN_WAITING":"true" if state.get("plan_status")=="pending" or adaptive_turn.preparing(state) else "false",
+        "FAST_INTERVIEW":"true" if state.get("fast_interview") else "false",
     })
     return HTMLResponse(content, headers={"Cache-Control":"no-store"})
 
@@ -628,9 +682,57 @@ def review_lease(agents, job_deadline=None):
     return min(lease, job_deadline).isoformat() if job_deadline else lease.isoformat()
 
 
+def wake_review_worker(app):
+    loop = getattr(app.state, "review_loop", None)
+    event = getattr(app.state, "review_wake", None)
+    if loop and event and not loop.is_closed():
+        loop.call_soon_threadsafe(event.set)
+
+
+def queue_fast_reviews(request, state, identifier):
+    """Queue only completed, authorized spoken turns. No inference in request."""
+    if not state.get("fast_interview") or not state.get("finished") or not state.get("live"):
+        return False
+    agents = request.app.state.guest_agents
+    permitted = bool(agents and (not getattr(agents, "cloud_plan_enabled", False)
+                                or state.get("cloud_text_consent")))
+    gate = gate_for(request)
+    if permitted and gate and gate.requires_agent(agents):
+        permitted = agent_allowed(request, agents)
+        if permitted:
+            state["beta_cloud_grant"] = gate.grant(request, identifier)
+            permitted = bool(state["beta_cloud_grant"])
+    now = utcnow()
+    queued = False
+    for index, row in enumerate(state["answers"]):
+        if (row.get("skipped") or not row.get("text") or guest.has_review_job(row)
+                or row.get("review_status") or state["questions"][index].get("kind") == "closing"):
+            continue
+        if permitted:
+            row.update(review_until=now.isoformat(),
+                       review_job_until=(now+timedelta(minutes=10)).isoformat(),
+                       review_attempts=0, review_status="queued")
+            queued = True
+        else:
+            guest.finish_review(row, "fallback")
+    return queued
+
+
+def fast_turn_response(db, item, state, request):
+    """Atomically save answer/skip, next displayed slot, and completed review queue."""
+    queued = queue_fast_reviews(request, state, item.id)
+    if not state["finished"]:
+        state["served_up_to"] = max(int(state.get("served_up_to", -1)), len(state["answers"]))
+    response = snapshot(item, state)
+    guest.save_state(db, item, state, guest.review_deadline(state))
+    if queued:
+        wake_review_worker(request.app)
+    return response
+
+
 async def enrich_saved_turn(factory, agents, identifier, marker, state, count, gate=None):
     """A provider may fail after mutating its private state; never merge that mutation."""
-    want_followup=guest.timed(state) and not state["finished"] and (bool(state.get("custom_role")) and count+2<len(state["questions"]) and state["questions"][count+2].get("kind")!="closing" or (not state.get("custom_role") and state.get("duration_seconds")!=900 and not state.get("adaptive_quick") and count==0 and len(state["answers"])<2))
+    want_followup=not state.get("fast_interview") and guest.timed(state) and not state["finished"] and (bool(state.get("custom_role")) and count+2<len(state["questions"]) and state["questions"][count+2].get("kind")!="closing" or (not state.get("custom_role") and state.get("duration_seconds")!=900 and not state.get("adaptive_quick") and count==0 and len(state["answers"])<2))
     state["finished"]=not want_followup
     suggestion=None
     row=state["answers"][count]
@@ -700,7 +802,8 @@ async def recover_pending_reviews(factory, agents, *, repair_orphans=True, gate=
                     deadline=guest.review_job_deadline(row)
                     lease=guest.parse_review_time(row.get("review_until"))
                     attempts=guest.review_attempts(row)
-                    if (not session_allowed(gate,agents,state,identifier) or not deadline or not lease or deadline<=now or attempts is None
+                    if (state.get("fast_interview") and (not state.get("finished") or (getattr(agents,"cloud_plan_enabled",False) and not state.get("cloud_text_consent")))
+                            or not session_allowed(gate,agents,state,identifier) or not deadline or not lease or deadline<=now or attempts is None
                             or (lease<=now and (attempts>=REVIEW_ATTEMPTS or agents is None or not row.get("review_job_until")))):
                         guest.finish_review(row,"fallback")
                     elif lease>now or retries>=REVIEW_SCAN_ATTEMPTS:
@@ -719,6 +822,8 @@ async def recover_pending_reviews(factory, agents, *, repair_orphans=True, gate=
 
 
 async def review_recovery_loop(app):
+    app.state.review_loop=asyncio.get_running_loop()
+    app.state.review_wake=asyncio.Event()
     repair_orphans=True
     while True:
         try:
@@ -728,7 +833,11 @@ async def review_recovery_loop(app):
             repair_orphans=False
         except Exception:
             logger.warning("Guest review recovery scan failed")
-        await asyncio.sleep(5)
+        try:
+            await asyncio.wait_for(app.state.review_wake.wait(),5)
+        except TimeoutError:
+            pass
+        app.state.review_wake.clear()
 
 
 @router.post("/api/v1/guest-interviews/{identifier}/begin")
@@ -788,6 +897,8 @@ def skip_timed(request: Request, identifier: UUID, data: SkipInput):
             if not guest.spoken_count(state):
                 return guest.discard_empty(db,item)
             state["finished_at"]=utcnow().isoformat()
+        if state.get("fast_interview"):
+            return fast_turn_response(db,item,state,request)
         guest.save_state(db,item,state,guest.review_deadline(state))
         return served_snapshot(db, db.get(GuestInterview,identifier.hex,populate_existing=True))
 
@@ -852,6 +963,8 @@ async def answer(request: Request, identifier: UUID, data: AnswerInput, backgrou
             guest.contextualize_next(state,count+1)
             guest.set_turn_clock(state)
         if guest.timed(state) and state["finished"]:state["finished_at"]=utcnow().isoformat()
+        if state.get("fast_interview"):
+            return fast_turn_response(db,item,state,request)
         dispatch = agents is not None and state["live"] and (not getattr(agents,"cloud_plan_enabled",False) or state.get("cloud_text_consent")) and (state.get("duration_seconds")!=900 or state["questions"][count].get("kind")!="closing")
         gate=gate_for(request)
         if dispatch and gate and gate.requires_agent(agents):
@@ -886,7 +999,9 @@ def finish(request: Request, identifier: UUID):
                 return guest.discard_empty(db,item)
             state["finished"] = True
             if guest.timed(state):state["finished_at"]=utcnow().isoformat()
+            queued=queue_fast_reviews(request,state,item.id)
             guest.save_state(db, item, state, guest.review_deadline(state))
+            if queued:wake_review_worker(request.app)
         return {"url": f"/guest/score/{item.id}"}
 
 
@@ -915,6 +1030,22 @@ def call_meta(state):
 def filler_tokens(row):
     if row.get("capture")!="voice":return []
     return re.findall(r"\b(?:um+|uh+|erm+|hmm+)\b",row.get("text",""),re.I)
+
+
+def report_review_presentation(state):
+    progress = guest.report_review_progress(state)
+    pending = progress["pending"]
+    completed = progress["complete"]
+    fallback = progress["fallback"]
+    reference = progress["reference_only"]
+    summary = (f'{progress["resolved"]} of {progress["total"]} answers resolved. '
+               f'{completed} extra review{"s" if completed != 1 else ""} completed; '
+               f'{fallback} extra review{"s" if fallback != 1 else ""} unavailable; '
+               f'{reference} without extra review; {pending} pending. '
+               + ("Saved evidence remains available while optional coaching is processing." if pending
+                  else "Saved evidence remains available. Extra coaching is not a new competency score."))
+    return {"REVIEW_PENDING_COUNT": pending, "REVIEW_SUMMARY": escape(summary),
+            "REVIEW_TOTAL": max(1, progress["total"]), "REVIEW_RESOLVED": progress["resolved"]}
 
 
 def quick_score_presentation(state, busy):
@@ -1099,7 +1230,7 @@ def quick_score(request: Request, identifier: UUID):
     intent = urlencode({"view": "guest-report", "id": item.id})
     content = fill(template("guest-score-exact.html"), {
         "ID": item.id, "ROLE": escape(state["role"]), "COUNT": guest.spoken_count(state),
-        **quick_score_presentation(state, guest.pending(item)),
+        **quick_score_presentation(state, guest.pending(item)), **report_review_presentation(state),
         **stitch_score_presentation(state,user,item.id,saved=saved),
         "META":metadata(f"/guest/score/{item.id}", "Quick Score", allowed=False),
         "SETUP_LINK":escape("/guest/setup?"+urlencode({**retry_fields(state),"role":item.category_id,"level":state["level"],"focus":state["focus"],"tracks":",".join(state.get("focus_tracks",[])),"article":state["article"],"duration":state.get("duration_seconds") or 60}),quote=True),
@@ -1231,7 +1362,7 @@ def report(request: Request, identifier: UUID):
     view=quick_score_presentation(state,busy)
     chart=stitch_score_presentation(state,user,item.id)
     content=fill(template("guest-report-exact.html"), {
-        **view, **chart, **report_values(state,view,retry,item.id,None), **report_details(state,retry,item.id,entries),
+        **view, **chart, **report_review_presentation(state), **report_values(state,view,retry,item.id,None), **report_details(state,retry,item.id,entries),
         "ROLE":escape(state["role"]), "COUNT":guest.spoken_count(state), "ID":item.id,
         "SESSION_META":escape(item.created_at.strftime("%d %b %Y")+" / "+str((state.get("duration_seconds") or 60)//60)+" min mode"),
         "PENDING":"true" if busy else "false", "RETRY":escape(retry,quote=True),

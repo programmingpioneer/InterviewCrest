@@ -83,6 +83,7 @@ def run():
                         pref = json.dumps({"voice": "qa:" + name, "voiceName": "Microsoft " + name, "rate": 1})
                         context.add_init_script(script=f"""
                         sessionStorage.setItem('ic:guest-audio:{sid}', {json.dumps(pref)});
+                        Object.defineProperty(navigator,'deviceMemory',{{get:()=>2}}); // exercise the real low-device SVG rig
                         Object.defineProperty(speechSynthesis,'getVoices',{{value:()=>[
                           {{voiceURI:'qa:Mark',name:'Microsoft Mark',lang:'en-US',localService:true,default:true}},
                           {{voiceURI:'qa:Zira',name:'Microsoft Zira',lang:'en-US',localService:true,default:false}}
@@ -94,6 +95,7 @@ def run():
                         page.goto(BASE + room)
                         expect(page.locator("[data-interviewer-name]")).to_have_text(name)
                         expect(page.locator("[data-interviewer-avatar]")).to_have_attribute("data-identity", key)
+                        expect(page.locator("[data-interviewer-avatar]")).to_have_attribute("data-avatar-mode", "fallback")
                         expect(page.locator("html[data-ic-page-boot],.ic-content-skeleton")).to_have_count(0,timeout=6000)
                         assert page.locator("#ai-call-tile [data-interviewer-avatar]").count() == 1
                         assert page.locator("#ai-call-tile [data-eye]").count() == 2
@@ -103,10 +105,10 @@ def run():
                             page.evaluate("scrollTo({top:0,behavior:'instant'})")
                             page.wait_for_timeout(100)
                             result = page.locator("#ai-call-tile").evaluate("""el=>{
-                                const c=el.querySelector('.ic-ai-center'), avatar=c.querySelector('[data-interviewer-avatar]'), label=c.querySelector('[data-interviewer-name]'),r=el.getBoundingClientRect(),a=avatar.getBoundingClientRect(),l=label.getBoundingClientRect(),dock=document.querySelector('.ic-call-dock').getBoundingClientRect();
-                                return {orientation:getComputedStyle(c).flexDirection,align:getComputedStyle(c).textAlign,center:Math.abs(a.x+a.width/2-r.x-r.width/2),below:l.top>=a.bottom-1,visible:a.left>=r.left&&a.right<=r.right+1&&a.top>=r.top&&a.bottom<=r.bottom+1,overflow:document.documentElement.scrollWidth>innerWidth+1,dock:!document.querySelector('.ic-call-dock').classList.contains('ic-dock-pinned')||(dock.top>=0&&dock.bottom<=innerHeight+1)} }""")
+                                const c=el.querySelector('.ic-ai-center'), avatar=c.querySelector('[data-interviewer-avatar]'), label=el.querySelector('[data-interviewer-name]'),r=el.getBoundingClientRect(),a=avatar.getBoundingClientRect(),l=label.getBoundingClientRect(),dock=document.querySelector('.ic-call-dock').getBoundingClientRect();
+                                return {orientation:getComputedStyle(c).flexDirection,align:getComputedStyle(c).textAlign,center:Math.abs(a.x+a.width/2-r.x-r.width/2),above:l.bottom<=a.top+1,balanced:(()=>{const v=document.querySelector('.ic-camera-viewport').getBoundingClientRect();return Math.abs(v.width-a.width)<=2&&Math.abs(v.height-a.height)<=2&&Math.abs(v.top-a.top)<=2})(),visible:a.left>=r.left&&a.right<=r.right+1&&a.top>=r.top&&a.bottom<=r.bottom+1,overflow:document.documentElement.scrollWidth>innerWidth+1,dock:!document.querySelector('.ic-call-dock').classList.contains('ic-dock-pinned')||(dock.top>=0&&dock.bottom<=innerHeight+1)} }""")
                             print("Portrait",name,width,height,result,flush=True)
-                            if not (result["orientation"]=="column" and result["align"]=="center" and result["center"]<=2 and result["below"] and result["visible"] and not result["overflow"] and result["dock"]):
+                            if not (result["orientation"]=="column" and result["align"]=="center" and result["center"]<=2 and result["above"] and result["balanced"] and result["visible"] and not result["overflow"] and result["dock"]):
                                 failures.append((name,width,height,result))
                         page.set_viewport_size({"width":390,"height":844})
                         portrait=page.locator("[data-interviewer-avatar]")
@@ -115,7 +117,7 @@ def run():
                         page.evaluate("""()=>{window.testAudio={paused:false,ended:false,currentTime:0};ICAvatar.play(testAudio,[[0,0,100],[120,2,350],[600,9,300]])}""")
                         expect(portrait).to_have_attribute("data-speaking","true")
                         page.evaluate("testAudio.currentTime=.25")
-                        page.wait_for_function("document.querySelector('[data-mouth]').getAttribute('d')!=="+json.dumps(idle))
+                        expect(portrait.locator("[data-mouth]")).not_to_have_attribute("d",idle)
                         speaking=portrait.locator("[data-mouth]").get_attribute("d")
                         assert speaking!=idle
                         if name=="Zira":

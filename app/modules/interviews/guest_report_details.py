@@ -81,7 +81,12 @@ def questions_layout(state,ps):
             evidence=[f'<div class="p-3.5 rounded-lg bg-canvas border border-border-hairline"><span class="font-body text-label-sm text-ink-muted">{e(label)} &middot; Not assessed</span><p class="text-body-sm text-ink-muted">No answer evidence available yet.</p></div>' for label in planned_check_labels(q)]
         clarity=row.get("clarity") or {};coaching=row.get("coaching") or {}
         guidance=row.get("improvement") or coaching.get("next_step") or ("Practice guide (not personal feedback): "+str(q.get("guidance") or "Explain your approach, give a concrete example and verify the result.") if row.get("planned") else "No personalized coaching available. Review the reference criteria and try again.")
-        coaching_html=f'<p class="text-body-sm text-ink-muted">{e(guidance)}</p>'
+        review_label = {"pending":"Extra review pending; saved guidance is available.",
+                        "complete":"Extra review completed.",
+                        "fallback":"Extra review unavailable; saved guidance remains available.",
+                        "reference_only":"Saved practice guidance; no extra review.",
+                        "not_answered":"No answer review."}[guest.answer_review_status(row)]
+        coaching_html=f'<p class="text-label-sm text-ink-muted" data-answer-review>{e(review_label)}</p><p class="text-body-sm text-ink-muted">{e(guidance)}</p>'
         if coaching.get("outline"):coaching_html+=f'<p class="text-body-sm text-ink-muted">{e(coaching["outline"])}</p>'
         if coaching.get("next_step") and coaching["next_step"]!=guidance:coaching_html+=f'<p class="text-body-sm text-ink-muted">{e(coaching["next_step"])}</p>'
         if clarity.get("feedback"):coaching_html+=f'<p class="text-body-sm text-ink-muted">{e(clarity["feedback"])}</p>'

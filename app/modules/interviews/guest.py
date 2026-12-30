@@ -156,6 +156,36 @@ def pending_count(state):
                for row in state["answers"] if has_review_job(row))
 
 
+def answer_review_status(row, now=None):
+    """Classify persisted review work without treating fallback as AI success."""
+    if row.get("skipped") or not row.get("text"):
+        return "not_answered"
+    if has_review_job(row):
+        deadline = review_job_deadline(row)
+        if parse_review_time(row.get("review_until")) and deadline and deadline > (now or utcnow()):
+            return "pending"
+        return "fallback"
+    if row.get("review_status") == "complete" or row.get("review_source") == "llm":
+        return "complete"
+    if row.get("review_status") in ("fallback", "queued", "running", "retry"):
+        return "fallback"
+    return "reference_only"
+
+
+def report_review_progress(state):
+    """Counts describe saved spoken answers, not the number of planned slots."""
+    counts = dict(pending=0, complete=0, fallback=0, reference_only=0)
+    now = utcnow()
+    for row in state["answers"]:
+        status = answer_review_status(row, now)
+        if status in counts:
+            counts[status] += 1
+    total = sum(counts.values())
+    status = ("pending" if counts["pending"] else "partial" if counts["fallback"]
+              else "ready" if counts["complete"] else "reference_only")
+    return {"total": total, **counts, "resolved": total-counts["pending"], "status": status}
+
+
 def save_review_state(db, item, state):
     """CAS against the current revision; never hold this session during inference."""
     changed = db.execute(update(GuestInterview).where(
@@ -264,6 +294,14 @@ def interviewer_lead_in(state,index):
     if state.get("adaptive_quick") and index in {2,4}:return "Let's move to another question."
     if index in {4,8}:return "Let's move to another question."
     return ""
+
+
+def stable_voice_slot(state,index):
+    """Only prepared slots that answer contextualization cannot change."""
+    questions=state.get("questions",[])
+    return (0<=index<len(questions) and questions[index].get("kind") in ("core","closing")
+            and (bool(state.get("custom_role")) or state.get("adaptive_quick")
+                 or state.get("duration_seconds")==900))
 
 
 def turn_count(state):

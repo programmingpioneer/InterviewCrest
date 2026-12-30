@@ -27,7 +27,8 @@
   put("summary-prompt-preview",$("article-practice-context")?.dataset.question||(custom?"Describe a real challenge relevant to "+custom+" and explain your approach.":role.value?current.dataset.question:"Select a job title to preview a sample question."));
   const focusLabel=chips.find(c=>c.dataset.track===chosen[0])?.lastElementChild.textContent||(focusState==="loading"?"Preparing focus options":"Choose a focus");
   const context=form.elements.interview_context?.value.trim()||"";
-  put("summary-interview-instructions",role.value?"Questions for "+displayRole+" in "+focusLabel+". Follow-ups adapt to your answers."+(custom&&context?" Context: "+context:""):"Choose a job title to prepare your interview.");
+  const count=({60:3,300:6,900:14})[duration];
+  put("summary-interview-instructions",role.value?count+" questions for "+displayRole+" ("+(levels.find(x=>x.checked)?.parentElement.textContent.trim()||level)+") focused on "+focusLabel+". The question plan and evaluation criteria are prepared before entering."+(custom&&context?" Private context: "+context:""):"Choose a job title to prepare your interview.");
   const note=$("custom-plan-note");if(note)note.hidden=!custom;
  }
  form.addEventListener("change",update);
@@ -90,7 +91,7 @@
  const mic=$("mic-toggle"),cam=$("camera-toggle"),video=$("camera-preview");
  const summaryTiles=$("summary-cam-tile").parentElement.children;
  function tile(el,on,msg){el.classList.toggle("bg-teal-soft/70",on);el.classList.toggle("bg-canvas",!on);el.lastElementChild.textContent=msg;el.lastElementChild.classList.toggle("text-teal",on);el.lastElementChild.classList.toggle("text-ink-muted",!on);}
- function deviceState(){const m=mic.getAttribute("aria-pressed")==="true",tested=window.ICMicCheck?.ready()===true,c=cam.getAttribute("aria-pressed")==="true";put("camera-pill",c?"Ready":"Not tested");put("camera-preview-badge",c?"Preview active":"Preview off");put("camera-preview-caption",c?"":"Test camera to check framing");put("mic-db-label",m?"LISTENING":"IDLE");$("camera-live-dot").style.background=c?"#006a61":"#6b7280";$("camera-icon-box").querySelector("span").textContent="videocam";}
+ function deviceState(){const m=mic.getAttribute("aria-pressed")==="true",tested=window.ICMicCheck?.ready()===true,c=cam.getAttribute("aria-pressed")==="true";put("camera-pill",c?"Ready":"Not tested");$("camera-pill").dataset.ready=String(window.ICCamera?.ready()===true);put("camera-preview-badge",c?"Preview active":"Preview off");put("camera-preview-caption",c?"":"Test camera to check framing");put("mic-db-label",m?"LISTENING":"IDLE");$("camera-live-dot").style.background=c?"#006a61":"#6b7280";$("camera-icon-box").querySelector("span").textContent="videocam";}
  const obs=new MutationObserver(deviceState);obs.observe(mic,{attributes:true,attributeFilter:["aria-pressed"]});obs.observe(cam,{attributes:true,attributeFilter:["aria-pressed"]});obs.observe($("ic-camera-tip"),{childList:true,characterData:true,subtree:true});
  let attentionTimer=0,attentionTarget=null;
  const enter=$("enter-room-btn"),header=document.querySelector('[data-public-practice][href="#enter-room-btn"]');

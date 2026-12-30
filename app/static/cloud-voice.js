@@ -7,6 +7,16 @@ const endpoint=room?"/api/v1/guest-interviews/"+room.dataset.guest:"";
 const Audio=window.AudioContext||window.webkitAudioContext;
 let caps=null,capsPromise=null,context=null,consented=false,hosted=false,pending=null,session=null,draft=null,issueKind="";
 const active=()=>room?.dataset.callState==="active"&&!document.hidden&&room.dataset.recovering!=="true";
+const warmup=window.ICVoiceWarmup?.createWarmup((index,voice_id,signal)=>fetch(endpoint+"/voice/prefetch",{
+ method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index,voice_id}),signal,cache:"no-store",priority:"low"
+}));
+function cancelWarmup(){warmup?.cancel();}
+function prefetchNext(current,id){
+ if(!room||room.dataset.fastInterview!=="true"||!active()||!consented||!caps?.tts_ready||!isVoice(id))return;
+ const index=Number(room.dataset.voicePrefetchIndex);
+ if(!Number.isInteger(index)||index!==current+1)return;
+ warmup?.warm(index,id.replace(/^cloud:/,""));
+}
 const accessError=reason=>["beta_access_required","sign_in_required"].includes(reason);
 const accessMessage=reason=>reason==="sign_in_required"?"Sign in to use hosted voice, or use supported browser voice.":"Beta access required. Unlock access with the approved private code or use supported browser voice.";
 function betaRequired(reason="beta_access_required"){
@@ -202,6 +212,7 @@ async function startRecording(){
  }catch{release(s);display("Microphone permission or recording unavailable. Retry microphone.","stt",true,true);}
 }
 async function browserFallback(){
+ cancelWarmup();
  if(issueKind==="tts"){
   if(window.icChooseBrowserVoice?.()){display("Using a browser interviewer voice for this session.","tts");$("read-question").click();}
   else display("No browser voice is available. Retry hosted voice.","tts",true,false);
@@ -218,6 +229,7 @@ async function browserFallback(){
  if(active())$("dictate-answer").click();
 }
 async function revoke(){
+ cancelWarmup();
  try{await json(endpoint+"/voice/consent",{version:caps.consent_version,granted:false});}
  catch(e){display(e.message,"stt",true,true);return;}
  const wasPending=!!pending;cancel();hosted=false;consented=false;
@@ -238,11 +250,11 @@ if(room){
  window.addEventListener("ic:turn-timeout",e=>{if(!hosted)return;e.stopImmediatePropagation();if(session?.recording)stopRecording();else if(!draft&&!pending){cancel();window.dispatchEvent(new Event("ic:skip-turn"));}},true);
  window.addEventListener("ic:room-state",refreshControls);
  window.addEventListener("ic:spoken",refreshControls,true);
- window.addEventListener("ic:voice-suspend",()=>{if(hosted){cancel(room.dataset.recovering==="true"&&!document.hidden);display("Voice paused. Retry microphone after resuming.","stt",true,true);}});
+ window.addEventListener("ic:voice-suspend",()=>{cancelWarmup();if(hosted){cancel(room.dataset.recovering==="true"&&!document.hidden);display("Voice paused. Retry microphone after resuming.","stt",true,true);}});
  window.addEventListener("ic:answer-saved",()=>{pending=null;draft=null;refreshControls();});
- window.addEventListener("pagehide",()=>{cancel();context?.close().catch(()=>{});});
+ window.addEventListener("pagehide",()=>{cancelWarmup();cancel();context?.close().catch(()=>{});});
 }
 window.ICCloudVoice={betaRequired,capabilities:capability,setupReady,isVoice,voiceInfo,unlock,beginChoice,
- usingHosted:()=>hosted,hasUnsent:()=>!!(draft||pending),pendingId:()=>pending,preview,speak,ttsFailure,retryMic,consented:()=>consented};
+ usingHosted:()=>hosted,hasUnsent:()=>!!(draft||pending),pendingId:()=>pending,preview,speak,prefetchNext,ttsFailure,retryMic,consented:()=>consented};
 capability();
 })();

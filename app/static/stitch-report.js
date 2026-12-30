@@ -164,13 +164,14 @@
  window.addEventListener("hashchange",()=>choose(location.hash.slice(1)||"analytics",{updateURL:false}));
  choose(category,{updateURL:false});
  // Preserve the selected category, graph, open answer and transcript view while saved feedback is updated.
- let last=null,retries=0,reviewStarted=Date.now();
+ let last=Number(root.dataset.reviewPending),retries=0,reviewStarted=Date.now(),syncing=false;
  function reviewFailed(message){root.dataset.reviewSync="failed";const status=$("report-review-status");if(status)status.textContent=message;const retry=$("report-review-retry");if(retry)retry.hidden=false;}
  document.addEventListener("click",e=>{if(e.target.closest("#report-review-retry")){delete root.dataset.reviewSync;const retry=$("report-review-retry");if(retry)retry.hidden=true;$("report-review-status").textContent="Checking saved feedback…";retries=0;last=null;reviewStarted=Date.now();sync();}});
 
  async function sync(){
-   if(!root.isConnected||root.dataset.pending!=="true")return;
+   if(!root.isConnected||root.dataset.pending!=="true"||syncing)return;
    if(Date.now()-reviewStarted>90000){reviewFailed("Optional coaching is still syncing. Saved reference evidence is ready; retry when you want to check again.");return;}
+   syncing=true;
    try{
      const response=await fetch("/api/v1/guest-interviews/"+root.dataset.reportSession,{cache:"no-store"});if(!response.ok){if(response.status===401||response.status===404){reviewFailed("Feedback is unavailable. Sign in again if your session expired; saved answers remain unchanged.");return;}throw Error("Status unavailable");}
      const state=await response.json();
@@ -186,10 +187,11 @@
        root.querySelectorAll("[data-report-question]").forEach((card,i)=>{if(opened[i]){card.open=opened[i].open;answerChoose(card,opened[i].tab);}});
        if(focusKey&&document.activeElement!==focus)$(focusKey)?.focus({preventScroll:true});
        if(Math.abs(window.scrollY-scroll)>1)window.scrollTo(0,scroll);
-       last=state.reviewing;
+       last=Number(root.dataset.reviewPending);
      }
-     retries=0;if(state.waiting||state.reviewing)setTimeout(sync,2500);
+     retries=0;if(root.dataset.pending==="true")setTimeout(sync,2500);
    }catch{if(++retries<8)setTimeout(sync,4000);else reviewFailed("Could not refresh optional coaching. Saved reference evidence is still available. Retry when ready.");}
+   finally{syncing=false;}
  }
  if(root.dataset.pending==="true")setTimeout(sync,1200);
 })();

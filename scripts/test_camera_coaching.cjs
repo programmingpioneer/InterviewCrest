@@ -23,7 +23,7 @@ function harness({required=false,room=false}={}){
  const map={".call-stage":stage,"#camera-preview":video,"#camera-toggle":button,"#camera-status":status};
  const devices={getUserMedia(options){assert.equal(options.audio,false);return new Promise((r,j)=>{resolve=r;reject=j;});}};
  const win={addEventListener(k,f){listeners[k]=f;},dispatchEvent(e){events.push(e.type)}};
- vm.runInNewContext(code,{document:{hidden:false,querySelector:k=>map[k],getElementById:k=>k==="camera-frame"?frame:null},navigator:{mediaDevices:devices},window:win,Event:class{constructor(type){this.type=type}},sessionStorage:{getItem:()=>null},setTimeout(fn,ms){timers.set(++ids,{fn,ms});return ids;},clearTimeout:id=>timers.delete(id),clearInterval:id=>timers.delete(id)});
+ vm.runInNewContext(code,{document:{hidden:false,querySelector:k=>map[k],getElementById:k=>k==="camera-frame"?frame:null,createElement(tag){assert.equal(tag,"canvas");return {width:0,height:0,getContext(kind){assert.equal(kind,"2d");return {drawImage(){},clearRect(){},getImageData(){return {data:new Uint8ClampedArray(24*16*4)}}}}}}},performance:{now:()=>0},navigator:{mediaDevices:devices},window:win,Event:class{constructor(type){this.type=type}},sessionStorage:{getItem:()=>null},setTimeout(fn,ms){timers.set(++ids,{fn,ms});return ids;},clearTimeout:id=>timers.delete(id),clearInterval:id=>timers.delete(id)});
  return {video,frame,button,label,status,classes,stage,win,events,click:()=>button.handlers.click(),resolve:s=>resolve(s),reject:()=>reject(Object.assign(Error("denied"),{name:"NotAllowedError"})),suspend:()=>listeners["ic:voice-suspend"](),expire(){const t=[...timers.values()][0];assert.equal(t.ms,15000);t.fn();}};
 }
 function sample(){

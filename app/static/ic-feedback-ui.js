@@ -113,7 +113,7 @@
  }
  window.ICNotify={show,success:(t,m)=>show("success",t,m),error:(t,m)=>show("error",t,m),info:(t,m)=>show("info",t,m),next:(kind,title,message)=>{try{sessionStorage.setItem(key,JSON.stringify({kind,title:clean(title),message:clean(message),until:Date.now()+20000}));}catch{}}};
  const statusIds=[
- "login-status","register-status","verify-status","recovery-status","profile-save-status","profile-media-status","duration-save-status","sharing-status","audio-save-status","password-save-status","session-status","helpful-status","contact-success-text","contact-error","share-status","guest-message","device-status","camera-status","speaker-result","report-review-status","score-review-status"
+ "login-status","register-status","verify-status","recovery-status","profile-save-status","profile-media-status","duration-save-status","sharing-status","audio-save-status","password-save-status","session-status","helpful-status","contact-success-text","contact-error","share-status","guest-message","device-status","camera-status","speaker-result"
  ];
  const localStatus=()=>[...statusIds.map(id=>document.getElementById(id)).filter(Boolean),...document.querySelectorAll(".ic-account-menu-status")];
  const errorWords=/failed|unable|unavailable|not supported|not found|could not|denied|blocked|invalid|expired|too many|try again|retry|does not match|do not match|not detected|disconnected|timed out|allow access|cannot|reconnect/i;
@@ -154,7 +154,7 @@
   }
  }
  // Only observe known action result elements; ignore changing transcripts,
- // timers, score data, search counts and decorative status labels.
+ // timers, report review progress, score data, search counts and decorative status labels.
  localStatus().forEach(el=>seen.set(el,snapshot(el)));
  let queued=false;
  new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;scan()});}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["data-error","data-state","hidden"]});

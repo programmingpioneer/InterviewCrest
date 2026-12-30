@@ -85,7 +85,7 @@
   arm(s,18000,"Hosted voice did not start. Retry or use a browser voice.");
   s.player=window.ICCloudVoice.speak(voice.voiceURI,index,kind,rate.value,{
    start:()=>{if(active!==s||!turns.owns(s.lease))return;s.started=true;
-     if(!closing)lastStartedPrompt=s.key;stage.dataset.speaking="true";stage.dataset.playbackState="speaking";notice.textContent="Interviewer is speaking.";arm(s,90000,"Hosted playback timed out.");},
+     if(!closing){lastStartedPrompt=s.key;if(kind!=="repeat")window.ICCloudVoice?.prefetchNext?.(index,voice.voiceURI);}stage.dataset.speaking="true";stage.dataset.playbackState="speaking";notice.textContent="Interviewer is speaking.";arm(s,90000,"Hosted playback timed out.");},
    end:()=>{if(active!==s)return;finish(s,closing?"Interview complete.":"Playback finished. Your turn to answer.");if(!closing)window.dispatchEvent(new Event("ic:spoken"));},
    error:()=>{if(active===s){finish(s,"Hosted interviewer voice unavailable.",true);window.ICCloudVoice.ttsFailure();}}
   });s.player.begin();

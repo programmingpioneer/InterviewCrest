@@ -110,6 +110,12 @@ class SpeakInput(BaseModel):
     voice_id:Literal["autumn","diana","hannah","austin","daniel","troy"]
 
 
+class PrefetchInput(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    index:int=Field(ge=1,lt=guest.MAX_TURN_COUNT,strict=True)
+    voice_id:Literal["autumn","diana","hannah","austin","daniel","troy"]
+
+
 class PreviewInput(BaseModel):
     model_config=ConfigDict(extra="forbid")
     voice_id:Literal["autumn","diana","hannah","austin","daniel","troy"]
@@ -321,6 +327,52 @@ async def preview(request:Request,data:PreviewInput):
     except Exception as exc:return retry(safe_voice_failure(exc))
 
 
+def question_speech(state,index,kind,voice_id):
+    text=state["questions"][index]["text"]
+    lead="" if kind=="repeat" else guest.interviewer_lead_in(state,index)
+    if index==0:lead=lead.replace("I'm Alex,","I'm "+voice_id.title()+",",1)
+    return (lead+" "+text).strip() if len(lead)<=120 else text
+
+
+@router.post("/guest-interviews/{identifier}/voice/prefetch")
+async def prefetch(request:Request,identifier:UUID,data:PrefetchInput):
+    obj=provider(request)
+    with request.app.state.session_factory() as db:
+        item=guest.owned(db,request,identifier.hex);state=guest.state_of(item)
+        consented(state)
+        current=len(state["answers"])
+        check_turn(state,current)
+        if (not state.get("fast_interview") or data.index!=current+1
+                or data.index>=len(state["questions"]) or int(state.get("served_up_to",-1))<current):
+            raise HTTPException(409,"Only the next prepared question can be warmed.")
+        voice=state["voice"]
+        if voice.get("voice_id")!=data.voice_id:
+            raise HTTPException(409,"Load the selected interviewer voice first.")
+        text=question_speech(state,data.index,"question",data.voice_id)
+        max_chars=getattr(obj,"chunk_chars",200)
+        # At most one provider chunk per warmup; a dynamic/long question uses
+        # the normal speak path. Never guess a probe from candidate data.
+        if (not guest.stable_voice_slot(state,data.index) or len(text)>min(200,max_chars)
+                or voice.get("prefetch_up_to",-1)>=data.index):
+            return JSONResponse({"prepared":False,"index":data.index},headers={"Cache-Control":"no-store"})
+        voice["prefetch_up_to"]=data.index
+        owner=owner_key(db,request,item)
+        if not guest.save_review_state(db,item,state):
+            raise HTTPException(409,"The interview changed. Use normal playback.")
+    try:
+        async with asyncio.timeout(15):
+            await obj.speak(text,data.voice_id,identifier.hex,owner=owner)
+        require_voice(request)
+        with request.app.state.session_factory() as db:
+            state=guest.state_of(guest.owned(db,request,identifier.hex))
+            consented(state)
+        return JSONResponse({"prepared":True,"index":data.index},headers={"Cache-Control":"no-store"})
+    except (HTTPException,BetaAccessRequired):raise
+    except Exception:
+        # Warmup is optional. Never disrupt or automatically retry the call.
+        return JSONResponse({"prepared":False,"index":data.index},headers={"Cache-Control":"no-store"})
+
+
 @router.post("/guest-interviews/{identifier}/voice/speak")
 async def speak(request:Request,identifier:UUID,data:SpeakInput):
     obj=provider(request)
@@ -337,10 +389,7 @@ async def speak(request:Request,identifier:UUID,data:SpeakInput):
             check_turn(state,index)
             if int(state.get("served_up_to",-1))<index:raise HTTPException(409,"Load the current question first.")
             if data.kind=="opening" and index!=0:raise HTTPException(409,"Opening already completed.")
-            text=state["questions"][index]["text"]
-            lead="" if data.kind=="repeat" else guest.interviewer_lead_in(state,index)
-            if index==0:lead=lead.replace("I'm Alex,","I'm "+data.voice_id.title()+",",1)
-            text=(lead+" "+text).strip() if len(lead)<=120 else text
+            text=question_speech(state,index,data.kind,data.voice_id)
         voice=state["voice"]
         owner=owner_key(db,request,item)
         selected=voice.get("voice_id")
@@ -354,7 +403,14 @@ async def speak(request:Request,identifier:UUID,data:SpeakInput):
         # Access or consent revocation during synthesis must not return audio.
         require_voice(request)
         with request.app.state.session_factory() as db:
-            consented(guest.state_of(guest.owned(db,request,identifier.hex)))
+            latest=guest.state_of(guest.owned(db,request,identifier.hex))
+            consented(latest)
+            if latest["voice"].get("voice_id")!=data.voice_id or len(latest["answers"])!=index:
+                raise HTTPException(409,"Interview question or voice changed.")
+            if data.kind!="closing":
+                check_turn(latest,index)
+                if question_speech(latest,index,data.kind,data.voice_id)!=text:
+                    raise HTTPException(409,"Interview question changed.")
         return Response(audio,media_type="audio/wav",headers={"X-Voice-Provider":"groq","X-Voice-Cache":"hit" if cached else "miss","Cache-Control":"no-store"})
     except (HTTPException,BetaAccessRequired):raise
     except Exception as exc:return retry(safe_voice_failure(exc))

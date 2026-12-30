@@ -243,3 +243,16 @@ body[data-stitch-exact=configure] #guest-setup>.ic-config-consent{display:grid;g
 .ic-config-consent a{color:#1e40af;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .ic-config-consent :is(#beta-access-hint,#guest-trial-hint){padding:10px 12px;background:#f4f7fc;border:1px solid #dbe4f2;border-radius:10px}
 @media(max-width:600px){.ic-config-consent label{min-height:44px}}
+.ic-prepare-progress{inline-size:52px;block-size:8px;accent-color:#1e40af;flex:0 0 52px}
+@media(prefers-reduced-motion:reduce){.ic-prepare-progress{visibility:hidden}}
+
+/* Consistent compact device cards; all existing checks and local effects stay accessible. */
+#ic-device-check-panel>div:first-child{flex-wrap:wrap;align-items:flex-start}
+#ic-device-check-panel #camera-preview-box{height:auto;aspect-ratio:16/9;min-height:132px;max-height:220px}
+#ic-device-check-panel #camera-status{margin:0;padding:5px 0;font-size:12px;line-height:1.4}
+#ic-device-check-panel :is(#mic-toggle,#check-speaker,#camera-toggle){min-height:44px;border-radius:10px}
+#ic-device-check-panel :is(#mic-toggle,#check-speaker,#camera-toggle)[aria-pressed=true]{background:#e1f3ee;border-color:#93c8b9;color:#006a61}
+#ic-device-check-panel :is(#ic-camera-check-card,#ic-mic-check-card,#ic-speaker-check-card)>div:first-child{flex-wrap:wrap;gap:6px}
+#ic-device-check-panel #ic-camera-check-card>div:first-child>div{flex-wrap:wrap}
+#ic-device-check-panel :is(#camera-select,#mic-select,#speaker-select){min-height:40px}
+@media(pointer:coarse){#ic-device-check-panel :is(#camera-select,#mic-select,#speaker-select){min-height:44px}}
