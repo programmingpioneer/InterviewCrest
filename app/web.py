@@ -1,4 +1,5 @@
 from pathlib import Path
+from fastapi import Request
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from app.main import create_app
@@ -14,8 +15,9 @@ from app.public_pages import router as public_router, public_page
 app.include_router(public_router)
 app.mount("/v2-static",StaticFiles(directory=root/"static"),name="v2-static")
 @app.get("/",include_in_schema=False)
-def landing():
-    return landing_page()
+def landing(request: Request):
+    from app.navbar_initial import initial_guest_nav
+    return initial_guest_nav(landing_page(),request)
 
 @app.get("/guest/setup", include_in_schema=False)
 def guest_setup_preview():

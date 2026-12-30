@@ -66,7 +66,8 @@ def render_public(path,title,filename,status=200):
 
 def register(path):
     def render(request: Request):
-        return public_page(path,request)
+        from app.navbar_initial import initial_guest_nav
+        return initial_guest_nav(public_page(path,request),request)
     router.add_api_route(path,render,methods=["GET"],include_in_schema=False,name="public_"+path.strip("/").replace("-","_"))
 for path in PAGES:
     if path!="/":register(path)

@@ -87,9 +87,10 @@ body .ic-workspace-header .ic-shared-desktop>div{max-width:1280px;min-height:76p
 @media(max-width:1023px){body .ic-workspace-header .ic-shared-mobile>.w-full{min-height:64px;height:auto;padding-block:6px}body .ic-workspace-header .ic-header-brand>.ic-archive-hd-logo{width:176px}}
 @media(max-width:390px){body .ic-workspace-header .ic-header-brand>.ic-archive-hd-logo{width:148px}}
 
-/* Keep a round, same-size avatar placeholder visible until the private binary decodes. */
-body [data-shared-navbar] .ic-account-checking>span{box-sizing:border-box;width:44px;height:44px;border-radius:50%;background:#e8eeff;border:1px solid #a9b9ed}
-/* The placeholder sits where the verified avatar is inserted (after practice). */
+/* Reserve account space without showing an avatar before authentication.
+   The verified account button supplies initials/photo only after confirmation. */
+body [data-shared-navbar] .ic-account-checking>span{box-sizing:border-box;width:44px;height:44px;border:0;background:transparent;visibility:hidden}
+/* Reserved space sits where the verified avatar is inserted (after practice). */
 body [data-shared-navbar][data-account-state="pending"] .ic-exact-account-actions>[data-public-practice],body [data-shared-navbar][data-account-state="unavailable"] .ic-exact-account-actions>[data-public-practice]{order:-1}
 .ic-account-avatar,.ic-popover-portrait,[data-private-avatar-url]{position:relative}
 [data-account-initials],[data-profile-initials]{display:grid;place-items:center;width:100%;height:100%}

@@ -92,17 +92,19 @@ def reader_topics(current):
 
 
 @articles_router.get("/articles", include_in_schema=False)
-def articles():
+def articles(request: Request):
     from app.public_articles import article_directory
-    return article_directory()
+    from app.navbar_initial import initial_guest_nav
+    return initial_guest_nav(article_directory(),request)
 
 
 @articles_router.get("/articles/{slug}", include_in_schema=False)
-def article(slug: str):
+def article(slug: str, request: Request):
     if slug not in ARTICLES:
         raise HTTPException(404, "Article unavailable")
     from app.public_guide_reader import guide_reader
-    return guide_reader(slug)
+    from app.navbar_initial import initial_guest_nav
+    return initial_guest_nav(guide_reader(slug),request)
 
 
 @articles_router.get("/learning-introduction", include_in_schema=False)
@@ -275,7 +277,8 @@ def setup(request: Request, role: str = "", article: str = "", level: str = "", 
          '<p>AI feedback is included. Saved answers are reviewed in the background. InterviewCrest does not upload audio or video.</p>')
         if request.app.state.guest_agents else '<p class="g-note">Local reference practice · no live model is configured.</p>',
     })
-    response = HTMLResponse(content, headers={"Cache-Control": "no-store"})
+    from app.navbar_initial import initial_guest_nav
+    response = initial_guest_nav(HTMLResponse(content, headers={"Cache-Control": "no-store"}),request)
     guest.ensure_cookie(request, response)
     if trial and not user:trial.ensure_cookie(request,response)
     return response

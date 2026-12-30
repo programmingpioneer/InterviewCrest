@@ -200,9 +200,10 @@ def register_connected_pages(app,*,enable_adaptive_fixture=False,guest_registrat
         return HTMLResponse(source,headers={"Cache-Control":"no-store"})
 
     @app.get("/", response_class=HTMLResponse)
-    def public_landing():
+    def public_landing(request: Request):
+        from app.navbar_initial import initial_guest_nav
         with app.state.session_factory() as db:
-            return landing_page(roles(db))
+            return initial_guest_nav(landing_page(roles(db)),request)
 
     @app.get("/learning", response_class=HTMLResponse)
     def learning():

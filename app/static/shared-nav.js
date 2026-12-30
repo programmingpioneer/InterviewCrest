@@ -68,7 +68,7 @@
  "use strict";
  if(window.ICAccountDisclosure)return;window.ICAccountDisclosure=true;
  const root=()=>document.querySelector("[data-shared-navbar]");
- let identity=null,accountState="pending",requestId=0,lastCheck=0,inflight=null;
+ let identity=null,accountState=root()?.dataset.accountState==="guest"?"guest":"pending",requestId=0,lastCheck=0,inflight=null;
  // The photo is document-memory only. One authenticated, session-scoped fetch
  // serves the navbar, popover and owner profile; nothing is persisted.
  let avatarJob=null,avatarObject=null,avatarSource=null,avatarGeneration=0;

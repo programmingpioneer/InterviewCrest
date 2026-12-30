@@ -416,8 +416,8 @@ class GuestInterviewsTest(unittest.TestCase):
         self.assertIn('stitch-home-exact-tailwind.css',page)
         self.assertNotIn('cdn.tailwindcss.com',page)
         self.assertNotIn('fonts.googleapis.com',page)
-        self.assertIn('data-account-state="pending"',page)
-        self.assertIn('data-ic-session-link hidden',page)
+        self.assertIn('data-account-state="guest"',page)
+        self.assertNotIn('data-ic-session-link hidden',page)
         self.assertIn('id="connected-login"',self.client.get("/login").text)
         self.assertIn('id="connected-verify"',self.client.get("/verify-email").text)
         status=self.client.get("/api/v1/auth/session-status")
@@ -434,6 +434,31 @@ class GuestInterviewsTest(unittest.TestCase):
         self.assertIn('id="agree-terms"', register)
         self.assertIn('id="connected-register"', register)
 
+    def test_known_guest_navbar_is_correct_before_javascript(self):
+        for route in ("/", "/features", "/articles", "/articles/star", "/guest/setup", "/help"):
+            with self.subTest(route=route):
+                response = self.client.get(route)
+                self.assertEqual(response.status_code, 200)
+                header = response.text.split("<header",1)[1].split("</header>",1)[0]
+                self.assertIn('data-account-state="guest"', header)
+                self.assertNotIn("data-ic-session-link hidden", header)
+                self.assertIn("data-account-checking", header)
+                self.assertRegex(header, r'<span[^>]*data-account-checking[^>]*\bhidden\b')
+                self.assertNotIn("data-account-toggle", header)
+                self.assertEqual(response.headers["cache-control"], "no-store")
+                self.assertEqual(int(response.headers["content-length"]), len(response.content))
+
+    def test_cookie_present_public_navbar_waits_for_verification(self):
+        # A nonempty but unverified cookie must never grant an account identity.
+        self.client.cookies.set("ic_session", "synthetic-invalid")
+        for route in ("/", "/features", "/articles", "/articles/star", "/help"):
+            with self.subTest(route=route):
+                header = self.client.get(route).text.split("<header",1)[1].split("</header>",1)[0]
+                self.assertIn('data-account-state="pending"', header)
+                self.assertIn("data-ic-session-link hidden", header)
+                self.assertNotIn("data-account-toggle", header)
+        self.assertFalse(self.client.get("/api/v1/auth/navbar").json()["authenticated"])
+
     def test_shared_nav_exposes_both_actions_on_mobile(self):
         for route in ("/", "/articles", "/guest/setup", "/help", "/login", "/register"):
             page = self.client.get(route).text
@@ -443,11 +468,11 @@ class GuestInterviewsTest(unittest.TestCase):
                 self.assertIn("ic-exact-account-actions",header)
                 self.assertIn("Sign In",header)
                 self.assertIn("Start Free Session",header)
-                self.assertIn("data-ic-session-link hidden",header)
+                self.assertNotIn("data-ic-session-link hidden",header)
                 self.assertNotIn("data-ic-signup-link",header)
                 continue
             if route == "/guest/setup":
-                self.assertIn("data-ic-session-link hidden",header)
+                self.assertNotIn("data-ic-session-link hidden",header)
                 self.assertIn("Start Session",header)
                 self.assertIn("ic-shared-desktop",header)
                 self.assertNotIn("data-ic-signup-link",header)
