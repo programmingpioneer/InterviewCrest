@@ -31,7 +31,11 @@
   if(!root||!root.isConnected){finishStage();return;}
   if(root.closest(".call-stage[data-call-state=active]")||document.querySelector(".call-stage[data-call-state=active]")){finishStage();return;}
   if(stage)finishStage();
-  const rr=root.getBoundingClientRect(),header=document.querySelector("header"),headerRect=header?.getBoundingClientRect();
+  // One layout read settles font usage for this destination. Warm pages
+  // already have their fonts; skip all per-element geometry and avoid a flash.
+  const rr=root.getBoundingClientRect();
+  if(document.fonts?.status==="loaded"){finishStage();return;}
+  const header=document.querySelector("header"),headerRect=header?.getBoundingClientRect();
   const top=Math.max(0,rr.top,headerRect&&headerRect.top<=1&&headerRect.bottom>0?headerRect.bottom:0);
   const left=Math.max(0,rr.left),right=Math.min(innerWidth,rr.right),bottom=Math.min(innerHeight,rr.bottom);
   if(right-left<40||bottom-top<40){finishStage();return;}
@@ -104,7 +108,7 @@
  else requestAnimationFrame(()=>mountContent(main(),{initial:true}));
  window.addEventListener("ic:public-mounted",()=>mountContent(main()));
  // Report categories are already rendered; show the selected content immediately, without a fake loading delay.
- addEventListener("pageshow",event=>{if(event.persisted)mountContent(main())});addEventListener("pagehide",()=>{finishStage()});
+ addEventListener("pageshow",event=>{if(event.persisted)finishStage()});addEventListener("pagehide",()=>{finishStage()});
  addEventListener("resize",()=>{if(stage)finishStage()});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"){finishStage()}});
 })();

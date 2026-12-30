@@ -81,7 +81,7 @@
  }
  function startHosted(s,voice,closing=false){
   const index=Number(document.querySelector("#guest-progress")?.value||0);
-  const kind=closing?"closing":index===0?"opening":"question";
+  const kind=closing?"closing":lastStartedPrompt===s.key?"repeat":index===0?"opening":"question";
   arm(s,18000,"Hosted voice did not start. Retry or use a browser voice.");
   s.player=window.ICCloudVoice.speak(voice.voiceURI,index,kind,rate.value,{
    start:()=>{if(active!==s||!turns.owns(s.lease))return;s.started=true;

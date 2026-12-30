@@ -83,6 +83,43 @@ class BetaAccessTests(unittest.TestCase):
         self.assertFalse(self.client.get("/api/v1/voice/capabilities").json()["enabled"])
         self.assertEqual(self.custom().status_code,401)
 
+    def test_logout_during_hosted_transcription_discards_pending_result(self):
+        from app.modules.auth.service import revoke_session
+        from tests.test_phase2_voice_routes import VERSION,wav
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":""})
+        token=self.fixture.account(self.client,"voice-logout")
+        sid,path=self.fixture.open(self.client)
+        self.assertEqual(self.client.post(path+"/begin",json={},headers=fx.WRITE).status_code,200)
+        self.assertEqual(self.client.post(path+"/turn-start",json={"index":0},headers=fx.WRITE).status_code,200)
+        self.assertEqual(self.client.post(path+"/voice/consent",json={"version":VERSION,"granted":True},headers=fx.WRITE).status_code,200)
+        key=uuid4().hex
+        self.assertEqual(self.client.post(path+"/voice/recording-stop",json={"index":0,"duration_ms":1000,"idempotency_key":key},headers=fx.WRITE).status_code,200)
+        async def inflight(*args,**kwargs):
+            with self.factory.begin() as db:revoke_session(db,token)
+            return {"text":"Synthetic revoked transcript","duration_ms":1000,"language":"en"}
+        self.provider.transcribe=inflight
+        r=self.client.post(path+"/voice/transcribe",files={"file":("test.wav",wav(),"audio/wav")},data={"index":"0","duration_ms":"1000","idempotency_key":key},headers=fx.WRITE)
+        self.assertEqual(r.status_code,401)
+        self.assertEqual(r.json(),{"error":"sign_in_required"})
+        with self.factory() as db:
+            state=guest.state_of(db.get(GuestInterview,sid))
+            self.assertNotIn("pending_transcript",state)
+            self.assertNotIn("transcript_job",state["voice"])
+            self.assertFalse(state["answers"])
+
+    def test_logout_during_hosted_preview_does_not_return_audio(self):
+        from app.modules.auth.service import revoke_session
+        from tests.test_phase2_voice_routes import wav
+        self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":""})
+        token=self.fixture.account(self.client,"preview-logout")
+        async def inflight(*args,**kwargs):
+            with self.factory.begin() as db:revoke_session(db,token)
+            return wav(),False
+        self.provider.speak=inflight
+        r=self.client.post("/api/v1/voice/preview",json={"voice_id":"austin"},headers=fx.WRITE)
+        self.assertEqual(r.status_code,401)
+        self.assertEqual(r.json(),{"error":"sign_in_required"})
+
     def test_login_mode_old_beta_cookie_is_not_login(self):
         from app.core.beta_access import BetaGate
         self.make({"IC_CLOUD_ACCESS_MODE":"login","IC_BETA_ACCESS_CODE":CODE})

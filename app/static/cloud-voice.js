@@ -6,7 +6,7 @@ if(!room&&!setup)return;
 const endpoint=room?"/api/v1/guest-interviews/"+room.dataset.guest:"";
 const Audio=window.AudioContext||window.webkitAudioContext;
 let caps=null,capsPromise=null,context=null,consented=false,hosted=false,pending=null,session=null,draft=null,issueKind="";
-const active=()=>room?.dataset.callState==="active"&&!document.hidden;
+const active=()=>room?.dataset.callState==="active"&&!document.hidden&&room.dataset.recovering!=="true";
 const accessError=reason=>["beta_access_required","sign_in_required"].includes(reason);
 const accessMessage=reason=>reason==="sign_in_required"?"Sign in to use hosted voice, or use supported browser voice.":"Beta access required. Unlock access with the approved private code or use supported browser voice.";
 function betaRequired(reason="beta_access_required"){
@@ -66,7 +66,7 @@ async function beginChoice(){
   }
  }
  hosted=consented&&setupReady();
- if(hosted){display("Hosted speech ready. Your camera stays local.","stt",false,true);refreshControls();return "hosted";}
+ if(hosted){display(draft?"Recording is ready to retry.":pending?"Captured answer is ready to submit.":"Hosted speech ready. Your camera stays local.","stt",!!(draft||pending),true);refreshControls();return "hosted";}
  if(consented)display("Hosted interviewer voice enabled.","tts");
  return "browser";
 }
@@ -83,6 +83,7 @@ function playWav(path,payload,callbacks={},rate=1){
    const bytes=await response.arrayBuffer();if(stopped)return;
    const buffer=await ctx.decodeAudioData(bytes);if(stopped)return;
    if(ctx.state==="suspended")await ctx.resume();
+   if(stopped)return;
    source=ctx.createBufferSource();source.buffer=buffer;source.playbackRate.value=Number(rate)||1;
    analyser=ctx.createAnalyser();analyser.fftSize=256;source.connect(analyser);analyser.connect(ctx.destination);
    const samples=new Float32Array(analyser.fftSize);
@@ -114,21 +115,22 @@ function release(s){
  if(!s)return;cancelAnimationFrame(s.frame);clearTimeout(s.stopTimer);
  try{s.stream?.getTracks().forEach(t=>t.stop());s.node?.disconnect();s.analyser?.disconnect();}catch{}
  if(s.lease)window.icVoiceTurns?.release(s.lease);
- if(session===s)session=null;
+ if(session!==s)return;
+ session=null;room.dataset.hostedRecording="false";room.dataset.quietUntil="0";
  room.dataset.listening="false";room.dataset.dictationState="idle";room.dataset.candidateSpeaking="false";
  $("dictate-answer").textContent="Use microphone";$("dictate-answer").setAttribute("aria-pressed","false");refreshControls();
 }
-function cancel(){
+function cancel(preserve=false){
  const s=session;if(s){s.cancelled=true;try{if(s.rec?.state==="recording")s.rec.stop()}catch{}release(s);}
- draft=null;pending=null;
+ if(!preserve){draft=null;pending=null;}
 }
 async function upload(){
- if(!draft||draft.uploading||!hosted)return;
+ if(!draft||draft.uploading||!hosted||!active())return;
  const d=draft;let submitted=false;d.uploading=true;room.dataset.saving="true";room.dataset.dictationState="stopping";refreshControls();
  display("Transcribing your answer...","stt");
  try{
   if(!d.stopped){await json(endpoint+"/voice/recording-stop",{index:d.index,idempotency_key:d.key,duration_ms:d.duration});d.stopped=true;}
-  if(!hosted||draft!==d)return;
+  if(!hosted||draft!==d||!active())return;
   const form=new FormData();form.append("file",d.blob,"answer");form.append("index",String(d.index));form.append("duration_ms",String(d.duration));form.append("idempotency_key",d.key);
   const result=await fetch(endpoint+"/voice/transcribe",{method:"POST",body:form,cache:"no-store"}),value=await result.json().catch(()=>null);
   if(accessError(value?.error)){betaRequired(value.error);throw Error(accessMessage(value.error));}
@@ -140,7 +142,7 @@ async function upload(){
   window.dispatchEvent(new CustomEvent("ic:voice-captured",{detail:{text:answer.value,elapsedMs:value.duration_ms}}));
   window.dispatchEvent(new CustomEvent("ic:dictation-complete",{detail:{text:answer.value,elapsedMs:value.duration_ms}}));
   window.dispatchEvent(new CustomEvent("ic:live-caption",{detail:answer.value}));
-  draft=null;room.dataset.saving="false";room.dataset.dictationState="idle";display("");refreshControls();submitted=true;$("answer-form").requestSubmit();
+  draft=null;room.dataset.saving="false";room.dataset.dictationState="idle";display(active()?"":"Captured answer is ready. Resume the call to submit.","stt",!active(),true);refreshControls();if(active()){submitted=true;$("answer-form").requestSubmit();}
  }catch(e){if(draft===d){display(e.message||"Transcription failed. Retry.","stt",true,true);}}
  finally{d.uploading=false;if(!submitted){room.dataset.saving="false";room.dataset.dictationState="idle";refreshControls();}}
 }
@@ -162,6 +164,7 @@ async function startRecording(){
   s.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false});
   if(session!==s||s.cancelled||!hosted){release(s);return;}
   const ctx=unlock();if(ctx.state==="suspended")await ctx.resume();
+  if(session!==s||s.cancelled||!hosted){release(s);return;}
   s.node=ctx.createMediaStreamSource(s.stream);s.analyser=ctx.createAnalyser();s.analyser.fftSize=256;s.node.connect(s.analyser);
   const samples=new Float32Array(s.analyser.fftSize);
   const mime=mediaMime();s.rec=mime?new MediaRecorder(s.stream,{mimeType:mime}):new MediaRecorder(s.stream);
@@ -171,6 +174,7 @@ async function startRecording(){
    release(s);if(s.cancelled||!hosted||document.hidden)return;
    if(!s.chunks.length||s.duration<200){display("No speech captured. Retry microphone.","stt",true,true);return;}
    try{await s.turnAck;}catch{}
+   if(s.cancelled||!hosted||document.hidden)return;
    const blob=new Blob(s.chunks,{type:s.rec.mimeType||"audio/webm"});
    s.chunks.length=0;if(blob.size>4194304){display("Recording is too large. Retry.","stt",true,true);return;}
    draft={blob,key:s.key,index:s.index,duration:s.duration,stopped:false,uploading:false};upload();
@@ -183,10 +187,10 @@ async function startRecording(){
    room.dataset.candidateSpeaking=String(speaking);
    if(speaking&&!s.recording){
     s.recording=true;s.started=performance.now();s.lastSpeech=t;s.turnAck=window.icStartHostedTurn?.();
-    s.rec.start();refreshControls();
+    s.rec.start();room.dataset.hostedRecording="true";refreshControls();
    }
-   if(s.recording&&speaking)s.lastSpeech=t;
-   if(s.recording&&t-s.lastSpeech>=3000){stopRecording();return;}
+   if(s.recording&&speaking){s.lastSpeech=t;if(room.dataset.quietUntil!=="0")room.dataset.quietUntil="0";}
+   if(s.recording&&!speaking){const until=String(s.lastSpeech+3000);if(room.dataset.quietUntil!==until)room.dataset.quietUntil=until;if(t-s.lastSpeech>=3000){stopRecording();return;}}
    s.frame=requestAnimationFrame(meter);
   }
   s.frame=requestAnimationFrame(meter);
@@ -218,9 +222,10 @@ async function revoke(){
  if(local==="available"){display("Hosted voice stopped. You can continue using browser speech.","stt");$("dictate-answer").disabled=false;if(active())$("dictate-answer").click();}
  else display("Hosted voice permission withdrawn. Saved answers remain. Retry hosted voice with new consent or end the interview.","stt",true);
 }
+async function retryMic(){if(!active()){display("Resume the call before retrying your microphone or captured answer.","stt",true,true);return;}if(draft)await upload();else if(pending) $("answer-form").requestSubmit();else if(!hosted&&setupReady()){if(await beginChoice()==="hosted")startRecording();}else startRecording();}
 if(room){
  $("cloud-revoke-voice")?.addEventListener("click",revoke);
- $("cloud-retry")?.addEventListener("click",async()=>{if(issueKind==="tts")$("read-question").click();else if(draft)upload();else if(pending)$("answer-form").requestSubmit();else if(!hosted&&setupReady()){if(await beginChoice()==="hosted")startRecording();}else startRecording();});
+ $("cloud-retry")?.addEventListener("click",async()=>{if(issueKind==="tts")$("read-question").click();else await retryMic();});
  $("cloud-browser")?.addEventListener("click",browserFallback);
  $("dictate-answer")?.addEventListener("click",e=>{if(!hosted)return;e.stopImmediatePropagation();if(session)stopRecording();else if(draft)upload();else if(!pending)startRecording();},true);
  $("send-turn")?.addEventListener("click",e=>{if(!hosted)return;e.stopImmediatePropagation();if(session)stopRecording();else if(draft)upload();else if(pending)$("answer-form").requestSubmit();},true);
@@ -228,11 +233,11 @@ if(room){
  window.addEventListener("ic:turn-timeout",e=>{if(!hosted)return;e.stopImmediatePropagation();if(session?.recording)stopRecording();else if(!draft&&!pending){cancel();window.dispatchEvent(new Event("ic:skip-turn"));}},true);
  window.addEventListener("ic:room-state",refreshControls);
  window.addEventListener("ic:spoken",refreshControls,true);
- window.addEventListener("ic:voice-suspend",()=>{if(hosted){cancel();display("Voice paused. Retry microphone.","stt",true,true);}});
+ window.addEventListener("ic:voice-suspend",()=>{if(hosted){cancel(room.dataset.recovering==="true"&&!document.hidden);display("Voice paused. Retry microphone after resuming.","stt",true,true);}});
  window.addEventListener("ic:answer-saved",()=>{pending=null;draft=null;refreshControls();});
  window.addEventListener("pagehide",()=>{cancel();context?.close().catch(()=>{});});
 }
 window.ICCloudVoice={betaRequired,capabilities:capability,setupReady,isVoice,voiceInfo,unlock,beginChoice,
- usingHosted:()=>hosted,pendingId:()=>pending,preview,speak,ttsFailure,consented:()=>consented};
+ usingHosted:()=>hosted,hasUnsent:()=>!!(draft||pending),pendingId:()=>pending,preview,speak,ttsFailure,retryMic,consented:()=>consented};
 capability();
 })();

@@ -82,13 +82,13 @@ class GroqVoiceTests(unittest.IsolatedAsyncioTestCase):
             return httpx.Response(200, content=sample_wav())
         adapter = self.adapter(respond)
         text = "Natural interview question. " * 20
-        wav, hit = await adapter.speak(text, "daniel", "session")
+        wav, hit = await adapter.speak(text, "daniel", "session",owner="fixture-owner")
         self.assertFalse(hit)
         self.assertGreater(len(calls), 1)
         with wave.open(io.BytesIO(wav)) as w:
             self.assertEqual(w.getnframes(), len(calls)*100)
         before = len(calls)
-        self.assertEqual(await adapter.speak(text, "daniel", "session"), (wav,True))
+        self.assertEqual(await adapter.speak(text, "daniel", "session",owner="fixture-owner"), (wav,True))
         self.assertEqual(len(calls),before)
 
     async def test_bad_response_and_quota(self):
@@ -111,7 +111,7 @@ class GroqVoiceTests(unittest.IsolatedAsyncioTestCase):
     async def test_wav_format_validation_and_mime_rejection(self):
         adapter = self.adapter(lambda _:httpx.Response(200,content=b"not a wav"))
         with self.assertRaises(VoiceUnavailable):
-            await adapter.speak("Hello","daniel","session")
+            await adapter.speak("Hello","daniel","session",owner="fixture-owner")
         with self.assertRaises(VoiceUnavailable):
             await adapter.transcribe(b"invalid","image/jpeg","owner",1,5)
 
@@ -129,8 +129,8 @@ class GroqVoiceTests(unittest.IsolatedAsyncioTestCase):
         adapter=self.adapter(responder)
         # Isolate this cache-accounting test from the shared DB concurrency policy.
         adapter._tts.reserve_many=lambda _:True
-        await asyncio.gather(adapter.speak("Hello","daniel","a"),
-                             adapter.speak("Hello","daniel","b"))
+        await asyncio.gather(adapter.speak("Hello","daniel","a",owner="fixture-owner"),
+                             adapter.speak("Hello","daniel","b",owner="fixture-owner"))
         self.assertEqual(adapter._cache_bytes,sum(len(v[1]) for v in adapter._cache.values()))
 
     async def test_reserve_trusted_turn_budget(self):
@@ -145,7 +145,7 @@ class GroqVoiceTests(unittest.IsolatedAsyncioTestCase):
     async def test_first_tts_provider_error_is_not_masked_by_empty_wav_writer(self):
         adapter = self.adapter(lambda _:httpx.Response(429, json={"error":"private fixture content"}))
         with self.assertRaises(VoiceUnavailable) as err:
-            await adapter.speak("Hello there", "daniel", "session")
+            await adapter.speak("Hello there", "daniel", "session",owner="fixture-owner")
         self.assertEqual(err.exception.reason, "voice_provider_cooldown")
         self.assertEqual(err.exception.status, 429)
 
@@ -162,7 +162,28 @@ class GroqVoiceTests(unittest.IsolatedAsyncioTestCase):
                 adapter = self.adapter(lambda _:httpx.Response(200, content=audio))
                 with self.assertLogs("app.integrations.groq_voice", level="WARNING") as captured:
                     with self.assertRaises(VoiceUnavailable) as err:
-                        await adapter.speak("Hello there", "daniel", "session")
+                        await adapter.speak("Hello there", "daniel", "session",owner="fixture-owner")
                 self.assertEqual(err.exception.reason, "voice_audio_invalid")
                 self.assertIn("Hosted TTS rejected code=" + code, " ".join(captured.output))
                 self.assertNotIn("private fixture audio content", " ".join(captured.output))
+
+    async def test_tts_owner_budget_across_distinct_sessions_and_adapters(self):
+        with patch.dict(os.environ,{"IC_VOICE_TTS_OWNER_DAILY_REQUESTS":"1"}):
+            first=self.adapter(lambda _:httpx.Response(200,content=sample_wav()))
+            second=self.adapter(lambda _:httpx.Response(200,content=sample_wav()))
+            await first.speak("First question","daniel","session-a",owner="user:1")
+            audio,hit=await first.speak("First question","daniel","session-a",owner="user:1")
+            self.assertTrue(hit)
+            with self.assertRaises(VoiceUnavailable) as denied:
+                await second.speak("New question","daniel","session-b",owner="user:1")
+            self.assertEqual(denied.exception.reason,"voice_quota_unavailable")
+            await second.speak("New question","daniel","session-c",owner="user:2")
+
+    def test_invalid_owner_tts_limit_disables_adapter(self):
+        with patch.dict(os.environ,{"IC_VOICE_TTS_OWNER_DAILY_REQUESTS":"21"}):
+            self.assertIsNone(configure_voice(self.factory,b"x"*32))
+
+    async def test_missing_tts_owner_denies_before_provider(self):
+        adapter=self.adapter(lambda _:self.fail("Provider must not receive ownerless requests"))
+        with self.assertRaises(VoiceUnavailable):
+            await adapter.speak("Question","daniel","session")

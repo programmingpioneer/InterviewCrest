@@ -67,6 +67,8 @@ def configure_voice(factory, secret, hosted=False):
     try:
         return GroqVoice(factory, secret, key)
     except (TypeError, ValueError):
+        from app.core.operational_safety import events
+        events.record("voice","quota_config_invalid")
         return None
 
 
@@ -87,6 +89,7 @@ class GroqVoice:
         self.owner_seconds = _positive("IC_VOICE_STT_OWNER_DAILY_SECONDS",2700,2700)
         self.tts_daily = _positive("IC_VOICE_TTS_GLOBAL_DAILY_REQUESTS",80,80)
         self.tts_session = _positive("IC_VOICE_TTS_SESSION_REQUESTS",20,20)
+        self.tts_owner_daily = _positive("IC_VOICE_TTS_OWNER_DAILY_REQUESTS",20,20)
         self.tts_rpm = _positive("IC_VOICE_TTS_RPM",8,8)
         self.chunk_chars = _positive("IC_VOICE_TTS_MAX_CHARS",200,200)
         self._circuit = {"stt":0.0,"tts":0.0}
@@ -203,12 +206,12 @@ class GroqVoice:
         if remaining:
             yield remaining
 
-    async def speak(self,text,voice_id,session_id):
+    async def speak(self,text,voice_id,session_id,*,owner=None):
         if self.tts_provider!="groq":
             raise VoiceUnavailable("hosted_tts_disabled")
         if (voice_id not in {v["id"] for v in VOICES} or not isinstance(text,str)
                 or not 1<=len(text.strip())<=4000 or not isinstance(session_id,str)
-                or not 1<=len(session_id)<=256):
+                or not 1<=len(session_id)<=256 or not isinstance(owner,str) or not 1<=len(owner)<=256):
             raise VoiceUnavailable("invalid_voice_request",400)
         key=hashlib.sha256(json.dumps([self.tts_model,voice_id,text]).encode()).digest()
         cached=self._cache.get(key)
@@ -218,7 +221,8 @@ class GroqVoice:
                 return cached[1],True
             self._cache_bytes-=len(self._cache.pop(key)[1])
         policies=[("daily",self.tts_daily,86400,1),("rpm",self.tts_rpm,60,1),
-                  ("session:"+session_id,self.tts_session,86400,1)]
+                  ("session:"+session_id,self.tts_session,86400,1),
+                  ("owner:"+owner,self.tts_owner_daily,86400,1)]
         def reject_audio(code):
             # Fixed categories only: no audio, user text or response snippets.
             _LOG.warning("Hosted TTS rejected code=%s", code)

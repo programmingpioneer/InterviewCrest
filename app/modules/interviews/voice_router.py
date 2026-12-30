@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.db.models import GuestInterview, utcnow
 from . import guest
 from .transcription_timing import transcription_grace
-from app.core.beta_access import gate_for, require_voice
+from app.core.beta_access import BetaAccessRequired, gate_for, require_voice
 
 router=APIRouter(prefix="/api/v1")
 from app.core.http_security import VOICE_AUDIO_MAX, VOICE_MULTIPART_OVERHEAD_MAX, log_voice_body_limit
@@ -54,7 +54,22 @@ def owner_key(db,request,item):
     return "user:"+str(user.id) if user else "guest:"+item.owner_digest
 
 
+_VOICE_FAILURES={"unavailable","timeout","voice_quota_unavailable","voice_provider_cooldown",
+    "voice_provider_unavailable","voice_response_too_large","voice_request_timeout",
+    "voice_transcript_invalid","voice_audio_invalid","hosted_tts_disabled","invalid_audio",
+    "invalid_audio_duration","invalid_voice_request"}
+
+def safe_voice_failure(exc):
+    from app.integrations.groq_voice import VoiceUnavailable
+    if isinstance(exc,VoiceUnavailable) and type(exc.reason) is str and exc.reason in _VOICE_FAILURES:
+        return exc.reason
+    return "timeout" if isinstance(exc,TimeoutError) else "unavailable"
+
 def retry(reason="unavailable",status=503):
+    from app.core.operational_safety import events
+    if type(reason) is not str or reason not in _VOICE_FAILURES:reason="unavailable"
+    code="quota_denied" if reason=="voice_quota_unavailable" else "provider_cooldown" if reason=="voice_provider_cooldown" else "provider_unavailable"
+    events.record("voice",code)
     return JSONResponse({"detail":"Hosted voice unavailable. Retry or choose browser voice if supported.",
         "fallback":"browser","reason":reason},status_code=status,headers={"Cache-Control":"no-store"})
 
@@ -91,7 +106,7 @@ class StopInput(BaseModel):
 class SpeakInput(BaseModel):
     model_config=ConfigDict(extra="forbid")
     index:int=Field(ge=0,le=guest.MAX_TURN_COUNT,strict=True)
-    kind:Literal["question","follow_up","closing","opening"]
+    kind:Literal["question","follow_up","closing","opening","repeat"]
     voice_id:Literal["autumn","diana","hannah","austin","daniel","troy"]
 
 
@@ -261,8 +276,15 @@ async def transcribe(request:Request,identifier:UUID):
     except Exception as exc:
         release_job(factory,identifier.hex,token)
         # No raw provider error, audio or transcript included in logs/response.
-        reason=getattr(exc,"reason","timeout" if isinstance(exc,TimeoutError) else "unavailable")
+        reason=safe_voice_failure(exc)
         return retry(reason,status=503)
+    # A verified login or beta grant can expire or be revoked while the
+    # provider is working. Do not persist its transcript after access is lost.
+    try:
+        require_voice(request)
+    except BetaAccessRequired:
+        release_job(factory,identifier.hex,token)
+        raise
     for _ in range(4):
         with factory() as db:
             item=guest.owned(db,request,identifier.hex);state=guest.state_of(item)
@@ -287,11 +309,16 @@ async def preview(request:Request,data:PreviewInput):
     obj=provider(request)
     token=guest.guest_token(request)
     if not token:raise HTTPException(409,"Open Configure before previewing a voice.")
+    with request.app.state.session_factory() as db:
+        user=guest.user_for(db,request)
+        owner="user:"+str(user.id) if user else "guest:"+guest.digest(token)
     try:
         async with asyncio.timeout(15):
-            audio,cached=await obj.speak("Welcome to your interview. Can you hear me clearly?",data.voice_id,"preview:"+guest.digest(token))
+            audio,cached=await obj.speak("Welcome to your interview. Can you hear me clearly?",data.voice_id,"preview:"+guest.digest(token),owner=owner)
+        require_voice(request)
         return Response(audio,media_type="audio/wav",headers={"X-Voice-Provider":"groq","X-Voice-Cache":"hit" if cached else "miss","Cache-Control":"no-store"})
-    except Exception as exc:return retry(getattr(exc,"reason","unavailable"))
+    except BetaAccessRequired:raise
+    except Exception as exc:return retry(safe_voice_failure(exc))
 
 
 @router.post("/guest-interviews/{identifier}/voice/speak")
@@ -311,10 +338,11 @@ async def speak(request:Request,identifier:UUID,data:SpeakInput):
             if int(state.get("served_up_to",-1))<index:raise HTTPException(409,"Load the current question first.")
             if data.kind=="opening" and index!=0:raise HTTPException(409,"Opening already completed.")
             text=state["questions"][index]["text"]
-            lead=guest.interviewer_lead_in(state,index)
+            lead="" if data.kind=="repeat" else guest.interviewer_lead_in(state,index)
             if index==0:lead=lead.replace("I'm Alex,","I'm "+data.voice_id.title()+",",1)
             text=(lead+" "+text).strip() if len(lead)<=120 else text
         voice=state["voice"]
+        owner=owner_key(db,request,item)
         selected=voice.get("voice_id")
         if selected and selected!=data.voice_id:raise HTTPException(409,"Selected interviewer voice changed.")
         if not selected:
@@ -322,10 +350,11 @@ async def speak(request:Request,identifier:UUID,data:SpeakInput):
             if not guest.save_review_state(db,item,state):raise HTTPException(409,"Voice preference changed. Retry.")
     try:
         async with asyncio.timeout(15):
-            audio,cached=await obj.speak(text,data.voice_id,identifier.hex)
-        # Revocation during synthesis must not return hosted audio to the room.
+            audio,cached=await obj.speak(text,data.voice_id,identifier.hex,owner=owner)
+        # Access or consent revocation during synthesis must not return audio.
+        require_voice(request)
         with request.app.state.session_factory() as db:
             consented(guest.state_of(guest.owned(db,request,identifier.hex)))
         return Response(audio,media_type="audio/wav",headers={"X-Voice-Provider":"groq","X-Voice-Cache":"hit" if cached else "miss","Cache-Control":"no-store"})
-    except HTTPException:raise
-    except Exception as exc:return retry(getattr(exc,"reason","unavailable"))
+    except (HTTPException,BetaAccessRequired):raise
+    except Exception as exc:return retry(safe_voice_failure(exc))

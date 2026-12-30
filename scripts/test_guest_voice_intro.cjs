@@ -16,3 +16,18 @@ progress.value="1";room.dataset.leadIn="Let's build on that.";question.textConte
 button.handlers.click();assert.equal(spoken[2].text,"Let's build on that. How would you test it?");
 spoken[2].onstart();observer();assert.equal(turns.state(),"playback");spoken[2].onend();
 console.log("GUEST TRANSITIONS: first playback includes neutral lead-in, repeat omits it, new turn preserves lease.");
+
+
+// Hosted playback uses the same first-play versus repeat distinction.
+const hostedCalls=[],hostedStage=el(),hostedButton=el(),hostedChoice=el(),hostedNotice=el(),hostedRoom=el(),hostedQuestion=el(),hostedProgress=el("0"),hostedTurns=create();
+hostedRoom.dataset={guest:"hosted",timed:"true",leadIn:"Hello. Let's begin."};
+hostedQuestion.textContent="Explain your approach.";
+const hostedMap={...map,".call-stage":hostedStage,"#read-question":hostedButton,"#local-voice":hostedChoice,"#playback-status":hostedNotice,"#question-text":hostedQuestion,"#main":hostedRoom,"#guest-progress":hostedProgress};
+const cloud={isVoice:id=>id==="cloud:austin",voiceInfo:()=>({label:"Austin",avatar_id:"alex"}),speak:(id,index,kind,rate,cb)=>{hostedCalls.push({id,index,kind,cb});return{begin:()=>cb.start(),stop(){}}}};
+vm.runInNewContext(code,{Event,window:{dispatchEvent(){},icVoiceTurns:hostedTurns,ICCloudVoice:cloud,addEventListener(){}},document:{hidden:false,querySelector:k=>hostedMap[k]},Option:class{constructor(text,value){this.text=text;this.value=value}},MutationObserver:class{observe(){}},sessionStorage:{getItem(){return JSON.stringify({voice:"cloud:austin",rate:1})}},setTimeout:()=>1,clearTimeout(){}});
+hostedButton.handlers.click();assert.equal(hostedCalls[0].kind,"opening");hostedCalls[0].cb.end();
+hostedButton.handlers.click();assert.equal(hostedCalls[1].kind,"repeat");hostedCalls[1].cb.end();
+hostedProgress.value="1";hostedQuestion.textContent="How would you verify that?";
+hostedButton.handlers.click();assert.equal(hostedCalls[2].kind,"question");hostedCalls[2].cb.end();
+assert.equal(hostedTurns.state(),"idle");
+console.log("HOSTED TRANSITIONS: opening, repeat, next question PASS");

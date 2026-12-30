@@ -535,7 +535,11 @@ class CloudAgents(LocalAgents):
 
     async def _run_primary(self,name,context,schema):
         owner=_OWNER.get()
-        if not owner or not self._quota or time.monotonic()<self._circuit_until:
+        from app.core.operational_safety import events
+        if not owner or not self._quota:
+            return None
+        if time.monotonic()<self._circuit_until:
+            events.record("llm","provider_cooldown")
             return None
         reasoning=self.provider=="groq" and self.model in _GPT_OSS_MODELS
         simple_plan=reasoning and name=="generate_custom" and schema is CustomPlan
@@ -583,8 +587,10 @@ class CloudAgents(LocalAgents):
         # Admission is durable and fail-closed, including rejected HTTP attempts.
         try:
             if not await asyncio.to_thread(self._quota,owner,estimated):
+                events.record("llm","quota_denied")
                 return None
         except Exception:
+            events.record("llm","quota_denied")
             return None
         status=None
         parsed=None
@@ -599,7 +605,7 @@ class CloudAgents(LocalAgents):
                         status=response.status_code
                         if status==429:
                             self._circuit_until=time.monotonic()+60
-                            _LOG.warning("Cloud AI %s status 429",self.provider)
+                            events.record("llm","provider_cooldown",429)
                             return None
                         if status in (400,401,403):
                             # Rejected requests are terminal (not transient retries).
@@ -632,6 +638,7 @@ class CloudAgents(LocalAgents):
             if status in (400,401,403):
                 # A slow/unavailable error body cannot turn a known rejection into a retry.
                 raise _cloud_rejection(self.provider,self.model,name,budget,status,"http_rejected") from None
+            events.record("llm","provider_unavailable")
             return None
         except InvalidProviderOutput as exc:
             if exc.validation_code in DECODE_FAILURE_CODES:
@@ -678,16 +685,22 @@ def configured_agents(*,quota=None,hosted=False):
 def build_cloud_quota(factory, secret):
     from app.core.shared_rate_limit import SharedRateLimiter
     limiter=SharedRateLimiter(factory,secret,"guest-cloud-ai-v1")
-    def cap(name, default):
-        try:value=int(os.getenv(name,str(default)))
-        except ValueError:return default
-        return value if 1<=value<=2_147_483_647 else default
+    from app.core.operational_safety import events
+    def cap(name, maximum):
+        raw=os.getenv(name,str(maximum))
+        try:value=int(raw)
+        except (TypeError,ValueError):return None
+        return value if 1<=value<=maximum else None
     daily=cap("IC_LLM_GROQ_DAILY_REQUESTS",80)
     rpm=cap("IC_LLM_GROQ_RPM",8)
     tokens=cap("IC_LLM_GROQ_DAILY_TOKENS",150000)
     tpm=cap("IC_LLM_GROQ_TPM",6500)
     owner_daily=cap("IC_LLM_GROQ_OWNER_DAILY_REQUESTS",20)
+    valid=all(v is not None for v in (daily,rpm,tokens,tpm,owner_daily))
+    if not valid:events.record("llm","quota_config_invalid")
     def reserve(owner, estimated):
+        if not valid:return False
+        if not isinstance(owner,str) or not 1<=len(owner)<=256:return False
         return limiter.reserve_many([
             ("global:req",daily,86400,1),("global:tok",tokens,86400,estimated),
             ("global:rpm",rpm,60,1),("global:tpm",tpm,60,estimated),

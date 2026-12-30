@@ -19,7 +19,7 @@
   document.querySelector("#mute").hidden=state!=="active";
   document.querySelector("#send-turn").hidden=state!=="active";
   start.textContent=state==="active"?"Pause call":state==="paused"?"Resume call":"Start call";
-  start.disabled=terminal()||state==="completed"||main.dataset.waiting==="true";
+  start.disabled=terminal()||state==="completed"||main.dataset.waiting==="true"||main.dataset.recovering==="true";
   end.disabled=!["active","paused"].includes(state);
   notice.textContent=message;
  }
@@ -33,21 +33,23 @@
   render("Interview submitted. Your saved answers are ready for review.");
  }
  start.addEventListener("click",async()=>{
-  if(terminal()||document.hidden||main.dataset.waiting==="true")return;
+  if(terminal()||document.hidden||main.dataset.waiting==="true"||main.dataset.recovering==="true")return;
   window.ICCloudVoice?.unlock();
   if(state==="active"){if(!timed)pause("Call paused. You can still type or review your answer.");return;}
-  if(timed){start.disabled=true;stage.dataset.callStarting="true";try{if(main.dataset.cameraRequired&&!await window.ICCamera?.ensure()){notice.textContent="Allow camera access in your browser, then retry Start call.";return;}if(!await window.icBeginTimedCall?.())return;}finally{stage.dataset.callStarting="false";start.disabled=terminal();}}
+  if(timed){start.disabled=true;stage.dataset.callStarting="true";try{if(main.dataset.cameraRequired&&!await window.ICCamera?.ensure()){notice.textContent="Allow camera access in your browser, then retry Start call.";return;}if(!await window.icBeginTimedCall?.())return;}finally{stage.dataset.callStarting="false";start.disabled=terminal()||main.dataset.recovering==="true";}}
+  if(main.dataset.recovering==="true"||terminal())return;
   if(state==="ready"||state==="ended")elapsed=0;
   since=performance.now();state="active";window.icSetCallPaused(false);
   time();tick=setInterval(time,1000);
   render(timed?"Voice-only timed call. Speak naturally; silence or the answer timer submits captured speech.":"Hands-free call. After you speak, 3 seconds of silence sends your answer. Pause to stop listening.");
-  if(timed)window.dispatchEvent(new Event("ic:call-active"));
+  if(timed){window.dispatchEvent(new Event("ic:room-state"));window.dispatchEvent(new Event("ic:call-active"));}
  });
  end.addEventListener("click",()=>{
   if(!["active","paused"].includes(state))return;
   freeze();state="ended";window.icSetCallPaused(true);
   render(timed?"Voice call ended. Saved interview remains available; resume voice when ready.":"Voice call ended. Saved interview remains available; continue typing or start a new call.");
  });
+ window.addEventListener("ic:network-interrupt",()=>{if(state==="active")pause("Connection interrupted. Saved answers remain. Resume after syncing.");else window.icSetCallPaused(true);});
  window.addEventListener("ic:camera-lost",()=>pause("Camera disconnected. Reconnect your camera and resume."));
  window.addEventListener("ic:room-state",()=>{if(terminal())complete();});
  window.addEventListener("ic:voice-suspend",()=>{if(state==="active")pause(timed?"Voice paused while the page was inactive. Your timer continues; resume promptly.":"Call paused while the page was inactive. Resume when ready.");});

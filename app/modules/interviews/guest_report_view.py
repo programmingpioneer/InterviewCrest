@@ -8,6 +8,7 @@ from datetime import datetime
 from . import guest
 from .guest_content import ARTICLES
 from .guest_report_plan import completion_points, plan_rows, planned_evidence
+from .guest_practice_plan import practice_drills
 
 FILLER = re.compile(r"\b(?:um+|uh+|erm+|hmm+)\b", re.I)
 WORDS = re.compile(r"\b[\w'-]+\b")
@@ -179,6 +180,19 @@ def report_values(state,view,retry,identifier,meta):
     quick_agent_cards="".join(f'<button type="button" data-jump-tab="{key}" class="p-4 rounded-xl bg-canvas border border-border-hairline text-left"><div class="flex flex-wrap justify-between gap-1 mb-1"><span class="font-body text-label-md text-ink">{e(title)}</span><span class="font-mono text-mono-sm text-teal font-semibold">{e(val)}</span></div><p class="font-body text-body-sm text-ink-muted">{e(copy)}</p></button>' for title,val,copy,key in quick_agents)
     keep=list_rows(covered,"No demonstrated reference criteria recorded.",limit=3)
     fix=list_rows(missed,"No missing reference criteria recorded.",True,limit=3)
+    drills=practice_drills(state)
+    plan_intro = ("No calibrated competency score. " if state.get("custom_role") else "") + "Priorities use your saved answer evidence, not a hiring prediction."
+    drill_cards = "".join(
+        f'<article data-practice-drill class="p-4 rounded-xl bg-canvas border border-border-hairline flex flex-col gap-3 min-w-0">'
+        f'<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-heading text-body-md text-ink">Step {n} &middot; Q{i}: {e(title)}</h3>{badge("Practice","cobalt")}</div>'
+        f'<p class="text-body-sm text-ink-muted">{e(reason)}</p><p class="text-body-sm text-ink"><strong>Try this:</strong> {e(action)}</p>'
+        f'<div class="p-3 rounded-lg bg-surface-white border border-border-hairline"><h4 class="font-heading text-label-md text-ink">Practice example (fill in your own details)</h4><p class="text-body-sm text-ink-muted">{e(example)}</p></div>'
+        f'<p class="text-body-sm text-ink-muted"><strong>Next-session target:</strong> {e(target)}</p>{jump("questions","Review Q"+str(i),i)}</article>'
+        for n,(i,title,reason,action,example,target) in enumerate(drills,1))
+    if drills:
+        personalized=header("Personalized practice plan",plan_intro,"flag")+"<div class=\"flex flex-col gap-3\">"+drill_cards+"</div>"
+    else:
+        personalized=header("Goals & Next Drill","No saved answers to personalize. Complete a spoken answer to receive evidence-based priorities.","flag")+'<p class="text-body-sm text-ink-muted">Practice guide only: give your own example, explain your reasoning and verify the result.</p>'
     def plan_guide(fix_mode):
         return '<p class="text-body-sm text-ink-muted">Assessment guide only - no personalized result yet.</p>'+''.join(f'<div class="p-3.5 rounded-lg bg-canvas border border-border-hairline"><strong class="font-heading text-label-md">Q{q} &middot; {e(label)}</strong><p class="text-body-sm text-ink-muted">{e(msg)}</p></div>' for q,label,msg in planned_evidence(state,fix_mode))
     if not covered:keep+=plan_guide(False)
@@ -235,7 +249,7 @@ def report_values(state,view,retry,identifier,meta):
       "CONFIDENCE_PANEL":header("Confidence & Delivery","Descriptive voice observations only; confidence is not inferred.","record_voice_over",color="teal")+'<div class="grid grid-cols-4 gap-4">'+metrics(delivery_m)+'</div><div class="grid grid-cols-12 gap-6"><div class="col-span-7 p-4 rounded-xl bg-canvas border border-border-hairline">'+chart_timing(ps)+'</div><div class="col-span-5 flex flex-col gap-3">'+evidence_log(ps,"stress")+'</div></div>',
       "QUESTIONS_HEADER":header(f"All Questions ({qcount})","Expand submitted questions to see your transcript, coaching and reference evidence.","forum",badge(answer_count),"teal"),
       "QUESTIONS":questions_html,
-      "GOALS_PANEL":header("Goals & Next Drill","Use actual missing reference criteria to focus your next practice.","flag")+fix+'<div class="p-4 rounded-xl bg-canvas border border-border-hairline"><p>'+e(suggestion)+'</p></div>'+link(retry_url,"Practice again",True),
+      "GOALS_PANEL":personalized+link(retry_url,"Practice again",True),
       "ARTICLES_PANEL":header("Prep Articles","Read practical guidance before a repeat interview.","menu_book")+'<div class="grid grid-cols-3 gap-4">'+article_html+'</div>',
       "HISTORY_PANEL":header("Interview History","This report is saved to your account. Review earlier sessions and compare matching attempts.","history",color="teal")+'<div class="flex flex-wrap gap-2">'+link("/guest/history","View Interview History",True)+link("/my-progress","My Progress")+'</div>'
     }

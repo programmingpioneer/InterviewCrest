@@ -30,7 +30,7 @@ class FakeVoice:
     async def transcribe(self,data,mime,owner,seconds,timeout=15,reserved_seconds=None):
         self.stt_calls+=1
         return {"text":"I verified the artifact condition.","language":"en","duration_ms":round(seconds*1000)}
-    async def speak(self,text,voice_id,session_id):
+    async def speak(self,text,voice_id,session_id,*,owner=None):
         self.tts_calls+=1;return wav(),False
 
 class VoiceRouteTests(unittest.TestCase):
@@ -102,6 +102,24 @@ class VoiceRouteTests(unittest.TestCase):
         bad=self.client.post(p+"/voice/speak",json={"index":0,"kind":"question","voice_id":"austin","text":"arbitrary"},headers=fx.WRITE)
         self.assertEqual(bad.status_code,422)
         self.assertEqual(self.provider.tts_calls,1)
+
+    def test_hosted_repeat_preserves_question_without_replaying_lead_in(self):
+        sid,p=self.start()
+        self.client.get(p)
+        spoken=[]
+        async def capture(text,voice_id,session_id,*,owner=None):
+            spoken.append(text)
+            return wav(),False
+        self.provider.speak=capture
+        question=self.data(sid)["questions"][0]["text"]
+        for kind in ("opening","repeat"):
+            result=self.client.post(p+"/voice/speak",json={"index":0,"kind":kind,"voice_id":"austin"},headers=fx.WRITE)
+            self.assertEqual(result.status_code,200)
+        self.assertTrue(spoken[0].endswith(question))
+        self.assertGreater(len(spoken[0]),len(question))
+        self.assertEqual(spoken[1],question)
+        self.assertEqual(self.client.post(p+"/voice/speak",json={"index":1,"kind":"repeat","voice_id":"austin"},headers=fx.WRITE).status_code,409)
+        self.assertEqual(len(spoken),2)
 
     def test_concurrent_upload_and_withdrawal_discards_inflight_result(self):
         sid,p=self.start();key=uuid4().hex;self.stop(p,key)
@@ -227,3 +245,37 @@ class VoiceRouteTests(unittest.TestCase):
         result=self.client.post(p+"/voice/transcribe",content=body,headers={**fx.WRITE,"Content-Type":"multipart/form-data; boundary=boundary"})
         self.assertEqual(result.status_code,413,result.text)
         self.assertEqual(self.provider.stt_calls,0)
+
+    def test_provider_failure_reason_is_allowlisted_not_raw(self):
+        sid,p=self.start()
+        self.client.get(p)
+        key=uuid4().hex
+        self.assertEqual(self.stop(p,key).status_code,200)
+        marker="synthetic private adapter diagnostic"
+        class BadAdapterError(Exception):
+            reason=marker
+        async def bad(*args,**kwargs):raise BadAdapterError(marker)
+        self.provider.speak=bad;self.provider.transcribe=bad
+        for r in (
+            self.client.post(p+"/voice/speak",json={"index":0,"kind":"question","voice_id":"austin"},headers=fx.WRITE),
+            self.client.post("/api/v1/voice/preview",json={"voice_id":"austin"},headers=fx.WRITE),
+            self.transcribe(p,key),
+        ):
+            self.assertEqual(r.status_code,503)
+            self.assertEqual(r.json()["reason"],"unavailable")
+            self.assertNotIn(marker,r.text)
+        self.assertNotIn("transcript_job",self.data(sid)["voice"])
+
+    def test_tts_passes_server_owned_identity_to_provider(self):
+        sid,p=self.start()
+        self.client.get(p)
+        seen=[]
+        async def capture(text,voice_id,session_id,*,owner=None):
+            seen.append(owner)
+            return wav(),False
+        self.provider.speak=capture
+        self.assertEqual(self.client.post(p+"/voice/speak",json={"index":0,"kind":"question","voice_id":"austin"},headers=fx.WRITE).status_code,200)
+        self.assertEqual(self.client.post("/api/v1/voice/preview",json={"voice_id":"austin"},headers=fx.WRITE).status_code,200)
+        self.assertEqual(len(seen),2)
+        self.assertTrue(seen[0].startswith("guest:") or seen[0].startswith("user:"))
+        self.assertEqual(seen[0],seen[1])

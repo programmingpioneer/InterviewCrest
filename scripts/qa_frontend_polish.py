@@ -55,7 +55,9 @@ with TemporaryDirectory() as tmp:
     p.evaluate("document.fonts.ready")
    p.goto(BASE+"/guest/setup");ready()
    m=p.evaluate("probe");print("Setup skeleton",m,flush=True)
-   if m["boot"] or m["geometry"]!=1:findings.append(("setup skeleton",m))
+   # Warm or quickly loaded fonts must not trigger a forced skeleton.
+   # Delayed-font geometry is covered by qa_loading_feedback_contract.
+   if m["boot"] or m["geometry"]>1:findings.append(("setup skeleton",m))
    for w,h in SIZES:
     p.set_viewport_size({"width":w,"height":h});p.evaluate("scrollTo({top:0,behavior:'instant'})")
     m=p.evaluate("""()=>{const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect(),kids=[...q('#ic-config-summary').children],last=kids.at(-1).getBoundingClientRect(),first=kids[0].getBoundingClientRect(),col=r('#summary-panel'),form=r('#guest-setup'),foot=r('#footer'),msg=r('#guest-message');return {width:document.documentElement.scrollWidth,gap:Math.round(last.top-first.bottom),bottom:Math.round(foot.top-Math.max(col.bottom,form.bottom)),emptyStatus:Math.round(msg.height)}}""")

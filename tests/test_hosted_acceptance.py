@@ -150,10 +150,11 @@ class HostedAcceptanceTests(unittest.TestCase):
             engine=create_engine("sqlite:///"+(Path(folder)/"logs.sqlite").as_posix())
             Base.metadata.create_all(engine)
             try:
-                with patch.dict(os.environ,{},clear=True),logs() as captured:
+                from app.core.operational_safety import SafeEvents
+                with patch.dict(os.environ,{},clear=True),patch("app.core.operational_safety.events",SafeEvents()),logs() as captured:
                     asyncio.run(exercise(build_session_factory(engine)))
                 output=captured.getvalue()
-                self.assertIn("Cloud AI groq status 429",output)
+                self.assertIn("category=llm code=provider_cooldown status=429",output)
                 self.assertFalse(any(x in output for x in (key,canary,email,raw_audio.decode())),"Sensitive synthetic provider data appeared in logs")
             finally:
                 engine.dispose()

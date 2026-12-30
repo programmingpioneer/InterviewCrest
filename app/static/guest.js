@@ -4,7 +4,7 @@
   const setText=(node,text)=>{if(node&&node.textContent!==String(text))node.textContent=String(text)};
   const message = get("guest-message");
 
-  async function api(path, data) {
+  async function api(path, data, timeoutMs=0) {
     const options = {cache: "no-store"};
     if (data !== undefined) {
       options.method = "POST";
@@ -13,9 +13,13 @@
     }
     let response;
     const scope=path.endsWith("/claim")?"report":"interview";
-    try { response=await fetch(path,options); }
-    catch { throw Error(window.ICErrors?.network(scope)||"Connection unavailable. Check your connection and retry."); }
-    const result=await response.json().catch(()=>null);
+    const controller=timeoutMs?new AbortController():null;
+    if(controller)options.signal=controller.signal;
+    const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
+    let result;
+    try{response=await fetch(path,options);result=await response.json().catch(()=>null);}
+    catch{throw Object.assign(Error(window.ICErrors?.network(scope)||"Connection unavailable. Check your connection and retry."),{uncertain:true});}
+    finally{clearTimeout(timer);}
     if(["beta_access_required","sign_in_required"].includes(result?.error)){window.ICCloudVoice?.betaRequired(result.error);throw Error(result.error==="sign_in_required"?"Sign in to use cloud AI, or turn off cloud AI feedback.":"Beta access required for cloud AI. Unlock access or turn off cloud AI feedback.");}
     if(result?.error==="guest_trial_used"){
       if(message&&!get("guest-trial-signin")){
@@ -26,8 +30,8 @@
       }
       throw Error("Your free interview is used. Sign in to start another interview.");
     }
-    if(!response.ok)throw Error(window.ICErrors?.http(response.status,result?.detail,scope)||"Unable to complete the interview action. Refresh the current page before retrying.");
-    if(!result)throw Error("The service returned an incomplete response. Refresh to check whether your interview changed before retrying.");
+    if(!response.ok)throw Object.assign(Error(window.ICErrors?.http(response.status,result?.detail,scope)||"Unable to complete the interview action. Refresh the current page before retrying."),{status:response.status,uncertain:response.status===408||response.status>=500});
+    if(!result)throw Object.assign(Error("The service returned an incomplete response. Refresh to check whether your interview changed before retrying."),{uncertain:true});
     return result;
   }
 
@@ -189,7 +193,25 @@
   planRetry?.addEventListener("click",()=>{planWaitStarted=null;planRetry.hidden=true;refresh();});
   let dictation = null;
   let inFlight = false;
-  let stopped = false;
+  let stopped = false, recovering=false, refreshRequest=null;
+  const sessionRetry=get("ic-session-retry");
+  const uncertain=error=>error.uncertain===true||error.status===409&&!/expired/i.test(error.message);
+  function lockRecovery(){
+    start.disabled=finish.disabled=submit.disabled=true;answer.readOnly=true;
+    main.setAttribute("aria-busy","false");
+    if(sessionRetry)sessionRetry.hidden=false;
+  }
+  function interrupt(text){
+    if(stopped)return;
+    const first=!recovering;
+    recovering=true;main.dataset.recovering="true";
+    if(first)window.dispatchEvent(new Event("ic:network-interrupt"));
+    lockRecovery();message.textContent=text;
+  }
+  function recoverSoon(){if(recovering&&navigator.onLine&&!inFlight&&!clockRequest)refresh();}
+  sessionRetry?.addEventListener("click",()=>refresh());
+  window.addEventListener("offline",()=>interrupt("Connection lost. Saved answers stay safe. The interview timer continues; reconnect to check your session."));
+  window.addEventListener("online",recoverSoon);
   const timed=main.dataset.timed==="true";
   let voiceCapture=null, callEnd=null, turnEnd=null, waitEnd=null, turnBudget=0, callBudget=0, timedOut=null, clockLoop=null, clockRequest=null;
   const fmt=ms=>{const sec=Math.max(0,Math.ceil(ms/1000));return [Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":")};
@@ -204,7 +226,7 @@
     get("turn-progress").value=Math.max(0,Math.min(100,100*turnLeft/Math.max(1,turnBudget)));
     get("ic-turn-time").dataset.urgent=String(running&&turnLeft<=5000);
     const expired=running?turnLeft<=0:waitEnd!==null&&waitEnd<=now;
-    if(expired&&!clockRequest&&!inFlight&&!document.hidden&&question!==null&&timedOut!==question&&(!main.dataset.cameraRequired||main.dataset.callState==="active"&&window.ICCamera?.ready())){
+    if(expired&&!recovering&&!clockRequest&&!inFlight&&!document.hidden&&question!==null&&timedOut!==question&&(!main.dataset.cameraRequired||main.dataset.callState==="active"&&window.ICCamera?.ready())){
       timedOut=question;main.dataset.timedExpired="true";
       window.dispatchEvent(new Event("ic:turn-timeout"));
     }
@@ -224,21 +246,22 @@
     checkClock();
   }
   async function startAnswerClock(){
-    if(!timed||stopped||question===null||turnEnd!==null||main.dataset.callState!=="active")return;
+    if(!timed||stopped||recovering||question===null||turnEnd!==null||main.dataset.callState!=="active")return;
     if(clockRequest)return clockRequest;
     const index=question;
     clockRequest=(async()=>{
       try{
-        const state=await api(endpoint+"/turn-start",{index});
+        const state=await api(endpoint+"/turn-start",{index},10000);
         if(!stopped&&question===index&&state.answered===index)clockFrom(state);
-      }catch(error){message.textContent=error.message;}
-      finally{clockRequest=null;}
+      }catch(error){if(uncertain(error))interrupt("Could not confirm the answer timer. Reconnect to check your session.");else message.textContent=error.message;}
+      finally{clockRequest=null;recoverSoon();}
     })();
     return clockRequest;
   }
   window.icStartHostedTurn=startAnswerClock;
   if(timed){
     window.icBeginTimedCall=async()=>{
+      if(recovering)return false;
       const R=window.SpeechRecognition||window.webkitSpeechRecognition;
       try{
         if(window.icSelectedVoiceReady&&!window.icSelectedVoiceReady()){message.textContent="Selected voice unavailable. Return to Configure to choose an available voice.";return false;}
@@ -258,17 +281,18 @@
         catch(error){request.then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{});const reason=error?.message?.includes("timed out")?"TimeoutError":error?.name;message.textContent=(window.ICErrors?.media("microphone",reason)||"Microphone could not start. Check permissions and retry.")+" The timer has not started.";return false;}
         finally{stream?.getTracks().forEach(t=>t.stop());}
         message.textContent="";
-        const state=await api(endpoint+"/begin",{});update(state);return !state.finished;
-      }catch(error){message.textContent=error.message;return false;}
+        if(recovering)return false;
+        const state=await api(endpoint+"/begin",{},10000);if(recovering)return false;update(state);return !state.finished;
+      }catch(error){if(uncertain(error)){interrupt("Could not confirm the call. Reconnect to check your session.");recoverSoon();}else message.textContent=error.message;return false;}
     };
     window.addEventListener("ic:speech-start",()=>{startAnswerClock();});
     window.addEventListener("ic:voice-captured",event=>{voiceCapture=event.detail;startAnswerClock();});
     window.addEventListener("ic:skip-turn",async()=>{
-      if(inFlight||stopped||question===null||(main.dataset.cameraRequired&& !window.ICCamera?.ready()))return;
+      if(inFlight||stopped||recovering||question===null||(main.dataset.cameraRequired&& !window.ICCamera?.ready()))return;
       inFlight=true;main.dataset.saving="true";message.textContent="Time is up. No spoken answer captured.";
-      try{const currentQuestion=get("question-text").textContent;const currentIndex=question;const state=await api(endpoint+"/skip",{index:question});window.dispatchEvent(new CustomEvent("ic:turn-skipped",{detail:{index:currentIndex,question:currentQuestion}}));answer.value="";voiceCapture=null;dictation=null;captions.textContent="";captions.hidden=true;update(state,true);}
-      catch(error){message.textContent=error.message;timedOut=null;}
-      finally{inFlight=false;main.dataset.saving="false";window.dispatchEvent(new Event("ic:room-state"));}
+      try{const currentQuestion=get("question-text").textContent;const currentIndex=question;const state=await api(endpoint+"/skip",{index:question},10000);window.dispatchEvent(new CustomEvent("ic:turn-skipped",{detail:{index:currentIndex,question:currentQuestion}}));answer.value="";voiceCapture=null;dictation=null;captions.textContent="";captions.hidden=true;update(state,true);}
+      catch(error){timedOut=null;if(uncertain(error))interrupt("Could not confirm the skipped turn. Checking your saved session.");else message.textContent=error.message;}
+      finally{inFlight=false;main.dataset.saving="false";if(recovering)lockRecovery();window.dispatchEvent(new Event("ic:room-state"));recoverSoon();}
     });
   }
 
@@ -342,14 +366,36 @@
   }
 
   async function refresh() {
-    if (stopped) return;
-    try {
-      update(await api(endpoint));
-    } catch (error) {
-      main.dataset.waiting = "false";
-      main.setAttribute("aria-busy","false");
-      message.textContent = error.message;
-    }
+    if(stopped||inFlight||clockRequest||refreshRequest)return;
+    if(!navigator.onLine){interrupt("You're offline. Reconnect to verify your saved interview.");return;}
+    if(recovering&&sessionRetry)sessionRetry.disabled=true;
+    refreshRequest=(async()=>{
+      try{
+        const status=await api(endpoint,undefined,10000);
+        if(!navigator.onLine){interrupt("Connection lost. Reconnect to verify your saved interview.");return;}
+        const wasRecovery=recovering;
+        if(wasRecovery&&!status.finished&&Number(status.answered)!==Number(get("guest-progress").value)){
+          // The server progressed, but a lost response or another tab may have
+          // submitted or skipped a turn. Load server-rendered saved turns rather
+          // than treating the local transcript as a confirmed answer.
+          stopped=true;clearInterval(clockLoop);answer.value="";voiceCapture=null;dictation=null;
+          main.dataset.saving="false";answer.dispatchEvent(new Event("input"));
+          window.dispatchEvent(new Event("ic:room-state"));location.reload();return;
+        }
+        recovering=false;delete main.dataset.recovering;
+        if(sessionRetry)sessionRetry.hidden=true;
+        if(wasRecovery){answer.readOnly=false;finish.disabled=false;}
+        update(status);
+        if(wasRecovery&&!stopped){
+          message.textContent=answer.value.trim()?"Session synced. Resume the call and submit your captured answer if time remains.":"Session synced. Resume the call when ready. Your saved answers remain available.";
+          window.dispatchEvent(new Event("ic:room-state"));
+        }
+      }catch(error){
+        main.dataset.waiting="false";
+        interrupt(error.status===404||error.status===401||error.status===403?error.message:"Could not verify your interview. Retry connection before continuing. Saved answers are not changed.");
+      }finally{refreshRequest=null;if(sessionRetry)sessionRetry.disabled=false;if(recovering)lockRecovery();}
+    })();
+    return refreshRequest;
   }
 
   window.addEventListener("ic:live-caption", event => {
@@ -383,7 +429,7 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const text = answer.value.trim();
-    if (!text || inFlight || question === null || answer.disabled) return;
+    if (!text || inFlight || recovering || question === null || answer.disabled) return;
     if(main.dataset.cameraRequired&&!window.ICCamera?.ready()){message.textContent="Reconnect your camera and resume before submitting.";return;}
     if(timed&&(!voiceCapture||voiceCapture.text!==text)){message.textContent="Speak your answer into the microphone.";return;}
     inFlight = true;
@@ -395,12 +441,13 @@
     let preparationNotice;
     try {
       if(timed)await startAnswerClock();
+      if(recovering)return;
       preparationNotice=setTimeout(()=>{if(inFlight)message.textContent="Preparing your next question...";},150);
       const duration = dictation?.text === text ? Math.round(dictation.elapsedMs) : timed&&voiceCapture?.text===text?Math.round(voiceCapture.elapsedMs):null;
       const state = await api(endpoint + "/answer", {
         index: question, text, duration_ms: duration >= 1000 && duration <= 120000 ? duration : null,
         lighting: lighting(), ...(timed?{capture:"voice",source:window.ICCloudVoice?.pendingId()?"hosted_stt":"browser_stt",...(window.ICCloudVoice?.pendingId()?{pending_transcript_id:window.ICCloudVoice.pendingId()}:{}),camera_motion:window.ICCamera?.ready()?window.ICCameraLook?.latestMotion()||null:null}:{}),
-      });
+      },20000);
       answer.value = "";
       dictation = null;voiceCapture=null;
       captions.textContent = "";
@@ -410,8 +457,8 @@
       answer.readOnly = false;
       window.ICNotify?.success("Answer saved","Your spoken answer is saved.");update(state,true);
     } catch (error) {
-      message.textContent = error.message;
-      if(timed&&main.dataset.timedExpired==="true"){if(error.message.includes("expired"))setTimeout(()=>window.dispatchEvent(new Event("ic:skip-turn")),0);else timedOut=null;}
+      if(uncertain(error))interrupt("Could not confirm your answer. Checking the saved interview before retrying.");else message.textContent = error.message;
+      if(!recovering&&timed&&main.dataset.timedExpired==="true"){if(error.message.includes("expired"))setTimeout(()=>window.dispatchEvent(new Event("ic:skip-turn")),0);else timedOut=null;}
     } finally {
       clearTimeout(preparationNotice);
       inFlight = false;
@@ -420,12 +467,13 @@
       answer.readOnly = false;
       finish.disabled = stopped;
       submit.disabled = answer.disabled || stopped;
-      window.dispatchEvent(new Event("ic:room-state"));
+      if(recovering)lockRecovery();
+      window.dispatchEvent(new Event("ic:room-state"));recoverSoon();
     }
   });
 
   finish.addEventListener("click", async () => {
-    if (inFlight || stopped) return;
+    if (inFlight || stopped || recovering) return;
     const confirmed=main.dataset.endConfirmed==="true";delete main.dataset.endConfirmed;
     if (!confirmed && answer.value.trim() && !confirm("End the interview without saving the current draft?")) return;
     inFlight = true;
@@ -433,14 +481,14 @@
     answer.readOnly = true;
     window.icSetCallPaused(true);
     try {
-      update({...await api(endpoint + "/finish", {}), finished: true});
+      update({...await api(endpoint + "/finish", {},10000), finished: true});
     } catch (error) {
-      message.textContent = error.message;
+      if(uncertain(error))interrupt("Could not confirm whether the interview ended. Checking your session.");else message.textContent = error.message;
       submit.disabled = answer.disabled;
       finish.disabled = false;
       answer.readOnly = false;
     } finally {
-      inFlight = false;
+      inFlight = false;if(recovering)lockRecovery();recoverSoon();
     }
   });
 

@@ -145,6 +145,8 @@ def build_staging_auth(factory,secret,base_url,mailer,allowed_recipients,*,start
 
     app.add_middleware(SmallJsonBodyMiddleware)
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=[parsed.hostname])
+    from app.core.operational_safety import OperationalSafetyMiddleware
+    app.add_middleware(OperationalSafetyMiddleware)
     app.add_middleware(BrowserSecurityMiddleware,base_url=base_url)
     app.include_router(auth_router,prefix="/api/v1")
     app.include_router(recovery_router,prefix="/api/v1")

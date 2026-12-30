@@ -1,4 +1,5 @@
 """Synthetic browser microphone + server-mocked cloud TTS/STT; no live API."""
+import sys
 from urllib.parse import urlsplit
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
@@ -20,10 +21,10 @@ try:
     provider=FakeVoice();fixture.fixture.app.state.cloud_voice_provider=provider
     original_speak=provider.speak
     calls={"speak":0}
-    async def fail_third(text,voice_id,session_id):
+    async def fail_third(text,voice_id,session_id,*,owner=None):
         calls["speak"]+=1
         if calls["speak"]==3:raise VoiceUnavailable("unavailable",503)
-        return await original_speak(text,voice_id,session_id)
+        return await original_speak(text,voice_id,session_id,owner=owner)
     provider.speak=fail_third
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel="msedge",headless=True,args=[
@@ -40,10 +41,14 @@ try:
           return dest.stream;}return original(constraints);};
         try{localStorage.setItem('ic:cookie-consent:v1',JSON.stringify({version:1,choice:'essential',expires:Date.now()+86400000}));sessionStorage.setItem('ic:guided-tour-dismissed:v1','1')}catch{}""")
         requests=[]
+        recover_answer="--recover-answer" in sys.argv
+        recover_transcript="--recover-transcript" in sys.argv
         def route(r):
             u=urlsplit(r.request.url)
             if u.hostname!="testserver":return r.abort()
             requests.append((r.request.method,u.path))
+            if recover_answer and u.path.endswith("/answer") and sum(path.endswith("/answer") for _,path in requests)==1:return r.abort()
+            if recover_transcript and u.path.endswith("/voice/transcribe") and sum(path.endswith("/voice/transcribe") for _,path in requests)==1:return r.abort()
             res=fixture.client.request(r.request.method,u.path+("?"+u.query if u.query else ""),
                 headers=r.request.headers,content=r.request.post_data_buffer,follow_redirects=False)
             r.fulfill(status=res.status_code,headers={k:v for k,v in res.headers.items() if k not in {"content-length","content-encoding","transfer-encoding"}},body=res.content)
@@ -74,8 +79,52 @@ try:
         layouts(p,"Live room before call")
         p.locator("#call-start").click()
         expect(p.locator("#cloud-voice-consent")).to_be_visible()
+        p.evaluate("""() => {
+            const main=document.querySelector('main[data-guest]');
+            window.__captionStates=[];
+            const read=()=>{const label=document.getElementById('captions-status-pill').textContent;
+              const stream=document.getElementById('caption-stream-label').textContent;
+              const message=document.getElementById('ic-caption-empty').textContent;
+              const quiet=Number(main.dataset.quietUntil||0);
+              window.__captionStates.push({label,stream,message,quiet});
+            };
+            const obs=new MutationObserver(read);
+            for(const id of ['captions-status-pill','caption-stream-label','ic-caption-empty'])obs.observe(document.getElementById(id),{childList:true,characterData:true,subtree:true});
+            obs.observe(main,{attributes:true,attributeFilter:['data-quiet-until']});
+            read();
+        }""")
         p.locator("#cloud-consent-accept").click()
+        if recover_transcript:
+            expect(p.locator("#cloud-retry")).to_be_visible(timeout=30000)
+            assert provider.stt_calls==0
+            ctx.set_offline(True)
+            expect(p.locator("#ic-session-retry")).to_be_visible()
+            ctx.set_offline(False)
+            expect(p.locator("#ic-session-retry")).to_be_hidden()
+            tts_before=calls["speak"]
+            p.locator("#call-start").click()
+            expect(p.locator("#main")).to_have_attribute("data-call-state","active")
+            expect(p.locator("#cloud-retry")).to_be_visible()
+            expect(p.locator("#cloud-voice-message")).to_contain_text("Recording is ready to retry")
+            assert calls["speak"]==tts_before and provider.stt_calls==0
+            p.locator("#cloud-retry").click()
+            print("In-memory recording retried explicitly after reconnect")
+        if recover_answer:
+            expect(p.locator("#main")).to_have_attribute("data-call-state","paused",timeout=30000)
+            expect(p.locator("#ic-session-retry")).to_be_hidden(timeout=10000)
+            sid=p.url.rsplit("/",1)[-1]
+            assert not fixture.data(sid)["answers"]
+            assert p.evaluate("!!window.ICCloudVoice.pendingId()")
+            expect(p.locator("#answer")).to_have_value("I verified the artifact condition.")
+            p.locator("#call-start").click()
+            expect(p.locator("#main")).to_have_attribute("data-call-state","active")
+            p.locator("#send-turn").click()
+            print("Hosted pending transcript survived lost answer request and explicit resume")
         expect(p.locator("#guest-progress")).to_have_js_property("value",1,timeout=30000)
+        states=p.evaluate("window.__captionStates")
+        assert any(x["label"]=="Recording" and x["stream"]=="Hosted" and "after" in x["message"] for x in states),states[-12:]
+        assert any(x["label"]=="Transcribing" and x["stream"]=="Hosted" for x in states),states[-12:]
+        assert any(x["quiet"]>0 for x in states),states[-12:]
         assert provider.stt_calls>=1 and provider.tts_calls>=2
         assert any(path.endswith("/voice/recording-stop") for _,path in requests)
         assert any(path.endswith("/voice/transcribe") for _,path in requests)

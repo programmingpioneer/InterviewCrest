@@ -48,6 +48,8 @@ def create_local_app(database_path: Path, base_url="http://127.0.0.1:8766", *, e
         return await call_next(request)
     app.add_middleware(SmallJsonBodyMiddleware)
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=[parsed.hostname])
+    from app.core.operational_safety import OperationalSafetyMiddleware
+    app.add_middleware(OperationalSafetyMiddleware)
     app.add_middleware(BrowserSecurityMiddleware,base_url=base_url)
     app.include_router(auth_router,prefix="/api/v1")
     from app.modules.auth.account_router import router as account_router

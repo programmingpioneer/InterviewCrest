@@ -30,7 +30,17 @@ def main():
           const second=document.querySelector('.ic-content-skeleton');
           const destinationOnly=!!second&&second!==first&&!first.isConnected&&second.textContent==='';
           release2();for(let i=0;i<7;i++)await Promise.resolve();
-          return {pendingVisible,immediate,restored,destinationOnly,preserved:hiddenInput==='synthetic',secondImmediate:!document.querySelector('.ic-content-skeleton')};
+          const secondImmediate=!document.querySelector('.ic-content-skeleton');
+          document.fonts.status='loaded';
+          let geometryCalls=0;
+          const original=HTMLElement.prototype.getBoundingClientRect;
+          HTMLElement.prototype.getBoundingClientRect=function(){geometryCalls++;return original.call(this)};
+          document.querySelector('#main').innerHTML='<h1>Warm destination</h1>'+('<p>Ready content</p>'.repeat(160));
+          window.dispatchEvent(new Event('ic:public-mounted'));
+          const warmNoSkeleton=!document.querySelector('.ic-content-skeleton');
+          const warmNoScan=geometryCalls<=3;
+          HTMLElement.prototype.getBoundingClientRect=original;
+          return {pendingVisible,immediate,restored,destinationOnly,preserved:hiddenInput==='synthetic',secondImmediate,warmNoSkeleton,warmNoScan};
         }""",LOADING)
         print("SKELETON",result,flush=True)
         failures.extend("skeleton:"+k for k,v in result.items() if not v)

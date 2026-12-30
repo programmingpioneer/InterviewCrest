@@ -7,7 +7,7 @@
    get("call-status").after(get("dictation-status"));
  }
  const active = () => stage.dataset.callState === "active" && !document.hidden &&
-     stage.dataset.timedExpired!=="true" && !answer.disabled && !answer.readOnly && !answer.value.trim() && main.dataset.saving !== "true";
+     stage.dataset.timedExpired!=="true" && main.dataset.recovering!=="true" && !window.ICCloudVoice?.hasUnsent?.() && !answer.disabled && !answer.readOnly && !answer.value.trim() && main.dataset.saving !== "true";
  const video = get("camera-preview");
  new MutationObserver(()=>get("camera-frame").hidden=video.hidden).observe(video,{attributes:true,attributeFilter:["hidden"]});
  function listen(){
