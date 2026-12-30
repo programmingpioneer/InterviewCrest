@@ -75,8 +75,10 @@ def main():
                 page.locator("#connected-register button[type=submit]").click()
                 page.wait_for_url(BASE + "/verify-email")
                 expect(page.locator("#panel-otp")).to_be_visible()
-                assert drain_one(factory, secret, mailer)
+                # Initial signup now confirms delivery; the route may already have drained it.
+                if not mailer.sent:assert drain_one(factory, secret, mailer)
                 assert len(mailer.sent) == 1
+                expect(page.locator("#verify-status")).to_contain_text("sent",timeout=15000)
                 # Fails on pre-fix anchor which navigates to /register instead.
                 resend = page.locator("#panel-otp").get_by_text(re.compile("^(Request a new code|Resend code)$",re.I))
                 resend.click()

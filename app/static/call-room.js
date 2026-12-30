@@ -56,7 +56,7 @@
   const old=lease;lease=null;clearTimeout(timer);cancelAnimationFrame(frame);endNoise(noiseWorker?"Noise check stopped. Test microphone to retry.":null);micSource=null;if(noiseButton)noiseButton.disabled=true;
   stream?.getTracks().forEach(t=>t.stop());stream=null;
   const ctx=audio;audio=null;if(ctx)ctx.close().catch(()=>{});
-  meter.value=0;mic.disabled=!supported;(mic.querySelector('[data-device-label]')||mic).textContent="Test microphone";mic.setAttribute("aria-pressed","false");
+  meter.value=0;mic.setAttribute("aria-busy","false");mic.disabled=!supported;(mic.querySelector('[data-device-label]')||mic).textContent="Test microphone";mic.setAttribute("aria-pressed","false");
   turns.release(old);notice.textContent=micTested&&/^(Microphone off|Microphone test stopped|Microphone test finished)/.test(message)?"Microphone tested. It reconnects in the interview.":message;
  }
  mic.addEventListener("click",async()=>{
@@ -65,7 +65,7 @@
   if(!supported||document.hidden||stage.dataset.audioSuspended==="true")return;
   const owned=turns.acquire("microphone");
   if(!owned){notice.textContent="Stop the current audio operation first.";return;}
-  tested(false);lease=owned;(mic.querySelector('[data-device-label]')||mic).textContent="Cancel mic setup";notice.textContent="Requesting local microphone...";
+  tested(false);lease=owned;mic.setAttribute("aria-busy","true");(mic.querySelector('[data-device-label]')||mic).textContent="Cancel mic setup";notice.textContent="Requesting local microphone...";
   timer=setTimeout(()=>{if(lease===owned)stop("Microphone setup timed out. Allow microphone access and try again.");},15000);
   try{
    const candidate=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
@@ -78,7 +78,7 @@
    const samples=new Uint8Array(analyser.fftSize);
    function tick(){if(!turns.owns(owned))return;analyser.getByteTimeDomainData(samples);meter.value=Math.min(1,Math.sqrt(samples.reduce((s,v)=>s+((v-128)/128)**2,0)/samples.length)*4);frame=requestAnimationFrame(tick);}
    clearTimeout(timer);timer=setTimeout(()=>{if(lease===owned)stop("Microphone test finished.");},30000);
-   tested(candidate.getAudioTracks().some(t=>t.readyState==="live")&&ctx.state==="running");tick();(mic.querySelector('[data-device-label]')||mic).textContent="Stop mic test";mic.setAttribute("aria-pressed","true");
+   tested(candidate.getAudioTracks().some(t=>t.readyState==="live")&&ctx.state==="running");mic.setAttribute("aria-busy","false");tick();(mic.querySelector('[data-device-label]')||mic).textContent="Stop mic test";mic.setAttribute("aria-pressed","true");
    notice.textContent="Microphone connected. Speak to check the level.";if(noiseButton)noiseButton.disabled=false;noiseText("Optional: check background noise while staying quiet.");
   }catch(error){if(lease===owned){
     stop(window.ICErrors?.media("microphone",error?.name)||(error?.name==="NotAllowedError"||error?.name==="SecurityError"?"Microphone access denied. Allow it in browser site settings and try again.":error?.name==="NotFoundError"?"No microphone detected. Connect a microphone and try again.":error?.name==="NotReadableError"?"Microphone could not start. Close other audio apps and try again.":"Microphone unavailable. Check browser permissions and try again."));

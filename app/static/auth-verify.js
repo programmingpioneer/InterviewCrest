@@ -17,18 +17,20 @@
   function clearCells(){boxes.forEach(b=>{b.value="";b.removeAttribute("aria-invalid")});sync();}
   function controls(){
     button.disabled=busy||resending||!valid();
-    if(resend){resend.disabled=busy||resending||waiting||!recoverable();resend.textContent=resending?"Requesting code...":waiting?"Checking delivery...":"Resend code";}
+    if(resend){resend.disabled=busy||resending||waiting||!recoverable();resend.setAttribute("aria-busy",String(resending||waiting));resend.textContent=resending?"Requesting code...":waiting?"Checking delivery...":"Resend code";}
   }
-  function hideGate(wasExpired=false){
+  const inactive="This verification request is no longer active. Return to Sign Up, or sign in if your email is already verified.";
+  function hideGate(wasExpired=false,reason=""){
     clearInterval(interval);challenge=null;waiting=false;
     try{sessionStorage.removeItem("ic_verification")}catch{}
     panel.hidden=true;gate.hidden=false;controls();clearCells();message("");
     if(invalid)invalid.hidden=true;if(expiredBanner)expiredBanner.hidden=true;if(gateSignup)gateSignup.hidden=false;note.hidden=false;
     if(email)email.textContent="";
-    note.textContent=wasExpired?"Your previous verification request is no longer active. Return to Sign Up to request a fresh code.":"No active verification code. Return to Sign Up to request one.";
+    note.textContent=reason||(wasExpired?"Your previous verification request is no longer active. Return to Sign Up to request a fresh code.":"No active verification code. Return to Sign Up to request one.");
+    if(reason)note.setAttribute("role","alert");
   }
   function tick(){
-    if(!recoverable()){if(!busy&&!resending)hideGate(expired());return;}
+    if(!recoverable()){if(challenge&&!busy&&!resending)hideGate(expired());return;}
     const left=Math.max(0,Math.ceil((challenge.expiresAt-Date.now())/1000));
     if(timer)timer.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
     if(expiredBanner){
@@ -71,11 +73,16 @@
     tick();interval=setInterval(tick,1000);
   }
   const requestFor=(path,body,signal)=>fetch("/api/v1/auth/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal});
-  function shownSent(){
-    message("A new verification email was sent. Check your inbox and spam folder.");
-    window.ICNotify?.success("Email sent","Your new verification code is on its way.");
+  function rememberDelivery(current,state){
+    if(challenge!==current)return;
+    current.delivery=state;
+    try{sessionStorage.setItem("ic_verification",JSON.stringify(current));}catch{}
   }
-  async function watchDelivery(current){
+  function shownSent(initial=false,announce=true){
+    message(initial?"Your verification email was sent. Check your inbox and spam folder.":"A new verification email was sent. Check your inbox and spam folder.");
+    if(announce)window.ICNotify?.success("Email sent",initial?"Your verification code is on its way.":"Your new verification code is on its way.");
+  }
+  async function watchDelivery(current,initial=false){
     waiting=true;controls();
     try{
       // A queued job is not an email send. Observe only the matching job's
@@ -88,12 +95,14 @@
         try{response=await requestFor("verification-delivery",{email:current.email,challenge_id:current.challenge_id},controller.signal);}
         finally{clearTimeout(deadline);}
         if(challenge!==current)return;
+        if(response.status===400){hideGate(false,inactive);return;}
         if(!response.ok)break;
         const result=await response.json().catch(()=>({}));
         if(challenge!==current)return;
-        if(result.delivery==="sent"){shownSent();return;}
-        if(result.delivery==="failed"){message("The email could not be sent. Please request a new code in a moment.","error");return;}
+        if(result.delivery==="sent"){const announce=current.delivery!=="sent";rememberDelivery(current,"sent");shownSent(initial,announce);return;}
+        if(result.delivery==="failed"){rememberDelivery(current,"failed");message("The email could not be sent. Please request a new code in a moment.","error");return;}
         if(result.delivery!=="queued")break;
+        rememberDelivery(current,"queued");
       }
       if(challenge===current)message("Delivery is not confirmed yet. Check your inbox or request another code.");
     }catch{
@@ -107,8 +116,8 @@
     try{
       const response=await requestFor("resend-verification",{email:previous.email,challenge_id:previous.challenge_id});
       if(!response.ok){
+        if(response.status===400){hideGate(false,inactive);return;}
         const text=response.status===429?"Too many code requests. Wait a few minutes before trying again.":
-          response.status===400?"This verification request is no longer active. Use Change email or return to Sign Up to start again.":
           "Could not request a new code. Check your connection and try again.";
         message(text,"error");return;
       }
@@ -118,7 +127,7 @@
         !["queued","sent","simulated"].includes(result.delivery)){
         message("Could not confirm the new code request. Try again after a moment.","error");return;
       }
-      challenge={email:previous.email,challenge_id:result.challenge_id,expiresAt:Date.now()+result.expires_in*1000};
+      challenge={email:previous.email,challenge_id:result.challenge_id,expiresAt:Date.now()+result.expires_in*1000,delivery:result.delivery};
       if(result.delivery==="simulated"&&/^[0-9]{6}$/.test(result.preview_code||""))challenge.previewCode=result.preview_code;
       let stored=true;
       try{sessionStorage.setItem("ic_verification",JSON.stringify(challenge))}catch{stored=false;}
@@ -171,5 +180,12 @@
       if(spinner)spinner.hidden=true;if(arrow)arrow.hidden=false;if(label)label.textContent="Verify email";
     }
   });
+  // Initial signup needs the same bounded delivery check as Resend. Existing
+  // durable OTP pages created before this fix are also checked after refresh.
+  if(valid()&&form.dataset.durableVerification==="true"){
+    if(challenge.delivery==="sent")shownSent(true,false);
+    else if(challenge.delivery==="failed")message("The email could not be sent. Please request a new code in a moment.","error");
+    else{message("Checking verification email delivery...");void watchDelivery(challenge,true);}
+  }
   window.addEventListener("pageshow",e=>{if(e.persisted&&!sessionStorage.getItem("ic_verification"))hideGate();});
 })();

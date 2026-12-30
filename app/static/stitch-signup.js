@@ -10,12 +10,16 @@
   [terms,$("terms-error"),null,()=>terms.checked]
  ];
  function validate(showAll=false){
+  if(form.dataset.registrationLeaving==="true")return null;
   let first=null;
   for(const [field,msg,icon,valid] of checks){
    const pass=valid(),show=showAll||field.dataset.touched==="true";
    msg.hidden=pass||!show;
    if(icon)icon.hidden=!pass;
-   if(show)field.setAttribute("aria-invalid",String(!pass));else field.removeAttribute("aria-invalid");
+   field.setAttribute("aria-invalid",String(!pass&&show));
+   const descriptions=(field.getAttribute("aria-describedby")||"").split(/\s+/).filter(id=>id&&id!==msg.id);
+   if(show&&!pass)descriptions.push(msg.id);
+   if(descriptions.length)field.setAttribute("aria-describedby",descriptions.join(" "));else field.removeAttribute("aria-describedby");
    if(!pass&&!first)first=field;
   }
   const rule=$("password-rules");

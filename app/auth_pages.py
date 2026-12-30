@@ -115,6 +115,8 @@ def register_auth_pages(app):
         from app.modules.interviews import guest
         from app.modules.interviews.history import fill
         source = (ROOT/"templates"/"register-exact.html").read_text(encoding="utf-8")
+        if getattr(app.state, "durable_auth_mail", False):
+            source = source.replace('id="connected-register"', 'id="connected-register" data-durable-verification="true"', 1)
         item = None
         state = None
         with app.state.session_factory() as db:
@@ -158,7 +160,9 @@ def register_auth_pages(app):
         source = source.replace("<form><fieldset disabled>", '<form id="connected-verify" method="post"><fieldset>')
         source = source.replace('type="button">Resend code', 'type="button" disabled>Resend code')
         source = source.replace("</form>", '</form><p id="verify-status" role="status" aria-live="polite"></p>')
-        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-verify.js?v=20261229-resend-1" defer></script></body>'), headers={"Cache-Control":"no-store"})
+        if getattr(app.state, "durable_auth_mail", False):
+            source = source.replace('id="connected-verify"', 'id="connected-verify" data-durable-verification="true"', 1)
+        return HTMLResponse(source.replace("</body>", '<script src="/v2-static/auth-verify.js?v=20261231-initial-delivery" defer></script></body>'), headers={"Cache-Control":"no-store"})
 
     def recovery_page(mode):
         source = (ROOT/"templates"/("reset-password.html" if mode == "reset" else "forgot-password.html")).read_text(encoding="utf-8")

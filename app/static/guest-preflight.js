@@ -187,7 +187,7 @@
   selectionNote();syncAvatar();save();window.dispatchEvent(new Event('ic:voice-option'));
  }
  window.icLiveVoicePreference=()=>voices.some(v=>key(v)===liveVoice)?{voice:liveVoice,rate:String(rate),avatar,voiceName:selectedVoiceName}:null;
- function showPlayback(message,b){if(b===preview&&voiceStatus){voiceStatus.hidden=false;voiceStatus.textContent=message;}else result.textContent=message;}
+ function showPlayback(message,b){if(b)b.setAttribute("aria-busy",String(/^Preparing|^Requesting/.test(message)));if(b===preview&&voiceStatus){voiceStatus.hidden=false;voiceStatus.textContent=message;}else result.textContent=message;}
  function stop(message,cancel=false){
   if(/^(Sample|Test tone) finished\./.test(message))speakerChecked(true);
   const owned=lease,b=activeButton;lease=null;active=null;activeButton=null;clearTimeout(timer);

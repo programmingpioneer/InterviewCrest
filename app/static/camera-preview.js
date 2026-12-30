@@ -69,7 +69,7 @@
   if(!tip||!live()){window.ICCameraLook?.reset();return;}
   try{if(!lightContext)return;lightContext.drawImage(video,0,0,24,16);const bytes=lightContext.getImageData(0,0,24,16).data;lightContext.clearRect(0,0,24,16);const observed=window.ICCameraLook?.observe(bytes),light=observed?.light||"unknown",motion=observed?.motion;if(stage.dataset.cameraLight!==light)stage.dataset.cameraLight=light;if(window.ICFaceCamera){window.ICFaceCamera.guidance(light,motion);}else{const guidance=light==="dim"?"Lighting is dim. Face a soft light.":light==="bright"?"Lighting is bright. Reduce glare.":motion==="movement"?"Keep the camera steady.":"";if(tip.textContent!==guidance)tip.textContent=guidance;tip.hidden=!guidance;}}catch{}
  }
- function settle(ok){const done=resolvePending;resolvePending=null;pending=null;done?.(ok)}
+ function settle(ok){const done=resolvePending;resolvePending=null;pending=null;button?.setAttribute("aria-busy","false");done?.(ok)}
  function state(on){stage.dataset.cameraReady=String(on);if(button)button.setAttribute("aria-pressed",String(on));window.dispatchEvent(new Event("ic:camera-state"))}
  function stop(message,problem=false){
   epoch++;clearTimeout(timer);clearInterval(lightTimer);quality?.reset();if(defaultButton)defaultButton.hidden=!(problem&&room&&choice!=="default");if(frameHandle)video.cancelVideoFrameCallback?.(frameHandle);frameHandle=frames=0;freeze?.reset();delete stage.dataset.cameraLight;delete stage.dataset.cameraOrientation;
@@ -89,7 +89,7 @@
   if(!devices?.getUserMedia||document.hidden){stop("Camera unavailable. Allow access in browser settings or use a supported device.",true);return Promise.resolve(false)}
   if(!required&&stage.dataset.audioSuspended==="true")return Promise.resolve(false);
   const owned=++epoch;const result=new Promise(resolve=>{resolvePending=resolve});pending=result;
-  status.classList.remove("device-problem");label("Checking camera...");if(button)button.disabled=required;
+  status.classList.remove("device-problem");label("Checking camera...");if(button){button.disabled=required;button.setAttribute("aria-busy","true");}
   status.textContent="Requesting camera permission...";if(defaultButton)defaultButton.hidden=true;
   timer=setTimeout(()=>{if(epoch===owned)stop("Camera setup timed out. Allow camera access and retry.",true)},15000);
   (async()=>{

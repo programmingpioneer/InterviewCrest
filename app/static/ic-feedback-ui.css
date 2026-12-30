@@ -13,7 +13,21 @@
 .ic-global-progress{position:fixed;z-index:4100;top:0;left:0;right:0;height:3px;background:#e8eeff;overflow:hidden;pointer-events:none}
 .ic-global-progress[hidden]{display:none!important}.ic-global-progress span{display:block;height:100%;width:38%;background:#2563eb;border-radius:0 999px 999px 0;animation:ic-global-progress-slide 1.15s ease-in-out infinite}
 @keyframes ic-global-progress-slide{0%{transform:translateX(-100%)}100%{transform:translateX(365%)}}
-@media(prefers-reduced-motion:reduce){.ic-global-progress span{animation:none;width:100%}}
+@media(prefers-reduced-motion:reduce){.ic-global-progress span{animation:none;width:38%}}
+/* Small, non-modal brand indicator; no extra wait or pointer interception. */
+.ic-async-indicator{position:fixed;z-index:4099;left:50%;top:calc(var(--ic-shared-nav-height,64px) + 14px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 13px 8px 9px;border:1px solid #c8d6ec;border-radius:14px;background:#fff;box-shadow:0 6px 20px #102b6330;color:#1e3a8a;font:600 13px/1.35 Inter,system-ui,sans-serif;pointer-events:none;box-sizing:border-box}
+.ic-async-indicator[data-kind="route"]{top:50%;transform:translate(-50%,-50%)}
+.ic-async-indicator[hidden]{display:none!important}
+.ic-async-brand{position:relative;display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%}
+.ic-async-brand img{width:26px;height:26px;display:block;border-radius:7px}
+.ic-async-brand::after{content:"";position:absolute;inset:0;border:2px solid #d8e4f6;border-top-color:#2458c5;border-right-color:#1397c5;border-radius:50%;animation:ic-async-spin .85s linear infinite}
+.ic-async-copy{min-width:0;overflow-wrap:anywhere}
+@keyframes ic-async-spin{to{transform:rotate(360deg)}}
+/* A small progress stroke inside the actual busy button, without resizing it. */
+body button[data-ic-action-busy="true"]{position:relative}
+body button[data-ic-action-busy="true"]::after{content:""!important;position:absolute!important;inset:auto 9px 3px!important;width:auto!important;height:3px!important;margin:0!important;border:0!important;border-radius:999px!important;background:linear-gradient(90deg,transparent 10%,currentColor 50%,transparent 90%)!important;background-size:220% 100%!important;animation:ic-action-progress 1s linear infinite!important;pointer-events:none}
+@keyframes ic-action-progress{from{background-position:150% 0}to{background-position:-70% 0}}
+@media(prefers-reduced-motion:reduce){.ic-async-brand::after,body button[data-ic-action-busy="true"]::after{animation:none!important}.ic-async-brand::after{border-top-color:#2458c5;border-right-color:#1397c5}}
 
 /* Feedback never blocks task controls underneath; dismiss remains interactive. */
 .ic-toast{pointer-events:none}.ic-toast-dismiss{pointer-events:auto}

@@ -159,22 +159,51 @@
  let queued=false;
  new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;scan()});}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["data-error","data-state","hidden"]});
  try{const pending=JSON.parse(sessionStorage.getItem(key)||"null");sessionStorage.removeItem(key);if(pending&&pending.until>Date.now())requestAnimationFrame(()=>show(pending.kind,pending.title,pending.message));}catch{}
- // One indeterminate progress strip for actual pending route/form/answer work.
+ // Real pending work only. Keep destination skeletons, and show the selected
+ // action's progress plus a compact branded status during longer work.
  const progress=make("div","ic-global-progress");progress.hidden=true;progress.setAttribute("role","progressbar");progress.setAttribute("aria-label","Working");progress.append(make("span",""));document.body.append(progress);
- let progressTimer,progressFrame;
- const isBusy=()=>document.documentElement.dataset.icRoutePending==="true"||!!document.querySelector('form[aria-busy="true"]:not([data-ic-content-skeleton]),#contact-send[aria-busy="true"],.call-stage[data-saving="true"],#public-sharing-panel[aria-busy="true"],#workspace-sessions[aria-busy="true"],.ic-deletion-page[aria-busy="true"]');
+ const indicator=make("div","ic-async-indicator"),brand=make("span","ic-async-brand"),logo=make("img",""),caption=make("span","ic-async-copy");
+ logo.src="/v2-static/favicon.svg";logo.alt="";logo.width=26;logo.height=26;brand.append(logo);indicator.append(brand,caption);indicator.hidden=true;indicator.setAttribute("role","status");indicator.setAttribute("aria-live","polite");indicator.setAttribute("aria-atomic","true");document.body.append(indicator);
+ const submitters=new WeakMap(),marked=new Set();let progressTimer=null,indicatorTimer=null,progressFrame=null;
+ document.addEventListener("submit",event=>{if(event.submitter)submitters.set(event.target,event.submitter);},true);
+ const formLabels={"connected-register":"Creating your account...","connected-login":"Signing in...","connected-verify":"Verifying your email...","guest-setup":"Preparing your interview...","connected-forgot":"Requesting password reset...","connected-reset":"Updating your password..."};
+ const buttonLabels={"otp-resend":"Checking verification delivery...","camera-toggle":"Connecting camera...","mic-toggle":"Connecting microphone...","check-speaker":"Preparing speaker test...","btn-preview-voice":"Preparing voice preview...","contact-send":"Sending your request..."};
+ const work=()=>{
+  const html=document.documentElement,room=document.querySelector(".call-stage"),forms=[...document.querySelectorAll('form[aria-busy="true"]:not([data-ic-content-skeleton])')];
+  const buttons=new Set(document.querySelectorAll('button[aria-busy="true"]'));
+  for(const form of forms){const selected=submitters.get(form);if(selected?.isConnected)buttons.add(selected);else{for(const b of form.elements){if(b.tagName==="BUTTON"&&b.type==="submit"&&b.disabled)buttons.add(b);}}}
+  if(room?.dataset.saving==="true"||room?.dataset.callStarting==="true"||room?.dataset.recovering==="true"){
+   const b=document.getElementById(room.dataset.callStarting==="true"?"call-start":room.dataset.recovering==="true"?"ic-session-retry":"send-turn");if(b&&!b.hidden)buttons.add(b);
+   return {label:room.dataset.callStarting==="true"?"Connecting interview...":room.dataset.recovering==="true"?"Reconnecting...":"Saving your answer...",kind:"room",center:false,buttons};
+  }
+  if(html.hasAttribute("data-ic-loading")||html.dataset.icRoutePending==="true")return {label:"Opening page...",kind:"route",center:!room,buttons};
+  const form=forms[0],button=[...buttons].find(b=>b.isConnected&&!b.hidden),panel=document.querySelector('#guest-score[aria-busy="true"],#public-sharing-panel[aria-busy="true"],#workspace-sessions[aria-busy="true"],.ic-deletion-page[aria-busy="true"]');
+  if(!form&&!button&&!panel)return null;
+  if(panel?.id==="guest-score"){const claim=document.getElementById("guest-claim");if(claim)buttons.add(claim);}
+  const localPlan=!!document.querySelector('#interview-preparation:not([hidden])');
+  return {label:formLabels[form?.id]||buttonLabels[button?.id]||(panel?.id==="guest-score"?"Opening full report...":"Processing your request..."),kind:"action",center:!room&&!localPlan,buttons};
+ };
+ function setHidden(node,hidden){if(node.hidden!==hidden)node.hidden=hidden;}
+ function reconcileButtons(next){for(const b of marked)if(!next.has(b)){b.removeAttribute("data-ic-action-busy");marked.delete(b);}for(const b of next)if(b.isConnected&&!marked.has(b)){b.dataset.icActionBusy="true";marked.add(b);}}
+ function clearProgress(){clearTimeout(progressTimer);clearTimeout(indicatorTimer);progressTimer=indicatorTimer=null;setHidden(progress,true);setHidden(indicator,true);reconcileButtons(new Set());}
  function updateProgress(){
-  progressFrame=null;
-  if(!isBusy()){clearTimeout(progressTimer);progressTimer=null;progress.hidden=true;return;}
-  if(progress.hidden&&!progressTimer)progressTimer=setTimeout(()=>{progressTimer=null;progress.hidden=!isBusy();},140);
+  progressFrame=null;const active=work();
+  if(!active){clearProgress();return;}
+  if(!progress.isConnected)document.body.append(progress);if(!indicator.isConnected)document.body.append(indicator);
+  reconcileButtons(active.buttons);
+  if(progress.getAttribute("aria-label")!==active.label)progress.setAttribute("aria-label",active.label);
+  if(caption.textContent!==active.label)caption.textContent=active.label;
+  if(indicator.dataset.kind!==active.kind)indicator.dataset.kind=active.kind;
+  if(progress.hidden&&!progressTimer)progressTimer=setTimeout(()=>{progressTimer=null;if(work())setHidden(progress,false);},140);
+  if(!active.center){clearTimeout(indicatorTimer);indicatorTimer=null;setHidden(indicator,true);return;}
+  if(indicator.hidden&&!indicatorTimer)indicatorTimer=setTimeout(()=>{indicatorTimer=null;if(work()?.center)setHidden(indicator,false);},300);
  }
- // Partial navigation can replace a busy component without touching its
- // attributes. Reconcile both lifecycle events, coalesced to one frame.
- function queueProgress(){if(progressFrame===null||progressFrame===undefined)progressFrame=requestAnimationFrame(updateProgress);}
- new MutationObserver(queueProgress).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-busy","data-ic-route-pending","data-saving"]});
+ // Never turn an instant click into fake work. Reconcile aborted requests,
+ // detached busy controls, and back/forward cache restores without a minimum delay.
+ function queueProgress(){if(progressFrame===null)progressFrame=requestAnimationFrame(updateProgress);}
+ new MutationObserver(queueProgress).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-busy","data-ic-route-pending","data-ic-loading","data-saving","data-call-starting","data-recovering","disabled","hidden"]});
  updateProgress();
- updateProgress();
- addEventListener("pagehide",()=>{clearTimeout(progressTimer);progressTimer=null;progress.hidden=true});
+ addEventListener("pagehide",()=>{if(progressFrame!==null)cancelAnimationFrame(progressFrame);progressFrame=null;clearProgress();});
  addEventListener("pageshow",e=>{if(e.persisted){host?.remove();host=null;localStatus().forEach(el=>seen.set(el,snapshot(el)));updateProgress();}});
 })();
 
